@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **library_public_id** | **string** | Public id of the library. | [default to undefined]
 **user_id** | **number** | Internal id of the member user (deprecated; use user_public_id). | [default to undefined]
 **user_public_id** | **string** | Public id of the member user. | [default to undefined]
-**role** | **string** | Role of the member. | [default to undefined]
+**tier** | [**Tier**](Tier.md) | Tier the member now holds. | [default to undefined]
+**role** | **string** | Deprecated: OWNER or MEMBER (MEMBER covers viewer and editor, so don\&#39;t send it back). Use tier. | [default to undefined]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: LibraryMemberOut = {
     library_public_id,
     user_id,
     user_public_id,
+    tier,
     role,
 };
 ```

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from neuland_hub_sdk.models.document_metrics import DocumentMetrics
 from neuland_hub_sdk.models.document_usage_row import DocumentUsageRow
@@ -37,7 +37,8 @@ class DocumentUsageResponse(BaseModel):
     totals: DocumentMetrics = Field(description="Window totals, counted once.")
     rows: List[DocumentUsageRow] = Field(description="One entry per group.")
     truncated: Optional[StrictBool] = Field(default=False, description="True when more rows matched than were returned.")
-    __properties: ClassVar[List[str]] = ["start_date", "end_date", "bucket", "group_by", "totals", "rows", "truncated"]
+    generated_bytes: Optional[StrictInt] = None
+    __properties: ClassVar[List[str]] = ["start_date", "end_date", "bucket", "group_by", "totals", "rows", "truncated", "generated_bytes"]
 
     @field_validator('bucket')
     def bucket_validate_enum(cls, value):
@@ -103,6 +104,11 @@ class DocumentUsageResponse(BaseModel):
         if self.bucket is None and "bucket" in self.model_fields_set:
             _dict['bucket'] = None
 
+        # set to None if generated_bytes (nullable) is None
+        # and model_fields_set contains the field
+        if self.generated_bytes is None and "generated_bytes" in self.model_fields_set:
+            _dict['generated_bytes'] = None
+
         return _dict
 
     @classmethod
@@ -121,7 +127,8 @@ class DocumentUsageResponse(BaseModel):
             "group_by": obj.get("group_by"),
             "totals": DocumentMetrics.from_dict(obj["totals"]) if obj.get("totals") is not None else None,
             "rows": [DocumentUsageRow.from_dict(_item) for _item in obj["rows"]] if obj.get("rows") is not None else None,
-            "truncated": obj.get("truncated") if obj.get("truncated") is not None else False
+            "truncated": obj.get("truncated") if obj.get("truncated") is not None else False,
+            "generated_bytes": obj.get("generated_bytes")
         }.items() if k in _keep})
         return _obj
 

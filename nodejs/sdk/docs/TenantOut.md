@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **domains** | **Array&lt;string | null&gt;** | All email/web domains owned by the tenant. | [optional] [default to undefined]
 **parent_tenant_id** | **number** |  | [optional] [default to undefined]
 **subtenants_enabled** | **boolean** | Whether this tenant may create child tenants. | [default to undefined]
+**chat_runtime** | **string** | Where the tenant\&#39;s chat turns run: LangChain, or nnext Spaces. | [default to undefined]
 **timezone** | **string** | Default IANA timezone for the tenant. | [default to undefined]
 **locale** | **string** | Default locale for the tenant. | [default to undefined]
 **tarif_id** | **number** |  | [optional] [default to undefined]
@@ -52,6 +53,7 @@ const instance: TenantOut = {
     domains,
     parent_tenant_id,
     subtenants_enabled,
+    chat_runtime,
     timezone,
     locale,
     tarif_id,

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **chat_id** | **UUID** | Public id of the chat the message belongs to. | 
 **parent_id** | **UUID** |  | 
 **role** | **str** | Role of the message author. | 
+**creator_user_id** | **int** |  | [optional] 
 **content** | **str** | Text content of the message. | 
 **state** | **str** |  | 
 **state_reason** | **str** |  | [optional] 
@@ -21,8 +22,9 @@ Name | Type | Description | Notes
 **usage** | **Dict[str, object]** |  | 
 **tool_calls** | [**List[ToolCallOut]**](ToolCallOut.md) | Tool calls made while generating the message. | 
 **files** | [**List[MessageFileOut]**](MessageFileOut.md) | Files attached to the message. | 
+**attachments** | **List[Optional[Dict[str, object]]]** |  | [optional] 
 **interrupt** | **Dict[str, object]** |  | [optional] 
-**reasoning** | **List[Optional[Dict[str, object]]]** |  | [optional] 
+**reasoning** | **List[Dict[str, object]]** |  | [optional] 
 **turn_step_index** | **int** |  | [optional] 
 **is_final_step** | **bool** |  | [optional] 
 

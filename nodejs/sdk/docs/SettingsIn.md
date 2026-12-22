@@ -22,10 +22,16 @@ Name | Type | Description | Notes
 **budget_alert_enabled** | **boolean** |  | [optional] [default to undefined]
 **soft_limit_warning_enabled** | **boolean** |  | [optional] [default to undefined]
 **document_retention_days** | **number** |  | [optional] [default to undefined]
+**chat_retention_days** | **number** |  | [optional] [default to undefined]
+**generated_file_downloads_enabled** | **boolean** |  | [optional] [default to undefined]
+**spaces_key_budget_usd** | [**SpacesKeyBudgetUsd**](SpacesKeyBudgetUsd.md) |  | [optional] [default to undefined]
+**spaces_egress** | **string** |  | [optional] [default to undefined]
+**spaces_keep_hosts** | **boolean** | Whether members may keep hosts allowed for their own turns in a chat\&#39;s space. | [optional] [default to true]
 **default_language** | **string** |  | [optional] [default to undefined]
 **user_level_analytics_enabled** | **boolean** |  | [optional] [default to undefined]
 **user_analytics_reveal_names** | **boolean** |  | [optional] [default to undefined]
 **ai_image_label_enabled** | **boolean** |  | [optional] [default to undefined]
+**spaces_trace_enabled** | **boolean** |  | [optional] [default to undefined]
 **web_search_engine** | **string** |  | [optional] [default to undefined]
 
 ## Example
@@ -51,10 +57,16 @@ const instance: SettingsIn = {
     budget_alert_enabled,
     soft_limit_warning_enabled,
     document_retention_days,
+    chat_retention_days,
+    generated_file_downloads_enabled,
+    spaces_key_budget_usd,
+    spaces_egress,
+    spaces_keep_hosts,
     default_language,
     user_level_analytics_enabled,
     user_analytics_reveal_names,
     ai_image_label_enabled,
+    spaces_trace_enabled,
     web_search_engine,
 };
 ```

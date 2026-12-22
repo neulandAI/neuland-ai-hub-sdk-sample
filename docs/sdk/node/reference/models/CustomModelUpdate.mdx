@@ -1,0 +1,63 @@
+---
+title: "CustomModelUpdate"
+---
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**hosting** | [**Hosting**](/sdk/node/reference/models/Hosting) |  | [optional] [default to undefined]
+**provider** | **string** |  | [optional] [default to undefined]
+**deployment_name** | **string** |  | [optional] [default to undefined]
+**endpoint** | **string** |  | [optional] [default to undefined]
+**api_version** | **string** |  | [optional] [default to undefined]
+**api_key** | **string** |  | [optional] [default to undefined]
+**service_account_info** | **&#123; [key: string]: any; &#125;** |  | [optional] [default to undefined]
+**project_id** | **string** |  | [optional] [default to undefined]
+**region** | **string** |  | [optional] [default to undefined]
+**type** | **string** |  | [optional] [default to undefined]
+**max_tokens** | **number** |  | [optional] [default to undefined]
+**timeout** | **number** |  | [optional] [default to undefined]
+**temperature** | **number** |  | [optional] [default to undefined]
+**name** | **string** |  | [optional] [default to undefined]
+**description** | **string** |  | [optional] [default to undefined]
+**tier** | [**ModelTierEnum**](/sdk/node/reference/models/ModelTierEnum) |  | [optional] [default to undefined]
+**multi_modal** | **boolean** |  | [optional] [default to undefined]
+**gdpr_compliant** | **boolean** |  | [optional] [default to undefined]
+**supports_reasoning_effort** | **boolean** |  | [optional] [default to undefined]
+**reasoning_efforts** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**cost_prompt_tokens** | [**CostPromptTokens**](/sdk/node/reference/models/CostPromptTokens) |  | [optional] [default to undefined]
+**cost_completion_tokens** | [**CostCompletionTokens**](/sdk/node/reference/models/CostCompletionTokens) |  | [optional] [default to undefined]
+**cost_cached_tokens** | [**CostCachedTokens**](/sdk/node/reference/models/CostCachedTokens) |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { CustomModelUpdate } from '@neulandai/neuland-hub-sdk';
+
+const instance: CustomModelUpdate = {
+    hosting,
+    provider,
+    deployment_name,
+    endpoint,
+    api_version,
+    api_key,
+    service_account_info,
+    project_id,
+    region,
+    type,
+    max_tokens,
+    timeout,
+    temperature,
+    name,
+    description,
+    tier,
+    multi_modal,
+    gdpr_compliant,
+    supports_reasoning_effort,
+    reasoning_efforts,
+    cost_prompt_tokens,
+    cost_completion_tokens,
+    cost_cached_tokens,
+};
+```

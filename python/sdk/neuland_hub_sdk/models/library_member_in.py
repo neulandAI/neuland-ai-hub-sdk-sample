@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from neuland_hub_sdk.models.tier import Tier
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +30,9 @@ class LibraryMemberIn(BaseModel):
     LibraryMemberIn
     """ # noqa: E501
     user_id: UUID = Field(description="Public id of the user to add as a member.")
-    role: StrictStr = Field(description="Role to assign the member (e.g. owner or member).")
-    __properties: ClassVar[List[str]] = ["user_id", "role"]
+    tier: Tier = Field(description="Tier to grant: one of viewer, editor.")
+    role: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["user_id", "tier", "role"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +73,11 @@ class LibraryMemberIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if role (nullable) is None
+        # and model_fields_set contains the field
+        if self.role is None and "role" in self.model_fields_set:
+            _dict['role'] = None
+
         return _dict
 
     @classmethod
@@ -84,6 +91,7 @@ class LibraryMemberIn(BaseModel):
 
         _obj = cls.model_validate({k: v for _keep in [set(obj) | {f.alias or n for n, f in cls.model_fields.items() if f.is_required()}] for k, v in {
             "user_id": obj.get("user_id"),
+            "tier": obj.get("tier"),
             "role": obj.get("role")
         }.items() if k in _keep})
         return _obj

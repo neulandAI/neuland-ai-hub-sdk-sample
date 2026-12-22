@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **assistant_catalog_public_id** | **UUID** | Public id of the catalog item. | 
 **tool_id** | **int** | Internal id of the tool (deprecated; use tool_public_id). | 
 **tool_public_id** | **UUID** | Public id of the tool. | 
+**tool_name** | **str** |  | [optional] 
 
 ## Example
 

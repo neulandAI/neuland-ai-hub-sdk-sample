@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **name** | **string** | Display name of the assistant. | [default to undefined]
 **model** | **string** |  | [optional] [default to undefined]
 **avatar** | **string** |  | [optional] [default to undefined]
+**avatar_color** | [**AvatarColor**](/sdk/node/reference/models/AvatarColor) |  | [optional] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **description_show_in_chat** | **boolean** | Whether to show the description inside the chat UI. | [optional] [default to false]
 **predefined_prompts** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
@@ -28,6 +29,7 @@ const instance: AssistantIn = {
     name,
     model,
     avatar,
+    avatar_color,
     description,
     description_show_in_chat,
     predefined_prompts,

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **assistant_catalog_public_id** | **string** | Public id of the catalog item. | [default to undefined]
 **tool_id** | **number** | Internal id of the tool (deprecated; use tool_public_id). | [default to undefined]
 **tool_public_id** | **string** | Public id of the tool. | [default to undefined]
+**tool_name** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -21,6 +22,7 @@ const instance: AssistantCatalogToolOut = {
     assistant_catalog_public_id,
     tool_id,
     tool_public_id,
+    tool_name,
 };
 ```
 

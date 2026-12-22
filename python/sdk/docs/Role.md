@@ -1,6 +1,6 @@
 # neuland_hub_sdk.Role
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -34,10 +34,10 @@ from neuland_hub_sdk.api.role import Role
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -122,10 +122,10 @@ from neuland_hub_sdk.api.role import Role
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -211,10 +211,10 @@ from neuland_hub_sdk.models.role_in import RoleIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -299,10 +299,10 @@ from neuland_hub_sdk.api.role import Role
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -390,10 +390,10 @@ from neuland_hub_sdk.models.role_reassign_out import RoleReassignOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -481,10 +481,10 @@ from neuland_hub_sdk.api.role import Role
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -567,10 +567,10 @@ from neuland_hub_sdk.api.role import Role
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -655,10 +655,10 @@ from neuland_hub_sdk.api.role import Role
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -745,10 +745,10 @@ from neuland_hub_sdk.models.role_update_in import RoleUpdateIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters

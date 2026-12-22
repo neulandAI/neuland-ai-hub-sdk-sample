@@ -1,6 +1,6 @@
 # neuland_hub_sdk.ApiKey
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -28,10 +28,10 @@ from neuland_hub_sdk.models.api_key_create_response import ApiKeyCreateResponse
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -122,10 +122,10 @@ from neuland_hub_sdk.api.api_key import ApiKey
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters

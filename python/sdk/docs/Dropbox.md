@@ -1,6 +1,6 @@
 # neuland_hub_sdk.Dropbox
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Get data source capabilities
 
-Return the browse-hierarchy metadata (root kind, depth) for this source.
+Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
 ### Example
 
@@ -32,10 +32,10 @@ from neuland_hub_sdk.models.data_source_capabilities import DataSourceCapabiliti
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -116,10 +116,10 @@ from neuland_hub_sdk.models.data_source_item_model import DataSourceItemModel
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -214,10 +214,10 @@ from neuland_hub_sdk.models.data_source_user_model import DataSourceUserModel
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -298,10 +298,10 @@ from neuland_hub_sdk.api.dropbox import Dropbox
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -383,10 +383,10 @@ from neuland_hub_sdk.models.data_source_item_model import DataSourceItemModel
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -484,10 +484,10 @@ from neuland_hub_sdk.models.data_source_drive_model import DataSourceDriveModel
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -581,10 +581,10 @@ from neuland_hub_sdk.models.response_dropbox_list_roots import ResponseDropboxLi
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters

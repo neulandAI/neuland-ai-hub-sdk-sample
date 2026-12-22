@@ -54,39 +54,53 @@
           "sdk/python/reference/endpoints/Document",
           "sdk/python/reference/endpoints/Library",
           "sdk/python/reference/endpoints/Files",
-          "sdk/python/reference/endpoints/Storage",
           "sdk/python/reference/endpoints/Tag",
           "sdk/python/reference/endpoints/Assistant",
           "sdk/python/reference/endpoints/Prompt",
           "sdk/python/reference/endpoints/Template",
-          "sdk/python/reference/endpoints/Tool",
-          "sdk/python/reference/endpoints/ToolAction",
           "sdk/python/reference/endpoints/Llm",
-          "sdk/python/reference/endpoints/LlmCatalog",
-          "sdk/python/reference/endpoints/LlmSetting",
           "sdk/python/reference/endpoints/Transcription",
           "sdk/python/reference/endpoints/Sharepoint",
           "sdk/python/reference/endpoints/OneDrive",
           "sdk/python/reference/endpoints/Nextcloud",
-          "sdk/python/reference/endpoints/Atlassian",
           "sdk/python/reference/endpoints/Application",
           "sdk/python/reference/endpoints/ApiKey",
-          "sdk/python/reference/endpoints/Tarif",
           "sdk/python/reference/endpoints/Alert",
+          "sdk/python/reference/endpoints/ProjectRead",
+          "sdk/python/reference/endpoints/ChatRead",
+          "sdk/python/reference/endpoints/DocumentRead",
+          "sdk/python/reference/endpoints/LibraryRead",
+          "sdk/python/reference/endpoints/AssistantRead",
+          "sdk/python/reference/endpoints/PromptRead",
+          "sdk/python/reference/endpoints/AppRead",
+          "sdk/python/reference/endpoints/WorkflowRead",
+          "sdk/python/reference/endpoints/MemberRead",
+          "sdk/python/reference/endpoints/CompanyTemplate",
           "sdk/python/reference/endpoints/Settings",
-          "sdk/python/reference/endpoints/System",
+          "sdk/python/reference/endpoints/AgentAuthProtocol",
           "sdk/python/reference/endpoints/ApplicationMarketplace",
+          "sdk/python/reference/endpoints/Artifacts",
           "sdk/python/reference/endpoints/AssistantMarketplace",
           "sdk/python/reference/endpoints/Category",
+          "sdk/python/reference/endpoints/Corpus",
           "sdk/python/reference/endpoints/CustomConnector",
           "sdk/python/reference/endpoints/Default",
           "sdk/python/reference/endpoints/Dropbox",
+          "sdk/python/reference/endpoints/Favorite",
+          "sdk/python/reference/endpoints/FavoriteRead",
           "sdk/python/reference/endpoints/FeatureFlag",
           "sdk/python/reference/endpoints/GoogleDrive",
           "sdk/python/reference/endpoints/ModelApi",
+          "sdk/python/reference/endpoints/Notification",
+          "sdk/python/reference/endpoints/Reads",
           "sdk/python/reference/endpoints/ResourceAccess",
           "sdk/python/reference/endpoints/Role",
+          "sdk/python/reference/endpoints/Routines",
+          "sdk/python/reference/endpoints/SandboxNetwork",
           "sdk/python/reference/endpoints/SharepointV1",
+          "sdk/python/reference/endpoints/Sharing",
+          "sdk/python/reference/endpoints/Spaces",
+          "sdk/python/reference/endpoints/Usage",
           "sdk/python/reference/endpoints/WellKnown",
           "sdk/python/reference/endpoints/Workflow",
           {
@@ -95,33 +109,23 @@
               {
                 "group": "Auth",
                 "pages": [
-                  "sdk/python/reference/models/HTTPValidationError",
-                  "sdk/python/reference/models/LocationInner",
-                  "sdk/python/reference/models/OAuth2ProviderEnum",
-                  "sdk/python/reference/models/PasswordResetRequestIn",
-                  "sdk/python/reference/models/ResponseAuthGetEntraGroupsValue",
-                  "sdk/python/reference/models/SsoExchangeIn",
-                  "sdk/python/reference/models/SsoInitOut",
-                  "sdk/python/reference/models/SsoResolveOut",
-                  "sdk/python/reference/models/TokenOut",
-                  "sdk/python/reference/models/ValidationError"
+                  "sdk/python/reference/models/DeviceAuthorizationOut",
+                  "sdk/python/reference/models/DeviceTokenOut",
+                  "sdk/python/reference/models/EntraDirectoryStatusOut",
+                  "sdk/python/reference/models/EntraGroupConnectionOut",
+                  "sdk/python/reference/models/EntraGroupOut",
+                  "sdk/python/reference/models/EntraGroupSearchOut",
+                  "sdk/python/reference/models/ResponseAuthGetEntraGroupsValue"
                 ]
               },
               {
                 "group": "AuthConnector",
                 "pages": [
-                  "sdk/python/reference/models/Connector",
                   "sdk/python/reference/models/ConnectorAuthType",
-                  "sdk/python/reference/models/ConnectorConsentOut",
-                  "sdk/python/reference/models/ConnectorOut",
                   "sdk/python/reference/models/ConnectorStatusOut",
-                  "sdk/python/reference/models/ConnectorUpdate",
                   "sdk/python/reference/models/CredentialIn",
                   "sdk/python/reference/models/CredentialPartOut",
-                  "sdk/python/reference/models/CredentialTemplateOut",
-                  "sdk/python/reference/models/GooglePickerTokenOut",
-                  "sdk/python/reference/models/OAuthClient",
-                  "sdk/python/reference/models/OAuthClientUpdate"
+                  "sdk/python/reference/models/CredentialTemplateOut"
                 ]
               },
               {
@@ -129,17 +133,15 @@
                 "pages": [
                   "sdk/python/reference/models/GroupIn",
                   "sdk/python/reference/models/GroupSyncOut",
-                  "sdk/python/reference/models/PasswordResetIn",
-                  "sdk/python/reference/models/RelinkSsoIn",
-                  "sdk/python/reference/models/ThemeModeEnum",
+                  "sdk/python/reference/models/ResetSsoIdentityOut",
+                  "sdk/python/reference/models/SpacesKeyBudgetUsd1",
                   "sdk/python/reference/models/UserGroup",
                   "sdk/python/reference/models/UserGroupMember",
                   "sdk/python/reference/models/UserGroupSource",
                   "sdk/python/reference/models/UserIn",
                   "sdk/python/reference/models/UserMeOut",
                   "sdk/python/reference/models/UserOut",
-                  "sdk/python/reference/models/UserPreferenceOut",
-                  "sdk/python/reference/models/UserPreferenceUpdateIn",
+                  "sdk/python/reference/models/UserRoleOut",
                   "sdk/python/reference/models/UserUpdateIn"
                 ]
               },
@@ -153,14 +155,33 @@
               {
                 "group": "Tenant",
                 "pages": [
-                  "sdk/python/reference/models/SecretUpdateIn",
-                  "sdk/python/reference/models/TenantIn",
+                  "sdk/python/reference/models/CostCachedTokens",
+                  "sdk/python/reference/models/CostCompletionTokens",
+                  "sdk/python/reference/models/CostPromptTokens",
+                  "sdk/python/reference/models/CustomModelConfigOut",
+                  "sdk/python/reference/models/CustomModelIn",
+                  "sdk/python/reference/models/CustomModelTestIn",
+                  "sdk/python/reference/models/CustomModelUpdate",
+                  "sdk/python/reference/models/Hosting",
+                  "sdk/python/reference/models/LLMConnectionTestOut",
+                  "sdk/python/reference/models/ModelSourceEnum",
+                  "sdk/python/reference/models/OAuth2ProviderEnum",
+                  "sdk/python/reference/models/ScimConnectionIn",
+                  "sdk/python/reference/models/ScimConnectionOut",
+                  "sdk/python/reference/models/ScimConnectionUpdateIn",
+                  "sdk/python/reference/models/ScimTokenCreatedOut",
+                  "sdk/python/reference/models/ScimTokenIn",
+                  "sdk/python/reference/models/ScimTokenOut",
+                  "sdk/python/reference/models/SsoConnectionDeletedOut",
+                  "sdk/python/reference/models/SsoConnectionIn",
+                  "sdk/python/reference/models/SsoConnectionOut",
+                  "sdk/python/reference/models/SsoConnectionUpdateIn",
+                  "sdk/python/reference/models/SsoInitOut",
+                  "sdk/python/reference/models/SsoLinkedDomainOut",
+                  "sdk/python/reference/models/TenantDomainOut",
                   "sdk/python/reference/models/TenantLLM",
-                  "sdk/python/reference/models/TenantModelBulkIn",
                   "sdk/python/reference/models/TenantModelIn",
-                  "sdk/python/reference/models/TenantOAuthClientIn",
-                  "sdk/python/reference/models/TenantOAuthClientOut",
-                  "sdk/python/reference/models/TenantOAuthClientUpdate",
+                  "sdk/python/reference/models/TenantModelOut",
                   "sdk/python/reference/models/TenantOut",
                   "sdk/python/reference/models/TenantUpdateIn"
                 ]
@@ -172,36 +193,48 @@
                   "sdk/python/reference/models/ProjectGroupsIn",
                   "sdk/python/reference/models/ProjectIn",
                   "sdk/python/reference/models/ProjectLibrary",
-                  "sdk/python/reference/models/ProjectMember",
                   "sdk/python/reference/models/ProjectMemberBulkDelete",
                   "sdk/python/reference/models/ProjectMemberBulkIn",
-                  "sdk/python/reference/models/ProjectMemberIn"
+                  "sdk/python/reference/models/ProjectMemberIn",
+                  "sdk/python/reference/models/ProjectMemberOut",
+                  "sdk/python/reference/models/ProjectUpdate"
                 ]
               },
               {
                 "group": "Chat",
                 "pages": [
                   "sdk/python/reference/models/BulkResult",
+                  "sdk/python/reference/models/CallOutput",
+                  "sdk/python/reference/models/ChatConsultIn",
+                  "sdk/python/reference/models/ChatGroup",
+                  "sdk/python/reference/models/ChatGroupColor",
+                  "sdk/python/reference/models/ChatGroupIn",
+                  "sdk/python/reference/models/ChatGroupUpdateIn",
                   "sdk/python/reference/models/ChatIn",
                   "sdk/python/reference/models/ChatInactiveDocumentOut",
                   "sdk/python/reference/models/ChatLibrary",
+                  "sdk/python/reference/models/ChatModelIn",
+                  "sdk/python/reference/models/ChatMoveIn",
+                  "sdk/python/reference/models/MessageDetailOut",
+                  "sdk/python/reference/models/MessageFileOut",
+                  "sdk/python/reference/models/MessageTurnOut",
                   "sdk/python/reference/models/ModelTierEnum",
-                  "sdk/python/reference/models/ReasoningEffortEnum"
+                  "sdk/python/reference/models/ToolCallOut",
+                  "sdk/python/reference/models/ToolCallProgressStepOut"
                 ]
               },
               {
                 "group": "Message",
                 "pages": [
+                  "sdk/python/reference/models/AttachmentRefIn",
                   "sdk/python/reference/models/ClarificationAnswer",
-                  "sdk/python/reference/models/MessageDetailOut",
-                  "sdk/python/reference/models/MessageFileOut",
                   "sdk/python/reference/models/MessageIn",
                   "sdk/python/reference/models/MessageSubmitOut",
-                  "sdk/python/reference/models/MessageTurnOut",
+                  "sdk/python/reference/models/OpenFileIn",
                   "sdk/python/reference/models/ReasoningEffortOrAutoEnum",
+                  "sdk/python/reference/models/RegionAnnotationIn",
                   "sdk/python/reference/models/ResumeIn",
-                  "sdk/python/reference/models/ToolCallOut",
-                  "sdk/python/reference/models/ToolCallProgressStepOut",
+                  "sdk/python/reference/models/SharedAnswerIn",
                   "sdk/python/reference/models/Translation"
                 ]
               },
@@ -215,16 +248,33 @@
               {
                 "group": "Document",
                 "pages": [
+                  "sdk/python/reference/models/BulkDeleteOut",
+                  "sdk/python/reference/models/BulkDeleteRequest",
+                  "sdk/python/reference/models/CopySkipReason",
+                  "sdk/python/reference/models/DocumentCopied",
+                  "sdk/python/reference/models/DocumentCopyIn",
+                  "sdk/python/reference/models/DocumentCopyOut",
+                  "sdk/python/reference/models/DocumentCopySkipped",
                   "sdk/python/reference/models/DocumentMetrics",
                   "sdk/python/reference/models/DocumentTextOut",
                   "sdk/python/reference/models/DocumentUsageRequest",
                   "sdk/python/reference/models/DocumentUsageResponse",
-                  "sdk/python/reference/models/DocumentUsageRow"
+                  "sdk/python/reference/models/DocumentUsageRow",
+                  "sdk/python/reference/models/UploadCompleteData",
+                  "sdk/python/reference/models/UploadCompleteOut",
+                  "sdk/python/reference/models/UploadFileSpec",
+                  "sdk/python/reference/models/UploadSkippedOut",
+                  "sdk/python/reference/models/UploadTargetOut",
+                  "sdk/python/reference/models/UploadTargetsData",
+                  "sdk/python/reference/models/UploadTargetsOut"
                 ]
               },
               {
                 "group": "Library",
                 "pages": [
+                  "sdk/python/reference/models/FolderIn",
+                  "sdk/python/reference/models/FolderUpdateIn",
+                  "sdk/python/reference/models/LibraryFolder",
                   "sdk/python/reference/models/LibraryGroupOut",
                   "sdk/python/reference/models/LibraryGroupsIn",
                   "sdk/python/reference/models/LibraryIn",
@@ -232,7 +282,8 @@
                   "sdk/python/reference/models/LibraryMemberBulkIn",
                   "sdk/python/reference/models/LibraryMemberIn",
                   "sdk/python/reference/models/LibraryMemberOut",
-                  "sdk/python/reference/models/LibraryUpdateIn"
+                  "sdk/python/reference/models/LibraryUpdateIn",
+                  "sdk/python/reference/models/Tier"
                 ]
               },
               {
@@ -250,6 +301,9 @@
               {
                 "group": "Assistant",
                 "pages": [
+                  "sdk/python/reference/models/AssistantDuplicateIn",
+                  "sdk/python/reference/models/AssistantDuplicateOut",
+                  "sdk/python/reference/models/AssistantDuplicateSkipped",
                   "sdk/python/reference/models/AssistantGroupOut",
                   "sdk/python/reference/models/AssistantGroupsIn",
                   "sdk/python/reference/models/AssistantIn",
@@ -258,18 +312,23 @@
                   "sdk/python/reference/models/AssistantMemberGrantedViaEnum",
                   "sdk/python/reference/models/AssistantMemberOut",
                   "sdk/python/reference/models/AssistantMembersIn",
+                  "sdk/python/reference/models/AssistantTierEnum",
                   "sdk/python/reference/models/AssistantTool",
+                  "sdk/python/reference/models/AssistantUpdate",
                   "sdk/python/reference/models/AssistantVisibilityEnum",
                   "sdk/python/reference/models/AssistantVisibilityUpdate",
+                  "sdk/python/reference/models/AvatarColor",
                   "sdk/python/reference/models/FormField",
                   "sdk/python/reference/models/FormFieldTypeEnum",
                   "sdk/python/reference/models/MyAssistantMembershipOut",
-                  "sdk/python/reference/models/NeulandAssistantsTaggingOut"
+                  "sdk/python/reference/models/NeulandAssistantsTaggingOut",
+                  "sdk/python/reference/models/ReasoningEffortEnum"
                 ]
               },
               {
                 "group": "Prompt",
                 "pages": [
+                  "sdk/python/reference/models/PromptFolder",
                   "sdk/python/reference/models/PromptGroupOut",
                   "sdk/python/reference/models/PromptGroupsIn",
                   "sdk/python/reference/models/PromptIn",
@@ -287,34 +346,9 @@
                   "sdk/python/reference/models/TemplateIn",
                   "sdk/python/reference/models/TemplateOut",
                   "sdk/python/reference/models/TemplateUpdate",
+                  "sdk/python/reference/models/TestSendIn",
+                  "sdk/python/reference/models/TestSendOut",
                   "sdk/python/reference/models/VariableSpec"
-                ]
-              },
-              {
-                "group": "Tool",
-                "pages": [
-                  "sdk/python/reference/models/CategoryOut",
-                  "sdk/python/reference/models/ToolCreate",
-                  "sdk/python/reference/models/ToolOut",
-                  "sdk/python/reference/models/ToolUpdate"
-                ]
-              },
-              {
-                "group": "ToolAction",
-                "pages": [
-                  "sdk/python/reference/models/Bcc",
-                  "sdk/python/reference/models/Cc",
-                  "sdk/python/reference/models/ConnectSharedMailboxIn",
-                  "sdk/python/reference/models/CreateOutlookDraftRequest",
-                  "sdk/python/reference/models/CreateOutlookDraftResponse",
-                  "sdk/python/reference/models/SendEmailRequest",
-                  "sdk/python/reference/models/SendEmailResponse",
-                  "sdk/python/reference/models/SharedMailbox",
-                  "sdk/python/reference/models/SharedMailboxCandidateOut",
-                  "sdk/python/reference/models/SharedMailboxListOut",
-                  "sdk/python/reference/models/SharedMailboxSearchOut",
-                  "sdk/python/reference/models/To",
-                  "sdk/python/reference/models/To1"
                 ]
               },
               {
@@ -326,15 +360,18 @@
                   "sdk/python/reference/models/ApiKeyInventoryRequest",
                   "sdk/python/reference/models/ApiKeyInventoryResponse",
                   "sdk/python/reference/models/ApiKeyInventoryRow",
+                  "sdk/python/reference/models/AssistantId",
                   "sdk/python/reference/models/CostByModel",
                   "sdk/python/reference/models/CostBySource",
                   "sdk/python/reference/models/CostTimeseriesPoint",
                   "sdk/python/reference/models/DateWindowRequest",
+                  "sdk/python/reference/models/EntitiesValue",
                   "sdk/python/reference/models/IdleAssistant",
                   "sdk/python/reference/models/LicenseUtilization",
                   "sdk/python/reference/models/MessageTokensResponse",
                   "sdk/python/reference/models/ModelDelta",
                   "sdk/python/reference/models/MoversResponse",
+                  "sdk/python/reference/models/ProjectId",
                   "sdk/python/reference/models/SubtenantUsageResponse",
                   "sdk/python/reference/models/SubtenantUsageRow",
                   "sdk/python/reference/models/TimeseriesPoint",
@@ -345,6 +382,7 @@
                   "sdk/python/reference/models/TokensTimeseriesResponse",
                   "sdk/python/reference/models/UsageCostRequest",
                   "sdk/python/reference/models/UsageCostResponse",
+                  "sdk/python/reference/models/UsageEntity",
                   "sdk/python/reference/models/UsageMetrics",
                   "sdk/python/reference/models/UsageQueryRequest",
                   "sdk/python/reference/models/UsageQueryResponse",
@@ -352,33 +390,6 @@
                   "sdk/python/reference/models/UsageRow",
                   "sdk/python/reference/models/UtilizationRequest",
                   "sdk/python/reference/models/UtilizationResponse"
-                ]
-              },
-              {
-                "group": "LlmCatalog",
-                "pages": [
-                  "sdk/python/reference/models/CatalogIn",
-                  "sdk/python/reference/models/CatalogUpdate"
-                ]
-              },
-              {
-                "group": "LlmSetting",
-                "pages": [
-                  "sdk/python/reference/models/CostAudioPerMinute",
-                  "sdk/python/reference/models/CostCacheCreationTokens",
-                  "sdk/python/reference/models/CostCacheCreationTokensAboveTier",
-                  "sdk/python/reference/models/CostCachedTokens",
-                  "sdk/python/reference/models/CostCachedTokensAboveTier",
-                  "sdk/python/reference/models/CostCompletionTokens",
-                  "sdk/python/reference/models/CostCompletionTokens1",
-                  "sdk/python/reference/models/CostCompletionTokensAboveTier",
-                  "sdk/python/reference/models/CostPromptTokens",
-                  "sdk/python/reference/models/CostPromptTokens1",
-                  "sdk/python/reference/models/CostPromptTokensAboveTier",
-                  "sdk/python/reference/models/LLMConnectionTestIn",
-                  "sdk/python/reference/models/LLMConnectionTestOut",
-                  "sdk/python/reference/models/LLMSettingsIn",
-                  "sdk/python/reference/models/LLMSettingsUpdate"
                 ]
               },
               {
@@ -391,12 +402,6 @@
               {
                 "group": "Sharepoint",
                 "pages": [
-                  "sdk/python/reference/models/DataSourceCapabilities",
-                  "sdk/python/reference/models/DataSourceDriveModel",
-                  "sdk/python/reference/models/DataSourceFolderModel",
-                  "sdk/python/reference/models/DataSourceItemModel",
-                  "sdk/python/reference/models/DataSourceSiteModel",
-                  "sdk/python/reference/models/DataSourceUserModel",
                   "sdk/python/reference/models/SharepointDriveModel",
                   "sdk/python/reference/models/SharepointFolderModel",
                   "sdk/python/reference/models/SharepointItemModel",
@@ -417,17 +422,10 @@
                 ]
               },
               {
-                "group": "Atlassian",
-                "pages": [
-                  "sdk/python/reference/models/SetAtlassianCloudIdRequest"
-                ]
-              },
-              {
                 "group": "Application",
                 "pages": [
                   "sdk/python/reference/models/ApplicationAccessIn",
                   "sdk/python/reference/models/ApplicationGroupOut",
-                  "sdk/python/reference/models/ApplicationIn",
                   "sdk/python/reference/models/ApplicationMemberOut",
                   "sdk/python/reference/models/GroupAppAccessIn"
                 ]
@@ -436,14 +434,8 @@
                 "group": "ApiKey",
                 "pages": [
                   "sdk/python/reference/models/ApiKeyCreateRequest",
-                  "sdk/python/reference/models/ApiKeyCreateResponse"
-                ]
-              },
-              {
-                "group": "Tarif",
-                "pages": [
-                  "sdk/python/reference/models/TarifIn",
-                  "sdk/python/reference/models/TarifStatusEnum"
+                  "sdk/python/reference/models/ApiKeyCreateResponse",
+                  "sdk/python/reference/models/ApiKeyObject"
                 ]
               },
               {
@@ -460,62 +452,105 @@
                 ]
               },
               {
-                "group": "Settings",
+                "group": "AssistantRead",
                 "pages": [
-                  "sdk/python/reference/models/SettingsIn"
+                  "sdk/python/reference/models/AssistantVersionOut",
+                  "sdk/python/reference/models/VersionModelOut"
                 ]
               },
               {
-                "group": "System",
+                "group": "MemberRead",
                 "pages": [
-                  "sdk/python/reference/models/SystemSettings",
-                  "sdk/python/reference/models/SystemSettingsUpdate"
+                  "sdk/python/reference/models/MemberOut"
+                ]
+              },
+              {
+                "group": "CompanyTemplate",
+                "pages": [
+                  "sdk/python/reference/models/CompanyTemplateOut",
+                  "sdk/python/reference/models/CompanyTemplateType",
+                  "sdk/python/reference/models/TemplateChatOut",
+                  "sdk/python/reference/models/TemplateNotesOut"
+                ]
+              },
+              {
+                "group": "Settings",
+                "pages": [
+                  "sdk/python/reference/models/SettingsIn",
+                  "sdk/python/reference/models/SpacesKeyBudgetUsd"
+                ]
+              },
+              {
+                "group": "AgentAuthProtocol",
+                "pages": [
+                  "sdk/python/reference/models/DirAgent"
                 ]
               },
               {
                 "group": "ApplicationMarketplace",
                 "pages": [
-                  "sdk/python/reference/models/ApplicationCatalog",
-                  "sdk/python/reference/models/ApplicationCatalogIn",
-                  "sdk/python/reference/models/ApplicationCatalogUpdate",
                   "sdk/python/reference/models/Tagging"
+                ]
+              },
+              {
+                "group": "Artifacts",
+                "pages": [
+                  "sdk/python/reference/models/GrantBody",
+                  "sdk/python/reference/models/GranteeCandidate",
+                  "sdk/python/reference/models/PublishBody",
+                  "sdk/python/reference/models/RenameBody"
                 ]
               },
               {
                 "group": "AssistantMarketplace",
                 "pages": [
-                  "sdk/python/reference/models/AssistantCatalog",
-                  "sdk/python/reference/models/AssistantCatalogIn",
+                  "sdk/python/reference/models/AssistantCatalogModelOut",
                   "sdk/python/reference/models/AssistantCatalogToolOut",
-                  "sdk/python/reference/models/AssistantCatalogUpdate",
-                  "sdk/python/reference/models/MarketplaceCatalogStateEnum",
-                  "sdk/python/reference/models/MarketplaceCatalogStateUpdate",
                   "sdk/python/reference/models/NeulandMarketplaceAssistantSchemasTaggingOut",
                   "sdk/python/reference/models/TaggableTypeEnum"
                 ]
               },
               {
+                "group": "Category",
+                "pages": [
+                  "sdk/python/reference/models/CategoryOut"
+                ]
+              },
+              {
+                "group": "Corpus",
+                "pages": [
+                  "sdk/python/reference/models/ChunkOut",
+                  "sdk/python/reference/models/ChunkSearchRequest",
+                  "sdk/python/reference/models/ChunkSearchResponse",
+                  "sdk/python/reference/models/CollectionRefOut"
+                ]
+              },
+              {
                 "group": "CustomConnector",
                 "pages": [
-                  "sdk/python/reference/models/CallbackOut",
                   "sdk/python/reference/models/CustomConnectorCreate",
                   "sdk/python/reference/models/CustomConnectorOut",
                   "sdk/python/reference/models/CustomConnectorUpdate",
                   "sdk/python/reference/models/DetectIn",
-                  "sdk/python/reference/models/DetectOut",
-                  "sdk/python/reference/models/SignInOut"
-                ]
-              },
-              {
-                "group": "Default",
-                "pages": [
-                  "sdk/python/reference/models/TenantThemeOut"
+                  "sdk/python/reference/models/DetectOut"
                 ]
               },
               {
                 "group": "Dropbox",
                 "pages": [
+                  "sdk/python/reference/models/DataSourceCapabilities",
+                  "sdk/python/reference/models/DataSourceDriveModel",
+                  "sdk/python/reference/models/DataSourceFolderModel",
+                  "sdk/python/reference/models/DataSourceItemModel",
+                  "sdk/python/reference/models/DataSourceSiteModel",
+                  "sdk/python/reference/models/DataSourceUserModel",
                   "sdk/python/reference/models/ResponseDropboxListRoots"
+                ]
+              },
+              {
+                "group": "FavoriteRead",
+                "pages": [
+                  "sdk/python/reference/models/ItemType"
                 ]
               },
               {
@@ -539,12 +574,27 @@
                 ]
               },
               {
+                "group": "Notification",
+                "pages": [
+                  "sdk/python/reference/models/Channel",
+                  "sdk/python/reference/models/EmailDelayIn",
+                  "sdk/python/reference/models/EmailDelayOut",
+                  "sdk/python/reference/models/TenantCell",
+                  "sdk/python/reference/models/TenantCellOut",
+                  "sdk/python/reference/models/TenantCellsIn",
+                  "sdk/python/reference/models/Topic"
+                ]
+              },
+              {
                 "group": "ResourceAccess",
                 "pages": [
                   "sdk/python/reference/models/AccessItemOut",
+                  "sdk/python/reference/models/HTTPValidationError",
+                  "sdk/python/reference/models/LocationInner",
                   "sdk/python/reference/models/UserAccessOut",
                   "sdk/python/reference/models/UserGrantIn",
-                  "sdk/python/reference/models/UserGrantOut"
+                  "sdk/python/reference/models/UserGrantOut",
+                  "sdk/python/reference/models/ValidationError"
                 ]
               },
               {
@@ -557,9 +607,60 @@
                 ]
               },
               {
+                "group": "Routines",
+                "pages": [
+                  "sdk/python/reference/models/ActivateBody",
+                  "sdk/python/reference/models/DecisionBody",
+                  "sdk/python/reference/models/StartBody",
+                  "sdk/python/reference/models/VersionBody"
+                ]
+              },
+              {
+                "group": "SandboxNetwork",
+                "pages": [
+                  "sdk/python/reference/models/SandboxNetworkRuleIn",
+                  "sdk/python/reference/models/SandboxNetworkRuleOut",
+                  "sdk/python/reference/models/SandboxNetworkRuleRow"
+                ]
+              },
+              {
                 "group": "SharepointV1",
                 "pages": [
                   "sdk/python/reference/models/ResponseSharepointv1ListRoots"
+                ]
+              },
+              {
+                "group": "Sharing",
+                "pages": [
+                  "sdk/python/reference/models/GrantIn",
+                  "sdk/python/reference/models/GrantOut",
+                  "sdk/python/reference/models/ShareableTypeOut",
+                  "sdk/python/reference/models/SubjectRef"
+                ]
+              },
+              {
+                "group": "Spaces",
+                "pages": [
+                  "sdk/python/reference/models/ArchiveSelectionBody",
+                  "sdk/python/reference/models/ConvertBody",
+                  "sdk/python/reference/models/MoveBody",
+                  "sdk/python/reference/models/RestoreBody"
+                ]
+              },
+              {
+                "group": "Usage",
+                "pages": [
+                  "sdk/python/reference/models/AgentUsage",
+                  "sdk/python/reference/models/AgentsUsageResponse",
+                  "sdk/python/reference/models/AppShare",
+                  "sdk/python/reference/models/BusiestDay",
+                  "sdk/python/reference/models/DailyUsage",
+                  "sdk/python/reference/models/DailyUsageResponse",
+                  "sdk/python/reference/models/ModelShare",
+                  "sdk/python/reference/models/MyDataOut",
+                  "sdk/python/reference/models/UsageBreakdown",
+                  "sdk/python/reference/models/UsageMonths",
+                  "sdk/python/reference/models/UsageSummary"
                 ]
               },
               {
@@ -578,8 +679,12 @@
                 "group": "Shared",
                 "pages": [
                   "sdk/python/reference/models/AccessKind",
+                  "sdk/python/reference/models/AssistantSort",
                   "sdk/python/reference/models/ChatExportFormat",
+                  "sdk/python/reference/models/LibrarySort",
                   "sdk/python/reference/models/OutputFormat",
+                  "sdk/python/reference/models/Ownership",
+                  "sdk/python/reference/models/ProjectSort",
                   "sdk/python/reference/models/RephraseStyleEnum"
                 ]
               }
@@ -611,39 +716,53 @@
           "sdk/node/reference/endpoints/Document",
           "sdk/node/reference/endpoints/Library",
           "sdk/node/reference/endpoints/Files",
-          "sdk/node/reference/endpoints/Storage",
           "sdk/node/reference/endpoints/Tag",
           "sdk/node/reference/endpoints/Assistant",
           "sdk/node/reference/endpoints/Prompt",
           "sdk/node/reference/endpoints/Template",
-          "sdk/node/reference/endpoints/Tool",
-          "sdk/node/reference/endpoints/ToolAction",
           "sdk/node/reference/endpoints/Llm",
-          "sdk/node/reference/endpoints/LlmCatalog",
-          "sdk/node/reference/endpoints/LlmSetting",
           "sdk/node/reference/endpoints/Transcription",
           "sdk/node/reference/endpoints/Sharepoint",
           "sdk/node/reference/endpoints/OneDrive",
           "sdk/node/reference/endpoints/Nextcloud",
-          "sdk/node/reference/endpoints/Atlassian",
           "sdk/node/reference/endpoints/Application",
           "sdk/node/reference/endpoints/ApiKey",
-          "sdk/node/reference/endpoints/Tarif",
           "sdk/node/reference/endpoints/Alert",
+          "sdk/node/reference/endpoints/ProjectRead",
+          "sdk/node/reference/endpoints/ChatRead",
+          "sdk/node/reference/endpoints/DocumentRead",
+          "sdk/node/reference/endpoints/LibraryRead",
+          "sdk/node/reference/endpoints/AssistantRead",
+          "sdk/node/reference/endpoints/PromptRead",
+          "sdk/node/reference/endpoints/AppRead",
+          "sdk/node/reference/endpoints/WorkflowRead",
+          "sdk/node/reference/endpoints/MemberRead",
+          "sdk/node/reference/endpoints/CompanyTemplate",
           "sdk/node/reference/endpoints/Settings",
-          "sdk/node/reference/endpoints/System",
+          "sdk/node/reference/endpoints/AgentAuthProtocol",
           "sdk/node/reference/endpoints/ApplicationMarketplace",
+          "sdk/node/reference/endpoints/Artifacts",
           "sdk/node/reference/endpoints/AssistantMarketplace",
           "sdk/node/reference/endpoints/Category",
+          "sdk/node/reference/endpoints/Corpus",
           "sdk/node/reference/endpoints/CustomConnector",
           "sdk/node/reference/endpoints/Default",
           "sdk/node/reference/endpoints/Dropbox",
+          "sdk/node/reference/endpoints/Favorite",
+          "sdk/node/reference/endpoints/FavoriteRead",
           "sdk/node/reference/endpoints/FeatureFlag",
           "sdk/node/reference/endpoints/GoogleDrive",
           "sdk/node/reference/endpoints/ModelApi",
+          "sdk/node/reference/endpoints/Notification",
+          "sdk/node/reference/endpoints/Reads",
           "sdk/node/reference/endpoints/ResourceAccess",
           "sdk/node/reference/endpoints/Role",
+          "sdk/node/reference/endpoints/Routines",
+          "sdk/node/reference/endpoints/SandboxNetwork",
           "sdk/node/reference/endpoints/SharepointV1",
+          "sdk/node/reference/endpoints/Sharing",
+          "sdk/node/reference/endpoints/Spaces",
+          "sdk/node/reference/endpoints/Usage",
           "sdk/node/reference/endpoints/WellKnown",
           "sdk/node/reference/endpoints/Workflow",
           {
@@ -652,33 +771,23 @@
               {
                 "group": "Auth",
                 "pages": [
-                  "sdk/node/reference/models/HTTPValidationError",
-                  "sdk/node/reference/models/LocationInner",
-                  "sdk/node/reference/models/OAuth2ProviderEnum",
-                  "sdk/node/reference/models/PasswordResetRequestIn",
-                  "sdk/node/reference/models/ResponseAuthGetEntraGroupsValue",
-                  "sdk/node/reference/models/SsoExchangeIn",
-                  "sdk/node/reference/models/SsoInitOut",
-                  "sdk/node/reference/models/SsoResolveOut",
-                  "sdk/node/reference/models/TokenOut",
-                  "sdk/node/reference/models/ValidationError"
+                  "sdk/node/reference/models/DeviceAuthorizationOut",
+                  "sdk/node/reference/models/DeviceTokenOut",
+                  "sdk/node/reference/models/EntraDirectoryStatusOut",
+                  "sdk/node/reference/models/EntraGroupConnectionOut",
+                  "sdk/node/reference/models/EntraGroupOut",
+                  "sdk/node/reference/models/EntraGroupSearchOut",
+                  "sdk/node/reference/models/ResponseAuthGetEntraGroupsValue"
                 ]
               },
               {
                 "group": "AuthConnector",
                 "pages": [
-                  "sdk/node/reference/models/Connector",
                   "sdk/node/reference/models/ConnectorAuthType",
-                  "sdk/node/reference/models/ConnectorConsentOut",
-                  "sdk/node/reference/models/ConnectorOut",
                   "sdk/node/reference/models/ConnectorStatusOut",
-                  "sdk/node/reference/models/ConnectorUpdate",
                   "sdk/node/reference/models/CredentialIn",
                   "sdk/node/reference/models/CredentialPartOut",
-                  "sdk/node/reference/models/CredentialTemplateOut",
-                  "sdk/node/reference/models/GooglePickerTokenOut",
-                  "sdk/node/reference/models/OAuthClient",
-                  "sdk/node/reference/models/OAuthClientUpdate"
+                  "sdk/node/reference/models/CredentialTemplateOut"
                 ]
               },
               {
@@ -686,17 +795,15 @@
                 "pages": [
                   "sdk/node/reference/models/GroupIn",
                   "sdk/node/reference/models/GroupSyncOut",
-                  "sdk/node/reference/models/PasswordResetIn",
-                  "sdk/node/reference/models/RelinkSsoIn",
-                  "sdk/node/reference/models/ThemeModeEnum",
+                  "sdk/node/reference/models/ResetSsoIdentityOut",
+                  "sdk/node/reference/models/SpacesKeyBudgetUsd1",
                   "sdk/node/reference/models/UserGroup",
                   "sdk/node/reference/models/UserGroupMember",
                   "sdk/node/reference/models/UserGroupSource",
                   "sdk/node/reference/models/UserIn",
                   "sdk/node/reference/models/UserMeOut",
                   "sdk/node/reference/models/UserOut",
-                  "sdk/node/reference/models/UserPreferenceOut",
-                  "sdk/node/reference/models/UserPreferenceUpdateIn",
+                  "sdk/node/reference/models/UserRoleOut",
                   "sdk/node/reference/models/UserUpdateIn"
                 ]
               },
@@ -710,14 +817,33 @@
               {
                 "group": "Tenant",
                 "pages": [
-                  "sdk/node/reference/models/SecretUpdateIn",
-                  "sdk/node/reference/models/TenantIn",
+                  "sdk/node/reference/models/CostCachedTokens",
+                  "sdk/node/reference/models/CostCompletionTokens",
+                  "sdk/node/reference/models/CostPromptTokens",
+                  "sdk/node/reference/models/CustomModelConfigOut",
+                  "sdk/node/reference/models/CustomModelIn",
+                  "sdk/node/reference/models/CustomModelTestIn",
+                  "sdk/node/reference/models/CustomModelUpdate",
+                  "sdk/node/reference/models/Hosting",
+                  "sdk/node/reference/models/LLMConnectionTestOut",
+                  "sdk/node/reference/models/ModelSourceEnum",
+                  "sdk/node/reference/models/OAuth2ProviderEnum",
+                  "sdk/node/reference/models/ScimConnectionIn",
+                  "sdk/node/reference/models/ScimConnectionOut",
+                  "sdk/node/reference/models/ScimConnectionUpdateIn",
+                  "sdk/node/reference/models/ScimTokenCreatedOut",
+                  "sdk/node/reference/models/ScimTokenIn",
+                  "sdk/node/reference/models/ScimTokenOut",
+                  "sdk/node/reference/models/SsoConnectionDeletedOut",
+                  "sdk/node/reference/models/SsoConnectionIn",
+                  "sdk/node/reference/models/SsoConnectionOut",
+                  "sdk/node/reference/models/SsoConnectionUpdateIn",
+                  "sdk/node/reference/models/SsoInitOut",
+                  "sdk/node/reference/models/SsoLinkedDomainOut",
+                  "sdk/node/reference/models/TenantDomainOut",
                   "sdk/node/reference/models/TenantLLM",
-                  "sdk/node/reference/models/TenantModelBulkIn",
                   "sdk/node/reference/models/TenantModelIn",
-                  "sdk/node/reference/models/TenantOAuthClientIn",
-                  "sdk/node/reference/models/TenantOAuthClientOut",
-                  "sdk/node/reference/models/TenantOAuthClientUpdate",
+                  "sdk/node/reference/models/TenantModelOut",
                   "sdk/node/reference/models/TenantOut",
                   "sdk/node/reference/models/TenantUpdateIn"
                 ]
@@ -729,36 +855,48 @@
                   "sdk/node/reference/models/ProjectGroupsIn",
                   "sdk/node/reference/models/ProjectIn",
                   "sdk/node/reference/models/ProjectLibrary",
-                  "sdk/node/reference/models/ProjectMember",
                   "sdk/node/reference/models/ProjectMemberBulkDelete",
                   "sdk/node/reference/models/ProjectMemberBulkIn",
-                  "sdk/node/reference/models/ProjectMemberIn"
+                  "sdk/node/reference/models/ProjectMemberIn",
+                  "sdk/node/reference/models/ProjectMemberOut",
+                  "sdk/node/reference/models/ProjectUpdate"
                 ]
               },
               {
                 "group": "Chat",
                 "pages": [
                   "sdk/node/reference/models/BulkResult",
+                  "sdk/node/reference/models/CallOutput",
+                  "sdk/node/reference/models/ChatConsultIn",
+                  "sdk/node/reference/models/ChatGroup",
+                  "sdk/node/reference/models/ChatGroupColor",
+                  "sdk/node/reference/models/ChatGroupIn",
+                  "sdk/node/reference/models/ChatGroupUpdateIn",
                   "sdk/node/reference/models/ChatIn",
                   "sdk/node/reference/models/ChatInactiveDocumentOut",
                   "sdk/node/reference/models/ChatLibrary",
+                  "sdk/node/reference/models/ChatModelIn",
+                  "sdk/node/reference/models/ChatMoveIn",
+                  "sdk/node/reference/models/MessageDetailOut",
+                  "sdk/node/reference/models/MessageFileOut",
+                  "sdk/node/reference/models/MessageTurnOut",
                   "sdk/node/reference/models/ModelTierEnum",
-                  "sdk/node/reference/models/ReasoningEffortEnum"
+                  "sdk/node/reference/models/ToolCallOut",
+                  "sdk/node/reference/models/ToolCallProgressStepOut"
                 ]
               },
               {
                 "group": "Message",
                 "pages": [
+                  "sdk/node/reference/models/AttachmentRefIn",
                   "sdk/node/reference/models/ClarificationAnswer",
-                  "sdk/node/reference/models/MessageDetailOut",
-                  "sdk/node/reference/models/MessageFileOut",
                   "sdk/node/reference/models/MessageIn",
                   "sdk/node/reference/models/MessageSubmitOut",
-                  "sdk/node/reference/models/MessageTurnOut",
+                  "sdk/node/reference/models/OpenFileIn",
                   "sdk/node/reference/models/ReasoningEffortOrAutoEnum",
+                  "sdk/node/reference/models/RegionAnnotationIn",
                   "sdk/node/reference/models/ResumeIn",
-                  "sdk/node/reference/models/ToolCallOut",
-                  "sdk/node/reference/models/ToolCallProgressStepOut",
+                  "sdk/node/reference/models/SharedAnswerIn",
                   "sdk/node/reference/models/Translation"
                 ]
               },
@@ -772,16 +910,33 @@
               {
                 "group": "Document",
                 "pages": [
+                  "sdk/node/reference/models/BulkDeleteOut",
+                  "sdk/node/reference/models/BulkDeleteRequest",
+                  "sdk/node/reference/models/CopySkipReason",
+                  "sdk/node/reference/models/DocumentCopied",
+                  "sdk/node/reference/models/DocumentCopyIn",
+                  "sdk/node/reference/models/DocumentCopyOut",
+                  "sdk/node/reference/models/DocumentCopySkipped",
                   "sdk/node/reference/models/DocumentMetrics",
                   "sdk/node/reference/models/DocumentTextOut",
                   "sdk/node/reference/models/DocumentUsageRequest",
                   "sdk/node/reference/models/DocumentUsageResponse",
-                  "sdk/node/reference/models/DocumentUsageRow"
+                  "sdk/node/reference/models/DocumentUsageRow",
+                  "sdk/node/reference/models/UploadCompleteData",
+                  "sdk/node/reference/models/UploadCompleteOut",
+                  "sdk/node/reference/models/UploadFileSpec",
+                  "sdk/node/reference/models/UploadSkippedOut",
+                  "sdk/node/reference/models/UploadTargetOut",
+                  "sdk/node/reference/models/UploadTargetsData",
+                  "sdk/node/reference/models/UploadTargetsOut"
                 ]
               },
               {
                 "group": "Library",
                 "pages": [
+                  "sdk/node/reference/models/FolderIn",
+                  "sdk/node/reference/models/FolderUpdateIn",
+                  "sdk/node/reference/models/LibraryFolder",
                   "sdk/node/reference/models/LibraryGroupOut",
                   "sdk/node/reference/models/LibraryGroupsIn",
                   "sdk/node/reference/models/LibraryIn",
@@ -789,7 +944,8 @@
                   "sdk/node/reference/models/LibraryMemberBulkIn",
                   "sdk/node/reference/models/LibraryMemberIn",
                   "sdk/node/reference/models/LibraryMemberOut",
-                  "sdk/node/reference/models/LibraryUpdateIn"
+                  "sdk/node/reference/models/LibraryUpdateIn",
+                  "sdk/node/reference/models/Tier"
                 ]
               },
               {
@@ -807,6 +963,9 @@
               {
                 "group": "Assistant",
                 "pages": [
+                  "sdk/node/reference/models/AssistantDuplicateIn",
+                  "sdk/node/reference/models/AssistantDuplicateOut",
+                  "sdk/node/reference/models/AssistantDuplicateSkipped",
                   "sdk/node/reference/models/AssistantGroupOut",
                   "sdk/node/reference/models/AssistantGroupsIn",
                   "sdk/node/reference/models/AssistantIn",
@@ -815,18 +974,23 @@
                   "sdk/node/reference/models/AssistantMemberGrantedViaEnum",
                   "sdk/node/reference/models/AssistantMemberOut",
                   "sdk/node/reference/models/AssistantMembersIn",
+                  "sdk/node/reference/models/AssistantTierEnum",
                   "sdk/node/reference/models/AssistantTool",
+                  "sdk/node/reference/models/AssistantUpdate",
                   "sdk/node/reference/models/AssistantVisibilityEnum",
                   "sdk/node/reference/models/AssistantVisibilityUpdate",
+                  "sdk/node/reference/models/AvatarColor",
                   "sdk/node/reference/models/FormField",
                   "sdk/node/reference/models/FormFieldTypeEnum",
                   "sdk/node/reference/models/MyAssistantMembershipOut",
-                  "sdk/node/reference/models/NeulandAssistantsTaggingOut"
+                  "sdk/node/reference/models/NeulandAssistantsTaggingOut",
+                  "sdk/node/reference/models/ReasoningEffortEnum"
                 ]
               },
               {
                 "group": "Prompt",
                 "pages": [
+                  "sdk/node/reference/models/PromptFolder",
                   "sdk/node/reference/models/PromptGroupOut",
                   "sdk/node/reference/models/PromptGroupsIn",
                   "sdk/node/reference/models/PromptIn",
@@ -844,34 +1008,9 @@
                   "sdk/node/reference/models/TemplateIn",
                   "sdk/node/reference/models/TemplateOut",
                   "sdk/node/reference/models/TemplateUpdate",
+                  "sdk/node/reference/models/TestSendIn",
+                  "sdk/node/reference/models/TestSendOut",
                   "sdk/node/reference/models/VariableSpec"
-                ]
-              },
-              {
-                "group": "Tool",
-                "pages": [
-                  "sdk/node/reference/models/CategoryOut",
-                  "sdk/node/reference/models/ToolCreate",
-                  "sdk/node/reference/models/ToolOut",
-                  "sdk/node/reference/models/ToolUpdate"
-                ]
-              },
-              {
-                "group": "ToolAction",
-                "pages": [
-                  "sdk/node/reference/models/Bcc",
-                  "sdk/node/reference/models/Cc",
-                  "sdk/node/reference/models/ConnectSharedMailboxIn",
-                  "sdk/node/reference/models/CreateOutlookDraftRequest",
-                  "sdk/node/reference/models/CreateOutlookDraftResponse",
-                  "sdk/node/reference/models/SendEmailRequest",
-                  "sdk/node/reference/models/SendEmailResponse",
-                  "sdk/node/reference/models/SharedMailbox",
-                  "sdk/node/reference/models/SharedMailboxCandidateOut",
-                  "sdk/node/reference/models/SharedMailboxListOut",
-                  "sdk/node/reference/models/SharedMailboxSearchOut",
-                  "sdk/node/reference/models/To",
-                  "sdk/node/reference/models/To1"
                 ]
               },
               {
@@ -883,15 +1022,18 @@
                   "sdk/node/reference/models/ApiKeyInventoryRequest",
                   "sdk/node/reference/models/ApiKeyInventoryResponse",
                   "sdk/node/reference/models/ApiKeyInventoryRow",
+                  "sdk/node/reference/models/AssistantId",
                   "sdk/node/reference/models/CostByModel",
                   "sdk/node/reference/models/CostBySource",
                   "sdk/node/reference/models/CostTimeseriesPoint",
                   "sdk/node/reference/models/DateWindowRequest",
+                  "sdk/node/reference/models/EntitiesValue",
                   "sdk/node/reference/models/IdleAssistant",
                   "sdk/node/reference/models/LicenseUtilization",
                   "sdk/node/reference/models/MessageTokensResponse",
                   "sdk/node/reference/models/ModelDelta",
                   "sdk/node/reference/models/MoversResponse",
+                  "sdk/node/reference/models/ProjectId",
                   "sdk/node/reference/models/SubtenantUsageResponse",
                   "sdk/node/reference/models/SubtenantUsageRow",
                   "sdk/node/reference/models/TimeseriesPoint",
@@ -902,6 +1044,7 @@
                   "sdk/node/reference/models/TokensTimeseriesResponse",
                   "sdk/node/reference/models/UsageCostRequest",
                   "sdk/node/reference/models/UsageCostResponse",
+                  "sdk/node/reference/models/UsageEntity",
                   "sdk/node/reference/models/UsageMetrics",
                   "sdk/node/reference/models/UsageQueryRequest",
                   "sdk/node/reference/models/UsageQueryResponse",
@@ -909,33 +1052,6 @@
                   "sdk/node/reference/models/UsageRow",
                   "sdk/node/reference/models/UtilizationRequest",
                   "sdk/node/reference/models/UtilizationResponse"
-                ]
-              },
-              {
-                "group": "LlmCatalog",
-                "pages": [
-                  "sdk/node/reference/models/CatalogIn",
-                  "sdk/node/reference/models/CatalogUpdate"
-                ]
-              },
-              {
-                "group": "LlmSetting",
-                "pages": [
-                  "sdk/node/reference/models/CostAudioPerMinute",
-                  "sdk/node/reference/models/CostCacheCreationTokens",
-                  "sdk/node/reference/models/CostCacheCreationTokensAboveTier",
-                  "sdk/node/reference/models/CostCachedTokens",
-                  "sdk/node/reference/models/CostCachedTokensAboveTier",
-                  "sdk/node/reference/models/CostCompletionTokens",
-                  "sdk/node/reference/models/CostCompletionTokens1",
-                  "sdk/node/reference/models/CostCompletionTokensAboveTier",
-                  "sdk/node/reference/models/CostPromptTokens",
-                  "sdk/node/reference/models/CostPromptTokens1",
-                  "sdk/node/reference/models/CostPromptTokensAboveTier",
-                  "sdk/node/reference/models/LLMConnectionTestIn",
-                  "sdk/node/reference/models/LLMConnectionTestOut",
-                  "sdk/node/reference/models/LLMSettingsIn",
-                  "sdk/node/reference/models/LLMSettingsUpdate"
                 ]
               },
               {
@@ -948,12 +1064,6 @@
               {
                 "group": "Sharepoint",
                 "pages": [
-                  "sdk/node/reference/models/DataSourceCapabilities",
-                  "sdk/node/reference/models/DataSourceDriveModel",
-                  "sdk/node/reference/models/DataSourceFolderModel",
-                  "sdk/node/reference/models/DataSourceItemModel",
-                  "sdk/node/reference/models/DataSourceSiteModel",
-                  "sdk/node/reference/models/DataSourceUserModel",
                   "sdk/node/reference/models/SharepointDriveModel",
                   "sdk/node/reference/models/SharepointFolderModel",
                   "sdk/node/reference/models/SharepointItemModel",
@@ -974,17 +1084,10 @@
                 ]
               },
               {
-                "group": "Atlassian",
-                "pages": [
-                  "sdk/node/reference/models/SetAtlassianCloudIdRequest"
-                ]
-              },
-              {
                 "group": "Application",
                 "pages": [
                   "sdk/node/reference/models/ApplicationAccessIn",
                   "sdk/node/reference/models/ApplicationGroupOut",
-                  "sdk/node/reference/models/ApplicationIn",
                   "sdk/node/reference/models/ApplicationMemberOut",
                   "sdk/node/reference/models/GroupAppAccessIn"
                 ]
@@ -993,14 +1096,8 @@
                 "group": "ApiKey",
                 "pages": [
                   "sdk/node/reference/models/ApiKeyCreateRequest",
-                  "sdk/node/reference/models/ApiKeyCreateResponse"
-                ]
-              },
-              {
-                "group": "Tarif",
-                "pages": [
-                  "sdk/node/reference/models/TarifIn",
-                  "sdk/node/reference/models/TarifStatusEnum"
+                  "sdk/node/reference/models/ApiKeyCreateResponse",
+                  "sdk/node/reference/models/ApiKeyObject"
                 ]
               },
               {
@@ -1017,62 +1114,105 @@
                 ]
               },
               {
-                "group": "Settings",
+                "group": "AssistantRead",
                 "pages": [
-                  "sdk/node/reference/models/SettingsIn"
+                  "sdk/node/reference/models/AssistantVersionOut",
+                  "sdk/node/reference/models/VersionModelOut"
                 ]
               },
               {
-                "group": "System",
+                "group": "MemberRead",
                 "pages": [
-                  "sdk/node/reference/models/SystemSettings",
-                  "sdk/node/reference/models/SystemSettingsUpdate"
+                  "sdk/node/reference/models/MemberOut"
+                ]
+              },
+              {
+                "group": "CompanyTemplate",
+                "pages": [
+                  "sdk/node/reference/models/CompanyTemplateOut",
+                  "sdk/node/reference/models/CompanyTemplateType",
+                  "sdk/node/reference/models/TemplateChatOut",
+                  "sdk/node/reference/models/TemplateNotesOut"
+                ]
+              },
+              {
+                "group": "Settings",
+                "pages": [
+                  "sdk/node/reference/models/SettingsIn",
+                  "sdk/node/reference/models/SpacesKeyBudgetUsd"
+                ]
+              },
+              {
+                "group": "AgentAuthProtocol",
+                "pages": [
+                  "sdk/node/reference/models/DirAgent"
                 ]
               },
               {
                 "group": "ApplicationMarketplace",
                 "pages": [
-                  "sdk/node/reference/models/ApplicationCatalog",
-                  "sdk/node/reference/models/ApplicationCatalogIn",
-                  "sdk/node/reference/models/ApplicationCatalogUpdate",
                   "sdk/node/reference/models/Tagging"
+                ]
+              },
+              {
+                "group": "Artifacts",
+                "pages": [
+                  "sdk/node/reference/models/GrantBody",
+                  "sdk/node/reference/models/GranteeCandidate",
+                  "sdk/node/reference/models/PublishBody",
+                  "sdk/node/reference/models/RenameBody"
                 ]
               },
               {
                 "group": "AssistantMarketplace",
                 "pages": [
-                  "sdk/node/reference/models/AssistantCatalog",
-                  "sdk/node/reference/models/AssistantCatalogIn",
+                  "sdk/node/reference/models/AssistantCatalogModelOut",
                   "sdk/node/reference/models/AssistantCatalogToolOut",
-                  "sdk/node/reference/models/AssistantCatalogUpdate",
-                  "sdk/node/reference/models/MarketplaceCatalogStateEnum",
-                  "sdk/node/reference/models/MarketplaceCatalogStateUpdate",
                   "sdk/node/reference/models/NeulandMarketplaceAssistantSchemasTaggingOut",
                   "sdk/node/reference/models/TaggableTypeEnum"
                 ]
               },
               {
+                "group": "Category",
+                "pages": [
+                  "sdk/node/reference/models/CategoryOut"
+                ]
+              },
+              {
+                "group": "Corpus",
+                "pages": [
+                  "sdk/node/reference/models/ChunkOut",
+                  "sdk/node/reference/models/ChunkSearchRequest",
+                  "sdk/node/reference/models/ChunkSearchResponse",
+                  "sdk/node/reference/models/CollectionRefOut"
+                ]
+              },
+              {
                 "group": "CustomConnector",
                 "pages": [
-                  "sdk/node/reference/models/CallbackOut",
                   "sdk/node/reference/models/CustomConnectorCreate",
                   "sdk/node/reference/models/CustomConnectorOut",
                   "sdk/node/reference/models/CustomConnectorUpdate",
                   "sdk/node/reference/models/DetectIn",
-                  "sdk/node/reference/models/DetectOut",
-                  "sdk/node/reference/models/SignInOut"
-                ]
-              },
-              {
-                "group": "Default",
-                "pages": [
-                  "sdk/node/reference/models/TenantThemeOut"
+                  "sdk/node/reference/models/DetectOut"
                 ]
               },
               {
                 "group": "Dropbox",
                 "pages": [
+                  "sdk/node/reference/models/DataSourceCapabilities",
+                  "sdk/node/reference/models/DataSourceDriveModel",
+                  "sdk/node/reference/models/DataSourceFolderModel",
+                  "sdk/node/reference/models/DataSourceItemModel",
+                  "sdk/node/reference/models/DataSourceSiteModel",
+                  "sdk/node/reference/models/DataSourceUserModel",
                   "sdk/node/reference/models/ResponseDropboxListRoots"
+                ]
+              },
+              {
+                "group": "FavoriteRead",
+                "pages": [
+                  "sdk/node/reference/models/ItemType"
                 ]
               },
               {
@@ -1096,12 +1236,27 @@
                 ]
               },
               {
+                "group": "Notification",
+                "pages": [
+                  "sdk/node/reference/models/Channel",
+                  "sdk/node/reference/models/EmailDelayIn",
+                  "sdk/node/reference/models/EmailDelayOut",
+                  "sdk/node/reference/models/TenantCell",
+                  "sdk/node/reference/models/TenantCellOut",
+                  "sdk/node/reference/models/TenantCellsIn",
+                  "sdk/node/reference/models/Topic"
+                ]
+              },
+              {
                 "group": "ResourceAccess",
                 "pages": [
                   "sdk/node/reference/models/AccessItemOut",
+                  "sdk/node/reference/models/HTTPValidationError",
+                  "sdk/node/reference/models/LocationInner",
                   "sdk/node/reference/models/UserAccessOut",
                   "sdk/node/reference/models/UserGrantIn",
-                  "sdk/node/reference/models/UserGrantOut"
+                  "sdk/node/reference/models/UserGrantOut",
+                  "sdk/node/reference/models/ValidationError"
                 ]
               },
               {
@@ -1114,9 +1269,60 @@
                 ]
               },
               {
+                "group": "Routines",
+                "pages": [
+                  "sdk/node/reference/models/ActivateBody",
+                  "sdk/node/reference/models/DecisionBody",
+                  "sdk/node/reference/models/StartBody",
+                  "sdk/node/reference/models/VersionBody"
+                ]
+              },
+              {
+                "group": "SandboxNetwork",
+                "pages": [
+                  "sdk/node/reference/models/SandboxNetworkRuleIn",
+                  "sdk/node/reference/models/SandboxNetworkRuleOut",
+                  "sdk/node/reference/models/SandboxNetworkRuleRow"
+                ]
+              },
+              {
                 "group": "SharepointV1",
                 "pages": [
                   "sdk/node/reference/models/ResponseSharepointv1ListRoots"
+                ]
+              },
+              {
+                "group": "Sharing",
+                "pages": [
+                  "sdk/node/reference/models/GrantIn",
+                  "sdk/node/reference/models/GrantOut",
+                  "sdk/node/reference/models/ShareableTypeOut",
+                  "sdk/node/reference/models/SubjectRef"
+                ]
+              },
+              {
+                "group": "Spaces",
+                "pages": [
+                  "sdk/node/reference/models/ArchiveSelectionBody",
+                  "sdk/node/reference/models/ConvertBody",
+                  "sdk/node/reference/models/MoveBody",
+                  "sdk/node/reference/models/RestoreBody"
+                ]
+              },
+              {
+                "group": "Usage",
+                "pages": [
+                  "sdk/node/reference/models/AgentUsage",
+                  "sdk/node/reference/models/AgentsUsageResponse",
+                  "sdk/node/reference/models/AppShare",
+                  "sdk/node/reference/models/BusiestDay",
+                  "sdk/node/reference/models/DailyUsage",
+                  "sdk/node/reference/models/DailyUsageResponse",
+                  "sdk/node/reference/models/ModelShare",
+                  "sdk/node/reference/models/MyDataOut",
+                  "sdk/node/reference/models/UsageBreakdown",
+                  "sdk/node/reference/models/UsageMonths",
+                  "sdk/node/reference/models/UsageSummary"
                 ]
               },
               {
@@ -1135,8 +1341,12 @@
                 "group": "Shared",
                 "pages": [
                   "sdk/node/reference/models/AccessKind",
+                  "sdk/node/reference/models/AssistantSort",
                   "sdk/node/reference/models/ChatExportFormat",
+                  "sdk/node/reference/models/LibrarySort",
                   "sdk/node/reference/models/OutputFormat",
+                  "sdk/node/reference/models/Ownership",
+                  "sdk/node/reference/models/ProjectSort",
                   "sdk/node/reference/models/RephraseStyleEnum"
                 ]
               }

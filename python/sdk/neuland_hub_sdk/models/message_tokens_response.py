@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,12 +30,13 @@ class MessageTokensResponse(BaseModel):
     """ # noqa: E501
     start_date: datetime
     end_date: datetime
-    message_count: StrictInt
+    message_count: StrictInt = Field(description="Stored messages, questions and answer steps alike; messages_sent has the messages users sent.")
     total_tokens: StrictInt
     prompt_tokens: StrictInt
     completion_tokens: StrictInt
-    avg_tokens_per_message: Union[StrictFloat, StrictInt]
-    __properties: ClassVar[List[str]] = ["start_date", "end_date", "message_count", "total_tokens", "prompt_tokens", "completion_tokens", "avg_tokens_per_message"]
+    avg_tokens_per_message: Union[StrictFloat, StrictInt] = Field(description="total_tokens per message sent: a turn's steps count once.")
+    messages_sent: StrictInt = Field(description="User messages whose answer recorded usage.")
+    __properties: ClassVar[List[str]] = ["start_date", "end_date", "message_count", "total_tokens", "prompt_tokens", "completion_tokens", "avg_tokens_per_message", "messages_sent"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,7 +95,8 @@ class MessageTokensResponse(BaseModel):
             "total_tokens": obj.get("total_tokens"),
             "prompt_tokens": obj.get("prompt_tokens"),
             "completion_tokens": obj.get("completion_tokens"),
-            "avg_tokens_per_message": obj.get("avg_tokens_per_message")
+            "avg_tokens_per_message": obj.get("avg_tokens_per_message"),
+            "messages_sent": obj.get("messages_sent")
         }.items() if k in _keep})
         return _obj
 

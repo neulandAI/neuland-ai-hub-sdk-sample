@@ -47,15 +47,26 @@ class Settings(BaseModel):
     inserted_by: Optional[StrictStr]
     errlog_webhook_url: Optional[StrictStr] = None
     default_language: Optional[Annotated[str, Field(strict=True, max_length=5)]] = Field(default='de', description="Default language code for the tenant's emails.")
+    notification_email_delay_minutes: Optional[StrictInt] = None
     require_email_confirmation: Optional[StrictBool] = Field(default=False, description="Whether users must confirm their email before login.")
     budget_alert_enabled: Optional[StrictBool] = Field(default=False, description="Whether budget-alert emails are sent when tenant spend exceeds a threshold.")
     soft_limit_warning_enabled: Optional[StrictBool] = Field(default=False, description="Whether soft-limit warning emails are sent when a user nears their monthly limit.")
     document_retention_days: Optional[StrictInt] = None
+    chat_retention_days: Optional[StrictInt] = None
+    chat_retention_changed_at: Optional[datetime] = None
+    generated_file_downloads_enabled: Optional[StrictBool] = Field(default=True, description="Whether non-admin users may download files that chats, agents and workflows generate. Previews stay available either way.")
+    spaces_key_budget_usd: Optional[StrictStr] = None
+    spaces_egress: Optional[StrictStr] = None
+    spaces_network_operator: Optional[StrictStr] = None
+    spaces_keep_hosts: Optional[StrictBool] = Field(default=True, description="Whether this tenant's members may keep hosts allowed for their own turns in a chat's space.")
     user_level_analytics_enabled: Optional[StrictBool] = Field(default=False, description="Whether identifiable per-user / per-group analytics are shown to this tenant's admins. Off by default (GDPR data-minimization); the tenant admin opts in. Aggregated/anonymized analytics are unaffected.")
     user_analytics_reveal_names: Optional[StrictBool] = Field(default=False, description="When user-level analytics is on, whether the user dimension carries real user ids (so the UI can show names) or opaque per-request pseudonyms. Off by default (GDPR): pseudonymized. Only takes effect while user_level_analytics_enabled is on.")
     ai_image_label_enabled: Optional[StrictBool] = Field(default=False, description="Whether generated images get a visible EU 'AI' icon stamped into them. Off by default: stamping re-encodes the image, which drops the provider's C2PA Content Credentials.")
     web_search_engine: Optional[StrictStr] = Field(default='native', description="Engine behind the tenant's web search: native (Perplexity), google_search or google_enterprise.")
-    __properties: ClassVar[List[str]] = ["id", "public_id", "tenant_id", "default_llm_catalog_id", "created_at", "guardrails_enabled", "sharepoint_enabled", "sharepoint_allowed_sites", "sharepoint_anonymous_links", "sharepoint_external_invites", "inbound_guardrail", "outbound_guardrail", "system_prompt", "system_prompt_extension", "inserted_by", "errlog_webhook_url", "default_language", "require_email_confirmation", "budget_alert_enabled", "soft_limit_warning_enabled", "document_retention_days", "user_level_analytics_enabled", "user_analytics_reveal_names", "ai_image_label_enabled", "web_search_engine"]
+    spaces_trace_enabled: Optional[StrictBool] = Field(default=False, description="Whether the tenant's administrators may read the trace of its Spaces chats: each turn's model calls, tool calls and their results, and its egress, as nnext logged them. Off by default; only a superadmin changes it.")
+    corpus_enabled: StrictBool = Field(description="Derived from the tenant, not a setting: documents ingest into the nnext corpus (direct uploads available); when false, uploads go through the multipart `POST /documents` and the pgvector pipeline.")
+    sandbox_network_enabled: StrictBool = Field(description="Derived from the deployment, not a setting: nnext obeys this Hub's sandbox network switches, so the governance level takes effect.")
+    __properties: ClassVar[List[str]] = ["id", "public_id", "tenant_id", "default_llm_catalog_id", "created_at", "guardrails_enabled", "sharepoint_enabled", "sharepoint_allowed_sites", "sharepoint_anonymous_links", "sharepoint_external_invites", "inbound_guardrail", "outbound_guardrail", "system_prompt", "system_prompt_extension", "inserted_by", "errlog_webhook_url", "default_language", "notification_email_delay_minutes", "require_email_confirmation", "budget_alert_enabled", "soft_limit_warning_enabled", "document_retention_days", "chat_retention_days", "chat_retention_changed_at", "generated_file_downloads_enabled", "spaces_key_budget_usd", "spaces_egress", "spaces_network_operator", "spaces_keep_hosts", "user_level_analytics_enabled", "user_analytics_reveal_names", "ai_image_label_enabled", "web_search_engine", "spaces_trace_enabled", "corpus_enabled", "sandbox_network_enabled"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,8 +98,12 @@ class Settings(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "corpus_enabled",
+            "sandbox_network_enabled",
         ])
 
         _dict = self.model_dump(
@@ -146,10 +161,40 @@ class Settings(BaseModel):
         if self.errlog_webhook_url is None and "errlog_webhook_url" in self.model_fields_set:
             _dict['errlog_webhook_url'] = None
 
+        # set to None if notification_email_delay_minutes (nullable) is None
+        # and model_fields_set contains the field
+        if self.notification_email_delay_minutes is None and "notification_email_delay_minutes" in self.model_fields_set:
+            _dict['notification_email_delay_minutes'] = None
+
         # set to None if document_retention_days (nullable) is None
         # and model_fields_set contains the field
         if self.document_retention_days is None and "document_retention_days" in self.model_fields_set:
             _dict['document_retention_days'] = None
+
+        # set to None if chat_retention_days (nullable) is None
+        # and model_fields_set contains the field
+        if self.chat_retention_days is None and "chat_retention_days" in self.model_fields_set:
+            _dict['chat_retention_days'] = None
+
+        # set to None if chat_retention_changed_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.chat_retention_changed_at is None and "chat_retention_changed_at" in self.model_fields_set:
+            _dict['chat_retention_changed_at'] = None
+
+        # set to None if spaces_key_budget_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_key_budget_usd is None and "spaces_key_budget_usd" in self.model_fields_set:
+            _dict['spaces_key_budget_usd'] = None
+
+        # set to None if spaces_egress (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_egress is None and "spaces_egress" in self.model_fields_set:
+            _dict['spaces_egress'] = None
+
+        # set to None if spaces_network_operator (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_network_operator is None and "spaces_network_operator" in self.model_fields_set:
+            _dict['spaces_network_operator'] = None
 
         return _dict
 
@@ -180,14 +225,25 @@ class Settings(BaseModel):
             "inserted_by": obj.get("inserted_by"),
             "errlog_webhook_url": obj.get("errlog_webhook_url"),
             "default_language": obj.get("default_language") if obj.get("default_language") is not None else 'de',
+            "notification_email_delay_minutes": obj.get("notification_email_delay_minutes"),
             "require_email_confirmation": obj.get("require_email_confirmation") if obj.get("require_email_confirmation") is not None else False,
             "budget_alert_enabled": obj.get("budget_alert_enabled") if obj.get("budget_alert_enabled") is not None else False,
             "soft_limit_warning_enabled": obj.get("soft_limit_warning_enabled") if obj.get("soft_limit_warning_enabled") is not None else False,
             "document_retention_days": obj.get("document_retention_days"),
+            "chat_retention_days": obj.get("chat_retention_days"),
+            "chat_retention_changed_at": obj.get("chat_retention_changed_at"),
+            "generated_file_downloads_enabled": obj.get("generated_file_downloads_enabled") if obj.get("generated_file_downloads_enabled") is not None else True,
+            "spaces_key_budget_usd": obj.get("spaces_key_budget_usd"),
+            "spaces_egress": obj.get("spaces_egress"),
+            "spaces_network_operator": obj.get("spaces_network_operator"),
+            "spaces_keep_hosts": obj.get("spaces_keep_hosts") if obj.get("spaces_keep_hosts") is not None else True,
             "user_level_analytics_enabled": obj.get("user_level_analytics_enabled") if obj.get("user_level_analytics_enabled") is not None else False,
             "user_analytics_reveal_names": obj.get("user_analytics_reveal_names") if obj.get("user_analytics_reveal_names") is not None else False,
             "ai_image_label_enabled": obj.get("ai_image_label_enabled") if obj.get("ai_image_label_enabled") is not None else False,
-            "web_search_engine": obj.get("web_search_engine") if obj.get("web_search_engine") is not None else 'native'
+            "web_search_engine": obj.get("web_search_engine") if obj.get("web_search_engine") is not None else 'native',
+            "spaces_trace_enabled": obj.get("spaces_trace_enabled") if obj.get("spaces_trace_enabled") is not None else False,
+            "corpus_enabled": obj.get("corpus_enabled"),
+            "sandbox_network_enabled": obj.get("sandbox_network_enabled")
         }.items() if k in _keep})
         return _obj
 

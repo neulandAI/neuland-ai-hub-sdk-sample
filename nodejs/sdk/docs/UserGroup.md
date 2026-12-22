@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **description** | **string** |  | [optional] [default to undefined]
 **source** | **string** | Where the group and its membership come from: \&#39;manual\&#39; (managed in the HUB) or \&#39;external\&#39; (synced from an identity provider). | [optional] [default to 'manual']
 **external_id** | **string** |  | [optional] [default to undefined]
+**sso_connection_id** | **number** |  | [optional] [default to undefined]
+**scim_connection_id** | **number** |  | [optional] [default to undefined]
 **creator_user_id** | **number** |  | [default to undefined]
 
 ## Example
@@ -32,6 +34,8 @@ const instance: UserGroup = {
     description,
     source,
     external_id,
+    sso_connection_id,
+    scim_connection_id,
     creator_user_id,
 };
 ```

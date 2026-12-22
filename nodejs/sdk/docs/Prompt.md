@@ -1,14 +1,319 @@
 # Prompt
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**promptfoldersCreateFolder**](#promptfolderscreatefolder) | **POST** /prompt-folders | Create a prompt folder|
+|[**promptfoldersDeleteFolder**](#promptfoldersdeletefolder) | **DELETE** /prompt-folders/{folder_id} | Delete a prompt folder|
+|[**promptfoldersFileItem**](#promptfoldersfileitem) | **PUT** /prompt-folders/{folder_id}/items/{item_id} | File a prompt in a prompt folder|
+|[**promptfoldersUnfileItem**](#promptfoldersunfileitem) | **DELETE** /prompt-folders/{folder_id}/items/{item_id} | Take a prompt out of a prompt folder|
+|[**promptfoldersUpdateFolder**](#promptfoldersupdatefolder) | **PATCH** /prompt-folders/{folder_id} | Rename a prompt folder or change who sees it|
 |[**promptsCreatePrompt**](#promptscreateprompt) | **POST** /prompts/ | Create a prompt|
 |[**promptsDeletePrompt**](#promptsdeleteprompt) | **DELETE** /prompts/{prompt_id} | Delete a prompt|
 |[**promptsOptimizePrompt**](#promptsoptimizeprompt) | **POST** /prompts/optimize | Optimize a prompt|
 |[**promptsUpdatePrompt**](#promptsupdateprompt) | **PATCH** /prompts/{prompt_id} | Update a prompt|
 |[**promptsUpdatePromptGroups**](#promptsupdatepromptgroups) | **PUT** /prompts/{prompt_id}/groups | Set prompt group access|
+
+# **promptfoldersCreateFolder**
+> PromptFolder promptfoldersCreateFolder(folderIn)
+
+Create a folder owned by the caller in their tenant.
+
+### Example
+
+```typescript
+import {
+    Prompt,
+    Configuration,
+    FolderIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Prompt(configuration);
+
+let folderIn: FolderIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.promptfoldersCreateFolder(
+    folderIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderIn** | **FolderIn**|  | |
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**PromptFolder**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Missing CREATE_PROMPTS, or CREATE_PUBLIC_PROMPTS for a public folder. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **promptfoldersDeleteFolder**
+> promptfoldersDeleteFolder()
+
+Delete a folder; its creator only. Its items stay, unfiled from it.
+
+### Example
+
+```typescript
+import {
+    Prompt,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Prompt(configuration);
+
+let folderId: string; //Public id of the prompt folder. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.promptfoldersDeleteFolder(
+    folderId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderId** | [**string**] | Public id of the prompt folder. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the folder\&#39;s creator, or missing DELETE_PROMPTS. |  -  |
+|**404** | No prompt folder with this id the caller can see. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **promptfoldersFileItem**
+> promptfoldersFileItem()
+
+File an item the caller can read in one of their own folders. It moves the caller\'s earlier filing of the item, if any; colleagues\' filings of it stay where they are.
+
+### Example
+
+```typescript
+import {
+    Prompt,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Prompt(configuration);
+
+let folderId: string; //Public id of the prompt folder. (default to undefined)
+let itemId: string; //Public id of the prompt to file. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.promptfoldersFileItem(
+    folderId,
+    itemId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderId** | [**string**] | Public id of the prompt folder. | defaults to undefined|
+| **itemId** | [**string**] | Public id of the prompt to file. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the folder\&#39;s creator, or missing EDIT_PROMPTS. |  -  |
+|**404** | No prompt folder with this id the caller can see, or no prompt with this id the caller can read. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **promptfoldersUnfileItem**
+> promptfoldersUnfileItem()
+
+Take an item out of one of the caller\'s folders. Works without access to the item, and on one not in the folder.
+
+### Example
+
+```typescript
+import {
+    Prompt,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Prompt(configuration);
+
+let folderId: string; //Public id of the prompt folder. (default to undefined)
+let itemId: string; //Public id of the prompt to file. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.promptfoldersUnfileItem(
+    folderId,
+    itemId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderId** | [**string**] | Public id of the prompt folder. | defaults to undefined|
+| **itemId** | [**string**] | Public id of the prompt to file. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the folder\&#39;s creator, or missing EDIT_PROMPTS. |  -  |
+|**404** | No prompt folder with this id the caller can see. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **promptfoldersUpdateFolder**
+> PromptFolder promptfoldersUpdateFolder(folderUpdateIn)
+
+Rename a folder or make it public or private; its creator only.
+
+### Example
+
+```typescript
+import {
+    Prompt,
+    Configuration,
+    FolderUpdateIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Prompt(configuration);
+
+let folderId: string; //Public id of the prompt folder. (default to undefined)
+let folderUpdateIn: FolderUpdateIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.promptfoldersUpdateFolder(
+    folderId,
+    folderUpdateIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderUpdateIn** | **FolderUpdateIn**|  | |
+| **folderId** | [**string**] | Public id of the prompt folder. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**PromptFolder**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the folder\&#39;s creator, missing EDIT_PROMPTS, or missing CREATE_PUBLIC_PROMPTS to make it public. |  -  |
+|**404** | No prompt folder with this id the caller can see. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptsCreatePrompt**
 > Prompt promptsCreatePrompt(promptIn)
@@ -71,7 +376,7 @@ const { status, data } = await apiInstance.promptsCreatePrompt(
 # **promptsDeletePrompt**
 > promptsDeletePrompt()
 
-Delete a prompt owned by the current user.
+Delete a prompt owned by the current user. Editors may not delete.
 
 ### Example
 
@@ -120,7 +425,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 |**204** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not the creator of this prompt. |  -  |
+|**403** | Not the owner of this prompt. |  -  |
 |**404** | No prompt exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -188,7 +493,7 @@ const { status, data } = await apiInstance.promptsOptimizePrompt(
 # **promptsUpdatePrompt**
 > Prompt promptsUpdatePrompt(promptIn)
 
-Update a prompt owned by the current user.
+Update a prompt the current user owns or has been given edit rights on.
 
 ### Example
 
@@ -241,7 +546,7 @@ const { status, data } = await apiInstance.promptsUpdatePrompt(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not the creator, or only admins may make a prompt public. |  -  |
+|**403** | Not an editor, or only admins may make a prompt public. |  -  |
 |**404** | No prompt exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -250,7 +555,7 @@ const { status, data } = await apiInstance.promptsUpdatePrompt(
 # **promptsUpdatePromptGroups**
 > Array<PromptGroupOut> promptsUpdatePromptGroups(promptGroupsIn)
 
-Grant or update prompt access for user groups (replaces the current set).
+Grant or update prompt access for user groups (replaces the current set).  A group is granted use of the prompt (`viewer`).
 
 ### Example
 
@@ -303,7 +608,7 @@ const { status, data } = await apiInstance.promptsUpdatePromptGroups(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not the creator of this prompt. |  -  |
+|**403** | Not the owner of this prompt. |  -  |
 |**404** | Prompt does not exist, or one or more groups not found. |  -  |
 |**409** | The prompt is public; public prompts cannot be shared with groups. |  -  |
 |**422** | Validation Error |  -  |

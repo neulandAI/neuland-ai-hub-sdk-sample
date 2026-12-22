@@ -37,7 +37,8 @@ class Project(BaseModel):
     name: StrictStr = Field(description="Name of the project.")
     description: Optional[StrictStr]
     description_show_in_chat: Optional[StrictBool] = Field(default=False, description="Whether the project description is shown in the chat UI.")
-    __properties: ClassVar[List[str]] = ["id", "public_id", "tenant_id", "created_at", "creator_user_id", "name", "description", "description_show_in_chat"]
+    briefing: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["id", "public_id", "tenant_id", "created_at", "creator_user_id", "name", "description", "description_show_in_chat", "briefing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +89,11 @@ class Project(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if briefing (nullable) is None
+        # and model_fields_set contains the field
+        if self.briefing is None and "briefing" in self.model_fields_set:
+            _dict['briefing'] = None
+
         return _dict
 
     @classmethod
@@ -107,7 +113,8 @@ class Project(BaseModel):
             "creator_user_id": obj.get("creator_user_id"),
             "name": obj.get("name"),
             "description": obj.get("description"),
-            "description_show_in_chat": obj.get("description_show_in_chat") if obj.get("description_show_in_chat") is not None else False
+            "description_show_in_chat": obj.get("description_show_in_chat") if obj.get("description_show_in_chat") is not None else False,
+            "briefing": obj.get("briefing")
         }.items() if k in _keep})
         return _obj
 

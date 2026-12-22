@@ -1,6 +1,6 @@
 # neuland_hub_sdk.Project
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -37,10 +37,10 @@ from neuland_hub_sdk.models.project_library import ProjectLibrary
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -109,7 +109,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projects_add_members**
-> List[ProjectMember] projects_add_members(project_id, project_member_bulk_in, cookie_name=cookie_name)
+> List[ProjectMemberOut] projects_add_members(project_id, project_member_bulk_in, cookie_name=cookie_name)
 
 Add members to a project
 
@@ -124,15 +124,15 @@ from uuid import UUID
 import os
 import neuland_hub_sdk
 from neuland_hub_sdk.api.project import Project
-from neuland_hub_sdk.models.project_member import ProjectMember
 from neuland_hub_sdk.models.project_member_bulk_in import ProjectMemberBulkIn
+from neuland_hub_sdk.models.project_member_out import ProjectMemberOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -177,7 +177,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**List[ProjectMember]**](ProjectMember.md)
+[**List[ProjectMemberOut]**](ProjectMemberOut.md)
 
 ### Authorization
 
@@ -196,7 +196,7 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authentication. |  -  |
 **403** | Current user is not an owner of the project. |  -  |
 **404** | No project exists with the given id. |  -  |
-**422** | Validation Error |  -  |
+**422** | A tier is not grantable (&#x60;owner&#x60; moves only by succession), or the batch would demote the last owner. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -220,10 +220,10 @@ from neuland_hub_sdk.models.project_in import ProjectIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -306,10 +306,10 @@ from neuland_hub_sdk.api.project import Project
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -395,10 +395,10 @@ from neuland_hub_sdk.models.project_member_bulk_delete import ProjectMemberBulkD
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -483,10 +483,10 @@ from neuland_hub_sdk.api.project import Project
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -546,6 +546,7 @@ void (empty response body)
 **401** | Missing or invalid authentication. |  -  |
 **403** | Current user is not an owner of the project. |  -  |
 **404** | No project exists with the given id. |  -  |
+**503** | A running turn in one of its chats could not be stopped; nothing was deleted. |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -555,7 +556,7 @@ void (empty response body)
 
 Check if a project name is free
 
-Return true if no project already uses the given name.
+Return true if no project in the caller's tenant already uses the name.
 
 ### Example
 
@@ -568,10 +569,10 @@ from neuland_hub_sdk.api.project import Project
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -654,10 +655,10 @@ from neuland_hub_sdk.api.project import Project
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -741,10 +742,10 @@ from neuland_hub_sdk.api.project import Project
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -811,11 +812,15 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projects_update_project**
-> Project projects_update_project(project_id, project_in, cookie_name=cookie_name)
+> Project projects_update_project(project_id, project_update, cookie_name=cookie_name)
 
 Update a project
 
-Update an existing project's fields (project owner only).
+Update an existing project's fields.
+
+The briefing is written like an agent's instructions: by the project's owner or
+any editor, directly or through a group. Every other field is the owner's, so a
+request that sets one is the owner's alone, briefing included.
 
 ### Example
 
@@ -827,14 +832,14 @@ import os
 import neuland_hub_sdk
 from neuland_hub_sdk.api.project import Project
 from neuland_hub_sdk.models.project import Project
-from neuland_hub_sdk.models.project_in import ProjectIn
+from neuland_hub_sdk.models.project_update import ProjectUpdate
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -854,12 +859,12 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = Project(api_client)
     project_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the project to update.
-    project_in = neuland_hub_sdk.ProjectIn() # ProjectIn | 
+    project_update = neuland_hub_sdk.ProjectUpdate() # ProjectUpdate | 
     cookie_name = 'cookie_name_example' # str |  (optional)
 
     try:
         # Update a project
-        api_response = api_instance.projects_update_project(project_id, project_in, cookie_name=cookie_name)
+        api_response = api_instance.projects_update_project(project_id, project_update, cookie_name=cookie_name)
         print("The response of Project->projects_update_project:\n")
         pprint(api_response)
     except Exception as e:
@@ -874,7 +879,7 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **UUID**| Public id of the project to update. | 
- **project_in** | [**ProjectIn**](ProjectIn.md)|  | 
+ **project_update** | [**ProjectUpdate**](ProjectUpdate.md)|  | 
  **cookie_name** | **str**|  | [optional] 
 
 ### Return type
@@ -896,7 +901,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Current user is not an owner of the project. |  -  |
+**403** | Current user is not an owner of the project, or, for a request that only sets the briefing, neither its owner nor an editor. |  -  |
 **404** | No project exists with the given id. |  -  |
 **422** | Validation Error |  -  |
 
@@ -908,6 +913,8 @@ Name | Type | Description  | Notes
 Set project group access
 
 Grant or update project access for user groups (replaces the current set).
+
+A group is granted as a project member (`viewer`).
 
 ### Example
 
@@ -923,10 +930,10 @@ from neuland_hub_sdk.models.project_groups_in import ProjectGroupsIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -990,6 +997,7 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authentication. |  -  |
 **403** | Current user is not an owner of the project. |  -  |
 **404** | Project does not exist, or one or more groups not found. |  -  |
+**409** | A member a dropped group alone admitted has chats in the project and nobody is left to take them over. |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

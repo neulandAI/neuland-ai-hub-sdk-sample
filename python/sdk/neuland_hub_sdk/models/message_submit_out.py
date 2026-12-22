@@ -48,11 +48,14 @@ class MessageSubmitOut(BaseModel):
     hint: Optional[StrictStr] = None
     usage: Optional[Dict[str, Any]] = None
     interrupt: Optional[Dict[str, Any]] = None
+    attachments: Optional[List[Dict[str, Any]]] = None
+    turn: Optional[StrictBool] = Field(default=True, description="False when the message was stored without an agent turn: a group Spaces chat message that mentions a person and not @agent.")
+    turn_hint: Optional[StrictStr] = None
     llm_catalog_id: Optional[StrictInt] = None
     llm_settings_id: Optional[StrictInt] = None
     created_at: datetime = Field(description="When the message was created.")
     updated_at: datetime = Field(description="When the message was last updated.")
-    __properties: ClassVar[List[str]] = ["id", "public_id", "chat_id", "chat_public_id", "parent_id", "creator_user_id", "role", "content", "sent_user_msg", "state", "state_reason", "state_changed_at", "turn_step_index", "is_final_step", "completed", "error", "hint", "usage", "interrupt", "llm_catalog_id", "llm_settings_id", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "public_id", "chat_id", "chat_public_id", "parent_id", "creator_user_id", "role", "content", "sent_user_msg", "state", "state_reason", "state_changed_at", "turn_step_index", "is_final_step", "completed", "error", "hint", "usage", "interrupt", "attachments", "turn", "turn_hint", "llm_catalog_id", "llm_settings_id", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -148,6 +151,16 @@ class MessageSubmitOut(BaseModel):
         if self.interrupt is None and "interrupt" in self.model_fields_set:
             _dict['interrupt'] = None
 
+        # set to None if attachments (nullable) is None
+        # and model_fields_set contains the field
+        if self.attachments is None and "attachments" in self.model_fields_set:
+            _dict['attachments'] = None
+
+        # set to None if turn_hint (nullable) is None
+        # and model_fields_set contains the field
+        if self.turn_hint is None and "turn_hint" in self.model_fields_set:
+            _dict['turn_hint'] = None
+
         # set to None if llm_catalog_id (nullable) is None
         # and model_fields_set contains the field
         if self.llm_catalog_id is None and "llm_catalog_id" in self.model_fields_set:
@@ -189,6 +202,9 @@ class MessageSubmitOut(BaseModel):
             "hint": obj.get("hint"),
             "usage": obj.get("usage"),
             "interrupt": obj.get("interrupt"),
+            "attachments": obj.get("attachments"),
+            "turn": obj.get("turn") if obj.get("turn") is not None else True,
+            "turn_hint": obj.get("turn_hint"),
             "llm_catalog_id": obj.get("llm_catalog_id"),
             "llm_settings_id": obj.get("llm_settings_id"),
             "created_at": obj.get("created_at"),

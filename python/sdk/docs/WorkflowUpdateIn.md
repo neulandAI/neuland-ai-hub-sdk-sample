@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**description** | **str** |  | [optional] 
 **name** | **str** |  | [optional] [default to 'Workflow']
+**description** | **str** |  | [optional] [default to '']
 **spec** | **Dict[str, object]** |  | [optional] 
 **is_enabled** | **bool** |  | [optional] [default to True]
 **timezone** | **str** |  | [optional] [default to 'UTC']

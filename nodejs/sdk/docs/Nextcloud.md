@@ -1,6 +1,6 @@
 # Nextcloud
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -15,7 +15,7 @@ All URIs are relative to *https://api.your-domain.com*
 # **nextcloudCapabilities**
 > DataSourceCapabilities nextcloudCapabilities()
 
-Return the browse-hierarchy metadata (root kind, depth) for this source.
+Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
 ### Example
 

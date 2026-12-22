@@ -1,6 +1,6 @@
 # User
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -11,13 +11,11 @@ All URIs are relative to *https://api.your-domain.com*
 |[**usersDeleteGroup**](#usersdeletegroup) | **DELETE** /users/groups/{group_id} | Delete a user group|
 |[**usersDeleteUser**](#usersdeleteuser) | **DELETE** /users/{user_id} | Delete a user|
 |[**usersGetMyself**](#usersgetmyself) | **GET** /users/me | Get current user|
-|[**usersRelinkSso**](#usersrelinksso) | **POST** /users/{survivor_user_id}/relink-sso | Move an orphan account\&#39;s SSO identity onto the surviving account|
-|[**usersResetPassword**](#usersresetpassword) | **POST** /users/passwd | Change own password|
+|[**usersResetSsoIdentityRoute**](#usersresetssoidentityroute) | **POST** /users/{user_id}/reset-sso-identity | Reset a user\&#39;s sign-in identity so the next SSO login links by email|
 |[**usersSyncExternalGroup**](#userssyncexternalgroup) | **POST** /users/groups/{group_id}/sync | Sync an external group\&#39;s members|
 |[**usersUpdateGroup**](#usersupdategroup) | **PATCH** /users/groups/{group_id} | Update a user group|
 |[**usersUpdateUser**](#usersupdateuser) | **PATCH** /users/{user_id} | Update a user|
 |[**usersUpsertMembers**](#usersupsertmembers) | **PUT** /users/members/{group_id} | Set user group members|
-|[**usersUpsertMyPreferences**](#usersupsertmypreferences) | **PATCH** /users/me/preferences | Update own preferences|
 
 # **usersActivateUser**
 > UserOut usersActivateUser()
@@ -371,7 +369,7 @@ void (empty response body)
 # **usersGetMyself**
 > UserMeOut usersGetMyself()
 
-Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant.
+Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant and the roles they hold.
 
 ### Example
 
@@ -422,30 +420,27 @@ const { status, data } = await apiInstance.usersGetMyself(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **usersRelinkSso**
-> usersRelinkSso(relinkSsoIn)
+# **usersResetSsoIdentityRoute**
+> ResetSsoIdentityOut usersResetSsoIdentityRoute()
 
-Merge the orphan\'s data, IdP identity and email onto the surviving account.
+Forget the user\'s stored IdP identities and end their sessions. For a person whose directory account was recreated: their next SSO login links by email again, with the checks of a first link. A user without a stored identity is left as is.
 
 ### Example
 
 ```typescript
 import {
     User,
-    Configuration,
-    RelinkSsoIn
+    Configuration
 } from '@neulandai/neuland-hub-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new User(configuration);
 
-let survivorUserId: string; // (default to undefined)
-let relinkSsoIn: RelinkSsoIn; //
+let userId: string; //Public id of the user. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersRelinkSso(
-    survivorUserId,
-    relinkSsoIn,
+const { status, data } = await apiInstance.usersResetSsoIdentityRoute(
+    userId,
     cookieName
 );
 ```
@@ -454,14 +449,13 @@ const { status, data } = await apiInstance.usersRelinkSso(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **relinkSsoIn** | **RelinkSsoIn**|  | |
-| **survivorUserId** | [**string**] |  | defaults to undefined|
+| **userId** | [**string**] | Public id of the user. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
 
-void (empty response body)
+**ResetSsoIdentityOut**
 
 ### Authorization
 
@@ -469,78 +463,19 @@ void (empty response body)
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**204** | Successful Response |  -  |
-|**400** | Same account, different tenants, or the orphan has no SSO identity. |  -  |
+|**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Platform operator privileges required. |  -  |
-|**404** | Survivor or orphan account not found. |  -  |
-|**409** | An account is being deleted, or the accounts belong to different IdP identities. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **usersResetPassword**
-> usersResetPassword(passwordResetIn)
-
-Change the current user\'s password and revoke all of their sessions.
-
-### Example
-
-```typescript
-import {
-    User,
-    Configuration,
-    PasswordResetIn
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new User(configuration);
-
-let passwordResetIn: PasswordResetIn; //
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.usersResetPassword(
-    passwordResetIn,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **passwordResetIn** | **PasswordResetIn**|  | |
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**204** | Successful Response |  -  |
-|**401** | Missing or invalid authentication, or wrong current password. |  -  |
-|**404** | The current user no longer exists. |  -  |
-|**422** | Validation Error |  -  |
+|**403** | MANAGE_IDENTITY on the user\&#39;s tenant required. |  -  |
+|**404** | No user with the given id. |  -  |
+|**409** | The user is managed by a SCIM connection (&#x60;user_managed_by_scim&#x60;), is a platform operator (&#x60;user_is_operator&#x60;) or is being deleted (&#x60;user_deleting&#x60;). |  -  |
+|**422** | The caller\&#39;s own account (&#x60;cannot_reset_own_identity&#x60;). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -597,10 +532,11 @@ const { status, data } = await apiInstance.usersSyncExternalGroup(
 |**200** | Successful Response |  -  |
 |**400** | The group does not belong to the caller\&#39;s tenant. |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Admin privileges required. |  -  |
-|**404** | No group exists with the given id. |  -  |
+|**403** | Admin privileges required, or the group\&#39;s directory has not granted the group read (&#x60;detail.error&#x60; is &#x60;entra_groups_consent_required&#x60;). |  -  |
+|**404** | No group exists with the given id, or its directory group is gone (&#x60;detail.error&#x60; is &#x60;entra_group_not_found&#x60;). |  -  |
 |**409** | The group is not an external (identity-provider) group. |  -  |
-|**422** | Not an Azure Entra session, or its access token is missing. |  -  |
+|**422** | The group\&#39;s Entra connection is not active, or it has none and the tenant has no Entra directory to read (&#x60;detail.error&#x60; is &#x60;entra_no_directory&#x60;). |  -  |
+|**502** | The group\&#39;s directory could not be reached (&#x60;detail.error&#x60; is &#x60;entra_groups_unavailable&#x60;). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -723,7 +659,7 @@ const { status, data } = await apiInstance.usersUpdateUser(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Insufficient privileges to change the requested fields or tenant. |  -  |
+|**403** | Insufficient privileges to change the requested fields or tenant, or the target tenant has no free seat. |  -  |
 |**404** | No user exists with the given id. |  -  |
 |**422** | Email change on an account that signs in with SSO. |  -  |
 
@@ -787,64 +723,6 @@ const { status, data } = await apiInstance.usersUpsertMembers(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Administrator privileges required. |  -  |
 |**404** | No user group exists with the given id. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **usersUpsertMyPreferences**
-> UserPreferenceOut usersUpsertMyPreferences(userPreferenceUpdateIn)
-
-Create or update the current user\'s UI preferences.
-
-### Example
-
-```typescript
-import {
-    User,
-    Configuration,
-    UserPreferenceUpdateIn
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new User(configuration);
-
-let userPreferenceUpdateIn: UserPreferenceUpdateIn; //
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.usersUpsertMyPreferences(
-    userPreferenceUpdateIn,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **userPreferenceUpdateIn** | **UserPreferenceUpdateIn**|  | |
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**UserPreferenceOut**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**404** | The current user no longer exists. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

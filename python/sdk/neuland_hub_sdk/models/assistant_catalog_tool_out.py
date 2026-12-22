@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,7 +32,8 @@ class AssistantCatalogToolOut(BaseModel):
     assistant_catalog_public_id: UUID = Field(description="Public id of the catalog item.")
     tool_id: StrictInt = Field(description="Internal id of the tool (deprecated; use tool_public_id).")
     tool_public_id: UUID = Field(description="Public id of the tool.")
-    __properties: ClassVar[List[str]] = ["assistant_catalog_id", "assistant_catalog_public_id", "tool_id", "tool_public_id"]
+    tool_name: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["assistant_catalog_id", "assistant_catalog_public_id", "tool_id", "tool_public_id", "tool_name"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,6 +74,11 @@ class AssistantCatalogToolOut(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if tool_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.tool_name is None and "tool_name" in self.model_fields_set:
+            _dict['tool_name'] = None
+
         return _dict
 
     @classmethod
@@ -88,7 +94,8 @@ class AssistantCatalogToolOut(BaseModel):
             "assistant_catalog_id": obj.get("assistant_catalog_id"),
             "assistant_catalog_public_id": obj.get("assistant_catalog_public_id"),
             "tool_id": obj.get("tool_id"),
-            "tool_public_id": obj.get("tool_public_id")
+            "tool_public_id": obj.get("tool_public_id"),
+            "tool_name": obj.get("tool_name")
         }.items() if k in _keep})
         return _obj
 

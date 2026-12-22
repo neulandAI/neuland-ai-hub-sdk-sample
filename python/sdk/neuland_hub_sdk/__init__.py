@@ -14,58 +14,72 @@
 """  # noqa: E501
 
 
-__version__ = "1.4.0"
+__version__ = "2.0.0"
 
 # Define package exports
 __all__ = [
+    "AgentAuthProtocol",
     "Alert",
     "ApiKey",
+    "AppRead",
     "Application",
     "ApplicationMarketplace",
     "Assistant",
     "AssistantMarketplace",
-    "Atlassian",
+    "AssistantRead",
     "Auth",
     "AuthConnector",
     "Category",
     "Chat",
+    "ChatRead",
+    "CompanyTemplate",
+    "Corpus",
     "CustomConnector",
     "Document",
+    "DocumentRead",
     "Dropbox",
+    "Favorite",
+    "FavoriteRead",
     "FeatureFlag",
     "Files",
     "GoogleDrive",
     "Invitation",
     "Library",
+    "LibraryRead",
     "Llm",
-    "LlmCatalog",
-    "LlmSetting",
+    "MemberRead",
     "Message",
     "ModelApi",
     "Nextcloud",
+    "Notification",
     "OneDrive",
     "Project",
+    "ProjectRead",
     "Prompt",
+    "PromptRead",
     "Query",
     "Rating",
+    "Reads",
     "ResourceAccess",
     "Role",
+    "SandboxNetwork",
     "Settings",
     "Sharepoint",
     "SharepointV1",
-    "Storage",
-    "System",
+    "Sharing",
     "Tag",
-    "Tarif",
     "Template",
     "Tenant",
-    "Tool",
-    "ToolAction",
     "Transcription",
+    "Usage",
     "User",
     "WellKnown",
     "Workflow",
+    "WorkflowRead",
+    "Artifacts",
     "Default",
+    "Routines",
+    "Spaces",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -77,39 +91,48 @@ __all__ = [
     "ApiException",
     "AccessItemOut",
     "AccessKind",
+    "ActivateBody",
+    "AgentUsage",
     "AgentUsageMetrics",
     "AgentUsageResponse",
     "AgentUsageRow",
+    "AgentsUsageResponse",
     "ApiKeyCreateRequest",
     "ApiKeyCreateResponse",
     "ApiKeyInventoryRequest",
     "ApiKeyInventoryResponse",
     "ApiKeyInventoryRow",
+    "ApiKeyObject",
+    "AppShare",
     "Application",
     "ApplicationAccessIn",
-    "ApplicationCatalog",
-    "ApplicationCatalogIn",
-    "ApplicationCatalogUpdate",
     "ApplicationGroupOut",
-    "ApplicationIn",
     "ApplicationMemberOut",
+    "ArchiveSelectionBody",
     "Assistant",
-    "AssistantCatalog",
-    "AssistantCatalogIn",
+    "AssistantCatalogModelOut",
     "AssistantCatalogToolOut",
-    "AssistantCatalogUpdate",
+    "AssistantDuplicateIn",
+    "AssistantDuplicateOut",
+    "AssistantDuplicateSkipped",
     "AssistantGroupOut",
     "AssistantGroupsIn",
+    "AssistantId",
     "AssistantIn",
     "AssistantInputTypeEnum",
     "AssistantLibrary",
     "AssistantMemberGrantedViaEnum",
     "AssistantMemberOut",
     "AssistantMembersIn",
+    "AssistantSort",
+    "AssistantTierEnum",
     "AssistantTool",
+    "AssistantUpdate",
+    "AssistantVersionOut",
     "AssistantVisibilityEnum",
     "AssistantVisibilityUpdate",
-    "Bcc",
+    "AttachmentRefIn",
+    "AvatarColor",
     "BudgetAlert",
     "BudgetAlertRequest",
     "BudgetAlertUpdate",
@@ -117,47 +140,54 @@ __all__ = [
     "BudgetSummary",
     "BudgetTopUpOut",
     "BudgetTopUpRequest",
+    "BulkDeleteOut",
+    "BulkDeleteRequest",
     "BulkResult",
-    "CallbackOut",
-    "CatalogIn",
-    "CatalogUpdate",
+    "BusiestDay",
+    "CallOutput",
     "CategoryOut",
-    "Cc",
+    "Channel",
     "Chat",
+    "ChatConsultIn",
     "ChatExportFormat",
+    "ChatGroup",
+    "ChatGroupColor",
+    "ChatGroupIn",
+    "ChatGroupUpdateIn",
     "ChatIn",
     "ChatInactiveDocumentOut",
     "ChatLibrary",
+    "ChatModelIn",
+    "ChatMoveIn",
+    "ChunkOut",
+    "ChunkSearchRequest",
+    "ChunkSearchResponse",
     "ClarificationAnswer",
-    "ConnectSharedMailboxIn",
-    "Connector",
+    "CollectionRefOut",
+    "CompanyTemplateOut",
+    "CompanyTemplateType",
     "ConnectorAuthType",
-    "ConnectorConsentOut",
-    "ConnectorOut",
     "ConnectorStatusOut",
-    "ConnectorUpdate",
-    "CostAudioPerMinute",
+    "ConvertBody",
+    "CopySkipReason",
     "CostByModel",
     "CostBySource",
-    "CostCacheCreationTokens",
-    "CostCacheCreationTokensAboveTier",
     "CostCachedTokens",
-    "CostCachedTokensAboveTier",
     "CostCompletionTokens",
-    "CostCompletionTokens1",
-    "CostCompletionTokensAboveTier",
     "CostPromptTokens",
-    "CostPromptTokens1",
-    "CostPromptTokensAboveTier",
     "CostTimeseriesPoint",
-    "CreateOutlookDraftRequest",
-    "CreateOutlookDraftResponse",
     "CredentialIn",
     "CredentialPartOut",
     "CredentialTemplateOut",
     "CustomConnectorCreate",
     "CustomConnectorOut",
     "CustomConnectorUpdate",
+    "CustomModelConfigOut",
+    "CustomModelIn",
+    "CustomModelTestIn",
+    "CustomModelUpdate",
+    "DailyUsage",
+    "DailyUsageResponse",
     "DataSourceCapabilities",
     "DataSourceDriveModel",
     "DataSourceFolderModel",
@@ -165,36 +195,56 @@ __all__ = [
     "DataSourceSiteModel",
     "DataSourceUserModel",
     "DateWindowRequest",
+    "DecisionBody",
     "DetectIn",
     "DetectOut",
+    "DeviceAuthorizationOut",
+    "DeviceTokenOut",
+    "DirAgent",
     "DirectFileUrl",
     "Document",
+    "DocumentCopied",
+    "DocumentCopyIn",
+    "DocumentCopyOut",
+    "DocumentCopySkipped",
     "DocumentMetrics",
     "DocumentTextOut",
     "DocumentUsageRequest",
     "DocumentUsageResponse",
     "DocumentUsageRow",
     "EmailCatalogOut",
+    "EmailDelayIn",
+    "EmailDelayOut",
     "EmailSpec",
     "EmailTemplateKey",
+    "EntitiesValue",
+    "EntraDirectoryStatusOut",
+    "EntraGroupConnectionOut",
+    "EntraGroupOut",
+    "EntraGroupSearchOut",
     "Example",
     "FeatureFlagOut",
     "FeatureFlagSetIn",
+    "FolderIn",
+    "FolderUpdateIn",
     "FormField",
     "FormFieldTypeEnum",
-    "GooglePickerTokenOut",
+    "GrantBody",
+    "GrantIn",
+    "GrantOut",
+    "GranteeCandidate",
     "GroupAppAccessIn",
     "GroupIn",
     "GroupSyncOut",
     "HTTPValidationError",
+    "Hosting",
     "IdleAssistant",
     "InvitationIn",
     "InvitationOut",
-    "LLMConnectionTestIn",
+    "ItemType",
     "LLMConnectionTestOut",
-    "LLMSettingsIn",
-    "LLMSettingsUpdate",
     "Library",
+    "LibraryFolder",
     "LibraryGroupOut",
     "LibraryGroupsIn",
     "LibraryIn",
@@ -202,11 +252,11 @@ __all__ = [
     "LibraryMemberBulkIn",
     "LibraryMemberIn",
     "LibraryMemberOut",
+    "LibrarySort",
     "LibraryUpdateIn",
     "LicenseUtilization",
     "LocationInner",
-    "MarketplaceCatalogStateEnum",
-    "MarketplaceCatalogStateUpdate",
+    "MemberOut",
     "MessageDetailOut",
     "MessageFileOut",
     "MessageIn",
@@ -216,46 +266,56 @@ __all__ = [
     "ModelDelta",
     "ModelList",
     "ModelObject",
+    "ModelShare",
+    "ModelSourceEnum",
     "ModelTierEnum",
+    "MoveBody",
     "MoversResponse",
     "MyAssistantMembershipOut",
+    "MyDataOut",
     "NeulandAssistantsTaggingOut",
     "NeulandMarketplaceAssistantSchemasTaggingOut",
     "OAuth2ProviderEnum",
-    "OAuthClient",
-    "OAuthClientUpdate",
+    "OpenFileIn",
     "OutputFormat",
-    "PasswordResetIn",
-    "PasswordResetRequestIn",
+    "Ownership",
     "PlanStatus",
     "Project",
     "ProjectGroupOut",
     "ProjectGroupsIn",
+    "ProjectId",
     "ProjectIn",
     "ProjectLibrary",
-    "ProjectMember",
     "ProjectMemberBulkDelete",
     "ProjectMemberBulkIn",
     "ProjectMemberIn",
+    "ProjectMemberOut",
+    "ProjectSort",
+    "ProjectUpdate",
     "Prompt",
+    "PromptFolder",
     "PromptGroupOut",
     "PromptGroupsIn",
     "PromptIn",
     "PromptOptimizeIn",
     "PromptOptimizeOut",
+    "PublishBody",
     "RateableTypeEnum",
     "Rating",
     "RatingIn",
     "ReasoningEffortEnum",
     "ReasoningEffortOrAutoEnum",
-    "RelinkSsoIn",
+    "RegionAnnotationIn",
+    "RenameBody",
     "RephraseStyleEnum",
+    "ResetSsoIdentityOut",
     "ResponseAuthGetEntraGroupsValue",
     "ResponseDropboxListRoots",
     "ResponseGoogledriveListRoots",
     "ResponseNextcloudListRoots",
     "ResponseOnedriveListRoots",
     "ResponseSharepointv1ListRoots",
+    "RestoreBody",
     "ResumeIn",
     "Role",
     "RoleIn",
@@ -264,75 +324,88 @@ __all__ = [
     "RoleUpdateIn",
     "RunCancelOut",
     "RunCreateOut",
-    "SecretUpdateIn",
-    "SendEmailRequest",
-    "SendEmailResponse",
-    "SetAtlassianCloudIdRequest",
+    "SandboxNetworkRuleIn",
+    "SandboxNetworkRuleOut",
+    "SandboxNetworkRuleRow",
+    "ScimConnectionIn",
+    "ScimConnectionOut",
+    "ScimConnectionUpdateIn",
+    "ScimTokenCreatedOut",
+    "ScimTokenIn",
+    "ScimTokenOut",
     "Settings",
     "SettingsIn",
-    "SharedMailbox",
-    "SharedMailboxCandidateOut",
-    "SharedMailboxListOut",
-    "SharedMailboxSearchOut",
+    "ShareableTypeOut",
+    "SharedAnswerIn",
     "SharepointDriveModel",
     "SharepointFolderModel",
     "SharepointItemModel",
     "SharepointSiteModel",
     "SharepointUserModel",
-    "SignInOut",
-    "SsoExchangeIn",
+    "SpacesKeyBudgetUsd",
+    "SpacesKeyBudgetUsd1",
+    "SsoConnectionDeletedOut",
+    "SsoConnectionIn",
+    "SsoConnectionOut",
+    "SsoConnectionUpdateIn",
     "SsoInitOut",
-    "SsoResolveOut",
+    "SsoLinkedDomainOut",
+    "StartBody",
     "StreamTokenOut",
+    "SubjectRef",
     "SubtenantUsageResponse",
     "SubtenantUsageRow",
-    "SystemSettings",
-    "SystemSettingsUpdate",
     "Tag",
     "TagIn",
     "TaggableTypeEnum",
     "Tagging",
-    "Tarif",
-    "TarifIn",
-    "TarifStatusEnum",
+    "TemplateChatOut",
     "TemplateIn",
+    "TemplateNotesOut",
     "TemplateOut",
     "TemplateUpdate",
-    "TenantIn",
+    "TenantCell",
+    "TenantCellOut",
+    "TenantCellsIn",
+    "TenantDomainOut",
     "TenantLLM",
-    "TenantModelBulkIn",
     "TenantModelIn",
-    "TenantOAuthClientIn",
-    "TenantOAuthClientOut",
-    "TenantOAuthClientUpdate",
+    "TenantModelOut",
     "TenantOut",
-    "TenantThemeOut",
     "TenantUpdateIn",
-    "ThemeModeEnum",
+    "TestSendIn",
+    "TestSendOut",
+    "Tier",
     "TimeseriesPoint",
     "TimeseriesResponse",
-    "To",
-    "To1",
-    "TokenOut",
     "TokenTimeseriesPerModel",
     "TokenTimeseriesPoint",
     "TokensPerModel",
     "TokensTimeseriesResponse",
     "ToolCallOut",
     "ToolCallProgressStepOut",
-    "ToolCreate",
-    "ToolOut",
-    "ToolUpdate",
+    "Topic",
     "TranscriptionOut",
     "TranscriptionSegment",
     "Translation",
+    "UploadCompleteData",
+    "UploadCompleteOut",
+    "UploadFileSpec",
+    "UploadSkippedOut",
+    "UploadTargetOut",
+    "UploadTargetsData",
+    "UploadTargetsOut",
+    "UsageBreakdown",
     "UsageCostRequest",
     "UsageCostResponse",
+    "UsageEntity",
     "UsageMetrics",
+    "UsageMonths",
     "UsageQueryRequest",
     "UsageQueryResponse",
     "UsageRequest",
     "UsageRow",
+    "UsageSummary",
     "UserAccessOut",
     "UserGrantIn",
     "UserGrantOut",
@@ -342,13 +415,14 @@ __all__ = [
     "UserIn",
     "UserMeOut",
     "UserOut",
-    "UserPreferenceOut",
-    "UserPreferenceUpdateIn",
+    "UserRoleOut",
     "UserUpdateIn",
     "UtilizationRequest",
     "UtilizationResponse",
     "ValidationError",
     "VariableSpec",
+    "VersionBody",
+    "VersionModelOut",
     "Workflow",
     "WorkflowChatIn",
     "WorkflowChatOut",
@@ -357,54 +431,68 @@ __all__ = [
 ]
 
 # import apis into sdk package
+from neuland_hub_sdk.api.agent_auth_protocol import AgentAuthProtocol as AgentAuthProtocol
 from neuland_hub_sdk.api.alert import Alert as Alert
 from neuland_hub_sdk.api.api_key import ApiKey as ApiKey
+from neuland_hub_sdk.api.app_read import AppRead as AppRead
 from neuland_hub_sdk.api.application import Application as Application
 from neuland_hub_sdk.api.application_marketplace import ApplicationMarketplace as ApplicationMarketplace
 from neuland_hub_sdk.api.assistant import Assistant as Assistant
 from neuland_hub_sdk.api.assistant_marketplace import AssistantMarketplace as AssistantMarketplace
-from neuland_hub_sdk.api.atlassian import Atlassian as Atlassian
+from neuland_hub_sdk.api.assistant_read import AssistantRead as AssistantRead
 from neuland_hub_sdk.api.auth import Auth as Auth
 from neuland_hub_sdk.api.auth_connector import AuthConnector as AuthConnector
 from neuland_hub_sdk.api.category import Category as Category
 from neuland_hub_sdk.api.chat import Chat as Chat
+from neuland_hub_sdk.api.chat_read import ChatRead as ChatRead
+from neuland_hub_sdk.api.company_template import CompanyTemplate as CompanyTemplate
+from neuland_hub_sdk.api.corpus import Corpus as Corpus
 from neuland_hub_sdk.api.custom_connector import CustomConnector as CustomConnector
 from neuland_hub_sdk.api.document import Document as Document
+from neuland_hub_sdk.api.document_read import DocumentRead as DocumentRead
 from neuland_hub_sdk.api.dropbox import Dropbox as Dropbox
+from neuland_hub_sdk.api.favorite import Favorite as Favorite
+from neuland_hub_sdk.api.favorite_read import FavoriteRead as FavoriteRead
 from neuland_hub_sdk.api.feature_flag import FeatureFlag as FeatureFlag
 from neuland_hub_sdk.api.files import Files as Files
 from neuland_hub_sdk.api.google_drive import GoogleDrive as GoogleDrive
 from neuland_hub_sdk.api.invitation import Invitation as Invitation
 from neuland_hub_sdk.api.library import Library as Library
+from neuland_hub_sdk.api.library_read import LibraryRead as LibraryRead
 from neuland_hub_sdk.api.llm import Llm as Llm
-from neuland_hub_sdk.api.llm_catalog import LlmCatalog as LlmCatalog
-from neuland_hub_sdk.api.llm_setting import LlmSetting as LlmSetting
+from neuland_hub_sdk.api.member_read import MemberRead as MemberRead
 from neuland_hub_sdk.api.message import Message as Message
 from neuland_hub_sdk.api.model_api import ModelApi as ModelApi
 from neuland_hub_sdk.api.nextcloud import Nextcloud as Nextcloud
+from neuland_hub_sdk.api.notification import Notification as Notification
 from neuland_hub_sdk.api.one_drive import OneDrive as OneDrive
 from neuland_hub_sdk.api.project import Project as Project
+from neuland_hub_sdk.api.project_read import ProjectRead as ProjectRead
 from neuland_hub_sdk.api.prompt import Prompt as Prompt
+from neuland_hub_sdk.api.prompt_read import PromptRead as PromptRead
 from neuland_hub_sdk.api.query import Query as Query
 from neuland_hub_sdk.api.rating import Rating as Rating
+from neuland_hub_sdk.api.reads import Reads as Reads
 from neuland_hub_sdk.api.resource_access import ResourceAccess as ResourceAccess
 from neuland_hub_sdk.api.role import Role as Role
+from neuland_hub_sdk.api.sandbox_network import SandboxNetwork as SandboxNetwork
 from neuland_hub_sdk.api.settings import Settings as Settings
 from neuland_hub_sdk.api.sharepoint import Sharepoint as Sharepoint
 from neuland_hub_sdk.api.sharepoint_v1 import SharepointV1 as SharepointV1
-from neuland_hub_sdk.api.storage import Storage as Storage
-from neuland_hub_sdk.api.system import System as System
+from neuland_hub_sdk.api.sharing import Sharing as Sharing
 from neuland_hub_sdk.api.tag import Tag as Tag
-from neuland_hub_sdk.api.tarif import Tarif as Tarif
 from neuland_hub_sdk.api.template import Template as Template
 from neuland_hub_sdk.api.tenant import Tenant as Tenant
-from neuland_hub_sdk.api.tool import Tool as Tool
-from neuland_hub_sdk.api.tool_action import ToolAction as ToolAction
 from neuland_hub_sdk.api.transcription import Transcription as Transcription
+from neuland_hub_sdk.api.usage import Usage as Usage
 from neuland_hub_sdk.api.user import User as User
 from neuland_hub_sdk.api.well_known import WellKnown as WellKnown
 from neuland_hub_sdk.api.workflow import Workflow as Workflow
+from neuland_hub_sdk.api.workflow_read import WorkflowRead as WorkflowRead
+from neuland_hub_sdk.api.artifacts import Artifacts as Artifacts
 from neuland_hub_sdk.api.default import Default as Default
+from neuland_hub_sdk.api.routines import Routines as Routines
+from neuland_hub_sdk.api.spaces import Spaces as Spaces
 
 # import ApiClient
 from neuland_hub_sdk.api_response import ApiResponse as ApiResponse
@@ -420,39 +508,48 @@ from neuland_hub_sdk.exceptions import ApiException as ApiException
 # import models into sdk package
 from neuland_hub_sdk.models.access_item_out import AccessItemOut as AccessItemOut
 from neuland_hub_sdk.models.access_kind import AccessKind as AccessKind
+from neuland_hub_sdk.models.activate_body import ActivateBody as ActivateBody
+from neuland_hub_sdk.models.agent_usage import AgentUsage as AgentUsage
 from neuland_hub_sdk.models.agent_usage_metrics import AgentUsageMetrics as AgentUsageMetrics
 from neuland_hub_sdk.models.agent_usage_response import AgentUsageResponse as AgentUsageResponse
 from neuland_hub_sdk.models.agent_usage_row import AgentUsageRow as AgentUsageRow
+from neuland_hub_sdk.models.agents_usage_response import AgentsUsageResponse as AgentsUsageResponse
 from neuland_hub_sdk.models.api_key_create_request import ApiKeyCreateRequest as ApiKeyCreateRequest
 from neuland_hub_sdk.models.api_key_create_response import ApiKeyCreateResponse as ApiKeyCreateResponse
 from neuland_hub_sdk.models.api_key_inventory_request import ApiKeyInventoryRequest as ApiKeyInventoryRequest
 from neuland_hub_sdk.models.api_key_inventory_response import ApiKeyInventoryResponse as ApiKeyInventoryResponse
 from neuland_hub_sdk.models.api_key_inventory_row import ApiKeyInventoryRow as ApiKeyInventoryRow
+from neuland_hub_sdk.models.api_key_object import ApiKeyObject as ApiKeyObject
+from neuland_hub_sdk.models.app_share import AppShare as AppShare
 from neuland_hub_sdk.models.application import Application as Application
 from neuland_hub_sdk.models.application_access_in import ApplicationAccessIn as ApplicationAccessIn
-from neuland_hub_sdk.models.application_catalog import ApplicationCatalog as ApplicationCatalog
-from neuland_hub_sdk.models.application_catalog_in import ApplicationCatalogIn as ApplicationCatalogIn
-from neuland_hub_sdk.models.application_catalog_update import ApplicationCatalogUpdate as ApplicationCatalogUpdate
 from neuland_hub_sdk.models.application_group_out import ApplicationGroupOut as ApplicationGroupOut
-from neuland_hub_sdk.models.application_in import ApplicationIn as ApplicationIn
 from neuland_hub_sdk.models.application_member_out import ApplicationMemberOut as ApplicationMemberOut
+from neuland_hub_sdk.models.archive_selection_body import ArchiveSelectionBody as ArchiveSelectionBody
 from neuland_hub_sdk.models.assistant import Assistant as Assistant
-from neuland_hub_sdk.models.assistant_catalog import AssistantCatalog as AssistantCatalog
-from neuland_hub_sdk.models.assistant_catalog_in import AssistantCatalogIn as AssistantCatalogIn
+from neuland_hub_sdk.models.assistant_catalog_model_out import AssistantCatalogModelOut as AssistantCatalogModelOut
 from neuland_hub_sdk.models.assistant_catalog_tool_out import AssistantCatalogToolOut as AssistantCatalogToolOut
-from neuland_hub_sdk.models.assistant_catalog_update import AssistantCatalogUpdate as AssistantCatalogUpdate
+from neuland_hub_sdk.models.assistant_duplicate_in import AssistantDuplicateIn as AssistantDuplicateIn
+from neuland_hub_sdk.models.assistant_duplicate_out import AssistantDuplicateOut as AssistantDuplicateOut
+from neuland_hub_sdk.models.assistant_duplicate_skipped import AssistantDuplicateSkipped as AssistantDuplicateSkipped
 from neuland_hub_sdk.models.assistant_group_out import AssistantGroupOut as AssistantGroupOut
 from neuland_hub_sdk.models.assistant_groups_in import AssistantGroupsIn as AssistantGroupsIn
+from neuland_hub_sdk.models.assistant_id import AssistantId as AssistantId
 from neuland_hub_sdk.models.assistant_in import AssistantIn as AssistantIn
 from neuland_hub_sdk.models.assistant_input_type_enum import AssistantInputTypeEnum as AssistantInputTypeEnum
 from neuland_hub_sdk.models.assistant_library import AssistantLibrary as AssistantLibrary
 from neuland_hub_sdk.models.assistant_member_granted_via_enum import AssistantMemberGrantedViaEnum as AssistantMemberGrantedViaEnum
 from neuland_hub_sdk.models.assistant_member_out import AssistantMemberOut as AssistantMemberOut
 from neuland_hub_sdk.models.assistant_members_in import AssistantMembersIn as AssistantMembersIn
+from neuland_hub_sdk.models.assistant_sort import AssistantSort as AssistantSort
+from neuland_hub_sdk.models.assistant_tier_enum import AssistantTierEnum as AssistantTierEnum
 from neuland_hub_sdk.models.assistant_tool import AssistantTool as AssistantTool
+from neuland_hub_sdk.models.assistant_update import AssistantUpdate as AssistantUpdate
+from neuland_hub_sdk.models.assistant_version_out import AssistantVersionOut as AssistantVersionOut
 from neuland_hub_sdk.models.assistant_visibility_enum import AssistantVisibilityEnum as AssistantVisibilityEnum
 from neuland_hub_sdk.models.assistant_visibility_update import AssistantVisibilityUpdate as AssistantVisibilityUpdate
-from neuland_hub_sdk.models.bcc import Bcc as Bcc
+from neuland_hub_sdk.models.attachment_ref_in import AttachmentRefIn as AttachmentRefIn
+from neuland_hub_sdk.models.avatar_color import AvatarColor as AvatarColor
 from neuland_hub_sdk.models.budget_alert import BudgetAlert as BudgetAlert
 from neuland_hub_sdk.models.budget_alert_request import BudgetAlertRequest as BudgetAlertRequest
 from neuland_hub_sdk.models.budget_alert_update import BudgetAlertUpdate as BudgetAlertUpdate
@@ -460,47 +557,54 @@ from neuland_hub_sdk.models.budget_forecast import BudgetForecast as BudgetForec
 from neuland_hub_sdk.models.budget_summary import BudgetSummary as BudgetSummary
 from neuland_hub_sdk.models.budget_top_up_out import BudgetTopUpOut as BudgetTopUpOut
 from neuland_hub_sdk.models.budget_top_up_request import BudgetTopUpRequest as BudgetTopUpRequest
+from neuland_hub_sdk.models.bulk_delete_out import BulkDeleteOut as BulkDeleteOut
+from neuland_hub_sdk.models.bulk_delete_request import BulkDeleteRequest as BulkDeleteRequest
 from neuland_hub_sdk.models.bulk_result import BulkResult as BulkResult
-from neuland_hub_sdk.models.callback_out import CallbackOut as CallbackOut
-from neuland_hub_sdk.models.catalog_in import CatalogIn as CatalogIn
-from neuland_hub_sdk.models.catalog_update import CatalogUpdate as CatalogUpdate
+from neuland_hub_sdk.models.busiest_day import BusiestDay as BusiestDay
+from neuland_hub_sdk.models.call_output import CallOutput as CallOutput
 from neuland_hub_sdk.models.category_out import CategoryOut as CategoryOut
-from neuland_hub_sdk.models.cc import Cc as Cc
+from neuland_hub_sdk.models.channel import Channel as Channel
 from neuland_hub_sdk.models.chat import Chat as Chat
+from neuland_hub_sdk.models.chat_consult_in import ChatConsultIn as ChatConsultIn
 from neuland_hub_sdk.models.chat_export_format import ChatExportFormat as ChatExportFormat
+from neuland_hub_sdk.models.chat_group import ChatGroup as ChatGroup
+from neuland_hub_sdk.models.chat_group_color import ChatGroupColor as ChatGroupColor
+from neuland_hub_sdk.models.chat_group_in import ChatGroupIn as ChatGroupIn
+from neuland_hub_sdk.models.chat_group_update_in import ChatGroupUpdateIn as ChatGroupUpdateIn
 from neuland_hub_sdk.models.chat_in import ChatIn as ChatIn
 from neuland_hub_sdk.models.chat_inactive_document_out import ChatInactiveDocumentOut as ChatInactiveDocumentOut
 from neuland_hub_sdk.models.chat_library import ChatLibrary as ChatLibrary
+from neuland_hub_sdk.models.chat_model_in import ChatModelIn as ChatModelIn
+from neuland_hub_sdk.models.chat_move_in import ChatMoveIn as ChatMoveIn
+from neuland_hub_sdk.models.chunk_out import ChunkOut as ChunkOut
+from neuland_hub_sdk.models.chunk_search_request import ChunkSearchRequest as ChunkSearchRequest
+from neuland_hub_sdk.models.chunk_search_response import ChunkSearchResponse as ChunkSearchResponse
 from neuland_hub_sdk.models.clarification_answer import ClarificationAnswer as ClarificationAnswer
-from neuland_hub_sdk.models.connect_shared_mailbox_in import ConnectSharedMailboxIn as ConnectSharedMailboxIn
-from neuland_hub_sdk.models.connector import Connector as Connector
+from neuland_hub_sdk.models.collection_ref_out import CollectionRefOut as CollectionRefOut
+from neuland_hub_sdk.models.company_template_out import CompanyTemplateOut as CompanyTemplateOut
+from neuland_hub_sdk.models.company_template_type import CompanyTemplateType as CompanyTemplateType
 from neuland_hub_sdk.models.connector_auth_type import ConnectorAuthType as ConnectorAuthType
-from neuland_hub_sdk.models.connector_consent_out import ConnectorConsentOut as ConnectorConsentOut
-from neuland_hub_sdk.models.connector_out import ConnectorOut as ConnectorOut
 from neuland_hub_sdk.models.connector_status_out import ConnectorStatusOut as ConnectorStatusOut
-from neuland_hub_sdk.models.connector_update import ConnectorUpdate as ConnectorUpdate
-from neuland_hub_sdk.models.cost_audio_per_minute import CostAudioPerMinute as CostAudioPerMinute
+from neuland_hub_sdk.models.convert_body import ConvertBody as ConvertBody
+from neuland_hub_sdk.models.copy_skip_reason import CopySkipReason as CopySkipReason
 from neuland_hub_sdk.models.cost_by_model import CostByModel as CostByModel
 from neuland_hub_sdk.models.cost_by_source import CostBySource as CostBySource
-from neuland_hub_sdk.models.cost_cache_creation_tokens import CostCacheCreationTokens as CostCacheCreationTokens
-from neuland_hub_sdk.models.cost_cache_creation_tokens_above_tier import CostCacheCreationTokensAboveTier as CostCacheCreationTokensAboveTier
 from neuland_hub_sdk.models.cost_cached_tokens import CostCachedTokens as CostCachedTokens
-from neuland_hub_sdk.models.cost_cached_tokens_above_tier import CostCachedTokensAboveTier as CostCachedTokensAboveTier
 from neuland_hub_sdk.models.cost_completion_tokens import CostCompletionTokens as CostCompletionTokens
-from neuland_hub_sdk.models.cost_completion_tokens1 import CostCompletionTokens1 as CostCompletionTokens1
-from neuland_hub_sdk.models.cost_completion_tokens_above_tier import CostCompletionTokensAboveTier as CostCompletionTokensAboveTier
 from neuland_hub_sdk.models.cost_prompt_tokens import CostPromptTokens as CostPromptTokens
-from neuland_hub_sdk.models.cost_prompt_tokens1 import CostPromptTokens1 as CostPromptTokens1
-from neuland_hub_sdk.models.cost_prompt_tokens_above_tier import CostPromptTokensAboveTier as CostPromptTokensAboveTier
 from neuland_hub_sdk.models.cost_timeseries_point import CostTimeseriesPoint as CostTimeseriesPoint
-from neuland_hub_sdk.models.create_outlook_draft_request import CreateOutlookDraftRequest as CreateOutlookDraftRequest
-from neuland_hub_sdk.models.create_outlook_draft_response import CreateOutlookDraftResponse as CreateOutlookDraftResponse
 from neuland_hub_sdk.models.credential_in import CredentialIn as CredentialIn
 from neuland_hub_sdk.models.credential_part_out import CredentialPartOut as CredentialPartOut
 from neuland_hub_sdk.models.credential_template_out import CredentialTemplateOut as CredentialTemplateOut
 from neuland_hub_sdk.models.custom_connector_create import CustomConnectorCreate as CustomConnectorCreate
 from neuland_hub_sdk.models.custom_connector_out import CustomConnectorOut as CustomConnectorOut
 from neuland_hub_sdk.models.custom_connector_update import CustomConnectorUpdate as CustomConnectorUpdate
+from neuland_hub_sdk.models.custom_model_config_out import CustomModelConfigOut as CustomModelConfigOut
+from neuland_hub_sdk.models.custom_model_in import CustomModelIn as CustomModelIn
+from neuland_hub_sdk.models.custom_model_test_in import CustomModelTestIn as CustomModelTestIn
+from neuland_hub_sdk.models.custom_model_update import CustomModelUpdate as CustomModelUpdate
+from neuland_hub_sdk.models.daily_usage import DailyUsage as DailyUsage
+from neuland_hub_sdk.models.daily_usage_response import DailyUsageResponse as DailyUsageResponse
 from neuland_hub_sdk.models.data_source_capabilities import DataSourceCapabilities as DataSourceCapabilities
 from neuland_hub_sdk.models.data_source_drive_model import DataSourceDriveModel as DataSourceDriveModel
 from neuland_hub_sdk.models.data_source_folder_model import DataSourceFolderModel as DataSourceFolderModel
@@ -508,36 +612,56 @@ from neuland_hub_sdk.models.data_source_item_model import DataSourceItemModel as
 from neuland_hub_sdk.models.data_source_site_model import DataSourceSiteModel as DataSourceSiteModel
 from neuland_hub_sdk.models.data_source_user_model import DataSourceUserModel as DataSourceUserModel
 from neuland_hub_sdk.models.date_window_request import DateWindowRequest as DateWindowRequest
+from neuland_hub_sdk.models.decision_body import DecisionBody as DecisionBody
 from neuland_hub_sdk.models.detect_in import DetectIn as DetectIn
 from neuland_hub_sdk.models.detect_out import DetectOut as DetectOut
+from neuland_hub_sdk.models.device_authorization_out import DeviceAuthorizationOut as DeviceAuthorizationOut
+from neuland_hub_sdk.models.device_token_out import DeviceTokenOut as DeviceTokenOut
+from neuland_hub_sdk.models.dir_agent import DirAgent as DirAgent
 from neuland_hub_sdk.models.direct_file_url import DirectFileUrl as DirectFileUrl
 from neuland_hub_sdk.models.document import Document as Document
+from neuland_hub_sdk.models.document_copied import DocumentCopied as DocumentCopied
+from neuland_hub_sdk.models.document_copy_in import DocumentCopyIn as DocumentCopyIn
+from neuland_hub_sdk.models.document_copy_out import DocumentCopyOut as DocumentCopyOut
+from neuland_hub_sdk.models.document_copy_skipped import DocumentCopySkipped as DocumentCopySkipped
 from neuland_hub_sdk.models.document_metrics import DocumentMetrics as DocumentMetrics
 from neuland_hub_sdk.models.document_text_out import DocumentTextOut as DocumentTextOut
 from neuland_hub_sdk.models.document_usage_request import DocumentUsageRequest as DocumentUsageRequest
 from neuland_hub_sdk.models.document_usage_response import DocumentUsageResponse as DocumentUsageResponse
 from neuland_hub_sdk.models.document_usage_row import DocumentUsageRow as DocumentUsageRow
 from neuland_hub_sdk.models.email_catalog_out import EmailCatalogOut as EmailCatalogOut
+from neuland_hub_sdk.models.email_delay_in import EmailDelayIn as EmailDelayIn
+from neuland_hub_sdk.models.email_delay_out import EmailDelayOut as EmailDelayOut
 from neuland_hub_sdk.models.email_spec import EmailSpec as EmailSpec
 from neuland_hub_sdk.models.email_template_key import EmailTemplateKey as EmailTemplateKey
+from neuland_hub_sdk.models.entities_value import EntitiesValue as EntitiesValue
+from neuland_hub_sdk.models.entra_directory_status_out import EntraDirectoryStatusOut as EntraDirectoryStatusOut
+from neuland_hub_sdk.models.entra_group_connection_out import EntraGroupConnectionOut as EntraGroupConnectionOut
+from neuland_hub_sdk.models.entra_group_out import EntraGroupOut as EntraGroupOut
+from neuland_hub_sdk.models.entra_group_search_out import EntraGroupSearchOut as EntraGroupSearchOut
 from neuland_hub_sdk.models.example import Example as Example
 from neuland_hub_sdk.models.feature_flag_out import FeatureFlagOut as FeatureFlagOut
 from neuland_hub_sdk.models.feature_flag_set_in import FeatureFlagSetIn as FeatureFlagSetIn
+from neuland_hub_sdk.models.folder_in import FolderIn as FolderIn
+from neuland_hub_sdk.models.folder_update_in import FolderUpdateIn as FolderUpdateIn
 from neuland_hub_sdk.models.form_field import FormField as FormField
 from neuland_hub_sdk.models.form_field_type_enum import FormFieldTypeEnum as FormFieldTypeEnum
-from neuland_hub_sdk.models.google_picker_token_out import GooglePickerTokenOut as GooglePickerTokenOut
+from neuland_hub_sdk.models.grant_body import GrantBody as GrantBody
+from neuland_hub_sdk.models.grant_in import GrantIn as GrantIn
+from neuland_hub_sdk.models.grant_out import GrantOut as GrantOut
+from neuland_hub_sdk.models.grantee_candidate import GranteeCandidate as GranteeCandidate
 from neuland_hub_sdk.models.group_app_access_in import GroupAppAccessIn as GroupAppAccessIn
 from neuland_hub_sdk.models.group_in import GroupIn as GroupIn
 from neuland_hub_sdk.models.group_sync_out import GroupSyncOut as GroupSyncOut
 from neuland_hub_sdk.models.http_validation_error import HTTPValidationError as HTTPValidationError
+from neuland_hub_sdk.models.hosting import Hosting as Hosting
 from neuland_hub_sdk.models.idle_assistant import IdleAssistant as IdleAssistant
 from neuland_hub_sdk.models.invitation_in import InvitationIn as InvitationIn
 from neuland_hub_sdk.models.invitation_out import InvitationOut as InvitationOut
-from neuland_hub_sdk.models.llm_connection_test_in import LLMConnectionTestIn as LLMConnectionTestIn
+from neuland_hub_sdk.models.item_type import ItemType as ItemType
 from neuland_hub_sdk.models.llm_connection_test_out import LLMConnectionTestOut as LLMConnectionTestOut
-from neuland_hub_sdk.models.llm_settings_in import LLMSettingsIn as LLMSettingsIn
-from neuland_hub_sdk.models.llm_settings_update import LLMSettingsUpdate as LLMSettingsUpdate
 from neuland_hub_sdk.models.library import Library as Library
+from neuland_hub_sdk.models.library_folder import LibraryFolder as LibraryFolder
 from neuland_hub_sdk.models.library_group_out import LibraryGroupOut as LibraryGroupOut
 from neuland_hub_sdk.models.library_groups_in import LibraryGroupsIn as LibraryGroupsIn
 from neuland_hub_sdk.models.library_in import LibraryIn as LibraryIn
@@ -545,11 +669,11 @@ from neuland_hub_sdk.models.library_member_bulk_delete import LibraryMemberBulkD
 from neuland_hub_sdk.models.library_member_bulk_in import LibraryMemberBulkIn as LibraryMemberBulkIn
 from neuland_hub_sdk.models.library_member_in import LibraryMemberIn as LibraryMemberIn
 from neuland_hub_sdk.models.library_member_out import LibraryMemberOut as LibraryMemberOut
+from neuland_hub_sdk.models.library_sort import LibrarySort as LibrarySort
 from neuland_hub_sdk.models.library_update_in import LibraryUpdateIn as LibraryUpdateIn
 from neuland_hub_sdk.models.license_utilization import LicenseUtilization as LicenseUtilization
 from neuland_hub_sdk.models.location_inner import LocationInner as LocationInner
-from neuland_hub_sdk.models.marketplace_catalog_state_enum import MarketplaceCatalogStateEnum as MarketplaceCatalogStateEnum
-from neuland_hub_sdk.models.marketplace_catalog_state_update import MarketplaceCatalogStateUpdate as MarketplaceCatalogStateUpdate
+from neuland_hub_sdk.models.member_out import MemberOut as MemberOut
 from neuland_hub_sdk.models.message_detail_out import MessageDetailOut as MessageDetailOut
 from neuland_hub_sdk.models.message_file_out import MessageFileOut as MessageFileOut
 from neuland_hub_sdk.models.message_in import MessageIn as MessageIn
@@ -559,46 +683,56 @@ from neuland_hub_sdk.models.message_turn_out import MessageTurnOut as MessageTur
 from neuland_hub_sdk.models.model_delta import ModelDelta as ModelDelta
 from neuland_hub_sdk.models.model_list import ModelList as ModelList
 from neuland_hub_sdk.models.model_object import ModelObject as ModelObject
+from neuland_hub_sdk.models.model_share import ModelShare as ModelShare
+from neuland_hub_sdk.models.model_source_enum import ModelSourceEnum as ModelSourceEnum
 from neuland_hub_sdk.models.model_tier_enum import ModelTierEnum as ModelTierEnum
+from neuland_hub_sdk.models.move_body import MoveBody as MoveBody
 from neuland_hub_sdk.models.movers_response import MoversResponse as MoversResponse
 from neuland_hub_sdk.models.my_assistant_membership_out import MyAssistantMembershipOut as MyAssistantMembershipOut
+from neuland_hub_sdk.models.my_data_out import MyDataOut as MyDataOut
 from neuland_hub_sdk.models.neuland_assistants_tagging_out import NeulandAssistantsTaggingOut as NeulandAssistantsTaggingOut
 from neuland_hub_sdk.models.neuland_marketplace_assistant_schemas_tagging_out import NeulandMarketplaceAssistantSchemasTaggingOut as NeulandMarketplaceAssistantSchemasTaggingOut
 from neuland_hub_sdk.models.o_auth2_provider_enum import OAuth2ProviderEnum as OAuth2ProviderEnum
-from neuland_hub_sdk.models.o_auth_client import OAuthClient as OAuthClient
-from neuland_hub_sdk.models.o_auth_client_update import OAuthClientUpdate as OAuthClientUpdate
+from neuland_hub_sdk.models.open_file_in import OpenFileIn as OpenFileIn
 from neuland_hub_sdk.models.output_format import OutputFormat as OutputFormat
-from neuland_hub_sdk.models.password_reset_in import PasswordResetIn as PasswordResetIn
-from neuland_hub_sdk.models.password_reset_request_in import PasswordResetRequestIn as PasswordResetRequestIn
+from neuland_hub_sdk.models.ownership import Ownership as Ownership
 from neuland_hub_sdk.models.plan_status import PlanStatus as PlanStatus
 from neuland_hub_sdk.models.project import Project as Project
 from neuland_hub_sdk.models.project_group_out import ProjectGroupOut as ProjectGroupOut
 from neuland_hub_sdk.models.project_groups_in import ProjectGroupsIn as ProjectGroupsIn
+from neuland_hub_sdk.models.project_id import ProjectId as ProjectId
 from neuland_hub_sdk.models.project_in import ProjectIn as ProjectIn
 from neuland_hub_sdk.models.project_library import ProjectLibrary as ProjectLibrary
-from neuland_hub_sdk.models.project_member import ProjectMember as ProjectMember
 from neuland_hub_sdk.models.project_member_bulk_delete import ProjectMemberBulkDelete as ProjectMemberBulkDelete
 from neuland_hub_sdk.models.project_member_bulk_in import ProjectMemberBulkIn as ProjectMemberBulkIn
 from neuland_hub_sdk.models.project_member_in import ProjectMemberIn as ProjectMemberIn
+from neuland_hub_sdk.models.project_member_out import ProjectMemberOut as ProjectMemberOut
+from neuland_hub_sdk.models.project_sort import ProjectSort as ProjectSort
+from neuland_hub_sdk.models.project_update import ProjectUpdate as ProjectUpdate
 from neuland_hub_sdk.models.prompt import Prompt as Prompt
+from neuland_hub_sdk.models.prompt_folder import PromptFolder as PromptFolder
 from neuland_hub_sdk.models.prompt_group_out import PromptGroupOut as PromptGroupOut
 from neuland_hub_sdk.models.prompt_groups_in import PromptGroupsIn as PromptGroupsIn
 from neuland_hub_sdk.models.prompt_in import PromptIn as PromptIn
 from neuland_hub_sdk.models.prompt_optimize_in import PromptOptimizeIn as PromptOptimizeIn
 from neuland_hub_sdk.models.prompt_optimize_out import PromptOptimizeOut as PromptOptimizeOut
+from neuland_hub_sdk.models.publish_body import PublishBody as PublishBody
 from neuland_hub_sdk.models.rateable_type_enum import RateableTypeEnum as RateableTypeEnum
 from neuland_hub_sdk.models.rating import Rating as Rating
 from neuland_hub_sdk.models.rating_in import RatingIn as RatingIn
 from neuland_hub_sdk.models.reasoning_effort_enum import ReasoningEffortEnum as ReasoningEffortEnum
 from neuland_hub_sdk.models.reasoning_effort_or_auto_enum import ReasoningEffortOrAutoEnum as ReasoningEffortOrAutoEnum
-from neuland_hub_sdk.models.relink_sso_in import RelinkSsoIn as RelinkSsoIn
+from neuland_hub_sdk.models.region_annotation_in import RegionAnnotationIn as RegionAnnotationIn
+from neuland_hub_sdk.models.rename_body import RenameBody as RenameBody
 from neuland_hub_sdk.models.rephrase_style_enum import RephraseStyleEnum as RephraseStyleEnum
+from neuland_hub_sdk.models.reset_sso_identity_out import ResetSsoIdentityOut as ResetSsoIdentityOut
 from neuland_hub_sdk.models.response_auth_get_entra_groups_value import ResponseAuthGetEntraGroupsValue as ResponseAuthGetEntraGroupsValue
 from neuland_hub_sdk.models.response_dropbox_list_roots import ResponseDropboxListRoots as ResponseDropboxListRoots
 from neuland_hub_sdk.models.response_googledrive_list_roots import ResponseGoogledriveListRoots as ResponseGoogledriveListRoots
 from neuland_hub_sdk.models.response_nextcloud_list_roots import ResponseNextcloudListRoots as ResponseNextcloudListRoots
 from neuland_hub_sdk.models.response_onedrive_list_roots import ResponseOnedriveListRoots as ResponseOnedriveListRoots
 from neuland_hub_sdk.models.response_sharepointv1_list_roots import ResponseSharepointv1ListRoots as ResponseSharepointv1ListRoots
+from neuland_hub_sdk.models.restore_body import RestoreBody as RestoreBody
 from neuland_hub_sdk.models.resume_in import ResumeIn as ResumeIn
 from neuland_hub_sdk.models.role import Role as Role
 from neuland_hub_sdk.models.role_in import RoleIn as RoleIn
@@ -607,75 +741,88 @@ from neuland_hub_sdk.models.role_reassign_out import RoleReassignOut as RoleReas
 from neuland_hub_sdk.models.role_update_in import RoleUpdateIn as RoleUpdateIn
 from neuland_hub_sdk.models.run_cancel_out import RunCancelOut as RunCancelOut
 from neuland_hub_sdk.models.run_create_out import RunCreateOut as RunCreateOut
-from neuland_hub_sdk.models.secret_update_in import SecretUpdateIn as SecretUpdateIn
-from neuland_hub_sdk.models.send_email_request import SendEmailRequest as SendEmailRequest
-from neuland_hub_sdk.models.send_email_response import SendEmailResponse as SendEmailResponse
-from neuland_hub_sdk.models.set_atlassian_cloud_id_request import SetAtlassianCloudIdRequest as SetAtlassianCloudIdRequest
+from neuland_hub_sdk.models.sandbox_network_rule_in import SandboxNetworkRuleIn as SandboxNetworkRuleIn
+from neuland_hub_sdk.models.sandbox_network_rule_out import SandboxNetworkRuleOut as SandboxNetworkRuleOut
+from neuland_hub_sdk.models.sandbox_network_rule_row import SandboxNetworkRuleRow as SandboxNetworkRuleRow
+from neuland_hub_sdk.models.scim_connection_in import ScimConnectionIn as ScimConnectionIn
+from neuland_hub_sdk.models.scim_connection_out import ScimConnectionOut as ScimConnectionOut
+from neuland_hub_sdk.models.scim_connection_update_in import ScimConnectionUpdateIn as ScimConnectionUpdateIn
+from neuland_hub_sdk.models.scim_token_created_out import ScimTokenCreatedOut as ScimTokenCreatedOut
+from neuland_hub_sdk.models.scim_token_in import ScimTokenIn as ScimTokenIn
+from neuland_hub_sdk.models.scim_token_out import ScimTokenOut as ScimTokenOut
 from neuland_hub_sdk.models.settings import Settings as Settings
 from neuland_hub_sdk.models.settings_in import SettingsIn as SettingsIn
-from neuland_hub_sdk.models.shared_mailbox import SharedMailbox as SharedMailbox
-from neuland_hub_sdk.models.shared_mailbox_candidate_out import SharedMailboxCandidateOut as SharedMailboxCandidateOut
-from neuland_hub_sdk.models.shared_mailbox_list_out import SharedMailboxListOut as SharedMailboxListOut
-from neuland_hub_sdk.models.shared_mailbox_search_out import SharedMailboxSearchOut as SharedMailboxSearchOut
+from neuland_hub_sdk.models.shareable_type_out import ShareableTypeOut as ShareableTypeOut
+from neuland_hub_sdk.models.shared_answer_in import SharedAnswerIn as SharedAnswerIn
 from neuland_hub_sdk.models.sharepoint_drive_model import SharepointDriveModel as SharepointDriveModel
 from neuland_hub_sdk.models.sharepoint_folder_model import SharepointFolderModel as SharepointFolderModel
 from neuland_hub_sdk.models.sharepoint_item_model import SharepointItemModel as SharepointItemModel
 from neuland_hub_sdk.models.sharepoint_site_model import SharepointSiteModel as SharepointSiteModel
 from neuland_hub_sdk.models.sharepoint_user_model import SharepointUserModel as SharepointUserModel
-from neuland_hub_sdk.models.sign_in_out import SignInOut as SignInOut
-from neuland_hub_sdk.models.sso_exchange_in import SsoExchangeIn as SsoExchangeIn
+from neuland_hub_sdk.models.spaces_key_budget_usd import SpacesKeyBudgetUsd as SpacesKeyBudgetUsd
+from neuland_hub_sdk.models.spaces_key_budget_usd1 import SpacesKeyBudgetUsd1 as SpacesKeyBudgetUsd1
+from neuland_hub_sdk.models.sso_connection_deleted_out import SsoConnectionDeletedOut as SsoConnectionDeletedOut
+from neuland_hub_sdk.models.sso_connection_in import SsoConnectionIn as SsoConnectionIn
+from neuland_hub_sdk.models.sso_connection_out import SsoConnectionOut as SsoConnectionOut
+from neuland_hub_sdk.models.sso_connection_update_in import SsoConnectionUpdateIn as SsoConnectionUpdateIn
 from neuland_hub_sdk.models.sso_init_out import SsoInitOut as SsoInitOut
-from neuland_hub_sdk.models.sso_resolve_out import SsoResolveOut as SsoResolveOut
+from neuland_hub_sdk.models.sso_linked_domain_out import SsoLinkedDomainOut as SsoLinkedDomainOut
+from neuland_hub_sdk.models.start_body import StartBody as StartBody
 from neuland_hub_sdk.models.stream_token_out import StreamTokenOut as StreamTokenOut
+from neuland_hub_sdk.models.subject_ref import SubjectRef as SubjectRef
 from neuland_hub_sdk.models.subtenant_usage_response import SubtenantUsageResponse as SubtenantUsageResponse
 from neuland_hub_sdk.models.subtenant_usage_row import SubtenantUsageRow as SubtenantUsageRow
-from neuland_hub_sdk.models.system_settings import SystemSettings as SystemSettings
-from neuland_hub_sdk.models.system_settings_update import SystemSettingsUpdate as SystemSettingsUpdate
 from neuland_hub_sdk.models.tag import Tag as Tag
 from neuland_hub_sdk.models.tag_in import TagIn as TagIn
 from neuland_hub_sdk.models.taggable_type_enum import TaggableTypeEnum as TaggableTypeEnum
 from neuland_hub_sdk.models.tagging import Tagging as Tagging
-from neuland_hub_sdk.models.tarif import Tarif as Tarif
-from neuland_hub_sdk.models.tarif_in import TarifIn as TarifIn
-from neuland_hub_sdk.models.tarif_status_enum import TarifStatusEnum as TarifStatusEnum
+from neuland_hub_sdk.models.template_chat_out import TemplateChatOut as TemplateChatOut
 from neuland_hub_sdk.models.template_in import TemplateIn as TemplateIn
+from neuland_hub_sdk.models.template_notes_out import TemplateNotesOut as TemplateNotesOut
 from neuland_hub_sdk.models.template_out import TemplateOut as TemplateOut
 from neuland_hub_sdk.models.template_update import TemplateUpdate as TemplateUpdate
-from neuland_hub_sdk.models.tenant_in import TenantIn as TenantIn
+from neuland_hub_sdk.models.tenant_cell import TenantCell as TenantCell
+from neuland_hub_sdk.models.tenant_cell_out import TenantCellOut as TenantCellOut
+from neuland_hub_sdk.models.tenant_cells_in import TenantCellsIn as TenantCellsIn
+from neuland_hub_sdk.models.tenant_domain_out import TenantDomainOut as TenantDomainOut
 from neuland_hub_sdk.models.tenant_llm import TenantLLM as TenantLLM
-from neuland_hub_sdk.models.tenant_model_bulk_in import TenantModelBulkIn as TenantModelBulkIn
 from neuland_hub_sdk.models.tenant_model_in import TenantModelIn as TenantModelIn
-from neuland_hub_sdk.models.tenant_o_auth_client_in import TenantOAuthClientIn as TenantOAuthClientIn
-from neuland_hub_sdk.models.tenant_o_auth_client_out import TenantOAuthClientOut as TenantOAuthClientOut
-from neuland_hub_sdk.models.tenant_o_auth_client_update import TenantOAuthClientUpdate as TenantOAuthClientUpdate
+from neuland_hub_sdk.models.tenant_model_out import TenantModelOut as TenantModelOut
 from neuland_hub_sdk.models.tenant_out import TenantOut as TenantOut
-from neuland_hub_sdk.models.tenant_theme_out import TenantThemeOut as TenantThemeOut
 from neuland_hub_sdk.models.tenant_update_in import TenantUpdateIn as TenantUpdateIn
-from neuland_hub_sdk.models.theme_mode_enum import ThemeModeEnum as ThemeModeEnum
+from neuland_hub_sdk.models.test_send_in import TestSendIn as TestSendIn
+from neuland_hub_sdk.models.test_send_out import TestSendOut as TestSendOut
+from neuland_hub_sdk.models.tier import Tier as Tier
 from neuland_hub_sdk.models.timeseries_point import TimeseriesPoint as TimeseriesPoint
 from neuland_hub_sdk.models.timeseries_response import TimeseriesResponse as TimeseriesResponse
-from neuland_hub_sdk.models.to import To as To
-from neuland_hub_sdk.models.to1 import To1 as To1
-from neuland_hub_sdk.models.token_out import TokenOut as TokenOut
 from neuland_hub_sdk.models.token_timeseries_per_model import TokenTimeseriesPerModel as TokenTimeseriesPerModel
 from neuland_hub_sdk.models.token_timeseries_point import TokenTimeseriesPoint as TokenTimeseriesPoint
 from neuland_hub_sdk.models.tokens_per_model import TokensPerModel as TokensPerModel
 from neuland_hub_sdk.models.tokens_timeseries_response import TokensTimeseriesResponse as TokensTimeseriesResponse
 from neuland_hub_sdk.models.tool_call_out import ToolCallOut as ToolCallOut
 from neuland_hub_sdk.models.tool_call_progress_step_out import ToolCallProgressStepOut as ToolCallProgressStepOut
-from neuland_hub_sdk.models.tool_create import ToolCreate as ToolCreate
-from neuland_hub_sdk.models.tool_out import ToolOut as ToolOut
-from neuland_hub_sdk.models.tool_update import ToolUpdate as ToolUpdate
+from neuland_hub_sdk.models.topic import Topic as Topic
 from neuland_hub_sdk.models.transcription_out import TranscriptionOut as TranscriptionOut
 from neuland_hub_sdk.models.transcription_segment import TranscriptionSegment as TranscriptionSegment
 from neuland_hub_sdk.models.translation import Translation as Translation
+from neuland_hub_sdk.models.upload_complete_data import UploadCompleteData as UploadCompleteData
+from neuland_hub_sdk.models.upload_complete_out import UploadCompleteOut as UploadCompleteOut
+from neuland_hub_sdk.models.upload_file_spec import UploadFileSpec as UploadFileSpec
+from neuland_hub_sdk.models.upload_skipped_out import UploadSkippedOut as UploadSkippedOut
+from neuland_hub_sdk.models.upload_target_out import UploadTargetOut as UploadTargetOut
+from neuland_hub_sdk.models.upload_targets_data import UploadTargetsData as UploadTargetsData
+from neuland_hub_sdk.models.upload_targets_out import UploadTargetsOut as UploadTargetsOut
+from neuland_hub_sdk.models.usage_breakdown import UsageBreakdown as UsageBreakdown
 from neuland_hub_sdk.models.usage_cost_request import UsageCostRequest as UsageCostRequest
 from neuland_hub_sdk.models.usage_cost_response import UsageCostResponse as UsageCostResponse
+from neuland_hub_sdk.models.usage_entity import UsageEntity as UsageEntity
 from neuland_hub_sdk.models.usage_metrics import UsageMetrics as UsageMetrics
+from neuland_hub_sdk.models.usage_months import UsageMonths as UsageMonths
 from neuland_hub_sdk.models.usage_query_request import UsageQueryRequest as UsageQueryRequest
 from neuland_hub_sdk.models.usage_query_response import UsageQueryResponse as UsageQueryResponse
 from neuland_hub_sdk.models.usage_request import UsageRequest as UsageRequest
 from neuland_hub_sdk.models.usage_row import UsageRow as UsageRow
+from neuland_hub_sdk.models.usage_summary import UsageSummary as UsageSummary
 from neuland_hub_sdk.models.user_access_out import UserAccessOut as UserAccessOut
 from neuland_hub_sdk.models.user_grant_in import UserGrantIn as UserGrantIn
 from neuland_hub_sdk.models.user_grant_out import UserGrantOut as UserGrantOut
@@ -685,13 +832,14 @@ from neuland_hub_sdk.models.user_group_source import UserGroupSource as UserGrou
 from neuland_hub_sdk.models.user_in import UserIn as UserIn
 from neuland_hub_sdk.models.user_me_out import UserMeOut as UserMeOut
 from neuland_hub_sdk.models.user_out import UserOut as UserOut
-from neuland_hub_sdk.models.user_preference_out import UserPreferenceOut as UserPreferenceOut
-from neuland_hub_sdk.models.user_preference_update_in import UserPreferenceUpdateIn as UserPreferenceUpdateIn
+from neuland_hub_sdk.models.user_role_out import UserRoleOut as UserRoleOut
 from neuland_hub_sdk.models.user_update_in import UserUpdateIn as UserUpdateIn
 from neuland_hub_sdk.models.utilization_request import UtilizationRequest as UtilizationRequest
 from neuland_hub_sdk.models.utilization_response import UtilizationResponse as UtilizationResponse
 from neuland_hub_sdk.models.validation_error import ValidationError as ValidationError
 from neuland_hub_sdk.models.variable_spec import VariableSpec as VariableSpec
+from neuland_hub_sdk.models.version_body import VersionBody as VersionBody
+from neuland_hub_sdk.models.version_model_out import VersionModelOut as VersionModelOut
 from neuland_hub_sdk.models.workflow import Workflow as Workflow
 from neuland_hub_sdk.models.workflow_chat_in import WorkflowChatIn as WorkflowChatIn
 from neuland_hub_sdk.models.workflow_chat_out import WorkflowChatOut as WorkflowChatOut

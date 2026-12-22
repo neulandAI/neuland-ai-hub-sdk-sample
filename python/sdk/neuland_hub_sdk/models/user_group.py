@@ -38,8 +38,10 @@ class UserGroup(BaseModel):
     description: Optional[StrictStr] = None
     source: Optional[StrictStr] = Field(default='manual', description="Where the group and its membership come from: 'manual' (managed in the HUB) or 'external' (synced from an identity provider).")
     external_id: Optional[StrictStr] = None
+    sso_connection_id: Optional[StrictInt] = None
+    scim_connection_id: Optional[StrictInt] = None
     creator_user_id: Optional[StrictInt]
-    __properties: ClassVar[List[str]] = ["created_at", "updated_at", "id", "public_id", "tenant_id", "name", "description", "source", "external_id", "creator_user_id"]
+    __properties: ClassVar[List[str]] = ["created_at", "updated_at", "id", "public_id", "tenant_id", "name", "description", "source", "external_id", "sso_connection_id", "scim_connection_id", "creator_user_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,6 +97,16 @@ class UserGroup(BaseModel):
         if self.external_id is None and "external_id" in self.model_fields_set:
             _dict['external_id'] = None
 
+        # set to None if sso_connection_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.sso_connection_id is None and "sso_connection_id" in self.model_fields_set:
+            _dict['sso_connection_id'] = None
+
+        # set to None if scim_connection_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.scim_connection_id is None and "scim_connection_id" in self.model_fields_set:
+            _dict['scim_connection_id'] = None
+
         # set to None if creator_user_id (nullable) is None
         # and model_fields_set contains the field
         if self.creator_user_id is None and "creator_user_id" in self.model_fields_set:
@@ -121,6 +133,8 @@ class UserGroup(BaseModel):
             "description": obj.get("description"),
             "source": obj.get("source") if obj.get("source") is not None else 'manual',
             "external_id": obj.get("external_id"),
+            "sso_connection_id": obj.get("sso_connection_id"),
+            "scim_connection_id": obj.get("scim_connection_id"),
             "creator_user_id": obj.get("creator_user_id")
         }.items() if k in _keep})
         return _obj

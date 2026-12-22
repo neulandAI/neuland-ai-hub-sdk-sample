@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import StrictStr
-from typing import Any, Optional
+from typing import Optional
 from uuid import UUID
 from neuland_hub_sdk.models.run_cancel_out import RunCancelOut
 from neuland_hub_sdk.models.run_create_out import RunCreateOut
@@ -66,7 +66,7 @@ class Workflow:
     ) -> RunCancelOut:
         """Cancel Workflow Run
 
-        Stop a pending or running run. Creator-only. Only this run stops: no further step starts, the step in progress is aborted, and what earlier steps produced stays. The run ends as ``cancelled`` — neither failed nor done, so the next run processes its items again — and a new run can start right away. A run that already ended is left as it is; ``status`` reports its end state either way.
+        Stop a pending or running run. Owner-only. Only this run stops: no further step starts, the step in progress is aborted, and what earlier steps produced stays. The run ends as ``cancelled`` — neither failed nor done, so the next run processes its items again — and a new run can start right away. A run that already ended is left as it is; ``status`` reports its end state either way.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -142,7 +142,7 @@ class Workflow:
     ) -> ApiResponse[RunCancelOut]:
         """Cancel Workflow Run
 
-        Stop a pending or running run. Creator-only. Only this run stops: no further step starts, the step in progress is aborted, and what earlier steps produced stays. The run ends as ``cancelled`` — neither failed nor done, so the next run processes its items again — and a new run can start right away. A run that already ended is left as it is; ``status`` reports its end state either way.
+        Stop a pending or running run. Owner-only. Only this run stops: no further step starts, the step in progress is aborted, and what earlier steps produced stays. The run ends as ``cancelled`` — neither failed nor done, so the next run processes its items again — and a new run can start right away. A run that already ended is left as it is; ``status`` reports its end state either way.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -218,7 +218,7 @@ class Workflow:
     ) -> RESTResponseType:
         """Cancel Workflow Run
 
-        Stop a pending or running run. Creator-only. Only this run stops: no further step starts, the step in progress is aborted, and what earlier steps produced stays. The run ends as ``cancelled`` — neither failed nor done, so the next run processes its items again — and a new run can start right away. A run that already ended is left as it is; ``status`` reports its end state either way.
+        Stop a pending or running run. Owner-only. Only this run stops: no further step starts, the step in progress is aborted, and what earlier steps produced stays. The run ends as ``cancelled`` — neither failed nor done, so the next run processes its items again — and a new run can start right away. A run that already ended is left as it is; ``status`` reports its end state either way.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -362,7 +362,7 @@ class Workflow:
     ) -> RunCreateOut:
         """Create Run
 
-        Trigger a manual run. Creator-only. Inserts a pending run, mints a run-scoped stream token, and enqueues execution on the ``heavy`` queue.  Rejected with 409 while another run of the workflow is pending or running — the detail carries that run's id so the client can attach to it. Overlapping runs read the same window (a list cursor advances only once a run finishes), so a second run would process — and deliver — the same items again. The scheduler skips busy slots for the same reason.
+        Trigger a manual run. Owner-only, because the run executes as the owner. Inserts a pending run, mints a run-scoped stream token, and enqueues execution on the ``heavy`` queue.  Rejected with 409 while another run of the workflow is pending or running — the detail carries that run's id so the client can attach to it. Overlapping runs read the same window (a list cursor advances only once a run finishes), so a second run would process — and deliver — the same items again. The scheduler skips busy slots for the same reason.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -434,7 +434,7 @@ class Workflow:
     ) -> ApiResponse[RunCreateOut]:
         """Create Run
 
-        Trigger a manual run. Creator-only. Inserts a pending run, mints a run-scoped stream token, and enqueues execution on the ``heavy`` queue.  Rejected with 409 while another run of the workflow is pending or running — the detail carries that run's id so the client can attach to it. Overlapping runs read the same window (a list cursor advances only once a run finishes), so a second run would process — and deliver — the same items again. The scheduler skips busy slots for the same reason.
+        Trigger a manual run. Owner-only, because the run executes as the owner. Inserts a pending run, mints a run-scoped stream token, and enqueues execution on the ``heavy`` queue.  Rejected with 409 while another run of the workflow is pending or running — the detail carries that run's id so the client can attach to it. Overlapping runs read the same window (a list cursor advances only once a run finishes), so a second run would process — and deliver — the same items again. The scheduler skips busy slots for the same reason.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -506,7 +506,7 @@ class Workflow:
     ) -> RESTResponseType:
         """Create Run
 
-        Trigger a manual run. Creator-only. Inserts a pending run, mints a run-scoped stream token, and enqueues execution on the ``heavy`` queue.  Rejected with 409 while another run of the workflow is pending or running — the detail carries that run's id so the client can attach to it. Overlapping runs read the same window (a list cursor advances only once a run finishes), so a second run would process — and deliver — the same items again. The scheduler skips busy slots for the same reason.
+        Trigger a manual run. Owner-only, because the run executes as the owner. Inserts a pending run, mints a run-scoped stream token, and enqueues execution on the ``heavy`` queue.  Rejected with 409 while another run of the workflow is pending or running — the detail carries that run's id so the client can attach to it. Overlapping runs read the same window (a list cursor advances only once a run finishes), so a second run would process — and deliver — the same items again. The scheduler skips busy slots for the same reason.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -645,7 +645,7 @@ class Workflow:
     ) -> StreamTokenOut:
         """Create Run Stream Token
 
-        Mint a fresh stream token to replay a historical run. Creator-only.
+        Mint a fresh stream token to replay a historical run. Owner-only.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -721,7 +721,7 @@ class Workflow:
     ) -> ApiResponse[StreamTokenOut]:
         """Create Run Stream Token
 
-        Mint a fresh stream token to replay a historical run. Creator-only.
+        Mint a fresh stream token to replay a historical run. Owner-only.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -797,7 +797,7 @@ class Workflow:
     ) -> RESTResponseType:
         """Create Run Stream Token
 
-        Mint a fresh stream token to replay a historical run. Creator-only.
+        Mint a fresh stream token to replay a historical run. Owner-only.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -1236,7 +1236,7 @@ class Workflow:
     ) -> None:
         """Delete Workflow
 
-        Delete a workflow. Only its creator may delete it.
+        Delete a workflow. Owner only — an editor may change one but not remove it.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -1308,7 +1308,7 @@ class Workflow:
     ) -> ApiResponse[None]:
         """Delete Workflow
 
-        Delete a workflow. Only its creator may delete it.
+        Delete a workflow. Owner only — an editor may change one but not remove it.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -1380,7 +1380,7 @@ class Workflow:
     ) -> RESTResponseType:
         """Delete Workflow
 
-        Delete a workflow. Only its creator may delete it.
+        Delete a workflow. Owner only — an editor may change one but not remove it.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -1519,7 +1519,7 @@ class Workflow:
     ) -> WorkflowChatOut:
         """Refine Workflow
 
-        Refine a workflow's spec via the main chat orchestrator. Synchronous; only the creator may chat.  Loads the workflow's linked chat history + current spec into the same `achat` orchestrator (authoring prompt, no tools bound), persists the user + assistant turns, and returns the assistant's prose (spec block stripped) plus the parsed spec (null when no ``<workflow_spec>`` block was emitted).  A workflow still unsaved after a clarifying round means the user answered and was asked again, and the prompt's \"ask at most once\" rule does not reliably hold — so asking stops deterministically from then on. A reply that emits no spec and asks nothing is reported as an error: otherwise the caller shows success prose over an unchanged workflow.
+        Refine a workflow's spec via the main chat orchestrator. Synchronous; owner or editor.  Loads the workflow's linked chat history + current spec into the same `achat` orchestrator (authoring prompt, no tools bound), persists the user + assistant turns, and returns the assistant's prose (spec block stripped) plus the parsed spec (null when no ``<workflow_spec>`` block was emitted).  A workflow still unsaved after a clarifying round means the user answered and was asked again, and the prompt's \"ask at most once\" rule does not reliably hold — so asking stops deterministically from then on. A reply that emits no spec and asks nothing is reported as an error: otherwise the caller shows success prose over an unchanged workflow.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -1595,7 +1595,7 @@ class Workflow:
     ) -> ApiResponse[WorkflowChatOut]:
         """Refine Workflow
 
-        Refine a workflow's spec via the main chat orchestrator. Synchronous; only the creator may chat.  Loads the workflow's linked chat history + current spec into the same `achat` orchestrator (authoring prompt, no tools bound), persists the user + assistant turns, and returns the assistant's prose (spec block stripped) plus the parsed spec (null when no ``<workflow_spec>`` block was emitted).  A workflow still unsaved after a clarifying round means the user answered and was asked again, and the prompt's \"ask at most once\" rule does not reliably hold — so asking stops deterministically from then on. A reply that emits no spec and asks nothing is reported as an error: otherwise the caller shows success prose over an unchanged workflow.
+        Refine a workflow's spec via the main chat orchestrator. Synchronous; owner or editor.  Loads the workflow's linked chat history + current spec into the same `achat` orchestrator (authoring prompt, no tools bound), persists the user + assistant turns, and returns the assistant's prose (spec block stripped) plus the parsed spec (null when no ``<workflow_spec>`` block was emitted).  A workflow still unsaved after a clarifying round means the user answered and was asked again, and the prompt's \"ask at most once\" rule does not reliably hold — so asking stops deterministically from then on. A reply that emits no spec and asks nothing is reported as an error: otherwise the caller shows success prose over an unchanged workflow.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -1671,7 +1671,7 @@ class Workflow:
     ) -> RESTResponseType:
         """Refine Workflow
 
-        Refine a workflow's spec via the main chat orchestrator. Synchronous; only the creator may chat.  Loads the workflow's linked chat history + current spec into the same `achat` orchestrator (authoring prompt, no tools bound), persists the user + assistant turns, and returns the assistant's prose (spec block stripped) plus the parsed spec (null when no ``<workflow_spec>`` block was emitted).  A workflow still unsaved after a clarifying round means the user answered and was asked again, and the prompt's \"ask at most once\" rule does not reliably hold — so asking stops deterministically from then on. A reply that emits no spec and asks nothing is reported as an error: otherwise the caller shows success prose over an unchanged workflow.
+        Refine a workflow's spec via the main chat orchestrator. Synchronous; owner or editor.  Loads the workflow's linked chat history + current spec into the same `achat` orchestrator (authoring prompt, no tools bound), persists the user + assistant turns, and returns the assistant's prose (spec block stripped) plus the parsed spec (null when no ``<workflow_spec>`` block was emitted).  A workflow still unsaved after a clarifying round means the user answered and was asked again, and the prompt's \"ask at most once\" rule does not reliably hold — so asking stops deterministically from then on. A reply that emits no spec and asks nothing is reported as an error: otherwise the caller shows success prose over an unchanged workflow.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -1825,7 +1825,7 @@ class Workflow:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> None:
         """Stream Run Events
 
         Server-sent event stream for a run. Authed by the run-scoped stream token in ``Authorization: Bearer <token>`` (not the standard Hub bearer), so the FE consumes it via ``fetch`` + ``ReadableStream``. Ends with ``data: [DONE]``.  Every persisted event carries its ``id``; a reconnecting client passes the last one it saw as ``after`` and resumes there instead of replaying the run. A ``node_completed`` result larger than STREAM_RESULT_MAX_CHARS is replaced by ``result_omitted: {\"chars\": n}``: a fan-out over full documents made each replay megabytes, while a typical deliverable (a summary, a generated text) still streams. The full result stays in ``workflow_run_events``.
@@ -1866,7 +1866,7 @@ class Workflow:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1897,7 +1897,7 @@ class Workflow:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[None]:
         """Stream Run Events
 
         Server-sent event stream for a run. Authed by the run-scoped stream token in ``Authorization: Bearer <token>`` (not the standard Hub bearer), so the FE consumes it via ``fetch`` + ``ReadableStream``. Ends with ``data: [DONE]``.  Every persisted event carries its ``id``; a reconnecting client passes the last one it saw as ``after`` and resumes there instead of replaying the run. A ``node_completed`` result larger than STREAM_RESULT_MAX_CHARS is replaced by ``result_omitted: {\"chars\": n}``: a fan-out over full documents made each replay megabytes, while a typical deliverable (a summary, a generated text) still streams. The full result stays in ``workflow_run_events``.
@@ -1938,7 +1938,7 @@ class Workflow:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2010,7 +2010,7 @@ class Workflow:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2059,6 +2059,7 @@ class Workflow:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'text/event-stream', 
                     'application/json'
                 ]
             )
@@ -2108,7 +2109,7 @@ class Workflow:
     ) -> Workflow:
         """Update Workflow
 
-        Update a workflow. Only its creator may update it.  Arming a disabled draft is a create as far as the quota is concerned — the cap counts enabled rows, so without a check here a tenant at cap would simply enable its old drafts. The lock therefore re-reads the row: a concurrent disable would otherwise leave this request's copy claiming the workflow is already enabled, turning the arming into an unchecked no-op.  The assistant-chat gate below only covers enable/timezone-only updates; a spec PATCH already ran it inside `_validate_runnable_spec`.
+        Update a workflow. Its owner, or anyone it has been shared with as editor.  Arming a disabled draft is a create as far as the quota is concerned — the cap counts enabled rows, so without a check here a tenant at cap would simply enable its old drafts. The lock therefore re-reads the row: a concurrent disable would otherwise leave this request's copy claiming the workflow is already enabled, turning the arming into an unchecked no-op.  The assistant-chat gate below only covers enable/timezone-only updates; a spec PATCH already ran it inside `_validate_runnable_spec`.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -2184,7 +2185,7 @@ class Workflow:
     ) -> ApiResponse[Workflow]:
         """Update Workflow
 
-        Update a workflow. Only its creator may update it.  Arming a disabled draft is a create as far as the quota is concerned — the cap counts enabled rows, so without a check here a tenant at cap would simply enable its old drafts. The lock therefore re-reads the row: a concurrent disable would otherwise leave this request's copy claiming the workflow is already enabled, turning the arming into an unchecked no-op.  The assistant-chat gate below only covers enable/timezone-only updates; a spec PATCH already ran it inside `_validate_runnable_spec`.
+        Update a workflow. Its owner, or anyone it has been shared with as editor.  Arming a disabled draft is a create as far as the quota is concerned — the cap counts enabled rows, so without a check here a tenant at cap would simply enable its old drafts. The lock therefore re-reads the row: a concurrent disable would otherwise leave this request's copy claiming the workflow is already enabled, turning the arming into an unchecked no-op.  The assistant-chat gate below only covers enable/timezone-only updates; a spec PATCH already ran it inside `_validate_runnable_spec`.
 
         :param workflow_id: (required)
         :type workflow_id: UUID
@@ -2260,7 +2261,7 @@ class Workflow:
     ) -> RESTResponseType:
         """Update Workflow
 
-        Update a workflow. Only its creator may update it.  Arming a disabled draft is a create as far as the quota is concerned — the cap counts enabled rows, so without a check here a tenant at cap would simply enable its old drafts. The lock therefore re-reads the row: a concurrent disable would otherwise leave this request's copy claiming the workflow is already enabled, turning the arming into an unchecked no-op.  The assistant-chat gate below only covers enable/timezone-only updates; a spec PATCH already ran it inside `_validate_runnable_spec`.
+        Update a workflow. Its owner, or anyone it has been shared with as editor.  Arming a disabled draft is a create as far as the quota is concerned — the cap counts enabled rows, so without a check here a tenant at cap would simply enable its old drafts. The lock therefore re-reads the row: a concurrent disable would otherwise leave this request's copy claiming the workflow is already enabled, turning the arming into an unchecked no-op.  The assistant-chat gate below only covers enable/timezone-only updates; a spec PATCH already ran it inside `_validate_runnable_spec`.
 
         :param workflow_id: (required)
         :type workflow_id: UUID

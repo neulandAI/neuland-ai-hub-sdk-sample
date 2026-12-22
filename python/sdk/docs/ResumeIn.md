@@ -5,9 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**decision** | **str** | How to resolve the pause: approve/reject/edit a gated tool call, or respond to answer a clarification question. | 
+**decision** | **str** | How to resolve the pause: approve/reject/edit a gated tool call, respond to answer a clarification question, or once/always where a spaces approval offers them. Always also keeps the hosts a command asked for allowed in the chat&#39;s space. | 
 **edited_args** | **Dict[str, object]** |  | [optional] 
 **answers** | [**List[ClarificationAnswer]**](ClarificationAnswer.md) |  | [optional] 
+**gate_id** | **str** |  | [optional] 
+**attachments** | [**List[AttachmentRefIn]**](AttachmentRefIn.md) |  | [optional] 
 **model** | **str** |  | [optional] 
 
 ## Example

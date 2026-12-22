@@ -24,9 +24,10 @@ from neuland_hub_sdk.models.project_group_out import ProjectGroupOut
 from neuland_hub_sdk.models.project_groups_in import ProjectGroupsIn
 from neuland_hub_sdk.models.project_in import ProjectIn
 from neuland_hub_sdk.models.project_library import ProjectLibrary
-from neuland_hub_sdk.models.project_member import ProjectMember
 from neuland_hub_sdk.models.project_member_bulk_delete import ProjectMemberBulkDelete
 from neuland_hub_sdk.models.project_member_bulk_in import ProjectMemberBulkIn
+from neuland_hub_sdk.models.project_member_out import ProjectMemberOut
+from neuland_hub_sdk.models.project_update import ProjectUpdate
 
 from neuland_hub_sdk.api_client import ApiClient, RequestSerialized
 from neuland_hub_sdk.api_response import ApiResponse
@@ -370,7 +371,7 @@ class Project:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[ProjectMember]:
+    ) -> List[ProjectMemberOut]:
         """Add members to a project
 
         Add one or more members to a project (project owner only).
@@ -414,11 +415,11 @@ class Project:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "List[ProjectMember]",
+            '201': "List[ProjectMemberOut]",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -449,7 +450,7 @@ class Project:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[ProjectMember]]:
+    ) -> ApiResponse[List[ProjectMemberOut]]:
         """Add members to a project
 
         Add one or more members to a project (project owner only).
@@ -493,11 +494,11 @@ class Project:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "List[ProjectMember]",
+            '201': "List[ProjectMemberOut]",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -572,11 +573,11 @@ class Project:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "List[ProjectMember]",
+            '201': "List[ProjectMemberOut]",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1656,6 +1657,7 @@ class Project:
             '401': None,
             '403': None,
             '404': None,
+            '503': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1731,6 +1733,7 @@ class Project:
             '401': None,
             '403': None,
             '404': None,
+            '503': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1806,6 +1809,7 @@ class Project:
             '401': None,
             '403': None,
             '404': None,
+            '503': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1905,7 +1909,7 @@ class Project:
     ) -> bool:
         """Check if a project name is free
 
-        Return true if no project already uses the given name.
+        Return true if no project in the caller's tenant already uses the name.
 
         :param name: Project name to check for availability. (required)
         :type name: str
@@ -1978,7 +1982,7 @@ class Project:
     ) -> ApiResponse[bool]:
         """Check if a project name is free
 
-        Return true if no project already uses the given name.
+        Return true if no project in the caller's tenant already uses the name.
 
         :param name: Project name to check for availability. (required)
         :type name: str
@@ -2051,7 +2055,7 @@ class Project:
     ) -> RESTResponseType:
         """Check if a project name is free
 
-        Return true if no project already uses the given name.
+        Return true if no project in the caller's tenant already uses the name.
 
         :param name: Project name to check for availability. (required)
         :type name: str
@@ -2776,7 +2780,7 @@ class Project:
     def projects_update_project(
         self,
         project_id: Annotated[UUID, Field(description="Public id of the project to update.")],
-        project_in: ProjectIn,
+        project_update: ProjectUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2793,12 +2797,12 @@ class Project:
     ) -> Project:
         """Update a project
 
-        Update an existing project's fields (project owner only).
+        Update an existing project's fields.  The briefing is written like an agent's instructions: by the project's owner or any editor, directly or through a group. Every other field is the owner's, so a request that sets one is the owner's alone, briefing included.
 
         :param project_id: Public id of the project to update. (required)
         :type project_id: UUID
-        :param project_in: (required)
-        :type project_in: ProjectIn
+        :param project_update: (required)
+        :type project_update: ProjectUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2825,7 +2829,7 @@ class Project:
 
         _param = self._projects_update_project_serialize(
             project_id=project_id,
-            project_in=project_in,
+            project_update=project_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2855,7 +2859,7 @@ class Project:
     def projects_update_project_with_http_info(
         self,
         project_id: Annotated[UUID, Field(description="Public id of the project to update.")],
-        project_in: ProjectIn,
+        project_update: ProjectUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2872,12 +2876,12 @@ class Project:
     ) -> ApiResponse[Project]:
         """Update a project
 
-        Update an existing project's fields (project owner only).
+        Update an existing project's fields.  The briefing is written like an agent's instructions: by the project's owner or any editor, directly or through a group. Every other field is the owner's, so a request that sets one is the owner's alone, briefing included.
 
         :param project_id: Public id of the project to update. (required)
         :type project_id: UUID
-        :param project_in: (required)
-        :type project_in: ProjectIn
+        :param project_update: (required)
+        :type project_update: ProjectUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2904,7 +2908,7 @@ class Project:
 
         _param = self._projects_update_project_serialize(
             project_id=project_id,
-            project_in=project_in,
+            project_update=project_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2934,7 +2938,7 @@ class Project:
     def projects_update_project_without_preload_content(
         self,
         project_id: Annotated[UUID, Field(description="Public id of the project to update.")],
-        project_in: ProjectIn,
+        project_update: ProjectUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2951,12 +2955,12 @@ class Project:
     ) -> RESTResponseType:
         """Update a project
 
-        Update an existing project's fields (project owner only).
+        Update an existing project's fields.  The briefing is written like an agent's instructions: by the project's owner or any editor, directly or through a group. Every other field is the owner's, so a request that sets one is the owner's alone, briefing included.
 
         :param project_id: Public id of the project to update. (required)
         :type project_id: UUID
-        :param project_in: (required)
-        :type project_in: ProjectIn
+        :param project_update: (required)
+        :type project_update: ProjectUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2983,7 +2987,7 @@ class Project:
 
         _param = self._projects_update_project_serialize(
             project_id=project_id,
-            project_in=project_in,
+            project_update=project_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -3008,7 +3012,7 @@ class Project:
     def _projects_update_project_serialize(
         self,
         project_id,
-        project_in,
+        project_update,
         cookie_name,
         _request_auth,
         _content_type,
@@ -3041,8 +3045,8 @@ class Project:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if project_in is not None:
-            _body_params = project_in
+        if project_update is not None:
+            _body_params = project_update
 
 
         # set the HTTP header `Accept`
@@ -3112,7 +3116,7 @@ class Project:
     ) -> List[ProjectGroupOut]:
         """Set project group access
 
-        Grant or update project access for user groups (replaces the current set).
+        Grant or update project access for user groups (replaces the current set).  A group is granted as a project member (`viewer`).
 
         :param project_id: Public id of the project. (required)
         :type project_id: UUID
@@ -3157,6 +3161,7 @@ class Project:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -3191,7 +3196,7 @@ class Project:
     ) -> ApiResponse[List[ProjectGroupOut]]:
         """Set project group access
 
-        Grant or update project access for user groups (replaces the current set).
+        Grant or update project access for user groups (replaces the current set).  A group is granted as a project member (`viewer`).
 
         :param project_id: Public id of the project. (required)
         :type project_id: UUID
@@ -3236,6 +3241,7 @@ class Project:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -3270,7 +3276,7 @@ class Project:
     ) -> RESTResponseType:
         """Set project group access
 
-        Grant or update project access for user groups (replaces the current set).
+        Grant or update project access for user groups (replaces the current set).  A group is granted as a project member (`viewer`).
 
         :param project_id: Public id of the project. (required)
         :type project_id: UUID
@@ -3315,6 +3321,7 @@ class Project:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(

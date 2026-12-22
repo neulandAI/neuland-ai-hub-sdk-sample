@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from neuland_hub_sdk.models.assistant_tier_enum import AssistantTierEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +30,8 @@ class AssistantMembersIn(BaseModel):
     AssistantMembersIn
     """ # noqa: E501
     user_ids: List[UUID] = Field(description="Public ids of the users to add or remove as members.")
-    __properties: ClassVar[List[str]] = ["user_ids"]
+    tier: Optional[AssistantTierEnum] = None
+    __properties: ClassVar[List[str]] = ["user_ids", "tier"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -70,6 +72,11 @@ class AssistantMembersIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if tier (nullable) is None
+        # and model_fields_set contains the field
+        if self.tier is None and "tier" in self.model_fields_set:
+            _dict['tier'] = None
+
         return _dict
 
     @classmethod
@@ -82,7 +89,8 @@ class AssistantMembersIn(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({k: v for _keep in [set(obj) | {f.alias or n for n, f in cls.model_fields.items() if f.is_required()}] for k, v in {
-            "user_ids": obj.get("user_ids")
+            "user_ids": obj.get("user_ids"),
+            "tier": obj.get("tier")
         }.items() if k in _keep})
         return _obj
 

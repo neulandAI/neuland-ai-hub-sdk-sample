@@ -1,0 +1,21 @@
+---
+title: "SharedAnswerIn"
+---
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**gate_id** | **string** | The &#x60;interrupt.gate_id&#x60; the answer was picked against. | [default to undefined]
+**answer** | [**ClarificationAnswer**](/sdk/node/reference/models/ClarificationAnswer) | The answer to this one question. | [default to undefined]
+
+## Example
+
+```typescript
+import { SharedAnswerIn } from '@neulandai/neuland-hub-sdk';
+
+const instance: SharedAnswerIn = {
+    gate_id,
+    answer,
+};
+```

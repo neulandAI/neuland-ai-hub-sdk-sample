@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **group_public_id** | **string** | Public id of the user group. | [default to undefined]
 **tenant_id** | **number** | Internal id of the tenant the grant belongs to. | [default to undefined]
 **created_at** | **string** | Timestamp when access was granted. | [default to undefined]
+**tier** | [**AssistantTierEnum**](AssistantTierEnum.md) | The group\&#39;s tier: &#x60;viewer&#x60; or &#x60;editor&#x60;. | [default to undefined]
 
 ## Example
 
@@ -25,6 +26,7 @@ const instance: AssistantGroupOut = {
     group_public_id,
     tenant_id,
     created_at,
+    tier,
 };
 ```
 

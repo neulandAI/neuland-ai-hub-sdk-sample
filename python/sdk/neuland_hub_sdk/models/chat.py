@@ -34,6 +34,7 @@ class Chat(BaseModel):
     state: Optional[StrictStr] = None
     state_reason: Optional[StrictStr] = None
     state_changed_at: Optional[datetime] = None
+    agent_id: Optional[Annotated[str, Field(strict=True, max_length=64)]] = None
     id: Optional[StrictInt] = None
     public_id: Optional[UUID] = Field(default=None, description="Public, non-enumerable external identifier for the chat. Exposed to clients instead of the internal integer id.")
     created_at: Optional[datetime] = Field(default=None, description="Timestamp when the chat was created.")
@@ -41,22 +42,31 @@ class Chat(BaseModel):
     creator_user_id: StrictInt = Field(description="ID of the user who created the chat.")
     project_id: Optional[StrictInt]
     name: StrictStr = Field(description="Name/title of the chat.")
+    retention_exempt: Optional[StrictBool] = Field(default=False, description="Its owner exempted this chat from the tenant's chat retention.")
+    retention_exempt_changed_at: Optional[datetime] = None
     busy: StrictBool = Field(description="DEPRECATED. Whether the chat is currently busy processing.")
     temperature: Optional[Union[StrictFloat, StrictInt]] = None
     reasoning_effort: Optional[Annotated[str, Field(strict=True, max_length=10)]] = None
     similarity_top_k: Optional[StrictInt] = None
     system_prompt: Optional[StrictStr] = None
     disabled_tool_names: Optional[List[Optional[StrictStr]]] = Field(default=None, description="Tenant-enabled tools this chat opts out of, by `Tool.name`.")
+    plugin_approvals: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description="Per nnext plugin, ask (confirm) or allow (auto) in this chat; overrides the sender's own choice.")
     llm_catalog_id: Optional[StrictInt] = None
     llm_settings_id: Optional[StrictInt] = None
     assistant_id: Optional[StrictInt] = None
     private: Optional[StrictBool] = Field(default=False, description="Whether the chat is private to its creator within the project.")
+    auto_mode: Optional[StrictBool] = Field(default=False, description="Whether the chat's owner let its agent run without asking.")
+    plugin_grant_levels: Optional[Dict[str, StrictStr]] = Field(default=None, description="Per plugin, the setting the owner's grants on the chat's agent follow.")
     playground: Optional[StrictBool] = Field(default=False, description="Whether this is a playground (sandbox) chat for testing assistant settings.")
+    office_app: Optional[Annotated[str, Field(strict=True, max_length=16)]] = None
+    template_setup: Optional[Annotated[str, Field(strict=True, max_length=16)]] = None
     consumed_tokens: Optional[StrictInt] = None
     form_data: Optional[Dict[str, Any]] = None
     model_user_picked: Optional[StrictBool] = Field(default=False, description="Whether a user chose this chat's model rather than the router.")
     routed_tier: Optional[ModelTierEnum] = None
-    __properties: ClassVar[List[str]] = ["state", "state_reason", "state_changed_at", "id", "public_id", "created_at", "updated_at", "creator_user_id", "project_id", "name", "busy", "temperature", "reasoning_effort", "similarity_top_k", "system_prompt", "disabled_tool_names", "llm_catalog_id", "llm_settings_id", "assistant_id", "private", "playground", "consumed_tokens", "form_data", "model_user_picked", "routed_tier"]
+    runtime: Optional[Annotated[str, Field(strict=True, max_length=16)]] = Field(default='langchain', description="Which runtime executed this chat's last turn: langchain | spaces.")
+    spaces_acks: Optional[Dict[str, Any]] = Field(default=None, description="Last acked nnext event offset per stream.")
+    __properties: ClassVar[List[str]] = ["state", "state_reason", "state_changed_at", "agent_id", "id", "public_id", "created_at", "updated_at", "creator_user_id", "project_id", "name", "retention_exempt", "retention_exempt_changed_at", "busy", "temperature", "reasoning_effort", "similarity_top_k", "system_prompt", "disabled_tool_names", "plugin_approvals", "llm_catalog_id", "llm_settings_id", "assistant_id", "private", "auto_mode", "plugin_grant_levels", "playground", "office_app", "template_setup", "consumed_tokens", "form_data", "model_user_picked", "routed_tier", "runtime", "spaces_acks"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -112,6 +122,11 @@ class Chat(BaseModel):
         if self.state_changed_at is None and "state_changed_at" in self.model_fields_set:
             _dict['state_changed_at'] = None
 
+        # set to None if agent_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.agent_id is None and "agent_id" in self.model_fields_set:
+            _dict['agent_id'] = None
+
         # set to None if id (nullable) is None
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
@@ -121,6 +136,11 @@ class Chat(BaseModel):
         # and model_fields_set contains the field
         if self.project_id is None and "project_id" in self.model_fields_set:
             _dict['project_id'] = None
+
+        # set to None if retention_exempt_changed_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.retention_exempt_changed_at is None and "retention_exempt_changed_at" in self.model_fields_set:
+            _dict['retention_exempt_changed_at'] = None
 
         # set to None if temperature (nullable) is None
         # and model_fields_set contains the field
@@ -157,6 +177,16 @@ class Chat(BaseModel):
         if self.assistant_id is None and "assistant_id" in self.model_fields_set:
             _dict['assistant_id'] = None
 
+        # set to None if office_app (nullable) is None
+        # and model_fields_set contains the field
+        if self.office_app is None and "office_app" in self.model_fields_set:
+            _dict['office_app'] = None
+
+        # set to None if template_setup (nullable) is None
+        # and model_fields_set contains the field
+        if self.template_setup is None and "template_setup" in self.model_fields_set:
+            _dict['template_setup'] = None
+
         # set to None if consumed_tokens (nullable) is None
         # and model_fields_set contains the field
         if self.consumed_tokens is None and "consumed_tokens" in self.model_fields_set:
@@ -187,6 +217,7 @@ class Chat(BaseModel):
             "state": obj.get("state"),
             "state_reason": obj.get("state_reason"),
             "state_changed_at": obj.get("state_changed_at"),
+            "agent_id": obj.get("agent_id"),
             "id": obj.get("id"),
             "public_id": obj.get("public_id"),
             "created_at": obj.get("created_at"),
@@ -194,21 +225,30 @@ class Chat(BaseModel):
             "creator_user_id": obj.get("creator_user_id"),
             "project_id": obj.get("project_id"),
             "name": obj.get("name"),
+            "retention_exempt": obj.get("retention_exempt") if obj.get("retention_exempt") is not None else False,
+            "retention_exempt_changed_at": obj.get("retention_exempt_changed_at"),
             "busy": obj.get("busy"),
             "temperature": obj.get("temperature"),
             "reasoning_effort": obj.get("reasoning_effort"),
             "similarity_top_k": obj.get("similarity_top_k"),
             "system_prompt": obj.get("system_prompt"),
             "disabled_tool_names": obj.get("disabled_tool_names"),
+            "plugin_approvals": obj.get("plugin_approvals"),
             "llm_catalog_id": obj.get("llm_catalog_id"),
             "llm_settings_id": obj.get("llm_settings_id"),
             "assistant_id": obj.get("assistant_id"),
             "private": obj.get("private") if obj.get("private") is not None else False,
+            "auto_mode": obj.get("auto_mode") if obj.get("auto_mode") is not None else False,
+            "plugin_grant_levels": obj.get("plugin_grant_levels"),
             "playground": obj.get("playground") if obj.get("playground") is not None else False,
+            "office_app": obj.get("office_app"),
+            "template_setup": obj.get("template_setup"),
             "consumed_tokens": obj.get("consumed_tokens"),
             "form_data": obj.get("form_data"),
             "model_user_picked": obj.get("model_user_picked") if obj.get("model_user_picked") is not None else False,
-            "routed_tier": obj.get("routed_tier")
+            "routed_tier": obj.get("routed_tier"),
+            "runtime": obj.get("runtime") if obj.get("runtime") is not None else 'langchain',
+            "spaces_acks": obj.get("spaces_acks")
         }.items() if k in _keep})
         return _obj
 

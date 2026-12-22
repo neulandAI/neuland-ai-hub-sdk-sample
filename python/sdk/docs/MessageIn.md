@@ -16,11 +16,16 @@ Name | Type | Description | Notes
 **assistant_id** | **UUID** |  | [optional] 
 **document_ids** | **List[UUID]** |  | [optional] 
 **disabled_tool_names** | **List[str]** |  | [optional] 
+**plugin_approvals** | **object** |  | [optional] 
 **library_id** | **UUID** |  | [optional] 
 **private** | **bool** |  | [optional] 
 **form_data** | **Dict[str, object]** |  | [optional] 
 **form_fields** | **List[Dict[str, object]]** |  | [optional] 
 **playground** | **bool** | Backs the assistant editor&#39;s preview pane and is not needed to send a message: it starts a sandbox chat in which the given system_prompt/temperature/similarity_top_k/model override the assistant&#39;s live config without saving it. Requires assistant_id; only the assistant&#39;s creator may use it. | [optional] [default to False]
+**annotations** | [**List[RegionAnnotationIn]**](RegionAnnotationIn.md) |  | [optional] 
+**client_attachment** | **str** |  | [optional] 
+**open_files** | [**List[OpenFileIn]**](OpenFileIn.md) |  | [optional] 
+**attachments** | [**List[AttachmentRefIn]**](AttachmentRefIn.md) |  | [optional] 
 
 ## Example
 

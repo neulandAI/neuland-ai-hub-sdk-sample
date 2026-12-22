@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,10 +28,11 @@ class ProjectIn(BaseModel):
     """
     ProjectIn
     """ # noqa: E501
-    name: StrictStr = Field(description="Display name of the project.")
+    name: Annotated[str, Field(min_length=1, strict=True, max_length=256)] = Field(description="Display name of the project.")
     description_show_in_chat: Optional[StrictBool] = Field(default=False, description="Whether the project description is shown to users in chat.")
-    description: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["name", "description_show_in_chat", "description"]
+    description: Optional[Annotated[str, Field(strict=True, max_length=100000)]] = None
+    briefing: Optional[Annotated[str, Field(strict=True, max_length=4000)]] = None
+    __properties: ClassVar[List[str]] = ["name", "description_show_in_chat", "description", "briefing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,6 +78,11 @@ class ProjectIn(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if briefing (nullable) is None
+        # and model_fields_set contains the field
+        if self.briefing is None and "briefing" in self.model_fields_set:
+            _dict['briefing'] = None
+
         return _dict
 
     @classmethod
@@ -90,7 +97,8 @@ class ProjectIn(BaseModel):
         _obj = cls.model_validate({k: v for _keep in [set(obj) | {f.alias or n for n, f in cls.model_fields.items() if f.is_required()}] for k, v in {
             "name": obj.get("name"),
             "description_show_in_chat": obj.get("description_show_in_chat") if obj.get("description_show_in_chat") is not None else False,
-            "description": obj.get("description")
+            "description": obj.get("description"),
+            "briefing": obj.get("briefing")
         }.items() if k in _keep})
         return _obj
 

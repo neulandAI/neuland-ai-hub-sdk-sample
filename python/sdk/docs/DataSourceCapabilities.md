@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **source** | **str** | Data source identifier. | 
 **root_kind** | **str** | Whether the source&#39;s top level is sites or drives. | 
 **hierarchy_depth** | **int** | Number of browsable levels above individual drive items. | 
+**max_import_bytes** | **int** | Files larger than this are not imported or synced; Spaces tenants have no limit. | 
 
 ## Example
 

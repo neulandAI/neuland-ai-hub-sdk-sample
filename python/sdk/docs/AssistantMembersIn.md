@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **user_ids** | **List[UUID]** | Public ids of the users to add or remove as members. | 
+**tier** | [**AssistantTierEnum**](AssistantTierEnum.md) |  | [optional] 
 
 ## Example
 

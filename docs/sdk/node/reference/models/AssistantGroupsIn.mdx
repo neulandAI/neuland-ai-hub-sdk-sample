@@ -7,6 +7,7 @@ title: "AssistantGroupsIn"
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **group_ids** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**tiers** | [**&#123; [key: string]: AssistantTierEnum; &#125;**](/sdk/node/reference/models/AssistantTierEnum) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -15,5 +16,6 @@ import { AssistantGroupsIn } from '@neulandai/neuland-hub-sdk';
 
 const instance: AssistantGroupsIn = {
     group_ids,
+    tiers,
 };
 ```

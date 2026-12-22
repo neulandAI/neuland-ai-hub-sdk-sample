@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**description** | **string** |  | [optional] [default to undefined]
 **name** | **string** |  | [optional] [default to 'Workflow']
+**description** | **string** |  | [optional] [default to '']
 **spec** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **is_enabled** | **boolean** |  | [optional] [default to true]
 **timezone** | **string** |  | [optional] [default to 'UTC']
@@ -17,8 +17,8 @@ Name | Type | Description | Notes
 import { WorkflowUpdateIn } from '@neulandai/neuland-hub-sdk';
 
 const instance: WorkflowUpdateIn = {
-    description,
     name,
+    description,
     spec,
     is_enabled,
     timezone,

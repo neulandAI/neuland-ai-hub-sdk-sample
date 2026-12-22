@@ -1,0 +1,25 @@
+---
+title: "StartBody"
+---
+
+`request_id` is the page\'s own id for one click, so a retry starts nothing new. nnext refuses `text` and `input` together; neither is a start with no request text.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**request_id** | **string** |  | [default to undefined]
+**text** | **string** |  | [optional] [default to undefined]
+**input** | **&#123; [key: string]: any; &#125;** |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { StartBody } from '@neulandai/neuland-hub-sdk';
+
+const instance: StartBody = {
+    request_id,
+    text,
+    input,
+};
+```

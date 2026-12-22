@@ -1,6 +1,6 @@
 # CostCachedTokens
 
-Cost per cached prompt token in the billing currency.
+Cost per cached prompt token.
 
 ## Properties
 

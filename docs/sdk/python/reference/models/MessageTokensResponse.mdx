@@ -8,11 +8,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **start_date** | **datetime** |  | 
 **end_date** | **datetime** |  | 
-**message_count** | **int** |  | 
+**message_count** | **int** | Stored messages, questions and answer steps alike; messages_sent has the messages users sent. | 
 **total_tokens** | **int** |  | 
 **prompt_tokens** | **int** |  | 
 **completion_tokens** | **int** |  | 
-**avg_tokens_per_message** | **float** |  | 
+**avg_tokens_per_message** | **float** | total_tokens per message sent: a turn&#39;s steps count once. | 
+**messages_sent** | **int** | User messages whose answer recorded usage. | 
 
 ## Example
 

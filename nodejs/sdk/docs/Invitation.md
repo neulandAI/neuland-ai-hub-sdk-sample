@@ -1,120 +1,12 @@
 # Invitation
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**invitationsAcceptInvitationComplete**](#invitationsacceptinvitationcomplete) | **POST** /invitations/accept | Accept an invitation|
-|[**invitationsAcceptInvitationForm**](#invitationsacceptinvitationform) | **GET** /invitations/accept | Render the invitation acceptance form|
 |[**invitationsCreateInvitations**](#invitationscreateinvitations) | **POST** /invitations/ | Create invitations|
 |[**invitationsResendInvitation**](#invitationsresendinvitation) | **POST** /invitations/{invitation_id}/resend | Resend an invitation|
 |[**invitationsRevokeInvitation**](#invitationsrevokeinvitation) | **POST** /invitations/{invitation_id}/revoke | Revoke an invitation|
-
-# **invitationsAcceptInvitationComplete**
-> any invitationsAcceptInvitationComplete()
-
-Complete invitation acceptance and create the user account.
-
-### Example
-
-```typescript
-import {
-    Invitation,
-    Configuration
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new Invitation(configuration);
-
-let token: string; //Invitation JWT token from the invitation email. (default to undefined)
-
-const { status, data } = await apiInstance.invitationsAcceptInvitationComplete(
-    token
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **token** | [**string**] | Invitation JWT token from the invitation email. | defaults to undefined|
-
-
-### Return type
-
-**any**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**201** | Successful Response |  -  |
-|**401** | The invitation token is invalid, expired, or the invitation was revoked. |  -  |
-|**404** | The invitation referenced by the token no longer exists. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **invitationsAcceptInvitationForm**
-> string invitationsAcceptInvitationForm()
-
-Render the fallback HTML form for accepting an invitation; token errors are shown inline in the form.
-
-### Example
-
-```typescript
-import {
-    Invitation,
-    Configuration
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new Invitation(configuration);
-
-let token: string; //Invitation JWT token from the invitation email. (default to undefined)
-
-const { status, data } = await apiInstance.invitationsAcceptInvitationForm(
-    token
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **token** | [**string**] | Invitation JWT token from the invitation email. | defaults to undefined|
-
-
-### Return type
-
-**string**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: text/html, application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **invitationsCreateInvitations**
 > Array<InvitationOut> invitationsCreateInvitations(invitationIn)

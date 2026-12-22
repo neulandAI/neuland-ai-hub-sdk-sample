@@ -123,6 +123,7 @@ class Sharepoint:
             '200': "SharepointItemModel",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -217,6 +218,7 @@ class Sharepoint:
             '200': "SharepointItemModel",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -311,6 +313,7 @@ class Sharepoint:
             '200': "SharepointItemModel",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1382,6 +1385,7 @@ class Sharepoint:
             '200': "List[SharepointItemModel]",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1480,6 +1484,7 @@ class Sharepoint:
             '200': "List[SharepointItemModel]",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1578,6 +1583,7 @@ class Sharepoint:
             '200': "List[SharepointItemModel]",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1762,6 +1768,7 @@ class Sharepoint:
             '200': "List[SharepointDriveModel]",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1852,6 +1859,7 @@ class Sharepoint:
             '200': "List[SharepointDriveModel]",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1942,6 +1950,7 @@ class Sharepoint:
             '200': "List[SharepointDriveModel]",
             '401': None,
             '403': None,
+            '404': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(

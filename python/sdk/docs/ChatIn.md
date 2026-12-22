@@ -5,14 +5,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | [optional] 
+**name** | **str** | Display name for the chat. | [optional] 
 **temperature** | **float** |  | [optional] 
 **reasoning_effort** | [**ReasoningEffortEnum**](ReasoningEffortEnum.md) |  | [optional] 
 **similarity_top_k** | **int** |  | [optional] 
 **system_prompt** | **str** |  | [optional] 
 **model** | **str** |  | [optional] 
-**private** | **bool** |  | [optional] 
+**private** | **bool** | Whether the chat is private to its creator. | [optional] [default to False]
 **disabled_tool_names** | **List[str]** |  | [optional] 
+**plugin_approvals** | **object** |  | [optional] 
 
 ## Example
 

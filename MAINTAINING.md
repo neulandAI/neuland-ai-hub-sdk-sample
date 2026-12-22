@@ -19,16 +19,41 @@ curl -fsSL "${HUB_URL:-http://localhost:8000}/openapi.json" -o /tmp/hub-openapi.
 
 ### 2. Normalize the spec for the pinned generator
 
-The normalizer applies nine rules; each is documented at the top of
+The normalizer applies thirteen rules; each is documented at the top of
 [scripts/normalize-openapi.py](scripts/normalize-openapi.py): 3.1 binary
-fields, inlined enum parameters, binary download responses, the `File`
+fields, inlined enum parameters, file download responses
+(`BINARY_RESPONSE_OPERATIONS`, `TEXT_RESPONSE_OPERATIONS`), the `File`
 tag renamed to `Files`, only the `X-API-KEY` and OAuth2 auth schemes kept,
 enum-plus-const unions merged into one enum, request bodies the Hub does not
-declare (`/v1/chat/completions`), query parameters dropped where they would
-shift Node's positional `options` argument, and operation ids that give an
-unusable method name (`.wellknown_jwks`). When a new Hub release adds a
-security scheme, an undeclared body or a new query parameter to an existing
-operation, check whether it needs an entry there. The first rule:
+declare (`REQUEST_BODY_OVERRIDES`: `/v1/chat/completions` and the workspace
+file comments), query parameters dropped where they would
+shift Node's positional `options` argument, operation ids that give an
+unusable method name (`.wellknown_jwks`), and operations the SDK does not ship
+(`DROPPED_OPERATIONS`: platform-operator-only (including those a parent
+organisation's admin may call on a sub-organisation), web-app-only and
+service-to-service endpoints), removed together with the models only they
+used, form fields that must stay the first arguments (`FORM_FIELD_ORDER`:
+`username` and `password` of `POST /auth/token`), the pattern removed from
+decimal fields (the Hub sends `"5.500E-7"`, which the pattern forbids), and
+array fields of form bodies sent as one field per value (the Hub does not
+split a comma-joined value). When a new Hub release adds a security scheme, an
+undeclared body, an endpoint that returns a file or a
+new query parameter to an existing operation, check whether it needs an entry
+there. A new endpoint that returns a file and is not in
+`BINARY_RESPONSE_OPERATIONS` makes the Python method raise
+`UnicodeDecodeError` or return `None`; a write endpoint whose handler reads
+the request itself (`request: Request`) needs a `REQUEST_BODY_OVERRIDES` entry.
+
+`DROPPED_OPERATIONS` is the source of truth for what the SDK leaves out. The
+script exits with an error when an entry is not in the spec (after a Hub
+rename, fix the entry; otherwise the endpoint would come back into the SDK),
+and it prints a warning that lists every operation that is new since
+`docs/openapi.json` and not in the table. Go through that list on every regen:
+each operation in it ships unless you add it to the table. Removing an
+operation that an earlier SDK release shipped is a breaking change and needs a
+major version.
+
+The first rule:
 
 FastAPI ≥ 0.129.1 emits binary fields using OpenAPI 3.1's `contentMediaType: application/octet-stream`. The pinned generator (7.21.0) doesn't recognize that keyword yet (tracking: [openapi-generator#23095](https://github.com/OpenAPITools/openapi-generator/issues/23095)) and emits broken multipart upload code unless the spec is rewritten to the 3.0-style `format: binary` shape.
 
@@ -116,10 +141,13 @@ python3 scripts/sync-sdk-docs.py
 
 It first patches the package metadata the generator cannot set (author name and
 email; see `SDK_AUTHOR_*` at the top of the script) and the generated runtime:
-Python `rest.py` strips credential headers on cross-host redirects, Python
+Python `rest.py` strips credential headers on cross-host redirects and turns
+float form fields into strings (urllib3 raised `TypeError` on
+`temperature=0.3` in a multipart call), Python
 `from_dict` keeps only the keys it was given (a PATCH no longer nulls every
-other field), and Node `common.ts` strips credentials on cross-host redirects
-and redacts them from axios errors. Then it writes to
+other field), Node `common.ts` strips credentials on cross-host redirects
+and redacts them from axios errors, and Node `api.ts` appends every value of
+an array field in a urlencoded form (the generator's `set` kept only the last). Then it writes to
 `docs/sdk/python/reference/` and `docs/sdk/node/reference/`, and
 rebuilds each SDK tab's navigation: the per-resource method pages are listed
 flat in the spec's tag order (no individual headers), followed by a single
@@ -209,7 +237,7 @@ never happen, since nothing is committed to `release` directly.
 | File | Purpose |
 |---|---|
 | [openapitools.json](openapitools.json) | Pins the openapi-generator JAR version. |
-| [scripts/normalize-openapi.py](scripts/normalize-openapi.py) | Rewrites the fetched spec before generation: 3.1 binary fields, inlined enum parameters, binary download responses, `File` tag → `Files`. Rules documented in the file. |
+| [scripts/normalize-openapi.py](scripts/normalize-openapi.py) | Rewrites the fetched spec before generation: 3.1 binary fields, inlined enum parameters, file download responses, `File` tag → `Files`, undeclared request bodies, operations left out of the SDK (`DROPPED_OPERATIONS`), form fields kept first (`FORM_FIELD_ORDER`), decimal patterns, form array fields. Rules documented in the file. |
 | [scripts/sync-sdk-docs.py](scripts/sync-sdk-docs.py) | Copies the generated `*/sdk/docs/` markdown into `docs/sdk/<lang>/reference/` as Mintlify `.mdx` and rebuilds the SDK navigation groups in `docs/docs.json`. Idempotent; run after every regen. |
 | `python/sdk/`, `nodejs/sdk/` | Generated output, committed; published to PyPI and npm by the release workflow. |
 | [docs/](docs/) | Mintlify docs site, published at https://docs.neuland-hub.ai (deployed from `dev`; set in the Mintlify dashboard). Curated guide/SDK pages are hand-written; `docs/sdk/*/reference/` is generated by `sync-sdk-docs.py`; the API Reference tab is driven by `docs/openapi.json`. |

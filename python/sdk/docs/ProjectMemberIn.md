@@ -6,7 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **user_id** | **UUID** | Public id of the user to add to the project. | 
-**role** | **str** | Role to assign to the member (e.g. &#x60;owner&#x60; or &#x60;member&#x60;). | 
+**tier** | [**Tier**](Tier.md) | Tier to grant: one of &#x60;viewer&#x60;, &#x60;editor&#x60;. | 
+**role** | **str** |  | [optional] 
 
 ## Example
 

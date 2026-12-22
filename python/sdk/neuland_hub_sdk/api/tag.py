@@ -694,7 +694,7 @@ class Tag:
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -773,7 +773,7 @@ class Tag:
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -852,7 +852,7 @@ class Tag:
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,

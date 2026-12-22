@@ -18,10 +18,12 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
+from neuland_hub_sdk.models.assistant_id import AssistantId
+from neuland_hub_sdk.models.project_id import ProjectId
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,9 +39,9 @@ class UsageQueryRequest(BaseModel):
     source: Optional[StrictStr] = None
     model: Optional[StrictStr] = None
     provider: Optional[StrictStr] = None
-    assistant_id: Optional[StrictInt] = None
+    assistant_id: Optional[AssistantId] = None
     assistant_public_id: Optional[UUID] = None
-    project_id: Optional[StrictInt] = None
+    project_id: Optional[ProjectId] = None
     limit: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
     offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Row offset, for paginating rankings.")
     __properties: ClassVar[List[str]] = ["date_start", "date_end", "bucket", "group_by", "source", "model", "provider", "assistant_id", "assistant_public_id", "project_id", "limit", "offset"]
@@ -104,6 +106,12 @@ class UsageQueryRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of assistant_id
+        if self.assistant_id:
+            _dict['assistant_id'] = self.assistant_id.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of project_id
+        if self.project_id:
+            _dict['project_id'] = self.project_id.to_dict()
         # set to None if bucket (nullable) is None
         # and model_fields_set contains the field
         if self.bucket is None and "bucket" in self.model_fields_set:
@@ -163,9 +171,9 @@ class UsageQueryRequest(BaseModel):
             "source": obj.get("source"),
             "model": obj.get("model"),
             "provider": obj.get("provider"),
-            "assistant_id": obj.get("assistant_id"),
+            "assistant_id": AssistantId.from_dict(obj["assistant_id"]) if obj.get("assistant_id") is not None else None,
             "assistant_public_id": obj.get("assistant_public_id"),
-            "project_id": obj.get("project_id"),
+            "project_id": ProjectId.from_dict(obj["project_id"]) if obj.get("project_id") is not None else None,
             "limit": obj.get("limit"),
             "offset": obj.get("offset") if obj.get("offset") is not None else 0
         }.items() if k in _keep})

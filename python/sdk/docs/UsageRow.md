@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **reasoning_tokens** | **int** | Reasoning tokens, already included in completion_tokens. | [optional] [default to 0]
 **group** | [**Dict[str, ResponseAuthGetEntraGroupsValue]**](ResponseAuthGetEntraGroupsValue.md) | Dimension values for this group, keyed by dimension name. A null value means the dimension was unattributed for these rows. | 
 **bucket** | **str** |  | [optional] 
+**entities** | [**Dict[str, EntitiesValue]**](EntitiesValue.md) | Public id of the row&#39;s assistant and project, keyed by dimension like group; null where group is null. | [optional] 
 
 ## Example
 

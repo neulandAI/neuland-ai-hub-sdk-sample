@@ -17,10 +17,14 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from uuid import UUID
+from neuland_hub_sdk.models.attachment_ref_in import AttachmentRefIn
+from neuland_hub_sdk.models.open_file_in import OpenFileIn
 from neuland_hub_sdk.models.reasoning_effort_or_auto_enum import ReasoningEffortOrAutoEnum
+from neuland_hub_sdk.models.region_annotation_in import RegionAnnotationIn
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,19 +37,24 @@ class MessageIn(BaseModel):
     chat_id: Optional[UUID] = None
     project_id: Optional[UUID] = None
     model: Optional[StrictStr] = None
-    temperature: Optional[Union[StrictFloat, StrictInt]] = None
+    temperature: Optional[Union[Annotated[float, Field(le=2.0, strict=True, ge=0.0)], Annotated[int, Field(le=2, strict=True, ge=0)]]] = None
     reasoning_effort: Optional[ReasoningEffortOrAutoEnum] = None
-    similarity_top_k: Optional[StrictInt] = None
+    similarity_top_k: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=-2147483648)]] = None
     system_prompt: Optional[StrictStr] = None
     assistant_id: Optional[UUID] = None
     document_ids: Optional[List[UUID]] = None
     disabled_tool_names: Optional[List[StrictStr]] = None
+    plugin_approvals: Optional[Dict[str, Any]] = None
     library_id: Optional[UUID] = None
     private: Optional[StrictBool] = None
     form_data: Optional[Dict[str, Any]] = None
     form_fields: Optional[List[Dict[str, Any]]] = None
     playground: Optional[StrictBool] = Field(default=False, description="Backs the assistant editor's preview pane and is not needed to send a message: it starts a sandbox chat in which the given system_prompt/temperature/similarity_top_k/model override the assistant's live config without saving it. Requires assistant_id; only the assistant's creator may use it.")
-    __properties: ClassVar[List[str]] = ["content", "chat_id", "project_id", "model", "temperature", "reasoning_effort", "similarity_top_k", "system_prompt", "assistant_id", "document_ids", "disabled_tool_names", "library_id", "private", "form_data", "form_fields", "playground"]
+    annotations: Optional[Annotated[List[RegionAnnotationIn], Field(max_length=32)]] = None
+    client_attachment: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = None
+    open_files: Optional[Annotated[List[OpenFileIn], Field(max_length=8)]] = None
+    attachments: Optional[Annotated[List[AttachmentRefIn], Field(max_length=150)]] = None
+    __properties: ClassVar[List[str]] = ["content", "chat_id", "project_id", "model", "temperature", "reasoning_effort", "similarity_top_k", "system_prompt", "assistant_id", "document_ids", "disabled_tool_names", "plugin_approvals", "library_id", "private", "form_data", "form_fields", "playground", "annotations", "client_attachment", "open_files", "attachments"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +95,27 @@ class MessageIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in annotations (list)
+        _items = []
+        if self.annotations:
+            for _item_annotations in self.annotations:
+                if _item_annotations:
+                    _items.append(_item_annotations.to_dict())
+            _dict['annotations'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in open_files (list)
+        _items = []
+        if self.open_files:
+            for _item_open_files in self.open_files:
+                if _item_open_files:
+                    _items.append(_item_open_files.to_dict())
+            _dict['open_files'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in attachments (list)
+        _items = []
+        if self.attachments:
+            for _item_attachments in self.attachments:
+                if _item_attachments:
+                    _items.append(_item_attachments.to_dict())
+            _dict['attachments'] = _items
         # set to None if content (nullable) is None
         # and model_fields_set contains the field
         if self.content is None and "content" in self.model_fields_set:
@@ -141,6 +171,11 @@ class MessageIn(BaseModel):
         if self.disabled_tool_names is None and "disabled_tool_names" in self.model_fields_set:
             _dict['disabled_tool_names'] = None
 
+        # set to None if plugin_approvals (nullable) is None
+        # and model_fields_set contains the field
+        if self.plugin_approvals is None and "plugin_approvals" in self.model_fields_set:
+            _dict['plugin_approvals'] = None
+
         # set to None if library_id (nullable) is None
         # and model_fields_set contains the field
         if self.library_id is None and "library_id" in self.model_fields_set:
@@ -160,6 +195,26 @@ class MessageIn(BaseModel):
         # and model_fields_set contains the field
         if self.form_fields is None and "form_fields" in self.model_fields_set:
             _dict['form_fields'] = None
+
+        # set to None if annotations (nullable) is None
+        # and model_fields_set contains the field
+        if self.annotations is None and "annotations" in self.model_fields_set:
+            _dict['annotations'] = None
+
+        # set to None if client_attachment (nullable) is None
+        # and model_fields_set contains the field
+        if self.client_attachment is None and "client_attachment" in self.model_fields_set:
+            _dict['client_attachment'] = None
+
+        # set to None if open_files (nullable) is None
+        # and model_fields_set contains the field
+        if self.open_files is None and "open_files" in self.model_fields_set:
+            _dict['open_files'] = None
+
+        # set to None if attachments (nullable) is None
+        # and model_fields_set contains the field
+        if self.attachments is None and "attachments" in self.model_fields_set:
+            _dict['attachments'] = None
 
         return _dict
 
@@ -184,11 +239,16 @@ class MessageIn(BaseModel):
             "assistant_id": obj.get("assistant_id"),
             "document_ids": obj.get("document_ids"),
             "disabled_tool_names": obj.get("disabled_tool_names"),
+            "plugin_approvals": obj.get("plugin_approvals"),
             "library_id": obj.get("library_id"),
             "private": obj.get("private"),
             "form_data": obj.get("form_data"),
             "form_fields": obj.get("form_fields"),
-            "playground": obj.get("playground") if obj.get("playground") is not None else False
+            "playground": obj.get("playground") if obj.get("playground") is not None else False,
+            "annotations": [RegionAnnotationIn.from_dict(_item) for _item in obj["annotations"]] if obj.get("annotations") is not None else None,
+            "client_attachment": obj.get("client_attachment"),
+            "open_files": [OpenFileIn.from_dict(_item) for _item in obj["open_files"]] if obj.get("open_files") is not None else None,
+            "attachments": [AttachmentRefIn.from_dict(_item) for _item in obj["attachments"]] if obj.get("attachments") is not None else None
         }.items() if k in _keep})
         return _obj
 

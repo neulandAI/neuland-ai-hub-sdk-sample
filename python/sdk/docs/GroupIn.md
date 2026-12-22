@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **description** | **str** |  | [optional] 
 **source** | [**UserGroupSource**](UserGroupSource.md) | Whether the group is managed manually or synced from an external directory. | [optional] 
 **external_id** | **str** |  | [optional] 
+**sso_connection_id** | **UUID** |  | [optional] 
 
 ## Example
 

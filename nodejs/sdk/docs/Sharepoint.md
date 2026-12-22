@@ -1,6 +1,6 @@
 # Sharepoint
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -79,6 +79,7 @@ const { status, data } = await apiInstance.integrationsGetItemInfo(
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication, or no valid connector token. |  -  |
 |**403** | User has not consented to the required SharePoint scope, or the site is not enabled for the tenant. |  -  |
+|**404** | No site, drive or item exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -327,6 +328,7 @@ const { status, data } = await apiInstance.integrationsListChildren(
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication, or no valid connector token. |  -  |
 |**403** | User has not consented to the required SharePoint scope, or the site is not enabled for the tenant. |  -  |
+|**404** | No site, drive or item exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -396,6 +398,7 @@ const { status, data } = await apiInstance.integrationsListDrives(
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication, or no valid connector token. |  -  |
 |**403** | User has not consented to the required SharePoint scope, or the site is not enabled for the tenant. |  -  |
+|**404** | No site, drive or item exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

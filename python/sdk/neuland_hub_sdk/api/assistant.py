@@ -15,11 +15,13 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictBytes, StrictFloat, StrictInt, StrictStr
+from pydantic import Field, StrictBool, StrictBytes, StrictInt, StrictStr
 from typing import Any, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from uuid import UUID
 from neuland_hub_sdk.models.assistant import Assistant
+from neuland_hub_sdk.models.assistant_duplicate_in import AssistantDuplicateIn
+from neuland_hub_sdk.models.assistant_duplicate_out import AssistantDuplicateOut
 from neuland_hub_sdk.models.assistant_group_out import AssistantGroupOut
 from neuland_hub_sdk.models.assistant_groups_in import AssistantGroupsIn
 from neuland_hub_sdk.models.assistant_in import AssistantIn
@@ -27,6 +29,7 @@ from neuland_hub_sdk.models.assistant_library import AssistantLibrary
 from neuland_hub_sdk.models.assistant_member_out import AssistantMemberOut
 from neuland_hub_sdk.models.assistant_members_in import AssistantMembersIn
 from neuland_hub_sdk.models.assistant_tool import AssistantTool
+from neuland_hub_sdk.models.assistant_update import AssistantUpdate
 from neuland_hub_sdk.models.assistant_visibility_update import AssistantVisibilityUpdate
 from neuland_hub_sdk.models.my_assistant_membership_out import MyAssistantMembershipOut
 from neuland_hub_sdk.models.neuland_assistants_tagging_out import NeulandAssistantsTaggingOut
@@ -2495,6 +2498,325 @@ class Assistant:
 
 
     @validate_call
+    def assistants_duplicate_assistant(
+        self,
+        assistant_id: Annotated[UUID, Field(description="Public id of the assistant to copy.")],
+        cookie_name: Optional[StrictStr] = None,
+        assistant_duplicate_in: Optional[AssistantDuplicateIn] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AssistantDuplicateOut:
+        """Duplicate an assistant (agent)
+
+        Copy an assistant into a new one private to the caller: its settings, tools, tags, knowledge bases and own files, never its members or chats. What the routes adding each would refuse the caller is left out and counted. The copy is not a tool: `is_tool` is each user's own choice.
+
+        :param assistant_id: Public id of the assistant to copy. (required)
+        :type assistant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param assistant_duplicate_in:
+        :type assistant_duplicate_in: AssistantDuplicateIn
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._assistants_duplicate_assistant_serialize(
+            assistant_id=assistant_id,
+            cookie_name=cookie_name,
+            assistant_duplicate_in=assistant_duplicate_in,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "AssistantDuplicateOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def assistants_duplicate_assistant_with_http_info(
+        self,
+        assistant_id: Annotated[UUID, Field(description="Public id of the assistant to copy.")],
+        cookie_name: Optional[StrictStr] = None,
+        assistant_duplicate_in: Optional[AssistantDuplicateIn] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AssistantDuplicateOut]:
+        """Duplicate an assistant (agent)
+
+        Copy an assistant into a new one private to the caller: its settings, tools, tags, knowledge bases and own files, never its members or chats. What the routes adding each would refuse the caller is left out and counted. The copy is not a tool: `is_tool` is each user's own choice.
+
+        :param assistant_id: Public id of the assistant to copy. (required)
+        :type assistant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param assistant_duplicate_in:
+        :type assistant_duplicate_in: AssistantDuplicateIn
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._assistants_duplicate_assistant_serialize(
+            assistant_id=assistant_id,
+            cookie_name=cookie_name,
+            assistant_duplicate_in=assistant_duplicate_in,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "AssistantDuplicateOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def assistants_duplicate_assistant_without_preload_content(
+        self,
+        assistant_id: Annotated[UUID, Field(description="Public id of the assistant to copy.")],
+        cookie_name: Optional[StrictStr] = None,
+        assistant_duplicate_in: Optional[AssistantDuplicateIn] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Duplicate an assistant (agent)
+
+        Copy an assistant into a new one private to the caller: its settings, tools, tags, knowledge bases and own files, never its members or chats. What the routes adding each would refuse the caller is left out and counted. The copy is not a tool: `is_tool` is each user's own choice.
+
+        :param assistant_id: Public id of the assistant to copy. (required)
+        :type assistant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param assistant_duplicate_in:
+        :type assistant_duplicate_in: AssistantDuplicateIn
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._assistants_duplicate_assistant_serialize(
+            assistant_id=assistant_id,
+            cookie_name=cookie_name,
+            assistant_duplicate_in=assistant_duplicate_in,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "AssistantDuplicateOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _assistants_duplicate_assistant_serialize(
+        self,
+        assistant_id,
+        cookie_name,
+        assistant_duplicate_in,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if assistant_id is not None:
+            _path_params['assistant_id'] = assistant_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if assistant_duplicate_in is not None:
+            _body_params = assistant_duplicate_in
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/assistants/{assistant_id}/duplicate',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def assistants_join_assistant(
         self,
         assistant_id: Annotated[UUID, Field(description="Public id of the assistant to join.")],
@@ -3098,7 +3420,7 @@ class Assistant:
     ) -> List[MyAssistantMembershipOut]:
         """The caller's own assistant memberships
 
-        The caller's direct membership rows, then the assistants they reach only through a group (`granted_via: \"GROUP\"`); `is_tool` also counts a conversion made through a group — what the tool badge and convert gating read.
+        The caller's direct memberships and the assistants they reach only through a group — what the tool badge and convert gating read.
 
         :param cookie_name:
         :type cookie_name: str
@@ -3167,7 +3489,7 @@ class Assistant:
     ) -> ApiResponse[List[MyAssistantMembershipOut]]:
         """The caller's own assistant memberships
 
-        The caller's direct membership rows, then the assistants they reach only through a group (`granted_via: \"GROUP\"`); `is_tool` also counts a conversion made through a group — what the tool badge and convert gating read.
+        The caller's direct memberships and the assistants they reach only through a group — what the tool badge and convert gating read.
 
         :param cookie_name:
         :type cookie_name: str
@@ -3236,7 +3558,7 @@ class Assistant:
     ) -> RESTResponseType:
         """The caller's own assistant memberships
 
-        The caller's direct membership rows, then the assistants they reach only through a group (`granted_via: \"GROUP\"`); `is_tool` also counts a conversion made through a group — what the tool badge and convert gating read.
+        The caller's direct memberships and the assistants they reach only through a group — what the tool badge and convert gating read.
 
         :param cookie_name:
         :type cookie_name: str
@@ -4930,7 +5252,7 @@ class Assistant:
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5009,7 +5331,7 @@ class Assistant:
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5088,7 +5410,7 @@ class Assistant:
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5173,17 +5495,18 @@ class Assistant:
     @validate_call
     def assistants_submit_assistant(
         self,
-        name: StrictStr,
+        name: Annotated[str, Field(min_length=1, strict=True, max_length=256)],
         cookie_name: Optional[StrictStr] = None,
         model: Optional[StrictStr] = None,
-        description: Optional[StrictStr] = None,
+        description: Optional[Annotated[str, Field(strict=True, max_length=100000)]] = None,
         description_show_in_chat: Optional[StrictBool] = None,
         predefined_prompts: Optional[StrictStr] = None,
-        avatar: Optional[StrictStr] = None,
+        avatar: Optional[Annotated[str, Field(strict=True, max_length=700000)]] = None,
+        avatar_color: Optional[Any] = None,
         instructions: Optional[StrictStr] = None,
-        temperature: Optional[Union[StrictFloat, StrictInt]] = None,
+        temperature: Optional[Union[Annotated[float, Field(le=2.0, strict=True, ge=0.0)], Annotated[int, Field(le=2, strict=True, ge=0)]]] = None,
         reasoning_effort: Optional[Any] = None,
-        similarity_top_k: Optional[StrictInt] = None,
+        similarity_top_k: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=-2147483648)]] = None,
         input_type: Optional[Any] = None,
         form_fields: Optional[StrictStr] = None,
         files: Optional[List[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]]] = None,
@@ -5218,6 +5541,8 @@ class Assistant:
         :type predefined_prompts: str
         :param avatar:
         :type avatar: str
+        :param avatar_color:
+        :type avatar_color: AvatarColor
         :param instructions:
         :type instructions: str
         :param temperature:
@@ -5262,6 +5587,7 @@ class Assistant:
             description_show_in_chat=description_show_in_chat,
             predefined_prompts=predefined_prompts,
             avatar=avatar,
+            avatar_color=avatar_color,
             instructions=instructions,
             temperature=temperature,
             reasoning_effort=reasoning_effort,
@@ -5295,17 +5621,18 @@ class Assistant:
     @validate_call
     def assistants_submit_assistant_with_http_info(
         self,
-        name: StrictStr,
+        name: Annotated[str, Field(min_length=1, strict=True, max_length=256)],
         cookie_name: Optional[StrictStr] = None,
         model: Optional[StrictStr] = None,
-        description: Optional[StrictStr] = None,
+        description: Optional[Annotated[str, Field(strict=True, max_length=100000)]] = None,
         description_show_in_chat: Optional[StrictBool] = None,
         predefined_prompts: Optional[StrictStr] = None,
-        avatar: Optional[StrictStr] = None,
+        avatar: Optional[Annotated[str, Field(strict=True, max_length=700000)]] = None,
+        avatar_color: Optional[Any] = None,
         instructions: Optional[StrictStr] = None,
-        temperature: Optional[Union[StrictFloat, StrictInt]] = None,
+        temperature: Optional[Union[Annotated[float, Field(le=2.0, strict=True, ge=0.0)], Annotated[int, Field(le=2, strict=True, ge=0)]]] = None,
         reasoning_effort: Optional[Any] = None,
-        similarity_top_k: Optional[StrictInt] = None,
+        similarity_top_k: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=-2147483648)]] = None,
         input_type: Optional[Any] = None,
         form_fields: Optional[StrictStr] = None,
         files: Optional[List[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]]] = None,
@@ -5340,6 +5667,8 @@ class Assistant:
         :type predefined_prompts: str
         :param avatar:
         :type avatar: str
+        :param avatar_color:
+        :type avatar_color: AvatarColor
         :param instructions:
         :type instructions: str
         :param temperature:
@@ -5384,6 +5713,7 @@ class Assistant:
             description_show_in_chat=description_show_in_chat,
             predefined_prompts=predefined_prompts,
             avatar=avatar,
+            avatar_color=avatar_color,
             instructions=instructions,
             temperature=temperature,
             reasoning_effort=reasoning_effort,
@@ -5417,17 +5747,18 @@ class Assistant:
     @validate_call
     def assistants_submit_assistant_without_preload_content(
         self,
-        name: StrictStr,
+        name: Annotated[str, Field(min_length=1, strict=True, max_length=256)],
         cookie_name: Optional[StrictStr] = None,
         model: Optional[StrictStr] = None,
-        description: Optional[StrictStr] = None,
+        description: Optional[Annotated[str, Field(strict=True, max_length=100000)]] = None,
         description_show_in_chat: Optional[StrictBool] = None,
         predefined_prompts: Optional[StrictStr] = None,
-        avatar: Optional[StrictStr] = None,
+        avatar: Optional[Annotated[str, Field(strict=True, max_length=700000)]] = None,
+        avatar_color: Optional[Any] = None,
         instructions: Optional[StrictStr] = None,
-        temperature: Optional[Union[StrictFloat, StrictInt]] = None,
+        temperature: Optional[Union[Annotated[float, Field(le=2.0, strict=True, ge=0.0)], Annotated[int, Field(le=2, strict=True, ge=0)]]] = None,
         reasoning_effort: Optional[Any] = None,
-        similarity_top_k: Optional[StrictInt] = None,
+        similarity_top_k: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=-2147483648)]] = None,
         input_type: Optional[Any] = None,
         form_fields: Optional[StrictStr] = None,
         files: Optional[List[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]]] = None,
@@ -5462,6 +5793,8 @@ class Assistant:
         :type predefined_prompts: str
         :param avatar:
         :type avatar: str
+        :param avatar_color:
+        :type avatar_color: AvatarColor
         :param instructions:
         :type instructions: str
         :param temperature:
@@ -5506,6 +5839,7 @@ class Assistant:
             description_show_in_chat=description_show_in_chat,
             predefined_prompts=predefined_prompts,
             avatar=avatar,
+            avatar_color=avatar_color,
             instructions=instructions,
             temperature=temperature,
             reasoning_effort=reasoning_effort,
@@ -5541,6 +5875,7 @@ class Assistant:
         description_show_in_chat,
         predefined_prompts,
         avatar,
+        avatar_color,
         instructions,
         temperature,
         reasoning_effort,
@@ -5589,6 +5924,8 @@ class Assistant:
             _form_params.append(('predefined_prompts', predefined_prompts))
         if avatar is not None:
             _form_params.append(('avatar', avatar))
+        if avatar_color is not None:
+            _form_params.append(('avatar_color', avatar_color))
         if instructions is not None:
             _form_params.append(('instructions', instructions))
         if temperature is not None:
@@ -5656,7 +5993,7 @@ class Assistant:
     def assistants_update_assistant(
         self,
         assistant_id: Annotated[UUID, Field(description="Public id of the assistant to update.")],
-        assistant_in: AssistantIn,
+        assistant_update: AssistantUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5677,8 +6014,8 @@ class Assistant:
 
         :param assistant_id: Public id of the assistant to update. (required)
         :type assistant_id: UUID
-        :param assistant_in: (required)
-        :type assistant_in: AssistantIn
+        :param assistant_update: (required)
+        :type assistant_update: AssistantUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5705,7 +6042,7 @@ class Assistant:
 
         _param = self._assistants_update_assistant_serialize(
             assistant_id=assistant_id,
-            assistant_in=assistant_in,
+            assistant_update=assistant_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5735,7 +6072,7 @@ class Assistant:
     def assistants_update_assistant_with_http_info(
         self,
         assistant_id: Annotated[UUID, Field(description="Public id of the assistant to update.")],
-        assistant_in: AssistantIn,
+        assistant_update: AssistantUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5756,8 +6093,8 @@ class Assistant:
 
         :param assistant_id: Public id of the assistant to update. (required)
         :type assistant_id: UUID
-        :param assistant_in: (required)
-        :type assistant_in: AssistantIn
+        :param assistant_update: (required)
+        :type assistant_update: AssistantUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5784,7 +6121,7 @@ class Assistant:
 
         _param = self._assistants_update_assistant_serialize(
             assistant_id=assistant_id,
-            assistant_in=assistant_in,
+            assistant_update=assistant_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5814,7 +6151,7 @@ class Assistant:
     def assistants_update_assistant_without_preload_content(
         self,
         assistant_id: Annotated[UUID, Field(description="Public id of the assistant to update.")],
-        assistant_in: AssistantIn,
+        assistant_update: AssistantUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5835,8 +6172,8 @@ class Assistant:
 
         :param assistant_id: Public id of the assistant to update. (required)
         :type assistant_id: UUID
-        :param assistant_in: (required)
-        :type assistant_in: AssistantIn
+        :param assistant_update: (required)
+        :type assistant_update: AssistantUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5863,7 +6200,7 @@ class Assistant:
 
         _param = self._assistants_update_assistant_serialize(
             assistant_id=assistant_id,
-            assistant_in=assistant_in,
+            assistant_update=assistant_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5888,7 +6225,7 @@ class Assistant:
     def _assistants_update_assistant_serialize(
         self,
         assistant_id,
-        assistant_in,
+        assistant_update,
         cookie_name,
         _request_auth,
         _content_type,
@@ -5921,8 +6258,8 @@ class Assistant:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if assistant_in is not None:
-            _body_params = assistant_in
+        if assistant_update is not None:
+            _body_params = assistant_update
 
 
         # set the HTTP header `Accept`

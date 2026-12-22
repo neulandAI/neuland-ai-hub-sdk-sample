@@ -1,19 +1,324 @@
 # Chat
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**chatgroupsAddChatToGroup**](#chatgroupsaddchattogroup) | **PUT** /chat-groups/{group_id}/items/{chat_id} | Put a chat in a chat group|
+|[**chatgroupsCreateChatGroup**](#chatgroupscreatechatgroup) | **POST** /chat-groups | Create a chat group|
+|[**chatgroupsDeleteChatGroup**](#chatgroupsdeletechatgroup) | **DELETE** /chat-groups/{group_id} | Ungroup: delete a chat group and keep its chats|
+|[**chatgroupsRemoveChatFromGroup**](#chatgroupsremovechatfromgroup) | **DELETE** /chat-groups/{group_id}/items/{chat_id} | Take a chat out of a chat group|
+|[**chatgroupsUpdateChatGroup**](#chatgroupsupdatechatgroup) | **PATCH** /chat-groups/{group_id} | Rename or recolour a chat group|
 |[**chatsAddLibraryToChat**](#chatsaddlibrarytochat) | **POST** /chats/{chat_id}/libraries/{library_id} | Add a library to a chat|
 |[**chatsCancelMessage**](#chatscancelmessage) | **POST** /chats/{chat_id}/cancel | Cancel in-progress generation|
 |[**chatsConvertChat**](#chatsconvertchat) | **GET** /chats/{chat_id}/convert | Export a whole chat as a document|
 |[**chatsDeactivateDocuments**](#chatsdeactivatedocuments) | **POST** /chats/{chat_id}/inactive-documents | Deactivate documents in a chat|
+|[**chatsExemptChatFromRetention**](#chatsexemptchatfromretention) | **PUT** /chats/{chat_id}/retention-exempt | Never delete a chat for inactivity|
 |[**chatsListChatMessageTurns**](#chatslistchatmessageturns) | **GET** /chats/{chat_id}/turns | List message turns for a chat|
+|[**chatsMoveChat**](#chatsmovechat) | **POST** /chats/{chat_id}/move | Move a chat into a project|
 |[**chatsRemoveChat**](#chatsremovechat) | **DELETE** /chats/{chat_id} | Delete a chat|
 |[**chatsRemoveInactiveDocuments**](#chatsremoveinactivedocuments) | **DELETE** /chats/{chat_id}/inactive-documents | Reactivate documents in a chat|
 |[**chatsRemoveLibraryFromChat**](#chatsremovelibraryfromchat) | **DELETE** /chats/{chat_id}/libraries/{library_id} | Remove a library from a chat|
+|[**chatsSetChatConsult**](#chatssetchatconsult) | **POST** /chats/{chat_id}/consult | Turn consulting the caller\&#39;s agents on or off for a chat|
+|[**chatsSetChatModel**](#chatssetchatmodel) | **POST** /chats/{chat_id}/model | Change the model of a chat|
 |[**chatsSummerizeChat**](#chatssummerizechat) | **GET** /chats/{chat_id}/summary | Summarize a chat|
+|[**chatsUnexemptChatFromRetention**](#chatsunexemptchatfromretention) | **DELETE** /chats/{chat_id}/retention-exempt | Let chat retention apply to a chat again|
 |[**chatsUpdateChat**](#chatsupdatechat) | **PATCH** /chats/{chat_id} | Update a chat|
+
+# **chatgroupsAddChatToGroup**
+> chatgroupsAddChatToGroup()
+
+Put a chat the caller can read in one of their groups. A chat already in another of their groups moves; other people\'s groups are untouched.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let groupId: string; //Public id of the chat group. (default to undefined)
+let chatId: string; //Public id of the chat. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatgroupsAddChatToGroup(
+    groupId,
+    chatId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**string**] | Public id of the chat group. | defaults to undefined|
+| **chatId** | [**string**] | Public id of the chat. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**404** | The caller has no such group, or cannot read such a chat. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatgroupsCreateChatGroup**
+> ChatGroup chatgroupsCreateChatGroup(chatGroupIn)
+
+Create an empty group of the caller\'s.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration,
+    ChatGroupIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let chatGroupIn: ChatGroupIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatgroupsCreateChatGroup(
+    chatGroupIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatGroupIn** | **ChatGroupIn**|  | |
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**ChatGroup**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatgroupsDeleteChatGroup**
+> chatgroupsDeleteChatGroup()
+
+Delete one of the caller\'s groups. Its chats stay, in no group.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let groupId: string; //Public id of the chat group. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatgroupsDeleteChatGroup(
+    groupId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**string**] | Public id of the chat group. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**404** | The caller has no such group. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatgroupsRemoveChatFromGroup**
+> chatgroupsRemoveChatFromGroup()
+
+Take a chat out of one of the caller\'s groups. Works without access to the chat, and on one not in the group.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let groupId: string; //Public id of the chat group. (default to undefined)
+let chatId: string; //Public id of the chat. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatgroupsRemoveChatFromGroup(
+    groupId,
+    chatId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**string**] | Public id of the chat group. | defaults to undefined|
+| **chatId** | [**string**] | Public id of the chat. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**404** | The caller has no such group. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatgroupsUpdateChatGroup**
+> ChatGroup chatgroupsUpdateChatGroup(chatGroupUpdateIn)
+
+Change the name or colour of one of the caller\'s groups.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration,
+    ChatGroupUpdateIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let groupId: string; //Public id of the chat group. (default to undefined)
+let chatGroupUpdateIn: ChatGroupUpdateIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatgroupsUpdateChatGroup(
+    groupId,
+    chatGroupUpdateIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatGroupUpdateIn** | **ChatGroupUpdateIn**|  | |
+| **groupId** | [**string**] | Public id of the chat group. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**ChatGroup**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**404** | The caller has no such group. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsAddLibraryToChat**
 > ChatLibrary chatsAddLibraryToChat()
@@ -127,7 +432,7 @@ const { status, data } = await apiInstance.chatsCancelMessage(
 |-------------|-------------|------------------|
 |**201** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | No access to this chat. |  -  |
+|**403** | No access to this chat, or the running answer is another person\&#39;s and the caller does not own the chat. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -261,8 +566,66 @@ const { status, data } = await apiInstance.chatsDeactivateDocuments(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **chatsExemptChatFromRetention**
+> chatsExemptChatFromRetention()
+
+Exempt the caller\'s own chat from the tenant\'s chat retention.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let chatId: string; //ID of the chat. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatsExemptChatFromRetention(
+    chatId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatId** | [**string**] | ID of the chat. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the chat\&#39;s owner. |  -  |
+|**404** | No chat exists with the given id. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **chatsListChatMessageTurns**
-> any chatsListChatMessageTurns()
+> Array<MessageTurnOut> chatsListChatMessageTurns()
 
 
 ### Example
@@ -301,7 +664,7 @@ const { status, data } = await apiInstance.chatsListChatMessageTurns(
 
 ### Return type
 
-**any**
+**Array<MessageTurnOut>**
 
 ### Authorization
 
@@ -316,11 +679,73 @@ const { status, data } = await apiInstance.chatsListChatMessageTurns(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
+|**200** | Turns, newest first. |  -  |
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | No access to this chat. |  -  |
 |**404** | Chat does not exist. |  -  |
 |**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatsMoveChat**
+> Chat chatsMoveChat(chatMoveIn)
+
+Move a chat the caller owns into a project they are a member of (viewer, editor or owner), from outside any project or from another project. It keeps its messages, files, knowledge and the caller\'s pin, read and group state. It lands private unless `private` is false; who can read it then follows from the project and `private`, as for a chat started there, which a viewer may do too.  A shared project chat moves or turns private, and any chat moves in as shared, only while no one but the caller has written in it, put a file in it or added a library to it; an agent\'s reply belongs to the turn it answers and does not count on its own. A private project chat moves only without others\' project files.  On a hub with the corpus, a project chat with files cannot leave the project or turn private either: the corpus indexes them in the project\'s knowledge, and nothing moves them out yet.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration,
+    ChatMoveIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let chatId: string; //Public id of the chat to move. (default to undefined)
+let chatMoveIn: ChatMoveIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatsMoveChat(
+    chatId,
+    chatMoveIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatMoveIn** | **ChatMoveIn**|  | |
+| **chatId** | [**string**] | Public id of the chat to move. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Chat**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the chat\&#39;s owner, or not a member of the project. |  -  |
+|**404** | No such chat or project. |  -  |
+|**422** | A turn is running or waits for an answer, or the chat cannot move: a playground or Office pane chat, a chat with messages, files or libraries from other people that would leave their shared project chat or reach a project\&#39;s members, or a project chat with files in its project\&#39;s knowledge on a hub with the corpus. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -502,6 +927,129 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **chatsSetChatConsult**
+> Chat chatsSetChatConsult(chatConsultIn)
+
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration,
+    ChatConsultIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let chatId: string; //ID of the chat to change. (default to undefined)
+let chatConsultIn: ChatConsultIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatsSetChatConsult(
+    chatId,
+    chatConsultIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatConsultIn** | **ChatConsultIn**|  | |
+| **chatId** | [**string**] | ID of the chat to change. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Chat**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | No access to this chat. |  -  |
+|**404** | No chat exists with the given id. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **chatsSetChatModel**
+> Chat chatsSetChatModel(chatModelIn)
+
+The model change of `PATCH /chats/{chat_id}` alone, with its checks, for a client that may not edit a chat otherwise: an Office pane\'s session reaches no PATCH, so a copied token cannot rename a chat or change who sees it.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration,
+    ChatModelIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let chatId: string; //ID of the chat to change. (default to undefined)
+let chatModelIn: ChatModelIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatsSetChatModel(
+    chatId,
+    chatModelIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatModelIn** | **ChatModelIn**|  | |
+| **chatId** | [**string**] | ID of the chat to change. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Chat**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | No access to this chat. |  -  |
+|**404** | No chat exists with the given id. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **chatsSummerizeChat**
 > string chatsSummerizeChat()
 
@@ -560,10 +1108,68 @@ const { status, data } = await apiInstance.chatsSummerizeChat(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **chatsUnexemptChatFromRetention**
+> chatsUnexemptChatFromRetention()
+
+Undo the exemption: the chat is deleted once idle past the period again.
+
+### Example
+
+```typescript
+import {
+    Chat,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Chat(configuration);
+
+let chatId: string; //ID of the chat. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.chatsUnexemptChatFromRetention(
+    chatId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **chatId** | [**string**] | ID of the chat. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the chat\&#39;s owner. |  -  |
+|**404** | No chat exists with the given id. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **chatsUpdateChat**
 > Chat chatsUpdateChat(chatIn)
 
-Update settings of an existing chat (name, model, temperature, etc.).
+Update settings of an existing chat (name, model, temperature, etc.).  A shared project chat turning private takes its files with it, as a move does, and is refused on the same grounds: messages, files or libraries from other members, or files in the project\'s knowledge on a hub with the corpus. A private project chat turning shared is refused while a turn waits on the user, or for others\' messages, files or libraries.
 
 ### Example
 

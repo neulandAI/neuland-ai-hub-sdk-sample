@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from uuid import UUID
+from neuland_hub_sdk.models.tier import Tier
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,8 +33,9 @@ class LibraryMemberOut(BaseModel):
     library_public_id: UUID = Field(description="Public id of the library.")
     user_id: StrictInt = Field(description="Internal id of the member user (deprecated; use user_public_id).")
     user_public_id: UUID = Field(description="Public id of the member user.")
-    role: StrictStr = Field(description="Role of the member.")
-    __properties: ClassVar[List[str]] = ["library_id", "library_public_id", "user_id", "user_public_id", "role"]
+    tier: Tier = Field(description="Tier the member now holds.")
+    role: StrictStr = Field(description="Deprecated: OWNER or MEMBER (MEMBER covers viewer and editor, so don't send it back). Use tier.")
+    __properties: ClassVar[List[str]] = ["library_id", "library_public_id", "user_id", "user_public_id", "tier", "role"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +92,7 @@ class LibraryMemberOut(BaseModel):
             "library_public_id": obj.get("library_public_id"),
             "user_id": obj.get("user_id"),
             "user_public_id": obj.get("user_public_id"),
+            "tier": obj.get("tier"),
             "role": obj.get("role")
         }.items() if k in _keep})
         return _obj

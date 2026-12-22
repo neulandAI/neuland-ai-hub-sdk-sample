@@ -13,9 +13,9 @@ Name | Type | Description | Notes
 **source** | **string** |  | [optional] [default to undefined]
 **model** | **string** |  | [optional] [default to undefined]
 **provider** | **string** |  | [optional] [default to undefined]
-**assistant_id** | **number** |  | [optional] [default to undefined]
+**assistant_id** | [**AssistantId**](AssistantId.md) |  | [optional] [default to undefined]
 **assistant_public_id** | **string** |  | [optional] [default to undefined]
-**project_id** | **number** |  | [optional] [default to undefined]
+**project_id** | [**ProjectId**](ProjectId.md) |  | [optional] [default to undefined]
 **limit** | **number** |  | [optional] [default to undefined]
 **offset** | **number** | Row offset, for paginating rankings. | [optional] [default to 0]
 

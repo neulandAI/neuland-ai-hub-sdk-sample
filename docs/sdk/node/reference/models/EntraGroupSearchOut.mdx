@@ -1,0 +1,23 @@
+---
+title: "EntraGroupSearchOut"
+---
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**items** | [**Array&lt;EntraGroupOut&gt;**](/sdk/node/reference/models/EntraGroupOut) | Groups of all read directories. | [default to undefined]
+**next** | **string** |  | [default to undefined]
+**directories** | [**Array&lt;EntraDirectoryStatusOut&gt;**](/sdk/node/reference/models/EntraDirectoryStatusOut) | Status of each directory read for this page. | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { EntraGroupSearchOut } from '@neulandai/neuland-hub-sdk';
+
+const instance: EntraGroupSearchOut = {
+    items,
+    next,
+    directories,
+};
+```

@@ -15,6 +15,9 @@ Name | Type | Description | Notes
 **description** | **str** |  | 
 **parent_tool_call_id** | **int** |  | [optional] 
 **progress_steps** | [**List[ToolCallProgressStepOut]**](ToolCallProgressStepOut.md) | Ordered progress steps emitted during the call. | 
+**call_input** | **Dict[str, object]** |  | [optional] 
+**call_output** | [**CallOutput**](CallOutput.md) |  | [optional] 
+**approval** | **Dict[str, object]** |  | [optional] 
 
 ## Example
 

@@ -34,4 +34,12 @@ Email template identifiers with namespaced keys.
 
 * `budget_topup_added` (value: `'budget.topup.added'`)
 
+* `tenants_domain_lapsed` (value: `'tenants.domain.lapsed'`)
+
+* `tenants_domain_verify` (value: `'tenants.domain.verify'`)
+
+* `tenants_scim_seat_limit` (value: `'tenants.scim.seat_limit'`)
+
+* `notifications_generic` (value: `'notifications.generic'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

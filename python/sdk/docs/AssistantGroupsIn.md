@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **group_ids** | **List[UUID]** |  | [optional] 
+**tiers** | [**Dict[str, AssistantTierEnum]**](AssistantTierEnum.md) |  | [optional] 
 
 ## Example
 
