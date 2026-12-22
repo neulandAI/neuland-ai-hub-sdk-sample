@@ -274,7 +274,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **auth_login**
-> DeviceTokenOut auth_login(user_agent=user_agent, x_forwarded_for=x_forwarded_for, session_id=session_id, grant_type=grant_type, username=username, password=password, device_code=device_code, refresh_token=refresh_token, client_id=client_id)
+> DeviceTokenOut auth_login(username=username, password=password, grant_type=grant_type, device_code=device_code, refresh_token=refresh_token, client_id=client_id)
 
 Log in, or redeem a device grant
 
@@ -303,19 +303,16 @@ configuration = neuland_hub_sdk.Configuration(
 with neuland_hub_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = Auth(api_client)
-    user_agent = 'user_agent_example' # str |  (optional)
-    x_forwarded_for = 'x_forwarded_for_example' # str |  (optional)
-    session_id = 56 # int |  (optional)
-    grant_type = 'grant_type_example' # str |  (optional)
     username = 'username_example' # str |  (optional)
     password = 'password_example' # str |  (optional)
+    grant_type = 'grant_type_example' # str |  (optional)
     device_code = 'device_code_example' # str |  (optional)
     refresh_token = 'refresh_token_example' # str |  (optional)
     client_id = 'client_id_example' # str |  (optional)
 
     try:
         # Log in, or redeem a device grant
-        api_response = api_instance.auth_login(user_agent=user_agent, x_forwarded_for=x_forwarded_for, session_id=session_id, grant_type=grant_type, username=username, password=password, device_code=device_code, refresh_token=refresh_token, client_id=client_id)
+        api_response = api_instance.auth_login(username=username, password=password, grant_type=grant_type, device_code=device_code, refresh_token=refresh_token, client_id=client_id)
         print("The response of Auth->auth_login:\n")
         pprint(api_response)
     except Exception as e:
@@ -329,12 +326,9 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **user_agent** | **str**|  | [optional] 
- **x_forwarded_for** | **str**|  | [optional] 
- **session_id** | **int**|  | [optional] 
- **grant_type** | **str**|  | [optional] 
  **username** | **str**|  | [optional] 
  **password** | **str**|  | [optional] 
+ **grant_type** | **str**|  | [optional] 
  **device_code** | **str**|  | [optional] 
  **refresh_token** | **str**|  | [optional] 
  **client_id** | **str**|  | [optional] 

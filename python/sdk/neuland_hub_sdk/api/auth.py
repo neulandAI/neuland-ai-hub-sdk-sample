@@ -15,7 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field, StrictStr
 from typing import Dict, Optional
 from typing_extensions import Annotated
 from uuid import UUID
@@ -883,12 +883,9 @@ class Auth:
     @validate_call
     def auth_login(
         self,
-        user_agent: Optional[StrictStr] = None,
-        x_forwarded_for: Optional[StrictStr] = None,
-        session_id: Optional[StrictInt] = None,
-        grant_type: Optional[StrictStr] = None,
         username: Optional[StrictStr] = None,
         password: Optional[StrictStr] = None,
+        grant_type: Optional[StrictStr] = None,
         device_code: Optional[StrictStr] = None,
         refresh_token: Optional[StrictStr] = None,
         client_id: Optional[StrictStr] = None,
@@ -909,18 +906,12 @@ class Auth:
 
         The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
 
-        :param user_agent:
-        :type user_agent: str
-        :param x_forwarded_for:
-        :type x_forwarded_for: str
-        :param session_id:
-        :type session_id: int
-        :param grant_type:
-        :type grant_type: str
         :param username:
         :type username: str
         :param password:
         :type password: str
+        :param grant_type:
+        :type grant_type: str
         :param device_code:
         :type device_code: str
         :param refresh_token:
@@ -950,12 +941,9 @@ class Auth:
         """ # noqa: E501
 
         _param = self._auth_login_serialize(
-            user_agent=user_agent,
-            x_forwarded_for=x_forwarded_for,
-            session_id=session_id,
-            grant_type=grant_type,
             username=username,
             password=password,
+            grant_type=grant_type,
             device_code=device_code,
             refresh_token=refresh_token,
             client_id=client_id,
@@ -985,12 +973,9 @@ class Auth:
     @validate_call
     def auth_login_with_http_info(
         self,
-        user_agent: Optional[StrictStr] = None,
-        x_forwarded_for: Optional[StrictStr] = None,
-        session_id: Optional[StrictInt] = None,
-        grant_type: Optional[StrictStr] = None,
         username: Optional[StrictStr] = None,
         password: Optional[StrictStr] = None,
+        grant_type: Optional[StrictStr] = None,
         device_code: Optional[StrictStr] = None,
         refresh_token: Optional[StrictStr] = None,
         client_id: Optional[StrictStr] = None,
@@ -1011,18 +996,12 @@ class Auth:
 
         The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
 
-        :param user_agent:
-        :type user_agent: str
-        :param x_forwarded_for:
-        :type x_forwarded_for: str
-        :param session_id:
-        :type session_id: int
-        :param grant_type:
-        :type grant_type: str
         :param username:
         :type username: str
         :param password:
         :type password: str
+        :param grant_type:
+        :type grant_type: str
         :param device_code:
         :type device_code: str
         :param refresh_token:
@@ -1052,12 +1031,9 @@ class Auth:
         """ # noqa: E501
 
         _param = self._auth_login_serialize(
-            user_agent=user_agent,
-            x_forwarded_for=x_forwarded_for,
-            session_id=session_id,
-            grant_type=grant_type,
             username=username,
             password=password,
+            grant_type=grant_type,
             device_code=device_code,
             refresh_token=refresh_token,
             client_id=client_id,
@@ -1087,12 +1063,9 @@ class Auth:
     @validate_call
     def auth_login_without_preload_content(
         self,
-        user_agent: Optional[StrictStr] = None,
-        x_forwarded_for: Optional[StrictStr] = None,
-        session_id: Optional[StrictInt] = None,
-        grant_type: Optional[StrictStr] = None,
         username: Optional[StrictStr] = None,
         password: Optional[StrictStr] = None,
+        grant_type: Optional[StrictStr] = None,
         device_code: Optional[StrictStr] = None,
         refresh_token: Optional[StrictStr] = None,
         client_id: Optional[StrictStr] = None,
@@ -1113,18 +1086,12 @@ class Auth:
 
         The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
 
-        :param user_agent:
-        :type user_agent: str
-        :param x_forwarded_for:
-        :type x_forwarded_for: str
-        :param session_id:
-        :type session_id: int
-        :param grant_type:
-        :type grant_type: str
         :param username:
         :type username: str
         :param password:
         :type password: str
+        :param grant_type:
+        :type grant_type: str
         :param device_code:
         :type device_code: str
         :param refresh_token:
@@ -1154,12 +1121,9 @@ class Auth:
         """ # noqa: E501
 
         _param = self._auth_login_serialize(
-            user_agent=user_agent,
-            x_forwarded_for=x_forwarded_for,
-            session_id=session_id,
-            grant_type=grant_type,
             username=username,
             password=password,
+            grant_type=grant_type,
             device_code=device_code,
             refresh_token=refresh_token,
             client_id=client_id,
@@ -1184,12 +1148,9 @@ class Auth:
 
     def _auth_login_serialize(
         self,
-        user_agent,
-        x_forwarded_for,
-        session_id,
-        grant_type,
         username,
         password,
+        grant_type,
         device_code,
         refresh_token,
         client_id,
@@ -1216,17 +1177,13 @@ class Auth:
         # process the path parameters
         # process the query parameters
         # process the header parameters
-        if user_agent is not None:
-            _header_params['user-agent'] = user_agent
-        if x_forwarded_for is not None:
-            _header_params['x-forwarded-for'] = x_forwarded_for
         # process the form parameters
-        if grant_type is not None:
-            _form_params.append(('grant_type', grant_type))
         if username is not None:
             _form_params.append(('username', username))
         if password is not None:
             _form_params.append(('password', password))
+        if grant_type is not None:
+            _form_params.append(('grant_type', grant_type))
         if device_code is not None:
             _form_params.append(('device_code', device_code))
         if refresh_token is not None:

@@ -13714,19 +13714,16 @@ export const AuthAxiosParamCreator = function (configuration?: Configuration) {
         /**
          * The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
          * @summary Log in, or redeem a device grant
-         * @param {string | null} [userAgent] 
-         * @param {string | null} [xForwardedFor] 
-         * @param {number | null} [sessionId] 
-         * @param {string | null} [grantType] 
          * @param {string | null} [username] 
          * @param {string | null} [password] 
+         * @param {string | null} [grantType] 
          * @param {string | null} [deviceCode] 
          * @param {string | null} [refreshToken] 
          * @param {string | null} [clientId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authLogin: async (userAgent?: string | null, xForwardedFor?: string | null, sessionId?: number | null, grantType?: string | null, username?: string | null, password?: string | null, deviceCode?: string | null, refreshToken?: string | null, clientId?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        authLogin: async (username?: string | null, password?: string | null, grantType?: string | null, deviceCode?: string | null, refreshToken?: string | null, clientId?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/auth/token`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -13741,16 +13738,16 @@ export const AuthAxiosParamCreator = function (configuration?: Configuration) {
             const localVarFormParams = new URLSearchParams();
 
 
-            if (grantType !== undefined) { 
-                localVarFormParams.set('grant_type', grantType as any);
-            }
-
             if (username !== undefined) { 
                 localVarFormParams.set('username', username as any);
             }
 
             if (password !== undefined) { 
                 localVarFormParams.set('password', password as any);
+            }
+
+            if (grantType !== undefined) { 
+                localVarFormParams.set('grant_type', grantType as any);
             }
 
             if (deviceCode !== undefined) { 
@@ -13767,12 +13764,6 @@ export const AuthAxiosParamCreator = function (configuration?: Configuration) {
             localVarHeaderParameter['Content-Type'] = 'application/x-www-form-urlencoded';
             localVarHeaderParameter['Accept'] = 'application/json';
 
-            if (userAgent != null) {
-                localVarHeaderParameter['user-agent'] = String(userAgent);
-            }
-            if (xForwardedFor != null) {
-                localVarHeaderParameter['x-forwarded-for'] = String(xForwardedFor);
-            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -13942,20 +13933,17 @@ export const AuthFp = function(configuration?: Configuration) {
         /**
          * The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
          * @summary Log in, or redeem a device grant
-         * @param {string | null} [userAgent] 
-         * @param {string | null} [xForwardedFor] 
-         * @param {number | null} [sessionId] 
-         * @param {string | null} [grantType] 
          * @param {string | null} [username] 
          * @param {string | null} [password] 
+         * @param {string | null} [grantType] 
          * @param {string | null} [deviceCode] 
          * @param {string | null} [refreshToken] 
          * @param {string | null} [clientId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authLogin(userAgent?: string | null, xForwardedFor?: string | null, sessionId?: number | null, grantType?: string | null, username?: string | null, password?: string | null, deviceCode?: string | null, refreshToken?: string | null, clientId?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeviceTokenOut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.authLogin(userAgent, xForwardedFor, sessionId, grantType, username, password, deviceCode, refreshToken, clientId, options);
+        async authLogin(username?: string | null, password?: string | null, grantType?: string | null, deviceCode?: string | null, refreshToken?: string | null, clientId?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeviceTokenOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authLogin(username, password, grantType, deviceCode, refreshToken, clientId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Auth.authLogin']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -14034,20 +14022,17 @@ export const AuthFactory = function (configuration?: Configuration, basePath?: s
         /**
          * The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
          * @summary Log in, or redeem a device grant
-         * @param {string | null} [userAgent] 
-         * @param {string | null} [xForwardedFor] 
-         * @param {number | null} [sessionId] 
-         * @param {string | null} [grantType] 
          * @param {string | null} [username] 
          * @param {string | null} [password] 
+         * @param {string | null} [grantType] 
          * @param {string | null} [deviceCode] 
          * @param {string | null} [refreshToken] 
          * @param {string | null} [clientId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authLogin(userAgent?: string | null, xForwardedFor?: string | null, sessionId?: number | null, grantType?: string | null, username?: string | null, password?: string | null, deviceCode?: string | null, refreshToken?: string | null, clientId?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<DeviceTokenOut> {
-            return localVarFp.authLogin(userAgent, xForwardedFor, sessionId, grantType, username, password, deviceCode, refreshToken, clientId, options).then((request) => request(axios, basePath));
+        authLogin(username?: string | null, password?: string | null, grantType?: string | null, deviceCode?: string | null, refreshToken?: string | null, clientId?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<DeviceTokenOut> {
+            return localVarFp.authLogin(username, password, grantType, deviceCode, refreshToken, clientId, options).then((request) => request(axios, basePath));
         },
         /**
          * Search/browse the groups of all of the tenant\'s Entra directories for binding to a HUB group.  Each active Entra connection is read with an app-only token (application permission Group.Read.All); the caller\'s own directory falls back to their sign-in. A directory that cannot be read is reported in `directories`.
@@ -14118,20 +14103,17 @@ export class Auth extends BaseAPI {
     /**
      * The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
      * @summary Log in, or redeem a device grant
-     * @param {string | null} [userAgent] 
-     * @param {string | null} [xForwardedFor] 
-     * @param {number | null} [sessionId] 
-     * @param {string | null} [grantType] 
      * @param {string | null} [username] 
      * @param {string | null} [password] 
+     * @param {string | null} [grantType] 
      * @param {string | null} [deviceCode] 
      * @param {string | null} [refreshToken] 
      * @param {string | null} [clientId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public authLogin(userAgent?: string | null, xForwardedFor?: string | null, sessionId?: number | null, grantType?: string | null, username?: string | null, password?: string | null, deviceCode?: string | null, refreshToken?: string | null, clientId?: string | null, options?: RawAxiosRequestConfig) {
-        return AuthFp(this.configuration).authLogin(userAgent, xForwardedFor, sessionId, grantType, username, password, deviceCode, refreshToken, clientId, options).then((request) => request(this.axios, this.basePath));
+    public authLogin(username?: string | null, password?: string | null, grantType?: string | null, deviceCode?: string | null, refreshToken?: string | null, clientId?: string | null, options?: RawAxiosRequestConfig) {
+        return AuthFp(this.configuration).authLogin(username, password, grantType, deviceCode, refreshToken, clientId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

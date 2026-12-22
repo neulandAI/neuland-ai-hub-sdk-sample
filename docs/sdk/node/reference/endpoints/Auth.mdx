@@ -200,23 +200,17 @@ import {
 const configuration = new Configuration();
 const apiInstance = new Auth(configuration);
 
-let userAgent: string; // (optional) (default to undefined)
-let xForwardedFor: string; // (optional) (default to undefined)
-let sessionId: number; // (optional) (default to undefined)
-let grantType: string; // (optional) (default to undefined)
 let username: string; // (optional) (default to undefined)
 let password: string; // (optional) (default to undefined)
+let grantType: string; // (optional) (default to undefined)
 let deviceCode: string; // (optional) (default to undefined)
 let refreshToken: string; // (optional) (default to undefined)
 let clientId: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.authLogin(
-    userAgent,
-    xForwardedFor,
-    sessionId,
-    grantType,
     username,
     password,
+    grantType,
     deviceCode,
     refreshToken,
     clientId
@@ -227,12 +221,9 @@ const { status, data } = await apiInstance.authLogin(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **userAgent** | [**string**] |  | (optional) defaults to undefined|
-| **xForwardedFor** | [**string**] |  | (optional) defaults to undefined|
-| **sessionId** | [**number**] |  | (optional) defaults to undefined|
-| **grantType** | [**string**] |  | (optional) defaults to undefined|
 | **username** | [**string**] |  | (optional) defaults to undefined|
 | **password** | [**string**] |  | (optional) defaults to undefined|
+| **grantType** | [**string**] |  | (optional) defaults to undefined|
 | **deviceCode** | [**string**] |  | (optional) defaults to undefined|
 | **refreshToken** | [**string**] |  | (optional) defaults to undefined|
 | **clientId** | [**string**] |  | (optional) defaults to undefined|

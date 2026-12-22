@@ -50,6 +50,13 @@
 #    Operations that are new since docs/openapi.json (the previous release)
 #    and not in the table are listed as a warning: decide for each whether it
 #    ships.
+# 11. Form fields listed in FORM_FIELD_ORDER come first in their request body,
+#    so the positional arguments keep the order of the previous release. Hub
+#    4.0 made `username` and `password` of `POST /auth/token` optional, which
+#    moved them behind the header arguments: a 1.4.0 call
+#    `authLogin(email, password)` would have sent the password as the
+#    `X-Forwarded-For` header. The headers and the cookie of that operation
+#    are dropped by rule 8 for the same reason.
 #
 # Usage: python3 scripts/normalize-openapi.py <input.json> <output.json>
 
@@ -140,6 +147,14 @@ DROPPED_PARAMETERS = {
     # the new parameters would shift `options` in the Node methods.
     ("get", "/auth/connectors/callback"): {"admin_consent", "tenant", "scope"},
     ("get", "/auth/sso/{slug}/{provider}/init"): {"email", "force_login"},
+    # Hub 4.0 put these in front of `username` and `password` (see rule 11).
+    # A browser or proxy sets them, not an SDK caller.
+    ("post", "/auth/token"): {"user-agent", "x-forwarded-for", "session_id"},
+}
+
+# {(method, path): [form fields that come first, in this order]} (rule 11).
+FORM_FIELD_ORDER = {
+    ("post", "/auth/token"): ["username", "password"],
 }
 
 # {spec operationId: SDK operationId} (rule 9).
@@ -421,6 +436,27 @@ def drop_parameters(spec):
     return count
 
 
+def order_form_fields(spec):
+    count = 0
+    schemas = spec.get("components", {}).get("schemas", {})
+    for method, path, op in _operations(spec):
+        first = FORM_FIELD_ORDER.get((method, path))
+        if not first:
+            continue
+        for media in op.get("requestBody", {}).get("content", {}).values():
+            schema = media.get("schema", {})
+            if "$ref" in schema:
+                schema = schemas[schema["$ref"].rsplit("/", 1)[-1]]
+            props = schema.get("properties", {})
+            missing = [n for n in first if n not in props]
+            if missing:
+                sys.exit(f"FORM_FIELD_ORDER: {method.upper()} {path} has no form field {missing}")
+            schema["properties"] = {**{n: props[n] for n in first},
+                                    **{n: v for n, v in props.items() if n not in first}}
+            count += 1
+    return count
+
+
 def fix_operation_ids(spec):
     count = 0
     for _method, _path, op in _operations(spec):
@@ -543,6 +579,7 @@ def main():
         "request bodies added": override_request_bodies(normalized),
         "parameters dropped": drop_parameters(normalized),
         "operation ids fixed": fix_operation_ids(normalized),
+        "form bodies reordered": order_form_fields(normalized),
         "operations dropped": dropped,
         "schemas pruned": pruned,
     }

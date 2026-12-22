@@ -62,16 +62,14 @@ The SDK now has 395 methods (1.4.0: 305): 235 carried over from 1.4.0, 160 new.
 
 ### Changed
 
-- **`authLogin` / `auth_login`: the argument order changed (Hub change).** `username` and
-  `password` are now optional and come after the header arguments:
-  `authLogin(userAgent, xForwardedFor, sessionId, grantType, username, password,
-  deviceCode, refreshToken, clientId, options)`. **Node: a 1.4.0 call
-  `authLogin(username, password, ...)` now sends the email as `User-Agent` and the password
-  as `X-Forwarded-For`. Update every call.** Python calls that use keywords
-  (`auth_login(username=..., password=...)`) keep working. The arguments `xRealIp`,
-  `xClientIp`, `scope` and `clientSecret` are gone, `deviceCode` and `refreshToken` are new,
-  and the result type is `DeviceTokenOut` (`TokenOut` plus optional `expires_in` and
-  `refresh_token`).
+- **`authLogin` / `auth_login`: arguments after `password` changed (Hub change).**
+  `username` and `password` stay the first two arguments, so
+  `authLogin(username, password)` works as before; both are now optional. What follows
+  them is now `grantType`, `deviceCode`, `refreshToken`, `clientId`. The header arguments
+  (`userAgent`, `xRealIp`, `xForwardedFor`, `xClientIp`), `sessionId`, `scope` and
+  `clientSecret` are gone. **Node: a call that passed anything after `password`
+  positionally, including the axios `options`, must be updated.** The result type is
+  `DeviceTokenOut` (`TokenOut` plus optional `expires_in` and `refresh_token`).
 - **Node: `assistantsSubmitAssistant` has a new `avatarColor` argument after `avatar`**, so
   `instructions` and every argument after it moves one place.
 - **Node: `messagesSubmitMessage` has a new `libraryIds` argument after `libraryId`**, so

@@ -3817,56 +3817,7 @@
         "summary": "Log in, or redeem a device grant",
         "description": "The OAuth 2.0 token endpoint. The web app logs in with the password grant. A\ndevice client, such as the Office pane, redeems an approved device code here\n(RFC 8628) and renews its one-hour token with the refresh grant.",
         "operationId": "auth_login",
-        "parameters": [
-          {
-            "name": "user-agent",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "User-Agent"
-            }
-          },
-          {
-            "name": "x-forwarded-for",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Forwarded-For"
-            }
-          },
-          {
-            "name": "session_id",
-            "in": "cookie",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Session Id"
-            }
-          }
-        ],
+        "parameters": [],
         "requestBody": {
           "content": {
             "application/x-www-form-urlencoded": {
@@ -37191,18 +37142,6 @@
       },
       "Body_auth_login": {
         "properties": {
-          "grant_type": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Grant Type",
-            "description": "`password` (the default), `urn:ietf:params:oauth:grant-type:device_code` or `refresh_token`."
-          },
           "username": {
             "anyOf": [
               {
@@ -37226,6 +37165,18 @@
             ],
             "title": "Password",
             "description": "For the password grant: the password."
+          },
+          "grant_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grant Type",
+            "description": "`password` (the default), `urn:ietf:params:oauth:grant-type:device_code` or `refresh_token`."
           },
           "device_code": {
             "anyOf": [

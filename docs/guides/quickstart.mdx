@@ -87,10 +87,8 @@ account; admins can also manage other users' keys.
 
   const configuration = new Configuration({ basePath: "https://api.your-domain.com" });
 
-  // authLogin(userAgent, xForwardedFor, sessionId, grantType, username, password)
   const { data: token } = await new Auth(configuration).authLogin(
-    undefined, undefined, undefined, "password",
-    "you@example.com", "<your password>",
+    "you@example.com", "<your password>", "password",
   );
   configuration.accessToken = token.access_token;
 
