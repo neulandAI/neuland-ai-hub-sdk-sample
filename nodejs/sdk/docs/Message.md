@@ -16,7 +16,7 @@ All URIs are relative to */api/hub*
 |[**messagesTranslateMessage**](#messagestranslatemessage) | **GET** /messages/{message_id}/translate | Translate a message|
 
 # **messagesAnswerSharedQuestion**
-> any messagesAnswerSharedQuestion(sharedAnswerIn)
+> any messagesAnswerSharedQuestion(requestParameters: MessageMessagesAnswerSharedQuestionRequest)
 
 Anyone who may write in the chat answers one question; everyone sees the answer and who gave it, and the answer to the last open question resumes the turn.
 
@@ -37,15 +37,17 @@ let index: number; //The question, in `interrupt.action_requests` order. (defaul
 let sharedAnswerIn: SharedAnswerIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesAnswerSharedQuestion(
+const { status, data } = await apiInstance.messagesAnswerSharedQuestion({
     messageId,
     index,
     sharedAnswerIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesAnswerSharedQuestionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -81,7 +83,7 @@ const { status, data } = await apiInstance.messagesAnswerSharedQuestion(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesContinueMessage**
-> MessageSubmitOut messagesContinueMessage()
+> MessageSubmitOut messagesContinueMessage(requestParameters: MessageMessagesContinueMessageRequest)
 
 Resume an assistant reply that was cut off by the output-token limit.  Reprocesses the same assistant message: the model receives the chat history ending on the truncated reply plus a continuation instruction, and the new tokens are appended to the existing content under the same message id (no extra transcript entries). Only the newest message of a chat is continuable, and only when it completed with `state_reason=MAX_OUTPUT_TOKENS`.
 
@@ -99,13 +101,15 @@ const apiInstance = new Message(configuration);
 let messageId: string; //Public id of the truncated assistant message. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesContinueMessage(
+const { status, data } = await apiInstance.messagesContinueMessage({
     messageId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesContinueMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -140,7 +144,7 @@ const { status, data } = await apiInstance.messagesContinueMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesConvertMessage**
-> File messagesConvertMessage()
+> File messagesConvertMessage(requestParameters: MessageMessagesConvertMessageRequest)
 
 Convert a message to various document formats.
 
@@ -159,14 +163,16 @@ let messageId: string; //ID of the message to convert. (default to undefined)
 let format: 'pdf' | 'docx' | 'html' | 'rtf' | 'odt' | 'xlsx' | 'csv'; //Output format (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesConvertMessage(
+const { status, data } = await apiInstance.messagesConvertMessage({
     messageId,
     format,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesConvertMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -201,7 +207,7 @@ const { status, data } = await apiInstance.messagesConvertMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesCreateMessage**
-> MessageSubmitOut messagesCreateMessage(messageIn)
+> MessageSubmitOut messagesCreateMessage(requestParameters: MessageMessagesCreateMessageRequest)
 
 Send a JSON message to a chat (or start a new one) and enqueue generation.
 
@@ -220,13 +226,15 @@ const apiInstance = new Message(configuration);
 let messageIn: MessageIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesCreateMessage(
+const { status, data } = await apiInstance.messagesCreateMessage({
     messageIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesCreateMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -261,7 +269,7 @@ const { status, data } = await apiInstance.messagesCreateMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesGetMessage**
-> MessageDetailOut messagesGetMessage()
+> MessageDetailOut messagesGetMessage(requestParameters: MessageMessagesGetMessageRequest)
 
 Canonical recovery endpoint: full composed state of a message.
 
@@ -279,13 +287,15 @@ const apiInstance = new Message(configuration);
 let messageId: string; //ID of the message to fetch. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesGetMessage(
+const { status, data } = await apiInstance.messagesGetMessage({
     messageId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesGetMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -319,7 +329,7 @@ const { status, data } = await apiInstance.messagesGetMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesGetMessageTurn**
-> MessageTurnOut messagesGetMessageTurn()
+> MessageTurnOut messagesGetMessageTurn(requestParameters: MessageMessagesGetMessageTurnRequest)
 
 Ordered step-messages for a turn (future multi-bubble UI).
 
@@ -337,13 +347,15 @@ const apiInstance = new Message(configuration);
 let messageId: string; //Public id of any message belonging to the turn. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesGetMessageTurn(
+const { status, data } = await apiInstance.messagesGetMessageTurn({
     messageId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesGetMessageTurnRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -377,7 +389,7 @@ const { status, data } = await apiInstance.messagesGetMessageTurn(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesRephraseMessage**
-> Translation messagesRephraseMessage()
+> Translation messagesRephraseMessage(requestParameters: MessageMessagesRephraseMessageRequest)
 
 Rephrase a message\'s content in the requested style.
 
@@ -396,14 +408,16 @@ let messageId: string; //ID of the message to rephrase. (default to undefined)
 let style: 'same' | 'short' | 'long'; //Style of rephrasing: \'same\' (same length), \'short\' (shorter), or \'long\' (longer) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesRephraseMessage(
+const { status, data } = await apiInstance.messagesRephraseMessage({
     messageId,
     style,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesRephraseMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -438,7 +452,7 @@ const { status, data } = await apiInstance.messagesRephraseMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesResumeMessage**
-> any messagesResumeMessage(resumeIn)
+> any messagesResumeMessage(requestParameters: MessageMessagesResumeMessageRequest)
 
 Approve, reject, or edit the gated tool call that paused this reply, or answer its pending clarification question(s) with \'respond\'.
 
@@ -458,14 +472,16 @@ let messageId: string; //Public id of the assistant reply to resume. (default to
 let resumeIn: ResumeIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesResumeMessage(
+const { status, data } = await apiInstance.messagesResumeMessage({
     messageId,
     resumeIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesResumeMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -501,7 +517,7 @@ const { status, data } = await apiInstance.messagesResumeMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesSubmitMessage**
-> MessageSubmitOut messagesSubmitMessage()
+> MessageSubmitOut messagesSubmitMessage(requestParameters: MessageMessagesSubmitMessageRequest = {})
 
 Send a multipart message with optional file uploads and enqueue generation.
 
@@ -542,7 +558,7 @@ let attachments: string; // (optional) (default to undefined)
 let clientAttachment: string; // (optional) (default to undefined)
 let openFiles: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesSubmitMessage(
+const { status, data } = await apiInstance.messagesSubmitMessage({
     cookieName,
     content,
     projectId,
@@ -568,10 +584,12 @@ const { status, data } = await apiInstance.messagesSubmitMessage(
     attachments,
     clientAttachment,
     openFiles
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesSubmitMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -629,7 +647,7 @@ const { status, data } = await apiInstance.messagesSubmitMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesTranslateMessage**
-> Translation messagesTranslateMessage()
+> Translation messagesTranslateMessage(requestParameters: MessageMessagesTranslateMessageRequest)
 
 Translate a message\'s content into the requested language.
 
@@ -648,14 +666,16 @@ let messageId: string; //ID of the message to translate. (default to undefined)
 let lang: string; //Target language. Preferably RFC 5646 format. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.messagesTranslateMessage(
+const { status, data } = await apiInstance.messagesTranslateMessage({
     messageId,
     lang,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MessageMessagesTranslateMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

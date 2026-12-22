@@ -9,7 +9,7 @@ All URIs are relative to */api/hub*
 |[**v1ListRoutines**](#v1listroutines) | **GET** /v1/read/routines | The routines the caller may read|
 
 # **v1ListRoutineApprovals**
-> any v1ListRoutineApprovals()
+> any v1ListRoutineApprovals(requestParameters: ReadsV1ListRoutineApprovalsRequest = {})
 
 Of routines the caller reads: those they may decide, and those of routines they sponsor, newest first.
 
@@ -26,12 +26,14 @@ const apiInstance = new Reads(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListRoutineApprovals(
+const { status, data } = await apiInstance.v1ListRoutineApprovals({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ReadsV1ListRoutineApprovalsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -61,7 +63,7 @@ const { status, data } = await apiInstance.v1ListRoutineApprovals(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListRoutineRuns**
-> any v1ListRoutineRuns()
+> any v1ListRoutineRuns(requestParameters: ReadsV1ListRoutineRunsRequest)
 
 `run_id` and `run` per run, with `run` that one run with its `detail` too; none for a routine the caller may not read.
 
@@ -81,15 +83,17 @@ let run: string; //Only this run, in full. (optional) (default to undefined)
 let limit: number; //Page size, at most 200. (optional) (default to 20)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListRoutineRuns(
+const { status, data } = await apiInstance.v1ListRoutineRuns({
     routine,
     run,
     limit,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ReadsV1ListRoutineRunsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -122,7 +126,7 @@ const { status, data } = await apiInstance.v1ListRoutineRuns(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListRoutines**
-> any v1ListRoutines()
+> any v1ListRoutines(requestParameters: ReadsV1ListRoutinesRequest = {})
 
 Newest first, once nnext has pushed them, each with the caller\'s strongest role, whether their own grant lets them run it, and the arming asks its triggers that are off wait on (`arm_requests`).
 
@@ -139,12 +143,14 @@ const apiInstance = new Reads(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListRoutines(
+const { status, data } = await apiInstance.v1ListRoutines({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ReadsV1ListRoutinesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

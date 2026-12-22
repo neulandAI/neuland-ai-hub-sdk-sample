@@ -39,7 +39,7 @@ All URIs are relative to */api/hub*
 |[**tenantsVerifyCurrentTenantDomain**](#tenantsverifycurrenttenantdomain) | **POST** /tenants/current/domains/{domain}/verify | Verify a domain of the current tenant via DNS|
 
 # **tenantsAddLibraryToTenants**
-> any tenantsAddLibraryToTenants()
+> any tenantsAddLibraryToTenants(requestParameters: TenantTenantsAddLibraryToTenantsRequest)
 
 Assign a library to a tenant (library owner who is admin of that tenant).
 
@@ -58,14 +58,16 @@ let libraryId: string; //Public id of the library to assign. (default to undefin
 let tenantId: string; //Public id of the tenant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsAddLibraryToTenants(
+const { status, data } = await apiInstance.tenantsAddLibraryToTenants({
     libraryId,
     tenantId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsAddLibraryToTenantsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -100,7 +102,7 @@ const { status, data } = await apiInstance.tenantsAddLibraryToTenants(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsCreateScimConnection**
-> ScimConnectionOut tenantsCreateScimConnection(scimConnectionIn)
+> ScimConnectionOut tenantsCreateScimConnection(requestParameters: TenantTenantsCreateScimConnectionRequest)
 
 Created disabled unless `enabled`; issue a token, enter it with `scim_base_url` at the IdP, then enable.
 
@@ -120,14 +122,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let scimConnectionIn: ScimConnectionIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateScimConnection(
+const { status, data } = await apiInstance.tenantsCreateScimConnection({
     tenantId,
     scimConnectionIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsCreateScimConnectionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -163,7 +167,7 @@ const { status, data } = await apiInstance.tenantsCreateScimConnection(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsCreateScimToken**
-> ScimTokenCreatedOut tenantsCreateScimToken(scimTokenIn)
+> ScimTokenCreatedOut tenantsCreateScimToken(requestParameters: TenantTenantsCreateScimTokenRequest)
 
 The token is in this response only; at most two are live at a time.
 
@@ -184,15 +188,17 @@ let connectionId: string; //Public id of the SCIM connection. (default to undefi
 let scimTokenIn: ScimTokenIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateScimToken(
+const { status, data } = await apiInstance.tenantsCreateScimToken({
     tenantId,
     connectionId,
     scimTokenIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsCreateScimTokenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -229,7 +235,7 @@ const { status, data } = await apiInstance.tenantsCreateScimToken(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsCreateSsoConnection**
-> SsoConnectionOut tenantsCreateSsoConnection(ssoConnectionIn)
+> SsoConnectionOut tenantsCreateSsoConnection(requestParameters: TenantTenantsCreateSsoConnectionRequest)
 
 Add an identity provider; `domains` routes those email domains\' logins to it. A tenant admin\'s connection starts as a draft: activate it after a test login (`POST .../test`).
 
@@ -249,14 +255,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let ssoConnectionIn: SsoConnectionIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateSsoConnection(
+const { status, data } = await apiInstance.tenantsCreateSsoConnection({
     tenantId,
     ssoConnectionIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsCreateSsoConnectionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -292,7 +300,7 @@ const { status, data } = await apiInstance.tenantsCreateSsoConnection(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsCreateTenant**
-> TenantOut tenantsCreateTenant(tenantIn)
+> TenantOut tenantsCreateTenant(requestParameters: TenantTenantsCreateTenantRequest)
 
 Create a new tenant (platform operator or parent tenant admin).
 
@@ -311,13 +319,15 @@ const apiInstance = new Tenant(configuration);
 let tenantIn: TenantIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateTenant(
+const { status, data } = await apiInstance.tenantsCreateTenant({
     tenantIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsCreateTenantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -351,7 +361,7 @@ const { status, data } = await apiInstance.tenantsCreateTenant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsCreateTenantConnector**
-> any tenantsCreateTenantConnector()
+> any tenantsCreateTenantConnector(requestParameters: TenantTenantsCreateTenantConnectorRequest)
 
 Enable a connector for a tenant (superadmin or parent tenant admin).
 
@@ -370,14 +380,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let connectorId: string; //Public id of the connector to enable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateTenantConnector(
+const { status, data } = await apiInstance.tenantsCreateTenantConnector({
     tenantId,
     connectorId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsCreateTenantConnectorRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -412,7 +424,7 @@ const { status, data } = await apiInstance.tenantsCreateTenantConnector(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsCreateTenantModel**
-> CustomModelConfigOut tenantsCreateTenantModel(customModelIn)
+> CustomModelConfigOut tenantsCreateTenantModel(requestParameters: TenantTenantsCreateTenantModelRequest)
 
 Add a model only this tenant can see and use, and enable it by default.
 
@@ -432,14 +444,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let customModelIn: CustomModelIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateTenantModel(
+const { status, data } = await apiInstance.tenantsCreateTenantModel({
     tenantId,
     customModelIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsCreateTenantModelRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -475,7 +489,7 @@ const { status, data } = await apiInstance.tenantsCreateTenantModel(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsCreateTenantTool**
-> any tenantsCreateTenantTool()
+> any tenantsCreateTenantTool(requestParameters: TenantTenantsCreateTenantToolRequest)
 
 Enable a tool for a tenant (superadmin or parent tenant admin).
 
@@ -494,14 +508,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let toolId: string; //Public id of the tool to enable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateTenantTool(
+const { status, data } = await apiInstance.tenantsCreateTenantTool({
     tenantId,
     toolId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsCreateTenantToolRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -535,7 +551,7 @@ const { status, data } = await apiInstance.tenantsCreateTenantTool(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsDeleteScimConnection**
-> tenantsDeleteScimConnection()
+> tenantsDeleteScimConnection(requestParameters: TenantTenantsDeleteScimConnectionRequest)
 
 Its tokens stop working; its users and groups stay, managed in the Hub.
 
@@ -554,14 +570,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let connectionId: string; //Public id of the SCIM connection. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsDeleteScimConnection(
+const { status, data } = await apiInstance.tenantsDeleteScimConnection({
     tenantId,
     connectionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsDeleteScimConnectionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -596,7 +614,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsDeleteSsoConnection**
-> SsoConnectionDeletedOut tenantsDeleteSsoConnection()
+> SsoConnectionDeletedOut tenantsDeleteSsoConnection(requestParameters: TenantTenantsDeleteSsoConnectionRequest)
 
 Remove an identity provider: end the sessions signed in through it and deactivate the users who could sign in only through it (their data stays). Disabling it instead pauses it and keeps the users active.
 
@@ -615,14 +633,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let connectionId: string; //Public id of the connection. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsDeleteSsoConnection(
+const { status, data } = await apiInstance.tenantsDeleteSsoConnection({
     tenantId,
     connectionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsDeleteSsoConnectionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -657,7 +677,7 @@ const { status, data } = await apiInstance.tenantsDeleteSsoConnection(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsDeleteTenant**
-> tenantsDeleteTenant()
+> tenantsDeleteTenant(requestParameters: TenantTenantsDeleteTenantRequest)
 
 Delete a tenant by id (superadmin or parent tenant admin).
 
@@ -675,13 +695,15 @@ const apiInstance = new Tenant(configuration);
 let tenantId: string; //Public id of the tenant to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsDeleteTenant(
+const { status, data } = await apiInstance.tenantsDeleteTenant({
     tenantId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsDeleteTenantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -715,7 +737,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsDeleteTenantConnector**
-> tenantsDeleteTenantConnector()
+> tenantsDeleteTenantConnector(requestParameters: TenantTenantsDeleteTenantConnectorRequest)
 
 Disable a connector for a tenant (superadmin or parent tenant admin).
 
@@ -734,14 +756,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let connectorId: string; //Public id of the connector to disable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsDeleteTenantConnector(
+const { status, data } = await apiInstance.tenantsDeleteTenantConnector({
     tenantId,
     connectorId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsDeleteTenantConnectorRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -776,7 +800,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsDeleteTenantModel**
-> tenantsDeleteTenantModel()
+> tenantsDeleteTenantModel(requestParameters: TenantTenantsDeleteTenantModelRequest)
 
 Disable an LLM catalog model for a tenant.
 
@@ -795,14 +819,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let modelId: string; //Public id of the LLM catalog model to disable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsDeleteTenantModel(
+const { status, data } = await apiInstance.tenantsDeleteTenantModel({
     tenantId,
     modelId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsDeleteTenantModelRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -838,7 +864,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsDeleteTenantTool**
-> tenantsDeleteTenantTool()
+> tenantsDeleteTenantTool(requestParameters: TenantTenantsDeleteTenantToolRequest)
 
 Disable a tool for a tenant (superadmin or parent tenant admin).
 
@@ -857,14 +883,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let toolId: string; //Public id of the tool to disable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsDeleteTenantTool(
+const { status, data } = await apiInstance.tenantsDeleteTenantTool({
     tenantId,
     toolId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsDeleteTenantToolRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -899,7 +927,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsGetCurrentTenant**
-> TenantOut tenantsGetCurrentTenant()
+> TenantOut tenantsGetCurrentTenant(requestParameters: TenantTenantsGetCurrentTenantRequest = {})
 
 Get the tenant the current user belongs to.
 
@@ -916,12 +944,14 @@ const apiInstance = new Tenant(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsGetCurrentTenant(
+const { status, data } = await apiInstance.tenantsGetCurrentTenant({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsGetCurrentTenantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -952,7 +982,7 @@ const { status, data } = await apiInstance.tenantsGetCurrentTenant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsGetScimConnection**
-> ScimConnectionOut tenantsGetScimConnection()
+> ScimConnectionOut tenantsGetScimConnection(requestParameters: TenantTenantsGetScimConnectionRequest)
 
 One SCIM connection with its tokens (never their values).
 
@@ -971,14 +1001,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let connectionId: string; //Public id of the SCIM connection. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsGetScimConnection(
+const { status, data } = await apiInstance.tenantsGetScimConnection({
     tenantId,
     connectionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsGetScimConnectionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1013,7 +1045,7 @@ const { status, data } = await apiInstance.tenantsGetScimConnection(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsGetSsoConnection**
-> SsoConnectionOut tenantsGetSsoConnection()
+> SsoConnectionOut tenantsGetSsoConnection(requestParameters: TenantTenantsGetSsoConnectionRequest)
 
 One of the tenant\'s identity providers, with its last login and error.
 
@@ -1032,14 +1064,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let connectionId: string; //Public id of the connection. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsGetSsoConnection(
+const { status, data } = await apiInstance.tenantsGetSsoConnection({
     tenantId,
     connectionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsGetSsoConnectionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1074,7 +1108,7 @@ const { status, data } = await apiInstance.tenantsGetSsoConnection(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsGetTenantModelConfig**
-> CustomModelConfigOut tenantsGetTenantModelConfig()
+> CustomModelConfigOut tenantsGetTenantModelConfig(requestParameters: TenantTenantsGetTenantModelConfigRequest)
 
 The saved configuration of one of the tenant\'s own models, to edit it. Keys are never returned; `has_api_key` says whether one is stored.
 
@@ -1093,14 +1127,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let modelId: string; //Public id of one of the tenant\'s models. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsGetTenantModelConfig(
+const { status, data } = await apiInstance.tenantsGetTenantModelConfig({
     tenantId,
     modelId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsGetTenantModelConfigRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1135,7 +1171,7 @@ const { status, data } = await apiInstance.tenantsGetTenantModelConfig(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsListScimConnections**
-> Array<ScimConnectionOut> tenantsListScimConnections()
+> Array<ScimConnectionOut> tenantsListScimConnections(requestParameters: TenantTenantsListScimConnectionsRequest)
 
 The identity providers that provision the tenant\'s users over SCIM.
 
@@ -1153,13 +1189,15 @@ const apiInstance = new Tenant(configuration);
 let tenantId: string; //Public id of the tenant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsListScimConnections(
+const { status, data } = await apiInstance.tenantsListScimConnections({
     tenantId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsListScimConnectionsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1193,7 +1231,7 @@ const { status, data } = await apiInstance.tenantsListScimConnections(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsListSsoConnections**
-> Array<SsoConnectionOut> tenantsListSsoConnections()
+> Array<SsoConnectionOut> tenantsListSsoConnections(requestParameters: TenantTenantsListSsoConnectionsRequest)
 
 The identity providers the tenant\'s users sign in with.
 
@@ -1211,13 +1249,15 @@ const apiInstance = new Tenant(configuration);
 let tenantId: string; //Public id of the tenant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsListSsoConnections(
+const { status, data } = await apiInstance.tenantsListSsoConnections({
     tenantId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsListSsoConnectionsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1251,7 +1291,7 @@ const { status, data } = await apiInstance.tenantsListSsoConnections(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsListTenantModels**
-> Array<TenantModelOut> tenantsListTenantModels()
+> Array<TenantModelOut> tenantsListTenantModels(requestParameters: TenantTenantsListTenantModelsRequest)
 
 Every model the tenant can turn on, with its enabled / default state.  In-service platform models plus the models the tenant added itself, each with its maker, hosting location code, data residency (EU / US / GLOBAL, from the GDPR flag and the code) and prices per token.
 
@@ -1269,13 +1309,15 @@ const apiInstance = new Tenant(configuration);
 let tenantId: string; //Public id of the tenant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsListTenantModels(
+const { status, data } = await apiInstance.tenantsListTenantModels({
     tenantId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsListTenantModelsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1309,7 +1351,7 @@ const { status, data } = await apiInstance.tenantsListTenantModels(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsPutTenantModel**
-> TenantLLM tenantsPutTenantModel()
+> TenantLLM tenantsPutTenantModel(requestParameters: TenantTenantsPutTenantModelRequest)
 
 Enable an LLM catalog model for a tenant.
 
@@ -1330,15 +1372,17 @@ let modelId: string; //Public id of the LLM catalog model to enable. (default to
 let cookieName: string; // (optional) (default to undefined)
 let tenantModelIn: TenantModelIn; // (optional)
 
-const { status, data } = await apiInstance.tenantsPutTenantModel(
+const { status, data } = await apiInstance.tenantsPutTenantModel({
     tenantId,
     modelId,
     cookieName,
     tenantModelIn
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsPutTenantModelRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1375,7 +1419,7 @@ const { status, data } = await apiInstance.tenantsPutTenantModel(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsRemoveTenantLibraryMember**
-> tenantsRemoveTenantLibraryMember()
+> tenantsRemoveTenantLibraryMember(requestParameters: TenantTenantsRemoveTenantLibraryMemberRequest)
 
 Remove a library assignment from a tenant (library owner who is tenant admin).
 
@@ -1394,14 +1438,16 @@ let libraryId: string; //Public id of the library to unassign. (default to undef
 let tenantId: string; //Public id of the tenant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsRemoveTenantLibraryMember(
+const { status, data } = await apiInstance.tenantsRemoveTenantLibraryMember({
     libraryId,
     tenantId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsRemoveTenantLibraryMemberRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1436,7 +1482,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsRemoveTenantTarif**
-> tenantsRemoveTenantTarif()
+> tenantsRemoveTenantTarif(requestParameters: TenantTenantsRemoveTenantTarifRequest)
 
 End the tenant\'s active tariff. The tenant is then on no plan, which the budget gate does not limit.
 
@@ -1454,13 +1500,15 @@ const apiInstance = new Tenant(configuration);
 let tenantId: string; //Public id of the tenant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsRemoveTenantTarif(
+const { status, data } = await apiInstance.tenantsRemoveTenantTarif({
     tenantId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsRemoveTenantTarifRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1494,7 +1542,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsRevokeScimToken**
-> tenantsRevokeScimToken()
+> tenantsRevokeScimToken(requestParameters: TenantTenantsRevokeScimTokenRequest)
 
 The IdP gets 401 with this token from now on.
 
@@ -1514,15 +1562,17 @@ let connectionId: string; //Public id of the SCIM connection. (default to undefi
 let tokenId: string; //Public id of the token. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsRevokeScimToken(
+const { status, data } = await apiInstance.tenantsRevokeScimToken({
     tenantId,
     connectionId,
     tokenId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsRevokeScimTokenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1558,7 +1608,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsStartSsoConnectionTest**
-> SsoInitOut tenantsStartSsoConnectionTest()
+> SsoInitOut tenantsStartSsoConnectionTest(requestParameters: TenantTenantsStartSsoConnectionTestRequest)
 
 The IdP authorize URL of a test login, in any status. Its exchange (`POST /auth/sso/{slug}/{provider}/exchange`) checks the OAuth client and the directory and returns `{\"test_succeeded\": true}`, records it on the connection and signs nobody in.
 
@@ -1577,14 +1627,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let connectionId: string; //Public id of the connection. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsStartSsoConnectionTest(
+const { status, data } = await apiInstance.tenantsStartSsoConnectionTest({
     tenantId,
     connectionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsStartSsoConnectionTestRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1620,7 +1672,7 @@ const { status, data } = await apiInstance.tenantsStartSsoConnectionTest(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsTestTenantModel**
-> LLMConnectionTestOut tenantsTestTenantModel(customModelTestIn)
+> LLMConnectionTestOut tenantsTestTenantModel(requestParameters: TenantTenantsTestTenantModelRequest)
 
 Send one short request with an unsaved configuration.  With `model_id`, the saved model supplies whatever the payload omits, the stored key included. A reachable-but-failing configuration returns `ok=false` with HTTP 200 and the provider\'s message in `detail`.
 
@@ -1640,14 +1692,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let customModelTestIn: CustomModelTestIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsTestTenantModel(
+const { status, data } = await apiInstance.tenantsTestTenantModel({
     tenantId,
     customModelTestIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsTestTenantModelRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1682,7 +1736,7 @@ const { status, data } = await apiInstance.tenantsTestTenantModel(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsUpdateCurrentTenant**
-> TenantOut tenantsUpdateCurrentTenant(tenantUpdateIn)
+> TenantOut tenantsUpdateCurrentTenant(requestParameters: TenantTenantsUpdateCurrentTenantRequest)
 
 Update the current user\'s tenant (tenant admin; some fields superadmin-only).
 
@@ -1702,14 +1756,16 @@ let tenantUpdateIn: TenantUpdateIn; //
 let force: boolean; //Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsUpdateCurrentTenant(
+const { status, data } = await apiInstance.tenantsUpdateCurrentTenant({
     tenantUpdateIn,
     force,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsUpdateCurrentTenantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1744,7 +1800,7 @@ const { status, data } = await apiInstance.tenantsUpdateCurrentTenant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsUpdateScimConnection**
-> ScimConnectionOut tenantsUpdateScimConnection(scimConnectionUpdateIn)
+> ScimConnectionOut tenantsUpdateScimConnection(requestParameters: TenantTenantsUpdateScimConnectionRequest)
 
 Rename, enable or disable (its tokens then get 401), or link another SSO connection.
 
@@ -1765,15 +1821,17 @@ let connectionId: string; //Public id of the SCIM connection. (default to undefi
 let scimConnectionUpdateIn: ScimConnectionUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsUpdateScimConnection(
+const { status, data } = await apiInstance.tenantsUpdateScimConnection({
     tenantId,
     connectionId,
     scimConnectionUpdateIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsUpdateScimConnectionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1810,7 +1868,7 @@ const { status, data } = await apiInstance.tenantsUpdateScimConnection(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsUpdateSsoConnection**
-> SsoConnectionOut tenantsUpdateSsoConnection(ssoConnectionUpdateIn)
+> SsoConnectionOut tenantsUpdateSsoConnection(requestParameters: TenantTenantsUpdateSsoConnectionRequest)
 
 Rename, activate or disable (ending its sessions: see `sessions_ended`), change the own client, the JIT rule or the linked domains. The issuer cannot change. A new OAuth client needs a new test login before a draft activates.
 
@@ -1831,15 +1889,17 @@ let connectionId: string; //Public id of the connection. (default to undefined)
 let ssoConnectionUpdateIn: SsoConnectionUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsUpdateSsoConnection(
+const { status, data } = await apiInstance.tenantsUpdateSsoConnection({
     tenantId,
     connectionId,
     ssoConnectionUpdateIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsUpdateSsoConnectionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1876,7 +1936,7 @@ const { status, data } = await apiInstance.tenantsUpdateSsoConnection(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsUpdateTenant**
-> TenantOut tenantsUpdateTenant(tenantUpdateIn)
+> TenantOut tenantsUpdateTenant(requestParameters: TenantTenantsUpdateTenantRequest)
 
 Update a tenant by id (superadmin or parent tenant admin).
 
@@ -1897,15 +1957,17 @@ let tenantUpdateIn: TenantUpdateIn; //
 let force: boolean; //Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsUpdateTenant(
+const { status, data } = await apiInstance.tenantsUpdateTenant({
     tenantId,
     tenantUpdateIn,
     force,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsUpdateTenantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1942,7 +2004,7 @@ const { status, data } = await apiInstance.tenantsUpdateTenant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsUpdateTenantModel**
-> CustomModelConfigOut tenantsUpdateTenantModel(customModelUpdate)
+> CustomModelConfigOut tenantsUpdateTenantModel(requestParameters: TenantTenantsUpdateTenantModelRequest)
 
 Change one of the tenant\'s own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
 
@@ -1963,15 +2025,17 @@ let modelId: string; //Public id of one of the tenant\'s models. (default to und
 let customModelUpdate: CustomModelUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsUpdateTenantModel(
+const { status, data } = await apiInstance.tenantsUpdateTenantModel({
     tenantId,
     modelId,
     customModelUpdate,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsUpdateTenantModelRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -2008,7 +2072,7 @@ const { status, data } = await apiInstance.tenantsUpdateTenantModel(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsVerifyCurrentTenantDomain**
-> TenantDomainOut tenantsVerifyCurrentTenantDomain()
+> TenantDomainOut tenantsVerifyCurrentTenantDomain(requestParameters: TenantTenantsVerifyCurrentTenantDomainRequest)
 
 Look up the TXT record at `_neuland-verification.<domain>`. On a verified or lapsed domain this checks again; a match clears the lapse.
 
@@ -2026,13 +2090,15 @@ const apiInstance = new Tenant(configuration);
 let domain: string; //Email domain to verify. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsVerifyCurrentTenantDomain(
+const { status, data } = await apiInstance.tenantsVerifyCurrentTenantDomain({
     domain,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TenantTenantsVerifyCurrentTenantDomainRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

@@ -13,7 +13,7 @@ All URIs are relative to */api/hub*
 |[**alertsUpdateAlert**](#alertsupdatealert) | **PATCH** /alerts/{alert_id} | Update a budget alert|
 
 # **alertsBudgetForecast**
-> BudgetForecast alertsBudgetForecast()
+> BudgetForecast alertsBudgetForecast(requestParameters: AlertAlertsBudgetForecastRequest = {})
 
 Return a run-rate projection of month-end spend (plus the summary it builds on).
 
@@ -30,12 +30,14 @@ const apiInstance = new Alert(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.alertsBudgetForecast(
+const { status, data } = await apiInstance.alertsBudgetForecast({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AlertAlertsBudgetForecastRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -67,7 +69,7 @@ const { status, data } = await apiInstance.alertsBudgetForecast(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **alertsBudgetSummary**
-> BudgetSummary alertsBudgetSummary()
+> BudgetSummary alertsBudgetSummary(requestParameters: AlertAlertsBudgetSummaryRequest = {})
 
 Return current-month spend vs the tenant\'s monthly pool budget.  Replaces the three PostgREST reads the dashboard stitches client-side (tenants → tenant_tarifs → usage_costs) with a single server-computed cap.
 
@@ -84,12 +86,14 @@ const apiInstance = new Alert(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.alertsBudgetSummary(
+const { status, data } = await apiInstance.alertsBudgetSummary({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AlertAlertsBudgetSummaryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -121,7 +125,7 @@ const { status, data } = await apiInstance.alertsBudgetSummary(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **alertsCancelTopUp**
-> BudgetTopUpOut alertsCancelTopUp()
+> BudgetTopUpOut alertsCancelTopUp(requestParameters: AlertAlertsCancelTopUpRequest)
 
 Stop a top-up adding headroom, keeping what it has already covered.
 
@@ -139,13 +143,15 @@ const apiInstance = new Alert(configuration);
 let topUpId: string; //Public id of the budget top-up to cancel. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.alertsCancelTopUp(
+const { status, data } = await apiInstance.alertsCancelTopUp({
     topUpId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AlertAlertsCancelTopUpRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -179,7 +185,7 @@ const { status, data } = await apiInstance.alertsCancelTopUp(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **alertsCreateAlert**
-> BudgetAlert alertsCreateAlert(budgetAlertRequest)
+> BudgetAlert alertsCreateAlert(requestParameters: AlertAlertsCreateAlertRequest)
 
 Create a new budget alert with threshold and current spend.
 
@@ -198,13 +204,15 @@ const apiInstance = new Alert(configuration);
 let budgetAlertRequest: BudgetAlertRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.alertsCreateAlert(
+const { status, data } = await apiInstance.alertsCreateAlert({
     budgetAlertRequest,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AlertAlertsCreateAlertRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -237,7 +245,7 @@ const { status, data } = await apiInstance.alertsCreateAlert(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **alertsCreateTopUp**
-> BudgetTopUpOut alertsCreateTopUp(budgetTopUpRequest)
+> BudgetTopUpOut alertsCreateTopUp(requestParameters: AlertAlertsCreateTopUpRequest)
 
 Raise the tenant\'s pool budget for the current calendar month.
 
@@ -256,13 +264,15 @@ const apiInstance = new Alert(configuration);
 let budgetTopUpRequest: BudgetTopUpRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.alertsCreateTopUp(
+const { status, data } = await apiInstance.alertsCreateTopUp({
     budgetTopUpRequest,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AlertAlertsCreateTopUpRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -295,7 +305,7 @@ const { status, data } = await apiInstance.alertsCreateTopUp(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **alertsDeleteAlert**
-> alertsDeleteAlert()
+> alertsDeleteAlert(requestParameters: AlertAlertsDeleteAlertRequest)
 
 Delete an existing budget alert.
 
@@ -313,13 +323,15 @@ const apiInstance = new Alert(configuration);
 let alertId: string; //Public id of the budget alert to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.alertsDeleteAlert(
+const { status, data } = await apiInstance.alertsDeleteAlert({
     alertId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AlertAlertsDeleteAlertRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -353,7 +365,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **alertsUpdateAlert**
-> BudgetAlert alertsUpdateAlert(budgetAlertUpdate)
+> BudgetAlert alertsUpdateAlert(requestParameters: AlertAlertsUpdateAlertRequest)
 
 Update an existing budget alert.
 
@@ -373,14 +385,16 @@ let alertId: string; //Public id of the budget alert to update. (default to unde
 let budgetAlertUpdate: BudgetAlertUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.alertsUpdateAlert(
+const { status, data } = await apiInstance.alertsUpdateAlert({
     alertId,
     budgetAlertUpdate,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AlertAlertsUpdateAlertRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

@@ -10,7 +10,7 @@ All URIs are relative to */api/hub*
 |[**settingsWebSearchEngines**](#settingswebsearchengines) | **GET** /settings/web-search-engines | List available web search engines|
 
 # **settingsCurrent**
-> Settings settingsCurrent()
+> Settings settingsCurrent(requestParameters: SettingsSettingsCurrentRequest = {})
 
 Get the settings for the current user\'s tenant, creating defaults if absent. Without MANAGE_SETTINGS the admin-only fields come back null.
 
@@ -27,12 +27,14 @@ const apiInstance = new Settings(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.settingsCurrent(
+const { status, data } = await apiInstance.settingsCurrent({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SettingsSettingsCurrentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -63,7 +65,7 @@ const { status, data } = await apiInstance.settingsCurrent(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsUpdateCurrentSettings**
-> Settings settingsUpdateCurrentSettings(settingsIn)
+> Settings settingsUpdateCurrentSettings(requestParameters: SettingsSettingsUpdateCurrentSettingsRequest)
 
 Update the settings for the current user\'s tenant (tenant admin only).
 
@@ -82,13 +84,15 @@ const apiInstance = new Settings(configuration);
 let settingsIn: SettingsIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.settingsUpdateCurrentSettings(
+const { status, data } = await apiInstance.settingsUpdateCurrentSettings({
     settingsIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SettingsSettingsUpdateCurrentSettingsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -121,7 +125,7 @@ const { status, data } = await apiInstance.settingsUpdateCurrentSettings(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsUpdateSettings**
-> Settings settingsUpdateSettings(settingsIn)
+> Settings settingsUpdateSettings(requestParameters: SettingsSettingsUpdateSettingsRequest)
 
 Update a tenant\'s settings by id (tenant admin; some fields superadmin-only).
 
@@ -141,14 +145,16 @@ let settingsId: string; //Public id of the settings record to update. (default t
 let settingsIn: SettingsIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.settingsUpdateSettings(
+const { status, data } = await apiInstance.settingsUpdateSettings({
     settingsId,
     settingsIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SettingsSettingsUpdateSettingsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -183,7 +189,7 @@ const { status, data } = await apiInstance.settingsUpdateSettings(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsWebSearchEngines**
-> Array<string | null> settingsWebSearchEngines()
+> Array<string | null> settingsWebSearchEngines(requestParameters: SettingsSettingsWebSearchEnginesRequest = {})
 
 List the web search engines a tenant can use on this deployment.
 
@@ -200,12 +206,14 @@ const apiInstance = new Settings(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.settingsWebSearchEngines(
+const { status, data } = await apiInstance.settingsWebSearchEngines({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SettingsSettingsWebSearchEnginesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

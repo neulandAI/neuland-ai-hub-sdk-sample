@@ -9,7 +9,7 @@ All URIs are relative to */api/hub*
 |[**tarifsUpdateTarif**](#tarifsupdatetarif) | **PATCH** /tarifs/{tarif_id} | Update a tarif plan|
 
 # **tarifsCreateTarif**
-> Tarif tarifsCreateTarif(tarifIn)
+> Tarif tarifsCreateTarif(requestParameters: TarifTarifsCreateTarifRequest)
 
 Create a new tarif plan.
 
@@ -28,13 +28,15 @@ const apiInstance = new Tarif(configuration);
 let tarifIn: TarifIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tarifsCreateTarif(
+const { status, data } = await apiInstance.tarifsCreateTarif({
     tarifIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TarifTarifsCreateTarifRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -67,7 +69,7 @@ const { status, data } = await apiInstance.tarifsCreateTarif(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tarifsDeleteTarif**
-> tarifsDeleteTarif()
+> tarifsDeleteTarif(requestParameters: TarifTarifsDeleteTarifRequest)
 
 Delete a tarif plan.
 
@@ -85,13 +87,15 @@ const apiInstance = new Tarif(configuration);
 let tarifId: string; //Public id of the tarif to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tarifsDeleteTarif(
+const { status, data } = await apiInstance.tarifsDeleteTarif({
     tarifId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TarifTarifsDeleteTarifRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -126,7 +130,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tarifsUpdateTarif**
-> Tarif tarifsUpdateTarif(tarifIn)
+> Tarif tarifsUpdateTarif(requestParameters: TarifTarifsUpdateTarifRequest)
 
 Update an existing tarif plan.
 
@@ -146,14 +150,16 @@ let tarifId: string; //Public id of the tarif to update. (default to undefined)
 let tarifIn: TarifIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tarifsUpdateTarif(
+const { status, data } = await apiInstance.tarifsUpdateTarif({
     tarifId,
     tarifIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TarifTarifsUpdateTarifRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

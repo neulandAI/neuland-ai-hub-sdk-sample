@@ -21,7 +21,7 @@ All URIs are relative to */api/hub*
 |[**v1UploadWorkspaceFile**](#v1uploadworkspacefile) | **POST** /v1/spaces/{space_id}/attachments | Upload a file into the workspace|
 
 # **v1ArchiveSelectedSpaceFiles**
-> any v1ArchiveSelectedSpaceFiles(archiveSelectionBody)
+> any v1ArchiveSelectedSpaceFiles(requestParameters: SpacesV1ArchiveSelectedSpaceFilesRequest)
 
 
 ### Example
@@ -40,14 +40,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let archiveSelectionBody: ArchiveSelectionBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ArchiveSelectedSpaceFiles(
+const { status, data } = await apiInstance.v1ArchiveSelectedSpaceFiles({
     spaceId,
     archiveSelectionBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1ArchiveSelectedSpaceFilesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -79,7 +81,7 @@ const { status, data } = await apiInstance.v1ArchiveSelectedSpaceFiles(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ArchiveSpaceFile**
-> any v1ArchiveSpaceFile()
+> any v1ArchiveSpaceFile(requestParameters: SpacesV1ArchiveSpaceFileRequest)
 
 
 ### Example
@@ -97,14 +99,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let path: string; //Workspace-relative folder path (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ArchiveSpaceFile(
+const { status, data } = await apiInstance.v1ArchiveSpaceFile({
     spaceId,
     path,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1ArchiveSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -136,7 +140,7 @@ const { status, data } = await apiInstance.v1ArchiveSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ConvertSpaceFile**
-> any v1ConvertSpaceFile(convertBody)
+> any v1ConvertSpaceFile(requestParameters: SpacesV1ConvertSpaceFileRequest)
 
 The PDF behind \"Download as PDF\" for an HTML page or a Markdown file, rendered in the space\'s own sandbox: a page from its path, Markdown from its text. An office file\'s PDF is its preview. nnext refuses a caller who may not write to the space.
 
@@ -156,14 +160,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let convertBody: ConvertBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ConvertSpaceFile(
+const { status, data } = await apiInstance.v1ConvertSpaceFile({
     spaceId,
     convertBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1ConvertSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -195,7 +201,7 @@ const { status, data } = await apiInstance.v1ConvertSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1CreateSpaceFileComment**
-> { [key: string]: any; } v1CreateSpaceFileComment()
+> { [key: string]: any; } v1CreateSpaceFileComment(requestParameters: SpacesV1CreateSpaceFileCommentRequest)
 
 
 ### Example
@@ -212,13 +218,15 @@ const apiInstance = new Spaces(configuration);
 let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is `sp-` and the chat\'s public id without its dashes; the chat\'s public id itself (a UUID) is accepted in its place. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1CreateSpaceFileComment(
+const { status, data } = await apiInstance.v1CreateSpaceFileComment({
     spaceId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1CreateSpaceFileCommentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -249,7 +257,7 @@ const { status, data } = await apiInstance.v1CreateSpaceFileComment(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1DeleteSpaceFile**
-> { [key: string]: any; } v1DeleteSpaceFile()
+> { [key: string]: any; } v1DeleteSpaceFile(requestParameters: SpacesV1DeleteSpaceFileRequest)
 
 
 ### Example
@@ -267,14 +275,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let path: string; //Workspace-relative file path (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1DeleteSpaceFile(
+const { status, data } = await apiInstance.v1DeleteSpaceFile({
     spaceId,
     path,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1DeleteSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -306,7 +316,7 @@ const { status, data } = await apiInstance.v1DeleteSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1DeleteSpaceFileComment**
-> { [key: string]: any; } v1DeleteSpaceFileComment()
+> { [key: string]: any; } v1DeleteSpaceFileComment(requestParameters: SpacesV1DeleteSpaceFileCommentRequest)
 
 
 ### Example
@@ -324,14 +334,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let commentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1DeleteSpaceFileComment(
+const { status, data } = await apiInstance.v1DeleteSpaceFileComment({
     spaceId,
     commentId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1DeleteSpaceFileCommentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -363,7 +375,7 @@ const { status, data } = await apiInstance.v1DeleteSpaceFileComment(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1DownloadSpaceFile**
-> any v1DownloadSpaceFile()
+> any v1DownloadSpaceFile(requestParameters: SpacesV1DownloadSpaceFileRequest)
 
 
 ### Example
@@ -382,15 +394,17 @@ let path: string; //Workspace-relative file path (default to undefined)
 let version: string; //A version from the file\'s history, instead of the file now (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1DownloadSpaceFile(
+const { status, data } = await apiInstance.v1DownloadSpaceFile({
     spaceId,
     path,
     version,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1DownloadSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -423,7 +437,7 @@ const { status, data } = await apiInstance.v1DownloadSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1EditSpaceFileComment**
-> { [key: string]: any; } v1EditSpaceFileComment()
+> { [key: string]: any; } v1EditSpaceFileComment(requestParameters: SpacesV1EditSpaceFileCommentRequest)
 
 
 ### Example
@@ -441,14 +455,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let commentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1EditSpaceFileComment(
+const { status, data } = await apiInstance.v1EditSpaceFileComment({
     spaceId,
     commentId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1EditSpaceFileCommentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -480,7 +496,7 @@ const { status, data } = await apiInstance.v1EditSpaceFileComment(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListSpaceFileComments**
-> { [key: string]: any; } v1ListSpaceFileComments()
+> { [key: string]: any; } v1ListSpaceFileComments(requestParameters: SpacesV1ListSpaceFileCommentsRequest)
 
 Roots and replies together, oldest first, plus `can_write`.
 
@@ -499,14 +515,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let path: string; //Workspace-relative file path (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListSpaceFileComments(
+const { status, data } = await apiInstance.v1ListSpaceFileComments({
     spaceId,
     path,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1ListSpaceFileCommentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -538,7 +556,7 @@ const { status, data } = await apiInstance.v1ListSpaceFileComments(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListSpaceFileVersions**
-> Array<{ [key: string]: any; }> v1ListSpaceFileVersions()
+> Array<{ [key: string]: any; }> v1ListSpaceFileVersions(requestParameters: SpacesV1ListSpaceFileVersionsRequest)
 
 Newest first, as nnext keeps them: `id`, `size`, `at` (epoch seconds), `reason` and `who` (`{kind: person, id}`, the id a Hub user\'s; `{kind: agent, turn}`; or `{kind: files, source}`). `/files/raw` and `/files/preview` read one by its id.
 
@@ -557,14 +575,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let path: string; //Workspace-relative file path (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListSpaceFileVersions(
+const { status, data } = await apiInstance.v1ListSpaceFileVersions({
     spaceId,
     path,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1ListSpaceFileVersionsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -596,7 +616,7 @@ const { status, data } = await apiInstance.v1ListSpaceFileVersions(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListSpaceFiles**
-> Array<{ [key: string]: any; }> v1ListSpaceFiles()
+> Array<{ [key: string]: any; }> v1ListSpaceFiles(requestParameters: SpacesV1ListSpaceFilesRequest)
 
 
 ### Example
@@ -613,13 +633,15 @@ const apiInstance = new Spaces(configuration);
 let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is `sp-` and the chat\'s public id without its dashes; the chat\'s public id itself (a UUID) is accepted in its place. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListSpaceFiles(
+const { status, data } = await apiInstance.v1ListSpaceFiles({
     spaceId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1ListSpaceFilesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -650,7 +672,7 @@ const { status, data } = await apiInstance.v1ListSpaceFiles(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1MoveSpaceFile**
-> { [key: string]: any; } v1MoveSpaceFile(moveBody)
+> { [key: string]: any; } v1MoveSpaceFile(requestParameters: SpacesV1MoveSpaceFileRequest)
 
 
 ### Example
@@ -669,14 +691,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let moveBody: MoveBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1MoveSpaceFile(
+const { status, data } = await apiInstance.v1MoveSpaceFile({
     spaceId,
     moveBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1MoveSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -708,7 +732,7 @@ const { status, data } = await apiInstance.v1MoveSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1PreviewSpaceFile**
-> any v1PreviewSpaceFile()
+> any v1PreviewSpaceFile(requestParameters: SpacesV1PreviewSpaceFileRequest)
 
 
 ### Example
@@ -727,15 +751,17 @@ let path: string; //Workspace-relative file path (default to undefined)
 let version: string; //A version from the file\'s history, instead of the file now (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1PreviewSpaceFile(
+const { status, data } = await apiInstance.v1PreviewSpaceFile({
     spaceId,
     path,
     version,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1PreviewSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -768,7 +794,7 @@ const { status, data } = await apiInstance.v1PreviewSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1RestoreSpaceFile**
-> { [key: string]: any; } v1RestoreSpaceFile(restoreBody)
+> { [key: string]: any; } v1RestoreSpaceFile(requestParameters: SpacesV1RestoreSpaceFileRequest)
 
 nnext keeps the file as it is now first, so a restore can be undone by another. It writes the file like an upload does, but adds nothing a plan counts, so a used-up budget does not refuse it.
 
@@ -788,14 +814,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let restoreBody: RestoreBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RestoreSpaceFile(
+const { status, data } = await apiInstance.v1RestoreSpaceFile({
     spaceId,
     restoreBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1RestoreSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -827,7 +855,7 @@ const { status, data } = await apiInstance.v1RestoreSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1UploadWorkspaceFile**
-> { [key: string]: any; } v1UploadWorkspaceFile()
+> { [key: string]: any; } v1UploadWorkspaceFile(requestParameters: SpacesV1UploadWorkspaceFileRequest)
 
 
 ### Example
@@ -847,16 +875,18 @@ let cookieName: string; // (optional) (default to undefined)
 let staged: boolean; // (optional) (default to false)
 let onConflict: string; //What a file already at the name gets: `replace` writes over it; `fail` is 409 with nothing written. (optional) (default to 'replace')
 
-const { status, data } = await apiInstance.v1UploadWorkspaceFile(
+const { status, data } = await apiInstance.v1UploadWorkspaceFile({
     spaceId,
     file,
     cookieName,
     staged,
     onConflict
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SpacesV1UploadWorkspaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

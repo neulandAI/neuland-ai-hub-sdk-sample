@@ -15,7 +15,7 @@ All URIs are relative to */api/hub*
 |[**rolesUpdateRole**](#rolesupdaterole) | **PATCH** /roles/{role_id} | Update a role|
 
 # **rolesAssignRoleToGroup**
-> rolesAssignRoleToGroup()
+> rolesAssignRoleToGroup(requestParameters: RoleRolesAssignRoleToGroupRequest)
 
 Assign a role to a group; members inherit it.
 
@@ -34,14 +34,16 @@ let roleId: string; //Public id of the role to assign. (default to undefined)
 let groupId: string; //Public id of the group to assign it to. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesAssignRoleToGroup(
+const { status, data } = await apiInstance.rolesAssignRoleToGroup({
     roleId,
     groupId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesAssignRoleToGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -76,7 +78,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolesAssignRoleToUser**
-> rolesAssignRoleToUser()
+> rolesAssignRoleToUser(requestParameters: RoleRolesAssignRoleToUserRequest)
 
 Assign a role to a user, bounded by the caller\'s own permissions and rank.
 
@@ -95,14 +97,16 @@ let roleId: string; //Public id of the role to assign. (default to undefined)
 let userId: string; //Public id of the user to assign it to. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesAssignRoleToUser(
+const { status, data } = await apiInstance.rolesAssignRoleToUser({
     roleId,
     userId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesAssignRoleToUserRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -137,7 +141,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolesCreateRole**
-> Role rolesCreateRole(roleIn)
+> Role rolesCreateRole(requestParameters: RoleRolesCreateRoleRequest)
 
 Create a tenant-scoped custom role and grant it the requested permissions.
 
@@ -156,13 +160,15 @@ const apiInstance = new Role(configuration);
 let roleIn: RoleIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesCreateRole(
+const { status, data } = await apiInstance.rolesCreateRole({
     roleIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesCreateRoleRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -195,7 +201,7 @@ const { status, data } = await apiInstance.rolesCreateRole(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolesDeleteRole**
-> rolesDeleteRole()
+> rolesDeleteRole(requestParameters: RoleRolesDeleteRoleRequest)
 
 Delete a custom role. Holders left with no role become roleless; system roles and the current default are protected.
 
@@ -213,13 +219,15 @@ const apiInstance = new Role(configuration);
 let roleId: string; //Public id of the role to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesDeleteRole(
+const { status, data } = await apiInstance.rolesDeleteRole({
     roleId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesDeleteRoleRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -253,7 +261,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolesReassignRoleHolders**
-> RoleReassignOut rolesReassignRoleHolders(roleReassignIn)
+> RoleReassignOut rolesReassignRoleHolders(requestParameters: RoleRolesReassignRoleHoldersRequest)
 
 Move every direct holder of a role to another role in one transaction.  Only the source role is revoked, so holders keep their other roles. The caller and the excluded users stay on the source role.
 
@@ -273,14 +281,16 @@ let roleId: string; //Public id of the role to move the holders off. (default to
 let roleReassignIn: RoleReassignIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesReassignRoleHolders(
+const { status, data } = await apiInstance.rolesReassignRoleHolders({
     roleId,
     roleReassignIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesReassignRoleHoldersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -315,7 +325,7 @@ const { status, data } = await apiInstance.rolesReassignRoleHolders(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolesSetDefaultRole**
-> rolesSetDefaultRole()
+> rolesSetDefaultRole(requestParameters: RoleRolesSetDefaultRoleRequest)
 
 Make a role the tenant\'s default: assigned to new users and used as the fallback when a user would be left with no role. Exactly one per tenant.
 
@@ -333,13 +343,15 @@ const apiInstance = new Role(configuration);
 let roleId: string; //Public id of the role to make default. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesSetDefaultRole(
+const { status, data } = await apiInstance.rolesSetDefaultRole({
     roleId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesSetDefaultRoleRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -373,7 +385,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolesUnassignRoleFromGroup**
-> rolesUnassignRoleFromGroup()
+> rolesUnassignRoleFromGroup(requestParameters: RoleRolesUnassignRoleFromGroupRequest)
 
 Remove a role from a group.
 
@@ -392,14 +404,16 @@ let roleId: string; //Public id of the role to remove. (default to undefined)
 let groupId: string; //Public id of the group to remove it from. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesUnassignRoleFromGroup(
+const { status, data } = await apiInstance.rolesUnassignRoleFromGroup({
     roleId,
     groupId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesUnassignRoleFromGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -434,7 +448,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolesUnassignRoleFromUser**
-> rolesUnassignRoleFromUser()
+> rolesUnassignRoleFromUser(requestParameters: RoleRolesUnassignRoleFromUserRequest)
 
 Remove a role from a user.
 
@@ -453,14 +467,16 @@ let roleId: string; //Public id of the role to remove. (default to undefined)
 let userId: string; //Public id of the user to remove it from. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesUnassignRoleFromUser(
+const { status, data } = await apiInstance.rolesUnassignRoleFromUser({
     roleId,
     userId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesUnassignRoleFromUserRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -495,7 +511,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rolesUpdateRole**
-> Role rolesUpdateRole(roleUpdateIn)
+> Role rolesUpdateRole(requestParameters: RoleRolesUpdateRoleRequest)
 
 Edit a role\'s name, permission set and/or the resources it grants.
 
@@ -515,14 +531,16 @@ let roleId: string; //Public id of the role to update. (default to undefined)
 let roleUpdateIn: RoleUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.rolesUpdateRole(
+const { status, data } = await apiInstance.rolesUpdateRole({
     roleId,
     roleUpdateIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RoleRolesUpdateRoleRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

@@ -9,7 +9,7 @@ All URIs are relative to */api/hub*
 |[**featureSetTenantFeatureFlag**](#featuresettenantfeatureflag) | **PUT** /feature/flags/tenants/{tenant_id}/{flag_key} | Set a tenant\&#39;s feature-flag override|
 
 # **featureClearTenantFeatureFlag**
-> FeatureFlagOut featureClearTenantFeatureFlag()
+> FeatureFlagOut featureClearTenantFeatureFlag(requestParameters: FeatureFlagFeatureClearTenantFeatureFlagRequest)
 
 Remove a tenant override so the flag reverts to its catalog default.
 
@@ -28,14 +28,16 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let flagKey: string; //Catalog key of the feature flag. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.featureClearTenantFeatureFlag(
+const { status, data } = await apiInstance.featureClearTenantFeatureFlag({
     tenantId,
     flagKey,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`FeatureFlagFeatureClearTenantFeatureFlagRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -70,7 +72,7 @@ const { status, data } = await apiInstance.featureClearTenantFeatureFlag(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **featureListTenantFeatureFlags**
-> Array<FeatureFlagOut> featureListTenantFeatureFlags()
+> Array<FeatureFlagOut> featureListTenantFeatureFlags(requestParameters: FeatureFlagFeatureListTenantFeatureFlagsRequest)
 
 Return every catalog flag with its effective value for the tenant.  Tenant admins (MANAGE_FEATURE_FLAGS) may read their own tenant; Operators and parent-tenant admins may read any tenant they govern.
 
@@ -88,13 +90,15 @@ const apiInstance = new FeatureFlag(configuration);
 let tenantId: string; //Public id of the tenant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.featureListTenantFeatureFlags(
+const { status, data } = await apiInstance.featureListTenantFeatureFlags({
     tenantId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`FeatureFlagFeatureListTenantFeatureFlagsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -128,7 +132,7 @@ const { status, data } = await apiInstance.featureListTenantFeatureFlags(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **featureSetTenantFeatureFlag**
-> FeatureFlagOut featureSetTenantFeatureFlag(featureFlagSetIn)
+> FeatureFlagOut featureSetTenantFeatureFlag(requestParameters: FeatureFlagFeatureSetTenantFeatureFlagRequest)
 
 Enable or disable a feature for a tenant (upserts the override row).
 
@@ -149,15 +153,17 @@ let flagKey: string; //Catalog key of the feature flag. (default to undefined)
 let featureFlagSetIn: FeatureFlagSetIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.featureSetTenantFeatureFlag(
+const { status, data } = await apiInstance.featureSetTenantFeatureFlag({
     tenantId,
     flagKey,
     featureFlagSetIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`FeatureFlagFeatureSetTenantFeatureFlagRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

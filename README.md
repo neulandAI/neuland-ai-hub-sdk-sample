@@ -68,6 +68,9 @@ const { data: me } = await new User(config).usersGetMyself();
 console.log(me);
 ```
 
+Methods take one request object with named properties, for example
+`new Chat(config).chatsListChatMessageTurns({ chatId, limit: 1 })`.
+
 Requires Node.js 18+. The example uses top-level `await`, so your project needs
 `"type": "module"` in `package.json` (or save it as `.mjs`). Full guide: [https://docs.neuland-hub.ai/sdk/node/installation](https://docs.neuland-hub.ai/sdk/node/installation)
 

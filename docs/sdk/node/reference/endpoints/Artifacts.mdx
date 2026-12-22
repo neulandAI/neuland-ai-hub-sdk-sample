@@ -22,7 +22,7 @@ All URIs are relative to */api/hub*
 
 ## **v1ArtifactAccess**
 ```typescript
-{ [key: string]: any; } v1ArtifactAccess()
+{ [key: string]: any; } v1ArtifactAccess(requestParameters: ArtifactsV1ArtifactAccessRequest)
 ```
 
 
@@ -40,13 +40,15 @@ const apiInstance = new Artifacts(configuration);
 let artifactId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ArtifactAccess(
+const { status, data } = await apiInstance.v1ArtifactAccess({
     artifactId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ArtifactAccessRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -77,7 +79,7 @@ const { status, data } = await apiInstance.v1ArtifactAccess(
 
 ## **v1ArtifactGranteeCandidates**
 ```typescript
-Array<GranteeCandidate> v1ArtifactGranteeCandidates()
+Array<GranteeCandidate> v1ArtifactGranteeCandidates(requestParameters: ArtifactsV1ArtifactGranteeCandidatesRequest = {})
 ```
 
 
@@ -95,13 +97,15 @@ const apiInstance = new Artifacts(configuration);
 let q: string; // (optional) (default to '')
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ArtifactGranteeCandidates(
+const { status, data } = await apiInstance.v1ArtifactGranteeCandidates({
     q,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ArtifactGranteeCandidatesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -132,7 +136,7 @@ const { status, data } = await apiInstance.v1ArtifactGranteeCandidates(
 
 ## **v1GrantArtifactAccess**
 ```typescript
-v1GrantArtifactAccess(grantBody)
+v1GrantArtifactAccess(requestParameters: ArtifactsV1GrantArtifactAccessRequest)
 ```
 
 
@@ -153,15 +157,17 @@ let granteeId: string; // (default to undefined)
 let grantBody: GrantBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GrantArtifactAccess(
+const { status, data } = await apiInstance.v1GrantArtifactAccess({
     artifactId,
     granteeId,
     grantBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1GrantArtifactAccessRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -194,7 +200,7 @@ void (empty response body)
 
 ## **v1ListArtifactVersions**
 ```typescript
-{ [key: string]: any; } v1ListArtifactVersions()
+{ [key: string]: any; } v1ListArtifactVersions(requestParameters: ArtifactsV1ListArtifactVersionsRequest)
 ```
 
 
@@ -212,13 +218,15 @@ const apiInstance = new Artifacts(configuration);
 let artifactId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListArtifactVersions(
+const { status, data } = await apiInstance.v1ListArtifactVersions({
     artifactId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ListArtifactVersionsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -249,7 +257,7 @@ const { status, data } = await apiInstance.v1ListArtifactVersions(
 
 ## **v1ListArtifacts**
 ```typescript
-{ [key: string]: any; } v1ListArtifacts()
+{ [key: string]: any; } v1ListArtifacts(requestParameters: ArtifactsV1ListArtifactsRequest = {})
 ```
 
 
@@ -269,15 +277,17 @@ let limit: number; // (optional) (default to 200)
 let offset: number; // (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListArtifacts(
+const { status, data } = await apiInstance.v1ListArtifacts({
     spaceId,
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ListArtifactsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -310,7 +320,7 @@ const { status, data } = await apiInstance.v1ListArtifacts(
 
 ## **v1ListMyArtifacts**
 ```typescript
-{ [key: string]: any; } v1ListMyArtifacts()
+{ [key: string]: any; } v1ListMyArtifacts(requestParameters: ArtifactsV1ListMyArtifactsRequest = {})
 ```
 
 
@@ -329,14 +339,16 @@ let limit: number; // (optional) (default to 100)
 let offset: number; // (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListMyArtifacts(
+const { status, data } = await apiInstance.v1ListMyArtifacts({
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ListMyArtifactsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -368,7 +380,7 @@ const { status, data } = await apiInstance.v1ListMyArtifacts(
 
 ## **v1ListSharedArtifacts**
 ```typescript
-{ [key: string]: any; } v1ListSharedArtifacts()
+{ [key: string]: any; } v1ListSharedArtifacts(requestParameters: ArtifactsV1ListSharedArtifactsRequest = {})
 ```
 
 
@@ -387,14 +399,16 @@ let limit: number; // (optional) (default to 100)
 let offset: number; // (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListSharedArtifacts(
+const { status, data } = await apiInstance.v1ListSharedArtifacts({
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ListSharedArtifactsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -426,7 +440,7 @@ const { status, data } = await apiInstance.v1ListSharedArtifacts(
 
 ## **v1PreviewArtifact**
 ```typescript
-any v1PreviewArtifact()
+any v1PreviewArtifact(requestParameters: ArtifactsV1PreviewArtifactRequest)
 ```
 
 
@@ -445,14 +459,16 @@ let artifactId: string; // (default to undefined)
 let versionId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1PreviewArtifact(
+const { status, data } = await apiInstance.v1PreviewArtifact({
     artifactId,
     versionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1PreviewArtifactRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -484,7 +500,7 @@ const { status, data } = await apiInstance.v1PreviewArtifact(
 
 ## **v1PublishArtifact**
 ```typescript
-{ [key: string]: any; } v1PublishArtifact(publishBody)
+{ [key: string]: any; } v1PublishArtifact(requestParameters: ArtifactsV1PublishArtifactRequest)
 ```
 
 
@@ -504,14 +520,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let publishBody: PublishBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1PublishArtifact(
+const { status, data } = await apiInstance.v1PublishArtifact({
     spaceId,
     publishBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1PublishArtifactRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -543,7 +561,7 @@ const { status, data } = await apiInstance.v1PublishArtifact(
 
 ## **v1ReadArtifact**
 ```typescript
-any v1ReadArtifact()
+any v1ReadArtifact(requestParameters: ArtifactsV1ReadArtifactRequest)
 ```
 
 
@@ -562,14 +580,16 @@ let artifactId: string; // (default to undefined)
 let versionId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ReadArtifact(
+const { status, data } = await apiInstance.v1ReadArtifact({
     artifactId,
     versionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ReadArtifactRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -601,7 +621,7 @@ const { status, data } = await apiInstance.v1ReadArtifact(
 
 ## **v1RenameArtifact**
 ```typescript
-{ [key: string]: any; } v1RenameArtifact(renameBody)
+{ [key: string]: any; } v1RenameArtifact(requestParameters: ArtifactsV1RenameArtifactRequest)
 ```
 
 
@@ -621,14 +641,16 @@ let artifactId: string; // (default to undefined)
 let renameBody: RenameBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RenameArtifact(
+const { status, data } = await apiInstance.v1RenameArtifact({
     artifactId,
     renameBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1RenameArtifactRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -660,7 +682,7 @@ const { status, data } = await apiInstance.v1RenameArtifact(
 
 ## **v1RevokeArtifactAccess**
 ```typescript
-v1RevokeArtifactAccess()
+v1RevokeArtifactAccess(requestParameters: ArtifactsV1RevokeArtifactAccessRequest)
 ```
 
 
@@ -680,15 +702,17 @@ let granteeId: string; // (default to undefined)
 let granteeType: 'user' | 'team' | 'organization'; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RevokeArtifactAccess(
+const { status, data } = await apiInstance.v1RevokeArtifactAccess({
     artifactId,
     granteeId,
     granteeType,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1RevokeArtifactAccessRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -721,7 +745,7 @@ void (empty response body)
 
 ## **v1RevokeArtifactLineage**
 ```typescript
-v1RevokeArtifactLineage()
+v1RevokeArtifactLineage(requestParameters: ArtifactsV1RevokeArtifactLineageRequest)
 ```
 
 
@@ -739,13 +763,15 @@ const apiInstance = new Artifacts(configuration);
 let artifactId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RevokeArtifactLineage(
+const { status, data } = await apiInstance.v1RevokeArtifactLineage({
     artifactId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1RevokeArtifactLineageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

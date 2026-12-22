@@ -13,7 +13,7 @@ All URIs are relative to */api/hub*
 |[**nextcloudListRoots**](#nextcloudlistroots) | **GET** /integrations/nextcloud/roots | List top-level browse entries|
 
 # **nextcloudCapabilities**
-> DataSourceCapabilities nextcloudCapabilities()
+> DataSourceCapabilities nextcloudCapabilities(requestParameters: NextcloudNextcloudCapabilitiesRequest = {})
 
 Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
@@ -30,12 +30,14 @@ const apiInstance = new Nextcloud(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.nextcloudCapabilities(
+const { status, data } = await apiInstance.nextcloudCapabilities({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NextcloudNextcloudCapabilitiesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -65,7 +67,7 @@ const { status, data } = await apiInstance.nextcloudCapabilities(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **nextcloudGetItemInfo**
-> DataSourceItemModel nextcloudGetItemInfo()
+> DataSourceItemModel nextcloudGetItemInfo(requestParameters: NextcloudNextcloudGetItemInfoRequest)
 
 Fetch a single drive item\'s metadata, with imported flag/count.
 
@@ -88,7 +90,7 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.nextcloudGetItemInfo(
+const { status, data } = await apiInstance.nextcloudGetItemInfo({
     driveId,
     driveItemId,
     chatId,
@@ -96,10 +98,12 @@ const { status, data } = await apiInstance.nextcloudGetItemInfo(
     assistantId,
     projectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NextcloudNextcloudGetItemInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -138,7 +142,7 @@ const { status, data } = await apiInstance.nextcloudGetItemInfo(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **nextcloudGetUserInfo**
-> DataSourceUserModel nextcloudGetUserInfo()
+> DataSourceUserModel nextcloudGetUserInfo(requestParameters: NextcloudNextcloudGetUserInfoRequest = {})
 
 Return the current user\'s profile on the data source.
 
@@ -155,12 +159,14 @@ const apiInstance = new Nextcloud(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.nextcloudGetUserInfo(
+const { status, data } = await apiInstance.nextcloudGetUserInfo({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NextcloudNextcloudGetUserInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -192,7 +198,7 @@ const { status, data } = await apiInstance.nextcloudGetUserInfo(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **nextcloudIsConnected**
-> boolean nextcloudIsConnected()
+> boolean nextcloudIsConnected(requestParameters: NextcloudNextcloudIsConnectedRequest = {})
 
 Report whether the current user has granted consent to browse this source.
 
@@ -209,12 +215,14 @@ const apiInstance = new Nextcloud(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.nextcloudIsConnected(
+const { status, data } = await apiInstance.nextcloudIsConnected({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NextcloudNextcloudIsConnectedRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -245,7 +253,7 @@ const { status, data } = await apiInstance.nextcloudIsConnected(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **nextcloudListChildren**
-> Array<DataSourceItemModel> nextcloudListChildren()
+> Array<DataSourceItemModel> nextcloudListChildren(requestParameters: NextcloudNextcloudListChildrenRequest)
 
 List the immediate children of a drive item, with imported flags/counts.
 
@@ -269,7 +277,7 @@ let projectId: string; //Scope imported counts to this project. (optional) (defa
 let recursive: boolean; //Recurse into subfolders and return all descendant files. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.nextcloudListChildren(
+const { status, data } = await apiInstance.nextcloudListChildren({
     driveId,
     driveItemId,
     chatId,
@@ -278,10 +286,12 @@ const { status, data } = await apiInstance.nextcloudListChildren(
     projectId,
     recursive,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NextcloudNextcloudListChildrenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -321,7 +331,7 @@ const { status, data } = await apiInstance.nextcloudListChildren(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **nextcloudListDrives**
-> Array<DataSourceDriveModel> nextcloudListDrives()
+> Array<DataSourceDriveModel> nextcloudListDrives(requestParameters: NextcloudNextcloudListDrivesRequest)
 
 List drives under a site, with imported counts per drive.
 
@@ -343,17 +353,19 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.nextcloudListDrives(
+const { status, data } = await apiInstance.nextcloudListDrives({
     siteId,
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NextcloudNextcloudListDrivesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -391,7 +403,7 @@ const { status, data } = await apiInstance.nextcloudListDrives(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **nextcloudListRoots**
-> ResponseNextcloudListRoots nextcloudListRoots()
+> ResponseNextcloudListRoots nextcloudListRoots(requestParameters: NextcloudNextcloudListRootsRequest = {})
 
 List the top-level browse entries (sites or drives), with imported counts.
 
@@ -412,16 +424,18 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.nextcloudListRoots(
+const { status, data } = await apiInstance.nextcloudListRoots({
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NextcloudNextcloudListRootsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

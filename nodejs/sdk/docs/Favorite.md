@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**favoritesRemoveFavorite**](#favoritesremovefavorite) | **DELETE** /favorites/{item_type}/{item_id} | Unstar an item|
 
 # **favoritesAddFavorite**
-> favoritesAddFavorite()
+> favoritesAddFavorite(requestParameters: FavoriteFavoritesAddFavoriteRequest)
 
 Star an item the caller can read. Starring it again changes nothing.
 
@@ -27,14 +27,16 @@ let itemType: 'agent' | 'project' | 'prompt' | 'knowledge' | 'app' | 'workflow' 
 let itemId: string; //The item\'s public id, or a routine\'s id for a routine. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.favoritesAddFavorite(
+const { status, data } = await apiInstance.favoritesAddFavorite({
     itemType,
     itemId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`FavoriteFavoritesAddFavoriteRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -67,7 +69,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **favoritesRemoveFavorite**
-> favoritesRemoveFavorite()
+> favoritesRemoveFavorite(requestParameters: FavoriteFavoritesRemoveFavoriteRequest)
 
 Unstar an item. Works without access to it, and on one never starred; only a malformed id is a 404.
 
@@ -86,14 +88,16 @@ let itemType: 'agent' | 'project' | 'prompt' | 'knowledge' | 'app' | 'workflow' 
 let itemId: string; //The item\'s public id, or a routine\'s id for a routine. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.favoritesRemoveFavorite(
+const { status, data } = await apiInstance.favoritesRemoveFavorite({
     itemType,
     itemId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`FavoriteFavoritesRemoveFavoriteRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

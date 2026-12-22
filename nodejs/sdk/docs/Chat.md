@@ -26,7 +26,7 @@ All URIs are relative to */api/hub*
 |[**chatsUpdateChat**](#chatsupdatechat) | **PATCH** /chats/{chat_id} | Update a chat|
 
 # **chatgroupsAddChatToGroup**
-> chatgroupsAddChatToGroup()
+> chatgroupsAddChatToGroup(requestParameters: ChatChatgroupsAddChatToGroupRequest)
 
 Put a chat the caller can read in one of their groups. A chat already in another of their groups moves; other people\'s groups are untouched.
 
@@ -45,14 +45,16 @@ let groupId: string; //Public id of the chat group. (default to undefined)
 let chatId: string; //Public id of the chat. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatgroupsAddChatToGroup(
+const { status, data } = await apiInstance.chatgroupsAddChatToGroup({
     groupId,
     chatId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatgroupsAddChatToGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -86,7 +88,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatgroupsCreateChatGroup**
-> ChatGroup chatgroupsCreateChatGroup(chatGroupIn)
+> ChatGroup chatgroupsCreateChatGroup(requestParameters: ChatChatgroupsCreateChatGroupRequest)
 
 Create an empty group of the caller\'s.
 
@@ -105,13 +107,15 @@ const apiInstance = new Chat(configuration);
 let chatGroupIn: ChatGroupIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatgroupsCreateChatGroup(
+const { status, data } = await apiInstance.chatgroupsCreateChatGroup({
     chatGroupIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatgroupsCreateChatGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -143,7 +147,7 @@ const { status, data } = await apiInstance.chatgroupsCreateChatGroup(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatgroupsDeleteChatGroup**
-> chatgroupsDeleteChatGroup()
+> chatgroupsDeleteChatGroup(requestParameters: ChatChatgroupsDeleteChatGroupRequest)
 
 Delete one of the caller\'s groups. Its chats stay, in no group.
 
@@ -161,13 +165,15 @@ const apiInstance = new Chat(configuration);
 let groupId: string; //Public id of the chat group. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatgroupsDeleteChatGroup(
+const { status, data } = await apiInstance.chatgroupsDeleteChatGroup({
     groupId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatgroupsDeleteChatGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -200,7 +206,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatgroupsRemoveChatFromGroup**
-> chatgroupsRemoveChatFromGroup()
+> chatgroupsRemoveChatFromGroup(requestParameters: ChatChatgroupsRemoveChatFromGroupRequest)
 
 Take a chat out of one of the caller\'s groups. Works without access to the chat, and on one not in the group.
 
@@ -219,14 +225,16 @@ let groupId: string; //Public id of the chat group. (default to undefined)
 let chatId: string; //Public id of the chat. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatgroupsRemoveChatFromGroup(
+const { status, data } = await apiInstance.chatgroupsRemoveChatFromGroup({
     groupId,
     chatId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatgroupsRemoveChatFromGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -260,7 +268,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatgroupsUpdateChatGroup**
-> ChatGroup chatgroupsUpdateChatGroup(chatGroupUpdateIn)
+> ChatGroup chatgroupsUpdateChatGroup(requestParameters: ChatChatgroupsUpdateChatGroupRequest)
 
 Change the name or colour of one of the caller\'s groups.
 
@@ -280,14 +288,16 @@ let groupId: string; //Public id of the chat group. (default to undefined)
 let chatGroupUpdateIn: ChatGroupUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatgroupsUpdateChatGroup(
+const { status, data } = await apiInstance.chatgroupsUpdateChatGroup({
     groupId,
     chatGroupUpdateIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatgroupsUpdateChatGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -321,7 +331,7 @@ const { status, data } = await apiInstance.chatgroupsUpdateChatGroup(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsAddLibraryToChat**
-> ChatLibrary chatsAddLibraryToChat()
+> ChatLibrary chatsAddLibraryToChat(requestParameters: ChatChatsAddLibraryToChatRequest)
 
 Enables a library in a chat by creating a new association
 
@@ -340,14 +350,16 @@ let chatId: string; //ID of the chat. (default to undefined)
 let libraryId: string; //ID of the library to enable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsAddLibraryToChat(
+const { status, data } = await apiInstance.chatsAddLibraryToChat({
     chatId,
     libraryId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsAddLibraryToChatRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -381,7 +393,7 @@ const { status, data } = await apiInstance.chatsAddLibraryToChat(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsCancelMessage**
-> any chatsCancelMessage()
+> any chatsCancelMessage(requestParameters: ChatChatsCancelMessageRequest)
 
 Cancel any pending or streaming message generation in the chat.
 
@@ -399,13 +411,15 @@ const apiInstance = new Chat(configuration);
 let chatId: string; //ID of the chat. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsCancelMessage(
+const { status, data } = await apiInstance.chatsCancelMessage({
     chatId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsCancelMessageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -438,7 +452,7 @@ const { status, data } = await apiInstance.chatsCancelMessage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsConvertChat**
-> File chatsConvertChat()
+> File chatsConvertChat(requestParameters: ChatChatsConvertChatRequest)
 
 Every message of the chat, oldest first, in one document: the same rendering as a single-message export, with the author and time of each. A long chat is rendered in chunks and merged, so it has no size limit.
 
@@ -459,16 +473,18 @@ let lang: string; //Language of the export\'s labels (`en`, `de`). Defaults to t
 let tz: string; //IANA timezone for the timestamps. Defaults to the caller\'s saved timezone, else UTC. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsConvertChat(
+const { status, data } = await apiInstance.chatsConvertChat({
     chatId,
     format,
     lang,
     tz,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsConvertChatRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -506,7 +522,7 @@ const { status, data } = await apiInstance.chatsConvertChat(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsDeactivateDocuments**
-> Array<ChatInactiveDocumentOut> chatsDeactivateDocuments()
+> Array<ChatInactiveDocumentOut> chatsDeactivateDocuments(requestParameters: ChatChatsDeactivateDocumentsRequest)
 
 Exclude the given documents from the chat\'s retrieval context.
 
@@ -525,14 +541,16 @@ let chatId: string; //ID of the chat. (default to undefined)
 let documentIds: Array<string>; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsDeactivateDocuments(
+const { status, data } = await apiInstance.chatsDeactivateDocuments({
     chatId,
     documentIds,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsDeactivateDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -567,7 +585,7 @@ const { status, data } = await apiInstance.chatsDeactivateDocuments(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsExemptChatFromRetention**
-> chatsExemptChatFromRetention()
+> chatsExemptChatFromRetention(requestParameters: ChatChatsExemptChatFromRetentionRequest)
 
 Exempt the caller\'s own chat from the tenant\'s chat retention.
 
@@ -585,13 +603,15 @@ const apiInstance = new Chat(configuration);
 let chatId: string; //ID of the chat. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsExemptChatFromRetention(
+const { status, data } = await apiInstance.chatsExemptChatFromRetention({
     chatId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsExemptChatFromRetentionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -625,7 +645,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsListChatMessageTurns**
-> Array<MessageTurnOut> chatsListChatMessageTurns()
+> Array<MessageTurnOut> chatsListChatMessageTurns(requestParameters: ChatChatsListChatMessageTurnsRequest)
 
 
 ### Example
@@ -644,15 +664,17 @@ let limit: number; //Max turns to return (newest first). (optional) (default to 
 let offset: number; //Number of newest turns to skip. (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsListChatMessageTurns(
+const { status, data } = await apiInstance.chatsListChatMessageTurns({
     chatId,
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsListChatMessageTurnsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -688,7 +710,7 @@ const { status, data } = await apiInstance.chatsListChatMessageTurns(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsMoveChat**
-> Chat chatsMoveChat(chatMoveIn)
+> Chat chatsMoveChat(requestParameters: ChatChatsMoveChatRequest)
 
 Move a chat the caller owns into a project they are a member of (viewer, editor or owner), from outside any project or from another project. It keeps its messages, files, knowledge and the caller\'s pin, read and group state. It lands private unless `private` is false; who can read it then follows from the project and `private`, as for a chat started there, which a viewer may do too.  A shared project chat moves or turns private, and any chat moves in as shared, only while no one but the caller has written in it, put a file in it or added a library to it; an agent\'s reply belongs to the turn it answers and does not count on its own. A private project chat moves only without others\' project files.  On a hub with the corpus, a project chat with files cannot leave the project or turn private either: the corpus indexes them in the project\'s knowledge, and nothing moves them out yet.
 
@@ -708,14 +730,16 @@ let chatId: string; //Public id of the chat to move. (default to undefined)
 let chatMoveIn: ChatMoveIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsMoveChat(
+const { status, data } = await apiInstance.chatsMoveChat({
     chatId,
     chatMoveIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsMoveChatRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -750,7 +774,7 @@ const { status, data } = await apiInstance.chatsMoveChat(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsRemoveChat**
-> chatsRemoveChat()
+> chatsRemoveChat(requestParameters: ChatChatsRemoveChatRequest)
 
 Delete a chat and its messages.
 
@@ -768,13 +792,15 @@ const apiInstance = new Chat(configuration);
 let chatId: string; //ID of the chat to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsRemoveChat(
+const { status, data } = await apiInstance.chatsRemoveChat({
     chatId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsRemoveChatRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -808,7 +834,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsRemoveInactiveDocuments**
-> BulkResult chatsRemoveInactiveDocuments()
+> BulkResult chatsRemoveInactiveDocuments(requestParameters: ChatChatsRemoveInactiveDocumentsRequest)
 
 Re-include previously deactivated documents in the chat\'s retrieval context.
 
@@ -827,14 +853,16 @@ let chatId: string; //ID of the chat. (default to undefined)
 let documentIds: Array<string>; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsRemoveInactiveDocuments(
+const { status, data } = await apiInstance.chatsRemoveInactiveDocuments({
     chatId,
     documentIds,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsRemoveInactiveDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -868,7 +896,7 @@ const { status, data } = await apiInstance.chatsRemoveInactiveDocuments(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsRemoveLibraryFromChat**
-> chatsRemoveLibraryFromChat()
+> chatsRemoveLibraryFromChat(requestParameters: ChatChatsRemoveLibraryFromChatRequest)
 
 Disables a library from a chat by removing the association
 
@@ -887,14 +915,16 @@ let chatId: string; //ID of the chat. (default to undefined)
 let libraryId: string; //ID of the library to disable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsRemoveLibraryFromChat(
+const { status, data } = await apiInstance.chatsRemoveLibraryFromChat({
     chatId,
     libraryId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsRemoveLibraryFromChatRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -928,7 +958,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsSetChatConsult**
-> Chat chatsSetChatConsult(chatConsultIn)
+> Chat chatsSetChatConsult(requestParameters: ChatChatsSetChatConsultRequest)
 
 
 ### Example
@@ -947,14 +977,16 @@ let chatId: string; //ID of the chat to change. (default to undefined)
 let chatConsultIn: ChatConsultIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsSetChatConsult(
+const { status, data } = await apiInstance.chatsSetChatConsult({
     chatId,
     chatConsultIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsSetChatConsultRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -989,7 +1021,7 @@ const { status, data } = await apiInstance.chatsSetChatConsult(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsSetChatModel**
-> Chat chatsSetChatModel(chatModelIn)
+> Chat chatsSetChatModel(requestParameters: ChatChatsSetChatModelRequest)
 
 The model change of `PATCH /chats/{chat_id}` alone, with its checks, for a client that may not edit a chat otherwise: an Office pane\'s session reaches no PATCH, so a copied token cannot rename a chat or change who sees it.
 
@@ -1009,14 +1041,16 @@ let chatId: string; //ID of the chat to change. (default to undefined)
 let chatModelIn: ChatModelIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsSetChatModel(
+const { status, data } = await apiInstance.chatsSetChatModel({
     chatId,
     chatModelIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsSetChatModelRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1051,7 +1085,7 @@ const { status, data } = await apiInstance.chatsSetChatModel(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsSummerizeChat**
-> string chatsSummerizeChat()
+> string chatsSummerizeChat(requestParameters: ChatChatsSummerizeChatRequest)
 
 Generate a short LLM summary of the chat\'s recent conversation.
 
@@ -1069,13 +1103,15 @@ const apiInstance = new Chat(configuration);
 let chatId: string; //ID of the chat to summarize. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsSummerizeChat(
+const { status, data } = await apiInstance.chatsSummerizeChat({
     chatId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsSummerizeChatRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1109,7 +1145,7 @@ const { status, data } = await apiInstance.chatsSummerizeChat(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsUnexemptChatFromRetention**
-> chatsUnexemptChatFromRetention()
+> chatsUnexemptChatFromRetention(requestParameters: ChatChatsUnexemptChatFromRetentionRequest)
 
 Undo the exemption: the chat is deleted once idle past the period again.
 
@@ -1127,13 +1163,15 @@ const apiInstance = new Chat(configuration);
 let chatId: string; //ID of the chat. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsUnexemptChatFromRetention(
+const { status, data } = await apiInstance.chatsUnexemptChatFromRetention({
     chatId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsUnexemptChatFromRetentionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1167,7 +1205,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **chatsUpdateChat**
-> Chat chatsUpdateChat(chatIn)
+> Chat chatsUpdateChat(requestParameters: ChatChatsUpdateChatRequest)
 
 Update settings of an existing chat (name, model, temperature, etc.).  A shared project chat turning private takes its files with it, as a move does, and is refused on the same grounds: messages, files or libraries from other members, or files in the project\'s knowledge on a hub with the corpus. A private project chat turning shared is refused while a turn waits on the user, or for others\' messages, files or libraries.
 
@@ -1187,14 +1225,16 @@ let chatId: string; //ID of the chat to update. (default to undefined)
 let chatIn: ChatIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.chatsUpdateChat(
+const { status, data } = await apiInstance.chatsUpdateChat({
     chatId,
     chatIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ChatChatsUpdateChatRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

@@ -10,7 +10,7 @@ All URIs are relative to */api/hub*
 |[**v1ListWorkflows**](#v1listworkflows) | **GET** /v1/read/workflows | List the workflows the caller may read|
 
 # **v1GetWorkflow**
-> any v1GetWorkflow()
+> any v1GetWorkflow(requestParameters: WorkflowReadV1GetWorkflowRequest)
 
 The workflow with the caller\'s tier and its newest run.
 
@@ -28,13 +28,15 @@ const apiInstance = new WorkflowRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetWorkflow(
+const { status, data } = await apiInstance.v1GetWorkflow({
     publicId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`WorkflowReadV1GetWorkflowRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -66,7 +68,7 @@ const { status, data } = await apiInstance.v1GetWorkflow(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1GetWorkflowRun**
-> any v1GetWorkflowRun()
+> any v1GetWorkflowRun(requestParameters: WorkflowReadV1GetWorkflowRunRequest)
 
 The run with counts of its started, completed and failed nodes.
 
@@ -84,13 +86,15 @@ const apiInstance = new WorkflowRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetWorkflowRun(
+const { status, data } = await apiInstance.v1GetWorkflowRun({
     publicId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`WorkflowReadV1GetWorkflowRunRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -122,7 +126,7 @@ const { status, data } = await apiInstance.v1GetWorkflowRun(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListWorkflowRuns**
-> any v1ListWorkflowRuns()
+> any v1ListWorkflowRuns(requestParameters: WorkflowReadV1ListWorkflowRunsRequest)
 
 Runs newest first; readable exactly when the workflow is.
 
@@ -143,16 +147,18 @@ let limit: number; //Page size, at most 200. (optional) (default to 20)
 let offset: number; //Rows to skip. (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListWorkflowRuns(
+const { status, data } = await apiInstance.v1ListWorkflowRuns({
     workflow,
     status,
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`WorkflowReadV1ListWorkflowRunsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -187,7 +193,7 @@ const { status, data } = await apiInstance.v1ListWorkflowRuns(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListWorkflows**
-> any v1ListWorkflows()
+> any v1ListWorkflows(requestParameters: WorkflowReadV1ListWorkflowsRequest = {})
 
 Visible workflows, most recently updated first, each with its newest run.
 
@@ -208,16 +214,18 @@ let limit: number; //Page size, at most 200. (optional) (default to 50)
 let offset: number; //Rows to skip. (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListWorkflows(
+const { status, data } = await apiInstance.v1ListWorkflows({
     search,
     chat,
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`WorkflowReadV1ListWorkflowsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

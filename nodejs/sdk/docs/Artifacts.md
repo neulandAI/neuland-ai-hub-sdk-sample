@@ -19,7 +19,7 @@ All URIs are relative to */api/hub*
 |[**v1RevokeArtifactLineage**](#v1revokeartifactlineage) | **DELETE** /v1/artifacts/{artifact_id} | Take an artifact down, every version of it|
 
 # **v1ArtifactAccess**
-> { [key: string]: any; } v1ArtifactAccess()
+> { [key: string]: any; } v1ArtifactAccess(requestParameters: ArtifactsV1ArtifactAccessRequest)
 
 
 ### Example
@@ -36,13 +36,15 @@ const apiInstance = new Artifacts(configuration);
 let artifactId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ArtifactAccess(
+const { status, data } = await apiInstance.v1ArtifactAccess({
     artifactId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ArtifactAccessRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -73,7 +75,7 @@ const { status, data } = await apiInstance.v1ArtifactAccess(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ArtifactGranteeCandidates**
-> Array<GranteeCandidate> v1ArtifactGranteeCandidates()
+> Array<GranteeCandidate> v1ArtifactGranteeCandidates(requestParameters: ArtifactsV1ArtifactGranteeCandidatesRequest = {})
 
 
 ### Example
@@ -90,13 +92,15 @@ const apiInstance = new Artifacts(configuration);
 let q: string; // (optional) (default to '')
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ArtifactGranteeCandidates(
+const { status, data } = await apiInstance.v1ArtifactGranteeCandidates({
     q,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ArtifactGranteeCandidatesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -127,7 +131,7 @@ const { status, data } = await apiInstance.v1ArtifactGranteeCandidates(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1GrantArtifactAccess**
-> v1GrantArtifactAccess(grantBody)
+> v1GrantArtifactAccess(requestParameters: ArtifactsV1GrantArtifactAccessRequest)
 
 
 ### Example
@@ -147,15 +151,17 @@ let granteeId: string; // (default to undefined)
 let grantBody: GrantBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GrantArtifactAccess(
+const { status, data } = await apiInstance.v1GrantArtifactAccess({
     artifactId,
     granteeId,
     grantBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1GrantArtifactAccessRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -188,7 +194,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListArtifactVersions**
-> { [key: string]: any; } v1ListArtifactVersions()
+> { [key: string]: any; } v1ListArtifactVersions(requestParameters: ArtifactsV1ListArtifactVersionsRequest)
 
 
 ### Example
@@ -205,13 +211,15 @@ const apiInstance = new Artifacts(configuration);
 let artifactId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListArtifactVersions(
+const { status, data } = await apiInstance.v1ListArtifactVersions({
     artifactId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ListArtifactVersionsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -242,7 +250,7 @@ const { status, data } = await apiInstance.v1ListArtifactVersions(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListArtifacts**
-> { [key: string]: any; } v1ListArtifacts()
+> { [key: string]: any; } v1ListArtifacts(requestParameters: ArtifactsV1ListArtifactsRequest = {})
 
 
 ### Example
@@ -261,15 +269,17 @@ let limit: number; // (optional) (default to 200)
 let offset: number; // (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListArtifacts(
+const { status, data } = await apiInstance.v1ListArtifacts({
     spaceId,
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ListArtifactsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -302,7 +312,7 @@ const { status, data } = await apiInstance.v1ListArtifacts(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListMyArtifacts**
-> { [key: string]: any; } v1ListMyArtifacts()
+> { [key: string]: any; } v1ListMyArtifacts(requestParameters: ArtifactsV1ListMyArtifactsRequest = {})
 
 
 ### Example
@@ -320,14 +330,16 @@ let limit: number; // (optional) (default to 100)
 let offset: number; // (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListMyArtifacts(
+const { status, data } = await apiInstance.v1ListMyArtifacts({
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ListMyArtifactsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -359,7 +371,7 @@ const { status, data } = await apiInstance.v1ListMyArtifacts(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListSharedArtifacts**
-> { [key: string]: any; } v1ListSharedArtifacts()
+> { [key: string]: any; } v1ListSharedArtifacts(requestParameters: ArtifactsV1ListSharedArtifactsRequest = {})
 
 
 ### Example
@@ -377,14 +389,16 @@ let limit: number; // (optional) (default to 100)
 let offset: number; // (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListSharedArtifacts(
+const { status, data } = await apiInstance.v1ListSharedArtifacts({
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ListSharedArtifactsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -416,7 +430,7 @@ const { status, data } = await apiInstance.v1ListSharedArtifacts(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1PreviewArtifact**
-> any v1PreviewArtifact()
+> any v1PreviewArtifact(requestParameters: ArtifactsV1PreviewArtifactRequest)
 
 
 ### Example
@@ -434,14 +448,16 @@ let artifactId: string; // (default to undefined)
 let versionId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1PreviewArtifact(
+const { status, data } = await apiInstance.v1PreviewArtifact({
     artifactId,
     versionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1PreviewArtifactRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -473,7 +489,7 @@ const { status, data } = await apiInstance.v1PreviewArtifact(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1PublishArtifact**
-> { [key: string]: any; } v1PublishArtifact(publishBody)
+> { [key: string]: any; } v1PublishArtifact(requestParameters: ArtifactsV1PublishArtifactRequest)
 
 
 ### Example
@@ -492,14 +508,16 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let publishBody: PublishBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1PublishArtifact(
+const { status, data } = await apiInstance.v1PublishArtifact({
     spaceId,
     publishBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1PublishArtifactRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -531,7 +549,7 @@ const { status, data } = await apiInstance.v1PublishArtifact(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ReadArtifact**
-> any v1ReadArtifact()
+> any v1ReadArtifact(requestParameters: ArtifactsV1ReadArtifactRequest)
 
 
 ### Example
@@ -549,14 +567,16 @@ let artifactId: string; // (default to undefined)
 let versionId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ReadArtifact(
+const { status, data } = await apiInstance.v1ReadArtifact({
     artifactId,
     versionId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1ReadArtifactRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -588,7 +608,7 @@ const { status, data } = await apiInstance.v1ReadArtifact(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1RenameArtifact**
-> { [key: string]: any; } v1RenameArtifact(renameBody)
+> { [key: string]: any; } v1RenameArtifact(requestParameters: ArtifactsV1RenameArtifactRequest)
 
 
 ### Example
@@ -607,14 +627,16 @@ let artifactId: string; // (default to undefined)
 let renameBody: RenameBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RenameArtifact(
+const { status, data } = await apiInstance.v1RenameArtifact({
     artifactId,
     renameBody,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1RenameArtifactRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -646,7 +668,7 @@ const { status, data } = await apiInstance.v1RenameArtifact(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1RevokeArtifactAccess**
-> v1RevokeArtifactAccess()
+> v1RevokeArtifactAccess(requestParameters: ArtifactsV1RevokeArtifactAccessRequest)
 
 
 ### Example
@@ -665,15 +687,17 @@ let granteeId: string; // (default to undefined)
 let granteeType: 'user' | 'team' | 'organization'; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RevokeArtifactAccess(
+const { status, data } = await apiInstance.v1RevokeArtifactAccess({
     artifactId,
     granteeId,
     granteeType,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1RevokeArtifactAccessRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -706,7 +730,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1RevokeArtifactLineage**
-> v1RevokeArtifactLineage()
+> v1RevokeArtifactLineage(requestParameters: ArtifactsV1RevokeArtifactLineageRequest)
 
 
 ### Example
@@ -723,13 +747,15 @@ const apiInstance = new Artifacts(configuration);
 let artifactId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RevokeArtifactLineage(
+const { status, data } = await apiInstance.v1RevokeArtifactLineage({
     artifactId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ArtifactsV1RevokeArtifactLineageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

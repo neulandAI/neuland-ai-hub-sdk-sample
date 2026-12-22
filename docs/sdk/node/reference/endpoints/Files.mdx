@@ -11,7 +11,7 @@ All URIs are relative to */api/hub*
 
 ## **filesDownloadFile**
 ```typescript
-any filesDownloadFile()
+any filesDownloadFile(requestParameters: FilesFilesDownloadFileRequest)
 ```
 
 Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let &lt;video>/&lt;audio> start playing and seek instead of buffering the whole blob.
@@ -30,13 +30,15 @@ const apiInstance = new Files(configuration);
 let fileId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.filesDownloadFile(
+const { status, data } = await apiInstance.filesDownloadFile({
     fileId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`FilesFilesDownloadFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -70,7 +72,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 
 ## **filesPresignedFileUrl**
 ```typescript
-DirectFileUrl filesPresignedFileUrl()
+DirectFileUrl filesPresignedFileUrl(requestParameters: FilesFilesPresignedFileUrlRequest)
 ```
 
 Short-lived read-only URL for streaming media straight from storage. `url` is null for space files, which only the proxied stream can serve.
@@ -89,13 +91,15 @@ const apiInstance = new Files(configuration);
 let fileId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.filesPresignedFileUrl(
+const { status, data } = await apiInstance.filesPresignedFileUrl({
     fileId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`FilesFilesPresignedFileUrlRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

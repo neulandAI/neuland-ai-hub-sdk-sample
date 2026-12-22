@@ -7,7 +7,7 @@ All URIs are relative to */api/hub*
 |[**v1ListDocuments**](#v1listdocuments) | **GET** /v1/read/documents | List the documents the caller may read|
 
 # **v1ListDocuments**
-> any v1ListDocuments()
+> any v1ListDocuments(requestParameters: DocumentReadV1ListDocumentsRequest = {})
 
 Visible documents, newest first unless `sort` says otherwise, with their processing state; `mode` returns a count, ids only, or counts per project, library or chat instead.
 
@@ -48,7 +48,7 @@ let limit: number; //Page size, at most 200. (optional) (default to 50)
 let offset: number; //Rows to skip. (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListDocuments(
+const { status, data } = await apiInstance.v1ListDocuments({
     search,
     projectId,
     libraryId,
@@ -74,10 +74,12 @@ const { status, data } = await apiInstance.v1ListDocuments(
     limit,
     offset,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`DocumentReadV1ListDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

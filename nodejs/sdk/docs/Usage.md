@@ -12,7 +12,7 @@ All URIs are relative to */api/hub*
 |[**llmMyUsageSummary**](#llmmyusagesummary) | **GET** /llm/usage/me/summary | Get my monthly cost, budget and activity|
 
 # **llmMyAgentsUsage**
-> AgentsUsageResponse llmMyAgentsUsage()
+> AgentsUsageResponse llmMyAgentsUsage(requestParameters: UsageLlmMyAgentsUsageRequest = {})
 
 Agents you worked with in the month, with runs, messages and cost.
 
@@ -30,13 +30,15 @@ const apiInstance = new Usage(configuration);
 let month: string; //Month to report on (YYYY-MM, UTC). Defaults to the current month. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmMyAgentsUsage(
+const { status, data } = await apiInstance.llmMyAgentsUsage({
     month,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`UsageLlmMyAgentsUsageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -69,7 +71,7 @@ const { status, data } = await apiInstance.llmMyAgentsUsage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmMyDailyUsage**
-> DailyUsageResponse llmMyDailyUsage()
+> DailyUsageResponse llmMyDailyUsage(requestParameters: UsageLlmMyDailyUsageRequest = {})
 
 Tokens and cost for every day of the month, with the daily budget line and the days well above it flagged.
 
@@ -87,13 +89,15 @@ const apiInstance = new Usage(configuration);
 let month: string; //Month to report on (YYYY-MM, UTC). Defaults to the current month. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmMyDailyUsage(
+const { status, data } = await apiInstance.llmMyDailyUsage({
     month,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`UsageLlmMyDailyUsageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -126,7 +130,7 @@ const { status, data } = await apiInstance.llmMyDailyUsage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmMyData**
-> MyDataOut llmMyData()
+> MyDataOut llmMyData(requestParameters: UsageLlmMyDataRequest = {})
 
 Your chats and uploaded files, as of now.
 
@@ -143,12 +147,14 @@ const apiInstance = new Usage(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmMyData(
+const { status, data } = await apiInstance.llmMyData({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`UsageLlmMyDataRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -180,7 +186,7 @@ const { status, data } = await apiInstance.llmMyData(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmMyUsageBreakdown**
-> UsageBreakdown llmMyUsageBreakdown()
+> UsageBreakdown llmMyUsageBreakdown(requestParameters: UsageLlmMyUsageBreakdownRequest = {})
 
 Your messages per model and your cost per HUB app (chat, agents, workflows, API).
 
@@ -198,13 +204,15 @@ const apiInstance = new Usage(configuration);
 let month: string; //Month to report on (YYYY-MM, UTC). Defaults to the current month. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmMyUsageBreakdown(
+const { status, data } = await apiInstance.llmMyUsageBreakdown({
     month,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`UsageLlmMyUsageBreakdownRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -237,7 +245,7 @@ const { status, data } = await apiInstance.llmMyUsageBreakdown(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmMyUsageMonths**
-> UsageMonths llmMyUsageMonths()
+> UsageMonths llmMyUsageMonths(requestParameters: UsageLlmMyUsageMonthsRequest = {})
 
 Months to offer in the month picker, newest first.
 
@@ -254,12 +262,14 @@ const apiInstance = new Usage(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmMyUsageMonths(
+const { status, data } = await apiInstance.llmMyUsageMonths({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`UsageLlmMyUsageMonthsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -291,7 +301,7 @@ const { status, data } = await apiInstance.llmMyUsageMonths(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmMyUsageSummary**
-> UsageSummary llmMyUsageSummary()
+> UsageSummary llmMyUsageSummary(requestParameters: UsageLlmMyUsageSummaryRequest = {})
 
 Your cost against your monthly budget, the month-end projection, messages, tokens and busiest day.
 
@@ -309,13 +319,15 @@ const apiInstance = new Usage(configuration);
 let month: string; //Month to report on (YYYY-MM, UTC). Defaults to the current month. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmMyUsageSummary(
+const { status, data } = await apiInstance.llmMyUsageSummary({
     month,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`UsageLlmMyUsageSummaryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

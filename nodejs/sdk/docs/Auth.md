@@ -12,7 +12,7 @@ All URIs are relative to */api/hub*
 |[**authStartDeviceSignIn**](#authstartdevicesignin) | **POST** /auth/device | Start a device sign-in|
 
 # **authExchangeToken**
-> string authExchangeToken()
+> string authExchangeToken(requestParameters: AuthAuthExchangeTokenRequest)
 
 Exchange the caller\'s token for a service token scoped to an AI application.
 
@@ -29,12 +29,14 @@ const apiInstance = new Auth(configuration);
 
 let appId: string; //Public id of the AI application to scope the token to. (default to undefined)
 
-const { status, data } = await apiInstance.authExchangeToken(
+const { status, data } = await apiInstance.authExchangeToken({
     appId
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AuthAuthExchangeTokenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -66,7 +68,7 @@ const { status, data } = await apiInstance.authExchangeToken(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authGetEntraGroup**
-> EntraGroupOut authGetEntraGroup()
+> EntraGroupOut authGetEntraGroup(requestParameters: AuthAuthGetEntraGroupRequest)
 
 Resolve the Entra directory group a HUB group is bound to, with its connection.
 
@@ -84,13 +86,15 @@ const apiInstance = new Auth(configuration);
 let groupId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authGetEntraGroup(
+const { status, data } = await apiInstance.authGetEntraGroup({
     groupId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AuthAuthGetEntraGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -125,7 +129,7 @@ const { status, data } = await apiInstance.authGetEntraGroup(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authGetEntraGroups**
-> { [key: string]: ResponseAuthGetEntraGroupsValue; } authGetEntraGroups()
+> { [key: string]: ResponseAuthGetEntraGroupsValue; } authGetEntraGroups(requestParameters: AuthAuthGetEntraGroupsRequest = {})
 
 Resolve Azure Entra group display names for the current user\'s groups.  Empty for a user who did not sign in with Entra.
 
@@ -142,12 +146,14 @@ const apiInstance = new Auth(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authGetEntraGroups(
+const { status, data } = await apiInstance.authGetEntraGroups({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AuthAuthGetEntraGroupsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -178,7 +184,7 @@ const { status, data } = await apiInstance.authGetEntraGroups(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authLogin**
-> DeviceTokenOut authLogin()
+> DeviceTokenOut authLogin(requestParameters: AuthAuthLoginRequest = {})
 
 The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
 
@@ -203,7 +209,7 @@ let deviceCode: string; // (optional) (default to undefined)
 let refreshToken: string; // (optional) (default to undefined)
 let clientId: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authLogin(
+const { status, data } = await apiInstance.authLogin({
     userAgent,
     xForwardedFor,
     sessionId,
@@ -213,10 +219,12 @@ const { status, data } = await apiInstance.authLogin(
     deviceCode,
     refreshToken,
     clientId
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AuthAuthLoginRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -256,7 +264,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authSearchEntraGroups**
-> EntraGroupSearchOut authSearchEntraGroups()
+> EntraGroupSearchOut authSearchEntraGroups(requestParameters: AuthAuthSearchEntraGroupsRequest = {})
 
 Search/browse the groups of all of the tenant\'s Entra directories for binding to a HUB group.  Each active Entra connection is read with an app-only token (application permission Group.Read.All); the caller\'s own directory falls back to their sign-in. A directory that cannot be read is reported in `directories`.
 
@@ -275,14 +283,16 @@ let q: string; //Name/description search; empty browses alphabetically (optional
 let cursor: string; //Page cursor from a prior response\'s `next` (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authSearchEntraGroups(
+const { status, data } = await apiInstance.authSearchEntraGroups({
     q,
     cursor,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AuthAuthSearchEntraGroupsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -318,7 +328,7 @@ const { status, data } = await apiInstance.authSearchEntraGroups(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authStartDeviceSignIn**
-> DeviceAuthorizationOut authStartDeviceSignIn()
+> DeviceAuthorizationOut authStartDeviceSignIn(requestParameters: AuthAuthStartDeviceSignInRequest)
 
 RFC 8628 device authorization request. Needs no credential: the grant gives nothing until a signed-in person approves its user code.
 
@@ -338,15 +348,17 @@ let platform: string; // (optional) (default to undefined)
 let installationId: string; // (optional) (default to undefined)
 let clientVersion: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authStartDeviceSignIn(
+const { status, data } = await apiInstance.authStartDeviceSignIn({
     clientId,
     platform,
     installationId,
     clientVersion
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AuthAuthStartDeviceSignInRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

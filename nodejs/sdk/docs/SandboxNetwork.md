@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**sandboxnetworkSetSandboxNetworkRule**](#sandboxnetworksetsandboxnetworkrule) | **PUT** /sandbox-network/rules | Set the sandbox network rule of a group or a person|
 
 # **sandboxnetworkReadSandboxNetworkRules**
-> Array<SandboxNetworkRuleRow> sandboxnetworkReadSandboxNetworkRules()
+> Array<SandboxNetworkRuleRow> sandboxnetworkReadSandboxNetworkRules(requestParameters: SandboxNetworkSandboxnetworkReadSandboxNetworkRulesRequest = {})
 
 
 ### Example
@@ -24,12 +24,14 @@ const apiInstance = new SandboxNetwork(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sandboxnetworkReadSandboxNetworkRules(
+const { status, data } = await apiInstance.sandboxnetworkReadSandboxNetworkRules({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SandboxNetworkSandboxnetworkReadSandboxNetworkRulesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -62,7 +64,7 @@ const { status, data } = await apiInstance.sandboxnetworkReadSandboxNetworkRules
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sandboxnetworkSetSandboxNetworkRule**
-> SandboxNetworkRuleOut sandboxnetworkSetSandboxNetworkRule(sandboxNetworkRuleIn)
+> SandboxNetworkRuleOut sandboxnetworkSetSandboxNetworkRule(requestParameters: SandboxNetworkSandboxnetworkSetSandboxNetworkRuleRequest)
 
 
 ### Example
@@ -80,13 +82,15 @@ const apiInstance = new SandboxNetwork(configuration);
 let sandboxNetworkRuleIn: SandboxNetworkRuleIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sandboxnetworkSetSandboxNetworkRule(
+const { status, data } = await apiInstance.sandboxnetworkSetSandboxNetworkRule({
     sandboxNetworkRuleIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SandboxNetworkSandboxnetworkSetSandboxNetworkRuleRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

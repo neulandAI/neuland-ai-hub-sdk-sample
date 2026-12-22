@@ -20,11 +20,23 @@ Each API tag (for example `Alert`, `Chat`, `User`) becomes a client class, and
 each endpoint's `operationId` becomes a method on it. The exact names are listed
 under [API Methods](/sdk/node/reference/endpoints/User).
 
+Every method takes **one request object** with named properties, followed by an
+optional axios request config: `method({ ...parameters }, options?)`. Path, query
+and form fields are properties of that object; a JSON body is the property named
+after its model (for example `messageIn`). Methods whose parameters are all
+optional can be called without arguments.
+
 ```typescript
 const api = new User(configuration);
 
 const { data } = await api.usersGetMyself();
 console.log(data);
+
+// Parameters are named, so their order never matters:
+const { data: turns } = await new Chat(configuration).chatsListChatMessageTurns({
+  chatId: "<chat public_id>",
+  limit: 1,
+});
 ```
 
 <Note>
@@ -39,7 +51,7 @@ assistants, documents and more using PostgREST filters. Pass them as axios
 `params`:
 
 ```ts
-const { data: chats } = await new Query(configuration).queryQuery("chats", undefined, {
+const { data: chats } = await new Query(configuration).queryQuery({ path: "chats" }, {
   params: { select: "id,name", order: "updated_at.desc", limit: 10 },
 });
 ```
@@ -53,12 +65,12 @@ Ready-made recipes for the common cases are in
   [Query endpoint](/guides/query), which also covers messages, assistants,
   projects and documents.
 - **How do I create a chat?** Send a message without a `chat_id` using
-  `new Message(configuration).messagesCreateMessage({ content: ... })`.
+  `new Message(configuration).messagesCreateMessage({ messageIn: { content: ... } })`.
   The response carries the new `chat_public_id`.
 - **How do I get the reply?** Generation is asynchronous. Use the
   [streaming client](/sdk/node/streaming) for live tokens if your Hub has
   streaming enabled. Otherwise poll
-  `new Chat(configuration).chatsListChatMessageTurns(chatId, 1)`: each turn
+  `new Chat(configuration).chatsListChatMessageTurns({ chatId, limit: 1 })`: each turn
   has a `parent` (your message) and `steps` (the assistant's replies). It is
   done when every step's `state` is `COMPLETED`; the answer is the `content`
   of the step whose `role` is `assistant`.
@@ -69,12 +81,12 @@ Ready-made recipes for the common cases are in
 - **Enum parameters** (for example `format`, `style`, `rateable_type`) take plain
   strings: `format="pdf"`.
 - **How do I download a converted message (PDF, DOCX, XLSX)?**
-  `new Message(configuration).messagesConvertMessage(messageId, "pdf", undefined, { responseType: "arraybuffer" })`
+  `new Message(configuration).messagesConvertMessage({ messageId, format: "pdf" }, { responseType: "arraybuffer" })`
   and write `data` to a file. Without `responseType` axios decodes the body as text.
   The declared return type says `File`; with `arraybuffer` the `data` is an
   `ArrayBuffer`.
 - **When is an uploaded document ready?** Upload returns before processing
-  finishes. Poll `new Document(configuration).documentsGetText(documentId)`
+  finishes. Poll `new Document(configuration).documentsGetText({ documentId })`
   until it returns text. While the document is still processing, the Hub answers
   `404` ("Document has no extracted text (yet)"), so the call rejects with
   `error.response.status === 404`: catch it and try again a few seconds later.

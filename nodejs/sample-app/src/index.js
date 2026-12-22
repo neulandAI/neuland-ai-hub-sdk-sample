@@ -31,7 +31,7 @@ app.get("/users/me", async (req, res) => {
 app.post("/assistants", async (req, res) => {
   try {
     const apiKey = getApiKey(req);
-    const { data: assistant } = await new Assistant(sdkConfig(apiKey)).assistantsCreateAssistant(req.body);
+    const { data: assistant } = await new Assistant(sdkConfig(apiKey)).assistantsCreateAssistant({ assistantIn: req.body });
     res.status(201).json({
       name: assistant.name,
       description: assistant.description,

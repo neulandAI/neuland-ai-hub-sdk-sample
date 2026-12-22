@@ -12,7 +12,7 @@ All URIs are relative to */api/hub*
 |[**marketplaceUninstallFromCatalog**](#marketplaceuninstallfromcatalog) | **DELETE** /marketplace/assistant/catalog/{catalog_id}/install | Uninstall From Catalog|
 
 # **assistantGetCatalogModel**
-> AssistantCatalogModelOut assistantGetCatalogModel()
+> AssistantCatalogModelOut assistantGetCatalogModel(requestParameters: AssistantMarketplaceAssistantGetCatalogModelRequest)
 
 the model an install copies, and whether the caller may use it.
 
@@ -30,13 +30,15 @@ const apiInstance = new AssistantMarketplace(configuration);
 let catalogId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantGetCatalogModel(
+const { status, data } = await apiInstance.assistantGetCatalogModel({
     catalogId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AssistantMarketplaceAssistantGetCatalogModelRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -68,7 +70,7 @@ const { status, data } = await apiInstance.assistantGetCatalogModel(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **marketplaceAddTagToCatalog**
-> NeulandMarketplaceAssistantSchemasTaggingOut marketplaceAddTagToCatalog()
+> NeulandMarketplaceAssistantSchemasTaggingOut marketplaceAddTagToCatalog(requestParameters: AssistantMarketplaceMarketplaceAddTagToCatalogRequest)
 
 attach a tag (tenant-scoped) to a marketplace catalog item.
 
@@ -87,14 +89,16 @@ let catalogId: string; // (default to undefined)
 let tagId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.marketplaceAddTagToCatalog(
+const { status, data } = await apiInstance.marketplaceAddTagToCatalog({
     catalogId,
     tagId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AssistantMarketplaceMarketplaceAddTagToCatalogRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -126,7 +130,7 @@ const { status, data } = await apiInstance.marketplaceAddTagToCatalog(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **marketplaceInstallFromCatalog**
-> Assistant marketplaceInstallFromCatalog()
+> Assistant marketplaceInstallFromCatalog(requestParameters: AssistantMarketplaceMarketplaceInstallFromCatalogRequest)
 
 install a marketplace catalog item into the caller\'s tenant and join as a member.
 
@@ -144,13 +148,15 @@ const apiInstance = new AssistantMarketplace(configuration);
 let catalogId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.marketplaceInstallFromCatalog(
+const { status, data } = await apiInstance.marketplaceInstallFromCatalog({
     catalogId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AssistantMarketplaceMarketplaceInstallFromCatalogRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -181,7 +187,7 @@ const { status, data } = await apiInstance.marketplaceInstallFromCatalog(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **marketplaceListTools**
-> Array<AssistantCatalogToolOut> marketplaceListTools()
+> Array<AssistantCatalogToolOut> marketplaceListTools(requestParameters: AssistantMarketplaceMarketplaceListToolsRequest)
 
 list the tools currently attached to an assistant catalog item.
 
@@ -199,13 +205,15 @@ const apiInstance = new AssistantMarketplace(configuration);
 let catalogId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.marketplaceListTools(
+const { status, data } = await apiInstance.marketplaceListTools({
     catalogId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AssistantMarketplaceMarketplaceListToolsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -236,7 +244,7 @@ const { status, data } = await apiInstance.marketplaceListTools(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **marketplaceRemoveTagFromCatalog**
-> marketplaceRemoveTagFromCatalog()
+> marketplaceRemoveTagFromCatalog(requestParameters: AssistantMarketplaceMarketplaceRemoveTagFromCatalogRequest)
 
 detach a tag from a marketplace catalog item.
 
@@ -255,14 +263,16 @@ let catalogId: string; // (default to undefined)
 let tagId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.marketplaceRemoveTagFromCatalog(
+const { status, data } = await apiInstance.marketplaceRemoveTagFromCatalog({
     catalogId,
     tagId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AssistantMarketplaceMarketplaceRemoveTagFromCatalogRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -294,7 +304,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **marketplaceUninstallFromCatalog**
-> marketplaceUninstallFromCatalog()
+> marketplaceUninstallFromCatalog(requestParameters: AssistantMarketplaceMarketplaceUninstallFromCatalogRequest)
 
 remove caller\'s membership; delete the materialized assistant if last member leaves.
 
@@ -312,13 +322,15 @@ const apiInstance = new AssistantMarketplace(configuration);
 let catalogId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.marketplaceUninstallFromCatalog(
+const { status, data } = await apiInstance.marketplaceUninstallFromCatalog({
     catalogId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AssistantMarketplaceMarketplaceUninstallFromCatalogRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

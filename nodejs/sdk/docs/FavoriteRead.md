@@ -7,7 +7,7 @@ All URIs are relative to */api/hub*
 |[**v1ListFavorites**](#v1listfavorites) | **GET** /v1/read/favorites | List the caller\&#39;s favourites|
 
 # **v1ListFavorites**
-> any v1ListFavorites()
+> any v1ListFavorites(requestParameters: FavoriteReadV1ListFavoritesRequest = {})
 
 The caller\'s favourites whose item they can still read, newest first, each with the item\'s kind (`type`), id (a public id, or a routine\'s id), current `name` and when it was starred (`created_at`). An item the caller lost access to is left out, and comes back when access returns.
 
@@ -25,13 +25,15 @@ const apiInstance = new FavoriteRead(configuration);
 let type: Array<ItemType>; //Only favourites of these kinds. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListFavorites(
+const { status, data } = await apiInstance.v1ListFavorites({
     type,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`FavoriteReadV1ListFavoritesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

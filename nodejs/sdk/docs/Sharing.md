@@ -10,7 +10,7 @@ All URIs are relative to */api/hub*
 |[**v1UnshareObject**](#v1unshareobject) | **DELETE** /v1/share/{object_type}/{object_id}/grants | Stop sharing an object|
 
 # **v1ListGrants**
-> Array<GrantOut> v1ListGrants()
+> Array<GrantOut> v1ListGrants(requestParameters: SharingV1ListGrantsRequest)
 
 Every DIRECT grant, for whoever may share the object. Inherited access is not listed.
 
@@ -29,14 +29,16 @@ let objectType: string; //One of: app, artifact, assistant, chat, collection, cu
 let objectId: string; //Public id (UUID) of the object; the internal integer id is still accepted. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListGrants(
+const { status, data } = await apiInstance.v1ListGrants({
     objectType,
     objectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharingV1ListGrantsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -70,7 +72,7 @@ const { status, data } = await apiInstance.v1ListGrants(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ShareObject**
-> GrantOut v1ShareObject(grantIn)
+> GrantOut v1ShareObject(requestParameters: SharingV1ShareObjectRequest)
 
 Give a user or group a tier. Replaces any tier already held.
 
@@ -91,15 +93,17 @@ let objectId: string; //Public id (UUID) of the object; the internal integer id 
 let grantIn: GrantIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ShareObject(
+const { status, data } = await apiInstance.v1ShareObject({
     objectType,
     objectId,
     grantIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharingV1ShareObjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -134,7 +138,7 @@ const { status, data } = await apiInstance.v1ShareObject(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ShareableTypes**
-> Array<ShareableTypeOut> v1ShareableTypes()
+> Array<ShareableTypeOut> v1ShareableTypes(requestParameters: SharingV1ShareableTypesRequest = {})
 
 Every type the sharing routes give access to.
 
@@ -151,12 +155,14 @@ const apiInstance = new Sharing(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ShareableTypes(
+const { status, data } = await apiInstance.v1ShareableTypes({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharingV1ShareableTypesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -186,7 +192,7 @@ const { status, data } = await apiInstance.v1ShareableTypes(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1UnshareObject**
-> v1UnshareObject(subjectRef)
+> v1UnshareObject(requestParameters: SharingV1UnshareObjectRequest)
 
 Remove every tier a user or group holds, for whoever may share the object.
 
@@ -207,15 +213,17 @@ let objectId: string; //Public id (UUID) of the object; the internal integer id 
 let subjectRef: SubjectRef; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1UnshareObject(
+const { status, data } = await apiInstance.v1UnshareObject({
     objectType,
     objectId,
     subjectRef,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharingV1UnshareObjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

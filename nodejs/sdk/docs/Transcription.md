@@ -7,7 +7,7 @@ All URIs are relative to */api/hub*
 |[**transcriptionsCreateTranscription**](#transcriptionscreatetranscription) | **POST** /transcriptions/ | Transcribe an audio file|
 
 # **transcriptionsCreateTranscription**
-> TranscriptionOut transcriptionsCreateTranscription()
+> TranscriptionOut transcriptionsCreateTranscription(requestParameters: TranscriptionTranscriptionsCreateTranscriptionRequest)
 
 Transcribe an uploaded audio file and return the transcript synchronously.
 
@@ -28,16 +28,18 @@ let language: string; // (optional) (default to undefined)
 let diarize: boolean; //Label speakers in `segments`. Only the self-hosted Whisper service diarizes; other providers ignore it. (optional) (default to true)
 let prompt: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.transcriptionsCreateTranscription(
+const { status, data } = await apiInstance.transcriptionsCreateTranscription({
     file,
     cookieName,
     language,
     diarize,
     prompt
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TranscriptionTranscriptionsCreateTranscriptionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

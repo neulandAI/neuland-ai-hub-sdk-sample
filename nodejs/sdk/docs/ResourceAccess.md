@@ -9,7 +9,7 @@ All URIs are relative to */api/hub*
 |[**accessSetUserGrants**](#accesssetusergrants) | **PUT** /access/user/{user_id}/grants/{kind} | Set a user\&#39;s direct grants for one kind|
 
 # **accessGetUserAccess**
-> UserAccessOut accessGetUserAccess()
+> UserAccessOut accessGetUserAccess(requestParameters: ResourceAccessAccessGetUserAccessRequest)
 
 The models, tools and connectors this user may use, each with the roles that grant it and whether it was also granted directly.
 
@@ -27,13 +27,15 @@ const apiInstance = new ResourceAccess(configuration);
 let userId: string; //Public id of the user to inspect. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.accessGetUserAccess(
+const { status, data } = await apiInstance.accessGetUserAccess({
     userId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ResourceAccessAccessGetUserAccessRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -67,7 +69,7 @@ const { status, data } = await apiInstance.accessGetUserAccess(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accessRevokeUserGrant**
-> accessRevokeUserGrant()
+> accessRevokeUserGrant(requestParameters: ResourceAccessAccessRevokeUserGrantRequest)
 
 Revoke one direct grant. The user keeps whatever their roles grant.
 
@@ -87,15 +89,17 @@ let kind: 'model' | 'tool' | 'connector' | 'custom_mcp'; //Which resource kind t
 let itemId: string; //Public id of the item to revoke. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.accessRevokeUserGrant(
+const { status, data } = await apiInstance.accessRevokeUserGrant({
     userId,
     kind,
     itemId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ResourceAccessAccessRevokeUserGrantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -131,7 +135,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accessSetUserGrants**
-> Array<UserGrantOut> accessSetUserGrants(userGrantIn)
+> Array<UserGrantOut> accessSetUserGrants(requestParameters: ResourceAccessAccessSetUserGrantsRequest)
 
 Grant these items directly, on top of what the user\'s roles already give.  The complete desired set: an item left out is revoked. That returns the user to their roles\' set rather than to nothing, so unlike a role change this cannot strip anyone bare.
 
@@ -152,15 +156,17 @@ let kind: 'model' | 'tool' | 'connector' | 'custom_mcp'; //Which resource kind t
 let userGrantIn: UserGrantIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.accessSetUserGrants(
+const { status, data } = await apiInstance.accessSetUserGrants({
     userId,
     kind,
     userGrantIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ResourceAccessAccessSetUserGrantsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

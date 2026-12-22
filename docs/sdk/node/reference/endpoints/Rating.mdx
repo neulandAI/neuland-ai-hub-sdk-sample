@@ -11,7 +11,7 @@ All URIs are relative to */api/hub*
 
 ## **ratingsRemove**
 ```typescript
-ratingsRemove()
+ratingsRemove(requestParameters: RatingRatingsRemoveRequest)
 ```
 
 Delete the caller\'s rating for the target resource.
@@ -31,14 +31,16 @@ let rateableType: 'ASSISTANT_CATALOG' | 'COMMUNITY_ASSISTANT' | 'APP_CATALOG'; /
 let rateableId: string; //Public id of the resource whose rating to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.ratingsRemove(
+const { status, data } = await apiInstance.ratingsRemove({
     rateableType,
     rateableId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RatingRatingsRemoveRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -72,7 +74,7 @@ void (empty response body)
 
 ## **ratingsUpsert**
 ```typescript
-Rating ratingsUpsert(ratingIn)
+Rating ratingsUpsert(requestParameters: RatingRatingsUpsertRequest)
 ```
 
 Upsert the caller\'s rating for the target resource.
@@ -92,13 +94,15 @@ const apiInstance = new Rating(configuration);
 let ratingIn: RatingIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.ratingsUpsert(
+const { status, data } = await apiInstance.ratingsUpsert({
     ratingIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`RatingRatingsUpsertRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

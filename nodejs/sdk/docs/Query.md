@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**queryQueryRpc**](#queryqueryrpc) | **GET** /query/rpc/{path} | Proxy a PostgREST RPC call|
 
 # **queryQuery**
-> any queryQuery()
+> any queryQuery(requestParameters: QueryQueryQueryRequest)
 
 Forward the request to the upstream PostgREST service and return its response.
 
@@ -26,13 +26,15 @@ const apiInstance = new Query(configuration);
 let path: string; //PostgREST resource path to proxy. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.queryQuery(
+const { status, data } = await apiInstance.queryQuery({
     path,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`QueryQueryQueryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -65,7 +67,7 @@ const { status, data } = await apiInstance.queryQuery(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **queryQueryRpc**
-> any queryQueryRpc()
+> any queryQueryRpc(requestParameters: QueryQueryQueryRpcRequest)
 
 Forward the request to an upstream PostgREST RPC endpoint and return its response.
 
@@ -83,13 +85,15 @@ const apiInstance = new Query(configuration);
 let path: string; //PostgREST RPC function name to invoke. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.queryQueryRpc(
+const { status, data } = await apiInstance.queryQueryRpc({
     path,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`QueryQueryQueryRpcRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

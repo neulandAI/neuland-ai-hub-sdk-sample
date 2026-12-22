@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**v1Search**](#v1search) | **POST** /v1/retrieval/search | Search the corpus knowledge base for relevant chunks|
 
 # **v1ListCollections**
-> Array<CollectionRefOut> v1ListCollections()
+> Array<CollectionRefOut> v1ListCollections(requestParameters: CorpusV1ListCollectionsRequest = {})
 
 Name + id for every readable collection — what the chat mention picker offers, and the only place a user can discover a collection id.
 
@@ -25,12 +25,14 @@ const apiInstance = new Corpus(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListCollections(
+const { status, data } = await apiInstance.v1ListCollections({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`CorpusV1ListCollectionsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -62,7 +64,7 @@ const { status, data } = await apiInstance.v1ListCollections(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1Search**
-> ChunkSearchResponse v1Search(chunkSearchRequest)
+> ChunkSearchResponse v1Search(requestParameters: CorpusV1SearchRequest)
 
 Return the chunks most relevant to ``query``.  Scoped to the collections the caller may read, so a caller with no readable collection gets an empty list — not an error, and never another user\'s chunks.
 
@@ -81,13 +83,15 @@ const apiInstance = new Corpus(configuration);
 let chunkSearchRequest: ChunkSearchRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1Search(
+const { status, data } = await apiInstance.v1Search({
     chunkSearchRequest,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`CorpusV1SearchRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

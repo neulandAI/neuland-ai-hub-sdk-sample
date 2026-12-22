@@ -9,7 +9,7 @@ All URIs are relative to */api/hub*
 |[**invitationsRevokeInvitation**](#invitationsrevokeinvitation) | **POST** /invitations/{invitation_id}/revoke | Revoke an invitation|
 
 # **invitationsCreateInvitations**
-> Array<InvitationOut> invitationsCreateInvitations(invitationIn)
+> Array<InvitationOut> invitationsCreateInvitations(requestParameters: InvitationInvitationsCreateInvitationsRequest)
 
 Invite the given email addresses, skipping ones already invited or registered.
 
@@ -28,13 +28,15 @@ const apiInstance = new Invitation(configuration);
 let invitationIn: InvitationIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.invitationsCreateInvitations(
+const { status, data } = await apiInstance.invitationsCreateInvitations({
     invitationIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`InvitationInvitationsCreateInvitationsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -68,7 +70,7 @@ const { status, data } = await apiInstance.invitationsCreateInvitations(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **invitationsResendInvitation**
-> InvitationOut invitationsResendInvitation()
+> InvitationOut invitationsResendInvitation(requestParameters: InvitationInvitationsResendInvitationRequest)
 
 Resend the invitation email for a pending invitation.
 
@@ -86,13 +88,15 @@ const apiInstance = new Invitation(configuration);
 let invitationId: string; //Public id of the invitation to resend. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.invitationsResendInvitation(
+const { status, data } = await apiInstance.invitationsResendInvitation({
     invitationId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`InvitationInvitationsResendInvitationRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -126,7 +130,7 @@ const { status, data } = await apiInstance.invitationsResendInvitation(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **invitationsRevokeInvitation**
-> invitationsRevokeInvitation()
+> invitationsRevokeInvitation(requestParameters: InvitationInvitationsRevokeInvitationRequest)
 
 Revoke a pending invitation so its token can no longer be used.
 
@@ -144,13 +148,15 @@ const apiInstance = new Invitation(configuration);
 let invitationId: string; //Public id of the invitation to revoke. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.invitationsRevokeInvitation(
+const { status, data } = await apiInstance.invitationsRevokeInvitation({
     invitationId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`InvitationInvitationsRevokeInvitationRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

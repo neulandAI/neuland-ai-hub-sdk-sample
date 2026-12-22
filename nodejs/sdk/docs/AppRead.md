@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**v1ListApps**](#v1listapps) | **GET** /v1/read/apps | List the apps the caller may read|
 
 # **v1GetApp**
-> any v1GetApp()
+> any v1GetApp(requestParameters: AppReadV1GetAppRequest)
 
 The app with the caller\'s tier and the creator\'s display name.
 
@@ -26,13 +26,15 @@ const apiInstance = new AppRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetApp(
+const { status, data } = await apiInstance.v1GetApp({
     publicId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AppReadV1GetAppRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -64,7 +66,7 @@ const { status, data } = await apiInstance.v1GetApp(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListApps**
-> any v1ListApps()
+> any v1ListApps(requestParameters: AppReadV1ListAppsRequest = {})
 
 Visible apps with the caller\'s tier and the creator\'s display name.
 
@@ -88,7 +90,7 @@ let count: boolean; //Return only {\'count\': n} for the same filters. (optional
 let withAccess: boolean; //Embed each app\'s access matrix (users, groups). (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListApps(
+const { status, data } = await apiInstance.v1ListApps({
     search,
     id,
     nativeAppId,
@@ -97,10 +99,12 @@ const { status, data } = await apiInstance.v1ListApps(
     count,
     withAccess,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`AppReadV1ListAppsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

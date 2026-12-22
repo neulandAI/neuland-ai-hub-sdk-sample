@@ -11,7 +11,7 @@ All URIs are relative to */api/hub*
 |[**templatesUpdate**](#templatesupdate) | **PATCH** /templates/{template_id} | Update an email template|
 
 # **templatesCreate**
-> TemplateOut templatesCreate(templateIn)
+> TemplateOut templatesCreate(requestParameters: TemplateTemplatesCreateRequest)
 
 Create a new email template for the current user\'s tenant.
 
@@ -30,13 +30,15 @@ const apiInstance = new Template(configuration);
 let templateIn: TemplateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.templatesCreate(
+const { status, data } = await apiInstance.templatesCreate({
     templateIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TemplateTemplatesCreateRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -69,7 +71,7 @@ const { status, data } = await apiInstance.templatesCreate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **templatesDelete**
-> templatesDelete()
+> templatesDelete(requestParameters: TemplateTemplatesDeleteRequest)
 
 Delete an email template.
 
@@ -87,13 +89,15 @@ const apiInstance = new Template(configuration);
 let templateId: string; //Public id of the template to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.templatesDelete(
+const { status, data } = await apiInstance.templatesDelete({
     templateId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TemplateTemplatesDeleteRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -127,7 +131,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **templatesGetEmailCatalog**
-> EmailCatalogOut templatesGetEmailCatalog()
+> EmailCatalogOut templatesGetEmailCatalog(requestParameters: TemplateTemplatesGetEmailCatalogRequest = {})
 
 Return the email catalog the authoring UI needs.
 
@@ -144,12 +148,14 @@ const apiInstance = new Template(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.templatesGetEmailCatalog(
+const { status, data } = await apiInstance.templatesGetEmailCatalog({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TemplateTemplatesGetEmailCatalogRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -181,7 +187,7 @@ const { status, data } = await apiInstance.templatesGetEmailCatalog(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **templatesSendTest**
-> TestSendOut templatesSendTest(testSendIn)
+> TestSendOut templatesSendTest(requestParameters: TemplateTemplatesSendTestRequest)
 
 Send the template, drafts too, with its variables\' examples, rendered as a live send renders it.
 
@@ -201,14 +207,16 @@ let templateId: string; //Public id of the template to send. (default to undefin
 let testSendIn: TestSendIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.templatesSendTest(
+const { status, data } = await apiInstance.templatesSendTest({
     templateId,
     testSendIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TemplateTemplatesSendTestRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -244,7 +252,7 @@ const { status, data } = await apiInstance.templatesSendTest(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **templatesUpdate**
-> TemplateOut templatesUpdate(templateUpdate)
+> TemplateOut templatesUpdate(requestParameters: TemplateTemplatesUpdateRequest)
 
 Update an existing email template.
 
@@ -264,14 +272,16 @@ let templateId: string; //Public id of the template to update. (default to undef
 let templateUpdate: TemplateUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.templatesUpdate(
+const { status, data } = await apiInstance.templatesUpdate({
     templateId,
     templateUpdate,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`TemplateTemplatesUpdateRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

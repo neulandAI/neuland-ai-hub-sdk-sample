@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**v1ListProjects**](#v1listprojects) | **GET** /v1/read/projects | List the projects the caller may read|
 
 # **v1GetProject**
-> any v1GetProject()
+> any v1GetProject(requestParameters: ProjectReadV1GetProjectRequest)
 
 The project row plus the caller\'s tier and its linked library ids.
 
@@ -26,13 +26,15 @@ const apiInstance = new ProjectRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetProject(
+const { status, data } = await apiInstance.v1GetProject({
     publicId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectReadV1GetProjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -64,7 +66,7 @@ const { status, data } = await apiInstance.v1GetProject(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListProjects**
-> any v1ListProjects()
+> any v1ListProjects(requestParameters: ProjectReadV1ListProjectsRequest = {})
 
 Visible projects with the caller\'s tier and their chat and document counts, ordered by `sort` (newest first by default).
 
@@ -90,7 +92,7 @@ let offset: number; //Rows to skip. (optional) (default to 0)
 let count: boolean; //Return only {\'count\': n} for the same filters. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListProjects(
+const { status, data } = await apiInstance.v1ListProjects({
     search,
     id,
     ownership,
@@ -101,10 +103,12 @@ const { status, data } = await apiInstance.v1ListProjects(
     offset,
     count,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectReadV1ListProjectsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

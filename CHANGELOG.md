@@ -5,7 +5,8 @@ Python (`neuland-hub-sdk`) and Node (`@neulandai/neuland-hub-sdk`) share one ver
 ## 2.0.0
 
 Generated from Hub `v4.0.0-rc.4`. A breaking release: 70 methods that 1.4.0 shipped are
-removed, and a few signatures changed with the Hub. Read "Removed" and "Changed" before
+removed, every Node method now takes one request object instead of positional
+arguments, and a few signatures changed with the Hub. Read "Removed" and "Changed" before
 upgrading from 1.4.0.
 
 The SDK now has 395 methods (1.4.0: 305): 235 carried over from 1.4.0, 160 new.
@@ -62,27 +63,47 @@ The SDK now has 395 methods (1.4.0: 305): 235 carried over from 1.4.0, 160 new.
 
 ### Changed
 
-- **`authLogin` / `auth_login`: the argument order changed (Hub change).** `username` and
-  `password` are now optional and come after the header arguments:
-  `authLogin(userAgent, xForwardedFor, sessionId, grantType, username, password,
-  deviceCode, refreshToken, clientId, options)`. **Node: a 1.4.0 call
-  `authLogin(username, password, ...)` now sends the email as `User-Agent` and the password
-  as `X-Forwarded-For`. Update every call.** Python calls that use keywords
-  (`auth_login(username=..., password=...)`) keep working. The arguments `xRealIp`,
-  `xClientIp`, `scope` and `clientSecret` are gone, `deviceCode` and `refreshToken` are new,
-  and the result type is `DeviceTokenOut` (`TokenOut` plus optional `expires_in` and
-  `refresh_token`).
-- **Node: `assistantsSubmitAssistant` has a new `avatarColor` argument after `avatar`**, so
-  `instructions` and every argument after it moves one place.
-- **Node: `messagesSubmitMessage` has a new `libraryIds` argument after `libraryId`**, so
-  `formData`, `formFields`, `playground` and `disabledToolNames` move one place. New at the
-  end, before `options`: `pluginApprovals`, `autoMode`, `annotations`, `attachments`,
-  `clientAttachment`, `openFiles`.
-- **Node: `tenantsUpdateTenant` and `tenantsUpdateCurrentTenant` have a new `force` argument
-  before `cookieName`.** A call that passes `cookieName` or `options` must add `undefined`
-  for `force`.
-- **Node: `transcriptionsCreateTranscription` has new `language`, `diarize` and `prompt`
-  arguments before `options`.** A call that passes `options` must add three `undefined`.
+- **Node: every method now takes one request object instead of positional arguments.**
+  The parameters are named properties; the optional axios request config stays the last
+  argument. Every Node call that passes an argument must be updated:
+
+  ```ts
+  // 1.4.0
+  await new Chat(config).chatsListChatMessageTurns(chatId, 1);
+  await new Message(config).messagesCreateMessage({ content: "Hello" });
+  await new Query(config).queryQuery("chats", undefined, { params: { limit: 10 } });
+
+  // 2.0.0
+  await new Chat(config).chatsListChatMessageTurns({ chatId, limit: 1 });
+  await new Message(config).messagesCreateMessage({ messageIn: { content: "Hello" } });
+  await new Query(config).queryQuery({ path: "chats" }, { params: { limit: 10 } });
+  ```
+
+  A JSON body is the property named after its model (`messageIn`, `assistantIn`, ...).
+  Each method's object is typed as `<Class><Method>Request` (for example
+  `ChatChatsListChatMessageTurnsRequest`), exported from the package. Methods whose
+  parameters are all optional can still be called without arguments
+  (`usersGetMyself()`). TypeScript reports every old call at compile time. Plain
+  JavaScript does not: an old positional call there throws `RequiredError` when the method
+  has a required parameter, and otherwise sends none of its arguments.
+  With named properties, parameters the Hub adds later no longer shift the ones after
+  them. Python is unchanged: it already takes keyword arguments.
+- **`authLogin` / `auth_login`: parameters changed (Hub change).** `username` and
+  `password` are now optional, `deviceCode` and `refreshToken` are new, and `xRealIp`,
+  `xClientIp`, `scope` and `clientSecret` are gone. Node:
+  `authLogin({ grantType: "password", username, password })`. Python: the positional order
+  changed as well (the header arguments now come first), so call it with keywords
+  (`auth_login(username=..., password=...)`), which keep working. The result type is
+  `DeviceTokenOut` (`TokenOut` plus optional `expires_in` and `refresh_token`).
+- `assistantsSubmitAssistant` / `assistants_submit_assistant` has a new optional
+  `avatarColor` / `avatar_color`.
+- `messagesSubmitMessage` / `messages_submit_message` has new optional fields: `libraryIds`,
+  `pluginApprovals`, `autoMode`, `annotations`, `attachments`, `clientAttachment`,
+  `openFiles` (Python: snake_case).
+- `tenantsUpdateTenant` and `tenantsUpdateCurrentTenant` (Python: `tenants_update_tenant`,
+  `tenants_update_current_tenant`) have a new optional `force`.
+- `transcriptionsCreateTranscription` / `transcriptions_create_transcription` has new
+  optional `language`, `diarize` and `prompt`.
 - `assistantsUpdateAssistant` takes `AssistantUpdate` instead of `AssistantIn`, and
   `projectsUpdateProject` takes `ProjectUpdate` instead of `ProjectIn`. Python keyword
   callers rename `assistant_in=` to `assistant_update=` and `project_in=` to `project_update=`.

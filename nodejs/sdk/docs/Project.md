@@ -17,7 +17,7 @@ All URIs are relative to */api/hub*
 |[**projectsUpdateProjectGroups**](#projectsupdateprojectgroups) | **PUT** /projects/{project_id}/groups | Set project group access|
 
 # **projectsAddLibraryToProject**
-> ProjectLibrary projectsAddLibraryToProject()
+> ProjectLibrary projectsAddLibraryToProject(requestParameters: ProjectProjectsAddLibraryToProjectRequest)
 
 Enable a library for a project by creating an association.
 
@@ -36,14 +36,16 @@ let projectId: string; //Public id of the project. (default to undefined)
 let libraryId: string; //Public id of the library to enable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsAddLibraryToProject(
+const { status, data } = await apiInstance.projectsAddLibraryToProject({
     projectId,
     libraryId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsAddLibraryToProjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -78,7 +80,7 @@ const { status, data } = await apiInstance.projectsAddLibraryToProject(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsAddMembers**
-> Array<ProjectMemberOut> projectsAddMembers(projectMemberBulkIn)
+> Array<ProjectMemberOut> projectsAddMembers(requestParameters: ProjectProjectsAddMembersRequest)
 
 Add one or more members to a project (project owner only).
 
@@ -98,14 +100,16 @@ let projectId: string; //Public id of the project to add members to. (default to
 let projectMemberBulkIn: ProjectMemberBulkIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsAddMembers(
+const { status, data } = await apiInstance.projectsAddMembers({
     projectId,
     projectMemberBulkIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsAddMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -140,7 +144,7 @@ const { status, data } = await apiInstance.projectsAddMembers(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsCreateProject**
-> Project projectsCreateProject(projectIn)
+> Project projectsCreateProject(requestParameters: ProjectProjectsCreateProjectRequest)
 
 Create a project and add the current user as its owner.
 
@@ -159,13 +163,15 @@ const apiInstance = new Project(configuration);
 let projectIn: ProjectIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsCreateProject(
+const { status, data } = await apiInstance.projectsCreateProject({
     projectIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsCreateProjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -197,7 +203,7 @@ const { status, data } = await apiInstance.projectsCreateProject(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsDeleteMember**
-> projectsDeleteMember()
+> projectsDeleteMember(requestParameters: ProjectProjectsDeleteMemberRequest)
 
 Remove a single member from a project (project owner only).
 
@@ -216,14 +222,16 @@ let projectId: string; //Public id of the project to remove the member from. (de
 let userId: string; //Public id of the user to remove. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsDeleteMember(
+const { status, data } = await apiInstance.projectsDeleteMember({
     projectId,
     userId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsDeleteMemberRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -258,7 +266,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsDeleteMembers**
-> projectsDeleteMembers(projectMemberBulkDelete)
+> projectsDeleteMembers(requestParameters: ProjectProjectsDeleteMembersRequest)
 
 Remove multiple members from a project (project owner only).
 
@@ -278,14 +286,16 @@ let projectId: string; //Public id of the project to remove members from. (defau
 let projectMemberBulkDelete: ProjectMemberBulkDelete; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsDeleteMembers(
+const { status, data } = await apiInstance.projectsDeleteMembers({
     projectId,
     projectMemberBulkDelete,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsDeleteMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -320,7 +330,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsDeleteProject**
-> projectsDeleteProject()
+> projectsDeleteProject(requestParameters: ProjectProjectsDeleteProjectRequest)
 
 Permanently delete a project (project owner only).
 
@@ -338,13 +348,15 @@ const apiInstance = new Project(configuration);
 let projectId: string; //Public id of the project to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsDeleteProject(
+const { status, data } = await apiInstance.projectsDeleteProject({
     projectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsDeleteProjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -379,7 +391,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsIsProjectNameFree**
-> boolean projectsIsProjectNameFree()
+> boolean projectsIsProjectNameFree(requestParameters: ProjectProjectsIsProjectNameFreeRequest)
 
 Return true if no project in the caller\'s tenant already uses the name.
 
@@ -397,13 +409,15 @@ const apiInstance = new Project(configuration);
 let name: string; //Project name to check for availability. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsIsProjectNameFree(
+const { status, data } = await apiInstance.projectsIsProjectNameFree({
     name,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsIsProjectNameFreeRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -435,7 +449,7 @@ const { status, data } = await apiInstance.projectsIsProjectNameFree(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsLeaveProject**
-> projectsLeaveProject()
+> projectsLeaveProject(requestParameters: ProjectProjectsLeaveProjectRequest)
 
 Remove the current user from a project they belong to.
 
@@ -453,13 +467,15 @@ const apiInstance = new Project(configuration);
 let projectId: string; //Public id of the project to leave. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsLeaveProject(
+const { status, data } = await apiInstance.projectsLeaveProject({
     projectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsLeaveProjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -494,7 +510,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsRemoveLibraryFromProject**
-> projectsRemoveLibraryFromProject()
+> projectsRemoveLibraryFromProject(requestParameters: ProjectProjectsRemoveLibraryFromProjectRequest)
 
 Disable a library for a project by deleting the association.
 
@@ -513,14 +529,16 @@ let projectId: string; //Public id of the project. (default to undefined)
 let libraryId: string; //Public id of the library to disable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsRemoveLibraryFromProject(
+const { status, data } = await apiInstance.projectsRemoveLibraryFromProject({
     projectId,
     libraryId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsRemoveLibraryFromProjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -555,7 +573,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsUpdateProject**
-> Project projectsUpdateProject(projectUpdate)
+> Project projectsUpdateProject(requestParameters: ProjectProjectsUpdateProjectRequest)
 
 Update an existing project\'s fields.  The briefing is written like an agent\'s instructions: by the project\'s owner or any editor, directly or through a group. Every other field is the owner\'s, so a request that sets one is the owner\'s alone, briefing included.
 
@@ -575,14 +593,16 @@ let projectId: string; //Public id of the project to update. (default to undefin
 let projectUpdate: ProjectUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsUpdateProject(
+const { status, data } = await apiInstance.projectsUpdateProject({
     projectId,
     projectUpdate,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsUpdateProjectRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -617,7 +637,7 @@ const { status, data } = await apiInstance.projectsUpdateProject(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsUpdateProjectGroups**
-> Array<ProjectGroupOut> projectsUpdateProjectGroups(projectGroupsIn)
+> Array<ProjectGroupOut> projectsUpdateProjectGroups(requestParameters: ProjectProjectsUpdateProjectGroupsRequest)
 
 Grant or update project access for user groups (replaces the current set).  A group is granted as a project member (`viewer`).
 
@@ -637,14 +657,16 @@ let projectId: string; //Public id of the project. (default to undefined)
 let projectGroupsIn: ProjectGroupsIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.projectsUpdateProjectGroups(
+const { status, data } = await apiInstance.projectsUpdateProjectGroups({
     projectId,
     projectGroupsIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`ProjectProjectsUpdateProjectGroupsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

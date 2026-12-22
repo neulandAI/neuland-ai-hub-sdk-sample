@@ -10,7 +10,7 @@ All URIs are relative to */api/hub*
 |[**v1PutTenantPreferences**](#v1puttenantpreferences) | **PUT** /v1/notifications/tenant-preferences | Put Tenant Preferences|
 
 # **v1GetTenantEmailDelay**
-> EmailDelayOut v1GetTenantEmailDelay()
+> EmailDelayOut v1GetTenantEmailDelay(requestParameters: NotificationV1GetTenantEmailDelayRequest = {})
 
 
 ### Example
@@ -26,12 +26,14 @@ const apiInstance = new Notification(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetTenantEmailDelay(
+const { status, data } = await apiInstance.v1GetTenantEmailDelay({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NotificationV1GetTenantEmailDelayRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -61,7 +63,7 @@ const { status, data } = await apiInstance.v1GetTenantEmailDelay(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1GetTenantPreferences**
-> Array<TenantCellOut> v1GetTenantPreferences()
+> Array<TenantCellOut> v1GetTenantPreferences(requestParameters: NotificationV1GetTenantPreferencesRequest = {})
 
 Each switch the organisation has, with its default for its users.
 
@@ -78,12 +80,14 @@ const apiInstance = new Notification(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetTenantPreferences(
+const { status, data } = await apiInstance.v1GetTenantPreferences({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NotificationV1GetTenantPreferencesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -113,7 +117,7 @@ const { status, data } = await apiInstance.v1GetTenantPreferences(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1PutTenantEmailDelay**
-> v1PutTenantEmailDelay(emailDelayIn)
+> v1PutTenantEmailDelay(requestParameters: NotificationV1PutTenantEmailDelayRequest)
 
 Set the wait for the organisation\'s users who have not chosen their own.
 
@@ -132,13 +136,15 @@ const apiInstance = new Notification(configuration);
 let emailDelayIn: EmailDelayIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1PutTenantEmailDelay(
+const { status, data } = await apiInstance.v1PutTenantEmailDelay({
     emailDelayIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NotificationV1PutTenantEmailDelayRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -169,7 +175,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1PutTenantPreferences**
-> v1PutTenantPreferences(tenantCellsIn)
+> v1PutTenantPreferences(requestParameters: NotificationV1PutTenantPreferencesRequest)
 
 Set the organisation\'s defaults; a locked cell overrides its users\' choice.
 
@@ -188,13 +194,15 @@ const apiInstance = new Notification(configuration);
 let tenantCellsIn: TenantCellsIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1PutTenantPreferences(
+const { status, data } = await apiInstance.v1PutTenantPreferences({
     tenantCellsIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`NotificationV1PutTenantPreferencesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

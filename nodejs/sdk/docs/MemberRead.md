@@ -7,7 +7,7 @@ All URIs are relative to */api/hub*
 |[**v1ListMembers**](#v1listmembers) | **GET** /v1/read/{object_type}/{object_id}/members | List an object\&#39;s members with their tiers|
 
 # **v1ListMembers**
-> Array<MemberOut> v1ListMembers()
+> Array<MemberOut> v1ListMembers(requestParameters: MemberReadV1ListMembersRequest)
 
 Every DIRECT member (users and groups); visible to any member. Inherited access is not listed.
 
@@ -26,14 +26,16 @@ let objectType: string; //One of: assistant, project, library, prompt, workflow,
 let objectId: string; //Public id (UUID) of the object; the internal integer id is still accepted. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListMembers(
+const { status, data } = await apiInstance.v1ListMembers({
     objectType,
     objectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`MemberReadV1ListMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

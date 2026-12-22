@@ -12,7 +12,7 @@ All URIs are relative to */api/hub*
 |[**integrationsListDrives**](#integrationslistdrives) | **GET** /integrations/sharepoint/sites/{site_id}/drives | List drives in a site|
 
 # **integrationsGetItemInfo**
-> SharepointItemModel integrationsGetItemInfo()
+> SharepointItemModel integrationsGetItemInfo(requestParameters: SharepointIntegrationsGetItemInfoRequest)
 
 Get a single SharePoint drive item, annotated with imported counts.
 
@@ -35,7 +35,7 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.integrationsGetItemInfo(
+const { status, data } = await apiInstance.integrationsGetItemInfo({
     driveId,
     driveItemId,
     chatId,
@@ -43,10 +43,12 @@ const { status, data } = await apiInstance.integrationsGetItemInfo(
     assistantId,
     projectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharepointIntegrationsGetItemInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -85,7 +87,7 @@ const { status, data } = await apiInstance.integrationsGetItemInfo(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **integrationsGetUserInfo**
-> SharepointUserModel integrationsGetUserInfo()
+> SharepointUserModel integrationsGetUserInfo(requestParameters: SharepointIntegrationsGetUserInfoRequest = {})
 
 Return the signed-in user\'s SharePoint / Microsoft Graph profile.
 
@@ -102,12 +104,14 @@ const apiInstance = new Sharepoint(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.integrationsGetUserInfo(
+const { status, data } = await apiInstance.integrationsGetUserInfo({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharepointIntegrationsGetUserInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -139,7 +143,7 @@ const { status, data } = await apiInstance.integrationsGetUserInfo(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **integrationsIsConnected**
-> boolean integrationsIsConnected()
+> boolean integrationsIsConnected(requestParameters: SharepointIntegrationsIsConnectedRequest = {})
 
 Report whether the user has consented to the SharePoint file-read scope.
 
@@ -156,12 +160,14 @@ const apiInstance = new Sharepoint(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.integrationsIsConnected(
+const { status, data } = await apiInstance.integrationsIsConnected({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharepointIntegrationsIsConnectedRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -192,7 +198,7 @@ const { status, data } = await apiInstance.integrationsIsConnected(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **integrationsListAllSites**
-> Array<SharepointSiteModel> integrationsListAllSites()
+> Array<SharepointSiteModel> integrationsListAllSites(requestParameters: SharepointIntegrationsListAllSitesRequest = {})
 
 List the SharePoint sites the user can access, with imported document counts. Filtered to allowed sites by the tenant admin.
 
@@ -213,16 +219,18 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.integrationsListAllSites(
+const { status, data } = await apiInstance.integrationsListAllSites({
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharepointIntegrationsListAllSitesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -258,7 +266,7 @@ const { status, data } = await apiInstance.integrationsListAllSites(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **integrationsListChildren**
-> Array<SharepointItemModel> integrationsListChildren()
+> Array<SharepointItemModel> integrationsListChildren(requestParameters: SharepointIntegrationsListChildrenRequest)
 
 List files and folders under a drive item, annotated with imported counts.
 
@@ -282,7 +290,7 @@ let projectId: string; //Scope imported counts to this project. (optional) (defa
 let recursive: boolean; //Recurse into subfolders, returning only files. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.integrationsListChildren(
+const { status, data } = await apiInstance.integrationsListChildren({
     driveId,
     driveItemId,
     chatId,
@@ -291,10 +299,12 @@ const { status, data } = await apiInstance.integrationsListChildren(
     projectId,
     recursive,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharepointIntegrationsListChildrenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -334,7 +344,7 @@ const { status, data } = await apiInstance.integrationsListChildren(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **integrationsListDrives**
-> Array<SharepointDriveModel> integrationsListDrives()
+> Array<SharepointDriveModel> integrationsListDrives(requestParameters: SharepointIntegrationsListDrivesRequest)
 
 List the document libraries (drives) within a SharePoint site.
 
@@ -356,17 +366,19 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.integrationsListDrives(
+const { status, data } = await apiInstance.integrationsListDrives({
     siteId,
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`SharepointIntegrationsListDrivesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

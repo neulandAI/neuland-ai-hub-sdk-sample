@@ -19,7 +19,7 @@ All URIs are relative to */api/hub*
 |[**libraryfoldersUpdateFolder**](#libraryfoldersupdatefolder) | **PATCH** /library-folders/{folder_id} | Rename a library folder or change who sees it|
 
 # **librariesAddLibraryMembers**
-> Array<LibraryMemberOut> librariesAddLibraryMembers(libraryMemberBulkIn)
+> Array<LibraryMemberOut> librariesAddLibraryMembers(requestParameters: LibraryLibrariesAddLibraryMembersRequest)
 
 Add one or more members to the library; owner only.
 
@@ -39,14 +39,16 @@ let libraryId: string; //Public id of the library to add members to. (default to
 let libraryMemberBulkIn: LibraryMemberBulkIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.librariesAddLibraryMembers(
+const { status, data } = await apiInstance.librariesAddLibraryMembers({
     libraryId,
     libraryMemberBulkIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibrariesAddLibraryMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -81,7 +83,7 @@ const { status, data } = await apiInstance.librariesAddLibraryMembers(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **librariesDeleteLibrary**
-> librariesDeleteLibrary()
+> librariesDeleteLibrary(requestParameters: LibraryLibrariesDeleteLibraryRequest)
 
 Delete a library; owner only.
 
@@ -99,13 +101,15 @@ const apiInstance = new Library(configuration);
 let libraryId: string; //Public id of the library to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.librariesDeleteLibrary(
+const { status, data } = await apiInstance.librariesDeleteLibrary({
     libraryId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibrariesDeleteLibraryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -139,7 +143,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **librariesLeaveLibrary**
-> librariesLeaveLibrary()
+> librariesLeaveLibrary(requestParameters: LibraryLibrariesLeaveLibraryRequest)
 
 Remove the caller from the library\'s members.
 
@@ -157,13 +161,15 @@ const apiInstance = new Library(configuration);
 let libraryId: string; //Public id of the library to leave. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.librariesLeaveLibrary(
+const { status, data } = await apiInstance.librariesLeaveLibrary({
     libraryId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibrariesLeaveLibraryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -198,7 +204,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **librariesNewLibrary**
-> Library librariesNewLibrary(libraryIn)
+> Library librariesNewLibrary(requestParameters: LibraryLibrariesNewLibraryRequest)
 
 Create a library owned by the caller in their tenant.
 
@@ -217,13 +223,15 @@ const apiInstance = new Library(configuration);
 let libraryIn: LibraryIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.librariesNewLibrary(
+const { status, data } = await apiInstance.librariesNewLibrary({
     libraryIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibrariesNewLibraryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -255,7 +263,7 @@ const { status, data } = await apiInstance.librariesNewLibrary(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **librariesRemoveLibraryMembers**
-> librariesRemoveLibraryMembers(libraryMemberBulkDelete)
+> librariesRemoveLibraryMembers(requestParameters: LibraryLibrariesRemoveLibraryMembersRequest)
 
 Remove one or more members from the library; owner only.
 
@@ -275,14 +283,16 @@ let libraryId: string; //Public id of the library to remove members from. (defau
 let libraryMemberBulkDelete: LibraryMemberBulkDelete; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.librariesRemoveLibraryMembers(
+const { status, data } = await apiInstance.librariesRemoveLibraryMembers({
     libraryId,
     libraryMemberBulkDelete,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibrariesRemoveLibraryMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -318,7 +328,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **librariesRemoveSingleMember**
-> librariesRemoveSingleMember()
+> librariesRemoveSingleMember(requestParameters: LibraryLibrariesRemoveSingleMemberRequest)
 
 Remove a member from the library; owner only unless removing yourself.
 
@@ -337,14 +347,16 @@ let libraryId: string; //Public id of the library. (default to undefined)
 let userId: string; //Public id of the member to remove. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.librariesRemoveSingleMember(
+const { status, data } = await apiInstance.librariesRemoveSingleMember({
     libraryId,
     userId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibrariesRemoveSingleMemberRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -380,7 +392,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **librariesUpdateLibrary**
-> Library librariesUpdateLibrary(libraryUpdateIn)
+> Library librariesUpdateLibrary(requestParameters: LibraryLibrariesUpdateLibraryRequest)
 
 Update name and/or description of an existing library.
 
@@ -400,14 +412,16 @@ let libraryId: string; //Public id of the library to update. (default to undefin
 let libraryUpdateIn: LibraryUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.librariesUpdateLibrary(
+const { status, data } = await apiInstance.librariesUpdateLibrary({
     libraryId,
     libraryUpdateIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibrariesUpdateLibraryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -442,7 +456,7 @@ const { status, data } = await apiInstance.librariesUpdateLibrary(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **librariesUpdateLibraryGroups**
-> Array<LibraryGroupOut> librariesUpdateLibraryGroups(libraryGroupsIn)
+> Array<LibraryGroupOut> librariesUpdateLibraryGroups(requestParameters: LibraryLibrariesUpdateLibraryGroupsRequest)
 
 Grant or update library access for user groups (replaces the current set).  A group is granted use-only access (`viewer`).
 
@@ -462,14 +476,16 @@ let libraryId: string; //Public id of the library. (default to undefined)
 let libraryGroupsIn: LibraryGroupsIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.librariesUpdateLibraryGroups(
+const { status, data } = await apiInstance.librariesUpdateLibraryGroups({
     libraryId,
     libraryGroupsIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibrariesUpdateLibraryGroupsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -504,7 +520,7 @@ const { status, data } = await apiInstance.librariesUpdateLibraryGroups(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **libraryfoldersCreateFolder**
-> LibraryFolder libraryfoldersCreateFolder(folderIn)
+> LibraryFolder libraryfoldersCreateFolder(requestParameters: LibraryLibraryfoldersCreateFolderRequest)
 
 Create a folder owned by the caller in their tenant.
 
@@ -523,13 +539,15 @@ const apiInstance = new Library(configuration);
 let folderIn: FolderIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.libraryfoldersCreateFolder(
+const { status, data } = await apiInstance.libraryfoldersCreateFolder({
     folderIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibraryfoldersCreateFolderRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -562,7 +580,7 @@ const { status, data } = await apiInstance.libraryfoldersCreateFolder(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **libraryfoldersDeleteFolder**
-> libraryfoldersDeleteFolder()
+> libraryfoldersDeleteFolder(requestParameters: LibraryLibraryfoldersDeleteFolderRequest)
 
 Delete a folder; its creator only. Its items stay, unfiled from it.
 
@@ -580,13 +598,15 @@ const apiInstance = new Library(configuration);
 let folderId: string; //Public id of the library folder. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.libraryfoldersDeleteFolder(
+const { status, data } = await apiInstance.libraryfoldersDeleteFolder({
     folderId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibraryfoldersDeleteFolderRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -620,7 +640,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **libraryfoldersFileItem**
-> libraryfoldersFileItem()
+> libraryfoldersFileItem(requestParameters: LibraryLibraryfoldersFileItemRequest)
 
 File an item the caller can read in one of their own folders. It moves the caller\'s earlier filing of the item, if any; colleagues\' filings of it stay where they are.
 
@@ -639,14 +659,16 @@ let folderId: string; //Public id of the library folder. (default to undefined)
 let itemId: string; //Public id of the library to file. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.libraryfoldersFileItem(
+const { status, data } = await apiInstance.libraryfoldersFileItem({
     folderId,
     itemId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibraryfoldersFileItemRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -681,7 +703,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **libraryfoldersUnfileItem**
-> libraryfoldersUnfileItem()
+> libraryfoldersUnfileItem(requestParameters: LibraryLibraryfoldersUnfileItemRequest)
 
 Take an item out of one of the caller\'s folders. Works without access to the item, and on one not in the folder.
 
@@ -700,14 +722,16 @@ let folderId: string; //Public id of the library folder. (default to undefined)
 let itemId: string; //Public id of the library to file. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.libraryfoldersUnfileItem(
+const { status, data } = await apiInstance.libraryfoldersUnfileItem({
     folderId,
     itemId,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibraryfoldersUnfileItemRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -742,7 +766,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **libraryfoldersUpdateFolder**
-> LibraryFolder libraryfoldersUpdateFolder(folderUpdateIn)
+> LibraryFolder libraryfoldersUpdateFolder(requestParameters: LibraryLibraryfoldersUpdateFolderRequest)
 
 Rename a folder or make it public or private; its creator only.
 
@@ -762,14 +786,16 @@ let folderId: string; //Public id of the library folder. (default to undefined)
 let folderUpdateIn: FolderUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.libraryfoldersUpdateFolder(
+const { status, data } = await apiInstance.libraryfoldersUpdateFolder({
     folderId,
     folderUpdateIn,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`LibraryLibraryfoldersUpdateFolderRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

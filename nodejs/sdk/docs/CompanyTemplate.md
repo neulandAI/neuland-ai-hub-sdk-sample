@@ -11,7 +11,7 @@ All URIs are relative to */api/hub*
 |[**companytemplatesSetUpCompanyTemplate**](#companytemplatessetupcompanytemplate) | **POST** /company-templates/{file_type}/setup | Set up or replace a company template|
 
 # **companytemplatesListCompanyTemplates**
-> Array<CompanyTemplateOut> companytemplatesListCompanyTemplates()
+> Array<CompanyTemplateOut> companytemplatesListCompanyTemplates(requestParameters: CompanyTemplateCompanytemplatesListCompanyTemplatesRequest = {})
 
 One entry per file type, with the template the organization has for it.
 
@@ -28,12 +28,14 @@ const apiInstance = new CompanyTemplate(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.companytemplatesListCompanyTemplates(
+const { status, data } = await apiInstance.companytemplatesListCompanyTemplates({
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`CompanyTemplateCompanytemplatesListCompanyTemplatesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -63,7 +65,7 @@ const { status, data } = await apiInstance.companytemplatesListCompanyTemplates(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **companytemplatesReadCompanyTemplateNotes**
-> TemplateNotesOut companytemplatesReadCompanyTemplateNotes()
+> TemplateNotesOut companytemplatesReadCompanyTemplateNotes(requestParameters: CompanyTemplateCompanytemplatesReadCompanyTemplateNotesRequest)
 
 nnext keeps the notes, in the skill it publishes for the organization.
 
@@ -81,13 +83,15 @@ const apiInstance = new CompanyTemplate(configuration);
 let fileType: 'presentation' | 'document' | 'workbook'; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.companytemplatesReadCompanyTemplateNotes(
+const { status, data } = await apiInstance.companytemplatesReadCompanyTemplateNotes({
     fileType,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`CompanyTemplateCompanytemplatesReadCompanyTemplateNotesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -119,7 +123,7 @@ const { status, data } = await apiInstance.companytemplatesReadCompanyTemplateNo
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **companytemplatesReadCompanyTemplatePreview**
-> companytemplatesReadCompanyTemplatePreview()
+> companytemplatesReadCompanyTemplatePreview(requestParameters: CompanyTemplateCompanytemplatesReadCompanyTemplatePreviewRequest)
 
 The image at `path`, one of the template\'s `previews`.
 
@@ -139,15 +143,17 @@ let version: string; // (default to undefined)
 let path: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.companytemplatesReadCompanyTemplatePreview(
+const { status, data } = await apiInstance.companytemplatesReadCompanyTemplatePreview({
     fileType,
     version,
     path,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`CompanyTemplateCompanytemplatesReadCompanyTemplatePreviewRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -181,7 +187,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **companytemplatesRemoveCompanyTemplate**
-> TemplateChatOut companytemplatesRemoveCompanyTemplate()
+> TemplateChatOut companytemplatesRemoveCompanyTemplate(requestParameters: CompanyTemplateCompanytemplatesRemoveCompanyTemplateRequest)
 
 Start a chat that withdraws the template once the person approves.
 
@@ -199,13 +205,15 @@ const apiInstance = new CompanyTemplate(configuration);
 let fileType: 'presentation' | 'document' | 'workbook'; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.companytemplatesRemoveCompanyTemplate(
+const { status, data } = await apiInstance.companytemplatesRemoveCompanyTemplate({
     fileType,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`CompanyTemplateCompanytemplatesRemoveCompanyTemplateRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -240,7 +248,7 @@ const { status, data } = await apiInstance.companytemplatesRemoveCompanyTemplate
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **companytemplatesSetUpCompanyTemplate**
-> TemplateChatOut companytemplatesSetUpCompanyTemplate()
+> TemplateChatOut companytemplatesSetUpCompanyTemplate(requestParameters: CompanyTemplateCompanytemplatesSetUpCompanyTemplateRequest)
 
 Start a chat that builds the template from `files` and publishes it once the person approves. Until then the organization\'s current template stays.
 
@@ -259,14 +267,16 @@ let fileType: 'presentation' | 'document' | 'workbook'; // (default to undefined
 let files: Array<File>; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.companytemplatesSetUpCompanyTemplate(
+const { status, data } = await apiInstance.companytemplatesSetUpCompanyTemplate({
     fileType,
     files,
     cookieName
-);
+});
 ```
 
 ### Parameters
+
+Pass these as properties of one request object (`CompanyTemplateCompanytemplatesSetUpCompanyTemplateRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
