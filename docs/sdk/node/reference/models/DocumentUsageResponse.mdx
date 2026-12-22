@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **totals** | [**DocumentMetrics**](/sdk/node/reference/models/DocumentMetrics) | Window totals, counted once. | [default to undefined]
 **rows** | [**Array&lt;DocumentUsageRow&gt;**](/sdk/node/reference/models/DocumentUsageRow) | One entry per group. | [default to undefined]
 **truncated** | **boolean** | True when more rows matched than were returned. | [optional] [default to false]
+**generated_bytes** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -27,5 +28,6 @@ const instance: DocumentUsageResponse = {
     totals,
     rows,
     truncated,
+    generated_bytes,
 };
 ```

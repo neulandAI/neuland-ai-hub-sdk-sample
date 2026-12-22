@@ -1,6 +1,6 @@
 # Llm
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -12,6 +12,7 @@ All URIs are relative to *https://api.your-domain.com*
 |[**llmLlmTotalTokens**](#llmllmtotaltokens) | **POST** /llm/tokens | [Deprecated] Token usage metrics — superseded by POST /llm/usage|
 |[**llmMessageTokens**](#llmmessagetokens) | **POST** /llm/usage/messages | Token usage aggregated across messages (avg tokens per message)|
 |[**llmSubtenantUsage**](#llmsubtenantusage) | **POST** /llm/usage/subtenants | Usage rolled up across a parent tenant and its direct children|
+|[**llmUsageExport**](#llmusageexport) | **POST** /llm/usage/export | Usage aggregation as a CSV download|
 |[**llmUsageQuery**](#llmusagequery) | **POST** /llm/usage | Unified usage aggregation (cost/tokens/requests by dimension)|
 |[**llmUtilization**](#llmutilization) | **POST** /llm/insights/utilization | Idle assistants and license utilization|
 
@@ -183,6 +184,7 @@ const { status, data } = await apiInstance.llmCostMovers(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
+|**400** | date_start is too early for a previous period of equal length. |  -  |
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Admin privileges required. |  -  |
 |**422** | Validation Error |  -  |
@@ -241,6 +243,7 @@ const { status, data } = await apiInstance.llmGetCost(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
+|**400** | Custom granularity requires both date_start and date_end. |  -  |
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Admin privileges required. |  -  |
 |**422** | Validation Error |  -  |
@@ -358,6 +361,7 @@ const { status, data } = await apiInstance.llmLlmTotalTokens(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
+|**400** | Custom granularity requires both date_start and date_end. |  -  |
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Admin privileges required. |  -  |
 |**422** | Validation Error |  -  |
@@ -476,6 +480,65 @@ const { status, data } = await apiInstance.llmSubtenantUsage(
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Admin privileges required. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **llmUsageExport**
+> string llmUsageExport(usageQueryRequest)
+
+Export what `/llm/usage` returns for the same body as a CSV file.  The same gates apply: personal dimensions need the tenant\'s user-level analytics opt-in, and users and API keys carry names (users also an email) only when the tenant reveals names; otherwise their pseudonyms. Group ids become names, and assistant and project ids too where the caller may read them, as on the dashboard; the rest stay ids. Only the caller\'s tenant is ever read. The file is never cut short: a result over the export cap is a 400 unless the body asks for a top-N `limit`.
+
+### Example
+
+```typescript
+import {
+    Llm,
+    Configuration,
+    UsageQueryRequest
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Llm(configuration);
+
+let usageQueryRequest: UsageQueryRequest; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.llmUsageExport(
+    usageQueryRequest,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **usageQueryRequest** | **UsageQueryRequest**|  | |
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**string**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: text/csv, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The rows &#x60;/llm/usage&#x60; returns for the same body, as CSV. |  -  |
+|**400** | Too many group_by dimensions, or more rows than an export allows. |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Admin privileges required, or user-level analytics is not enabled for the tenant. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

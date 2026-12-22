@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from neuland_hub_sdk.models.spaces_key_budget_usd1 import SpacesKeyBudgetUsd1
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,7 +37,8 @@ class UserUpdateIn(BaseModel):
     superadmin: Optional[StrictBool] = None
     tenant_id: Optional[UUID] = None
     role_id: Optional[UUID] = None
-    __properties: ClassVar[List[str]] = ["first_name", "last_name", "email", "password", "admin", "superadmin", "tenant_id", "role_id"]
+    spaces_key_budget_usd: Optional[SpacesKeyBudgetUsd1] = None
+    __properties: ClassVar[List[str]] = ["first_name", "last_name", "email", "password", "admin", "superadmin", "tenant_id", "role_id", "spaces_key_budget_usd"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +79,9 @@ class UserUpdateIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of spaces_key_budget_usd
+        if self.spaces_key_budget_usd:
+            _dict['spaces_key_budget_usd'] = self.spaces_key_budget_usd.to_dict()
         # set to None if first_name (nullable) is None
         # and model_fields_set contains the field
         if self.first_name is None and "first_name" in self.model_fields_set:
@@ -117,6 +122,11 @@ class UserUpdateIn(BaseModel):
         if self.role_id is None and "role_id" in self.model_fields_set:
             _dict['role_id'] = None
 
+        # set to None if spaces_key_budget_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_key_budget_usd is None and "spaces_key_budget_usd" in self.model_fields_set:
+            _dict['spaces_key_budget_usd'] = None
+
         return _dict
 
     @classmethod
@@ -136,7 +146,8 @@ class UserUpdateIn(BaseModel):
             "admin": obj.get("admin"),
             "superadmin": obj.get("superadmin"),
             "tenant_id": obj.get("tenant_id"),
-            "role_id": obj.get("role_id")
+            "role_id": obj.get("role_id"),
+            "spaces_key_budget_usd": SpacesKeyBudgetUsd1.from_dict(obj["spaces_key_budget_usd"]) if obj.get("spaces_key_budget_usd") is not None else None
         }.items() if k in _keep})
         return _obj
 

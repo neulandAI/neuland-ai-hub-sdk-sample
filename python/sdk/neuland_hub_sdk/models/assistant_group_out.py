@@ -21,6 +21,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List
 from uuid import UUID
+from neuland_hub_sdk.models.assistant_tier_enum import AssistantTierEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,7 +36,8 @@ class AssistantGroupOut(BaseModel):
     group_public_id: UUID = Field(description="Public id of the user group.")
     tenant_id: StrictInt = Field(description="Internal id of the tenant the grant belongs to.")
     created_at: datetime = Field(description="Timestamp when access was granted.")
-    __properties: ClassVar[List[str]] = ["assistant_id", "assistant_public_id", "group_id", "group_public_id", "tenant_id", "created_at"]
+    tier: AssistantTierEnum = Field(description="The group's tier: `viewer` or `editor`.")
+    __properties: ClassVar[List[str]] = ["assistant_id", "assistant_public_id", "group_id", "group_public_id", "tenant_id", "created_at", "tier"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,7 +95,8 @@ class AssistantGroupOut(BaseModel):
             "group_id": obj.get("group_id"),
             "group_public_id": obj.get("group_public_id"),
             "tenant_id": obj.get("tenant_id"),
-            "created_at": obj.get("created_at")
+            "created_at": obj.get("created_at"),
+            "tier": obj.get("tier")
         }.items() if k in _keep})
         return _obj
 

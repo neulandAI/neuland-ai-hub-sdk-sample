@@ -27,6 +27,9 @@ Name | Type | Description | Notes
 **hint** | **str** |  | [optional] 
 **usage** | **Dict[str, object]** |  | [optional] 
 **interrupt** | **Dict[str, object]** |  | [optional] 
+**attachments** | **List[Dict[str, object]]** |  | [optional] 
+**turn** | **bool** | False when the message was stored without an agent turn: a group Spaces chat message that mentions a person and not @agent. | [optional] [default to True]
+**turn_hint** | **str** |  | [optional] 
 **llm_catalog_id** | **int** |  | [optional] 
 **llm_settings_id** | **int** |  | [optional] 
 **created_at** | **datetime** | When the message was created. | 

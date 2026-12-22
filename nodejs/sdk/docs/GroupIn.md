@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **description** | **string** |  | [optional] [default to undefined]
 **source** | [**UserGroupSource**](UserGroupSource.md) | Whether the group is managed manually or synced from an external directory. | [optional] [default to undefined]
 **external_id** | **string** |  | [optional] [default to undefined]
+**sso_connection_id** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -21,6 +22,7 @@ const instance: GroupIn = {
     description,
     source,
     external_id,
+    sso_connection_id,
 };
 ```
 

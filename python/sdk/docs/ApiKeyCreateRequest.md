@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 
+**objects** | [**List[ApiKeyObject]**](ApiKeyObject.md) |  | [optional] 
 
 ## Example
 

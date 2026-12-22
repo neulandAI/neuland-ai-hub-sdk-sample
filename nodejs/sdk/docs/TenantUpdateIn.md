@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **domains** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **parent_tenant_id** | **string** |  | [optional] [default to undefined]
 **subtenants_enabled** | **boolean** |  | [optional] [default to undefined]
+**chat_runtime** | **string** |  | [optional] [default to undefined]
 **timezone** | **string** |  | [optional] [default to undefined]
 **locale** | **string** |  | [optional] [default to undefined]
 **tarif_id** | **string** |  | [optional] [default to undefined]
@@ -42,6 +43,7 @@ const instance: TenantUpdateIn = {
     domains,
     parent_tenant_id,
     subtenants_enabled,
+    chat_runtime,
     timezone,
     locale,
     tarif_id,

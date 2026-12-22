@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -32,7 +32,46 @@ class CustomConnectorUpdate(BaseModel):
     description: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None
     enabled: Optional[StrictBool] = None
     send_identity: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["name", "description", "enabled", "send_identity"]
+    trusted: Optional[StrictBool] = None
+    approval: Optional[StrictStr] = None
+    url: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=2048)]] = None
+    headers: Optional[Dict[str, StrictStr]] = None
+    auth_mode: Optional[StrictStr] = None
+    oauth_client_mode: Optional[StrictStr] = None
+    oauth_client_id: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = None
+    oauth_client_secret: Optional[Annotated[str, Field(strict=True, max_length=4096)]] = None
+    expected_url: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = None
+    __properties: ClassVar[List[str]] = ["name", "description", "enabled", "send_identity", "trusted", "approval", "url", "headers", "auth_mode", "oauth_client_mode", "oauth_client_id", "oauth_client_secret", "expected_url"]
+
+    @field_validator('approval')
+    def approval_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['auto', 'default']):
+            raise ValueError("must be one of enum values ('auto', 'default')")
+        return value
+
+    @field_validator('auth_mode')
+    def auth_mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['none', 'oauth', 'oauth_when_needed']):
+            raise ValueError("must be one of enum values ('none', 'oauth', 'oauth_when_needed')")
+        return value
+
+    @field_validator('oauth_client_mode')
+    def oauth_client_mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['cimd', 'dcr', 'manual']):
+            raise ValueError("must be one of enum values ('cimd', 'dcr', 'manual')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +132,51 @@ class CustomConnectorUpdate(BaseModel):
         if self.send_identity is None and "send_identity" in self.model_fields_set:
             _dict['send_identity'] = None
 
+        # set to None if trusted (nullable) is None
+        # and model_fields_set contains the field
+        if self.trusted is None and "trusted" in self.model_fields_set:
+            _dict['trusted'] = None
+
+        # set to None if approval (nullable) is None
+        # and model_fields_set contains the field
+        if self.approval is None and "approval" in self.model_fields_set:
+            _dict['approval'] = None
+
+        # set to None if url (nullable) is None
+        # and model_fields_set contains the field
+        if self.url is None and "url" in self.model_fields_set:
+            _dict['url'] = None
+
+        # set to None if headers (nullable) is None
+        # and model_fields_set contains the field
+        if self.headers is None and "headers" in self.model_fields_set:
+            _dict['headers'] = None
+
+        # set to None if auth_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.auth_mode is None and "auth_mode" in self.model_fields_set:
+            _dict['auth_mode'] = None
+
+        # set to None if oauth_client_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.oauth_client_mode is None and "oauth_client_mode" in self.model_fields_set:
+            _dict['oauth_client_mode'] = None
+
+        # set to None if oauth_client_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.oauth_client_id is None and "oauth_client_id" in self.model_fields_set:
+            _dict['oauth_client_id'] = None
+
+        # set to None if oauth_client_secret (nullable) is None
+        # and model_fields_set contains the field
+        if self.oauth_client_secret is None and "oauth_client_secret" in self.model_fields_set:
+            _dict['oauth_client_secret'] = None
+
+        # set to None if expected_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.expected_url is None and "expected_url" in self.model_fields_set:
+            _dict['expected_url'] = None
+
         return _dict
 
     @classmethod
@@ -108,7 +192,16 @@ class CustomConnectorUpdate(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "enabled": obj.get("enabled"),
-            "send_identity": obj.get("send_identity")
+            "send_identity": obj.get("send_identity"),
+            "trusted": obj.get("trusted"),
+            "approval": obj.get("approval"),
+            "url": obj.get("url"),
+            "headers": obj.get("headers"),
+            "auth_mode": obj.get("auth_mode"),
+            "oauth_client_mode": obj.get("oauth_client_mode"),
+            "oauth_client_id": obj.get("oauth_client_id"),
+            "oauth_client_secret": obj.get("oauth_client_secret"),
+            "expected_url": obj.get("expected_url")
         }.items() if k in _keep})
         return _obj
 

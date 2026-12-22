@@ -2,18 +2,145 @@
 title: "Document"
 ---
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**documentsCompleteUpload**](#documentscompleteupload) | **POST** /documents/uploads/&#123;write_id&#125;/complete | Complete a direct upload|
+|[**documentsCopyDocuments**](#documentscopydocuments) | **POST** /documents/copy | Copy documents|
 |[**documentsDeleteChatDocument**](#documentsdeletechatdocument) | **DELETE** /documents/&#123;document_id&#125; | Delete a document|
+|[**documentsDeleteDocuments**](#documentsdeletedocuments) | **DELETE** /documents | Delete documents in bulk|
 |[**documentsDocumentUsage**](#documentsdocumentusage) | **POST** /documents/usage | Document counts and storage bytes by dimension|
 |[**documentsGetFile**](#documentsgetfile) | **GET** /documents/&#123;document_id&#125; | Download a document|
 |[**documentsGetText**](#documentsgettext) | **GET** /documents/&#123;document_id&#125;/text | Get a document\&#39;s extracted text|
 |[**documentsImportDocuments**](#documentsimportdocuments) | **POST** /documents/import | Import documents from a connected source|
+|[**documentsMintUploadUrls**](#documentsmintuploadurls) | **POST** /documents/upload-urls | Mint direct upload URLs|
 |[**documentsRetryDocument**](#documentsretrydocument) | **POST** /documents/&#123;document_id&#125;/retry | Retry document processing|
 |[**documentsUnimportDocuments**](#documentsunimportdocuments) | **DELETE** /documents/import | Remove imported documents|
-|[**documentsUploadDocuments**](#documentsuploaddocuments) | **POST** /documents/ | Upload documents|
+|[**documentsUploadDocuments**](#documentsuploaddocuments) | **POST** /documents | Upload documents|
+
+## **documentsCompleteUpload**
+```typescript
+UploadCompleteOut documentsCompleteUpload()
+```
+
+Verify every declared blob landed, commit the write and start ingestion.  A 409 ``blobs_missing`` lists what to re-PUT; the session stays open for a retry. With ``drop_missing`` the files still absent are forgotten instead and the rest commits.
+
+### Example
+
+```typescript
+import {
+    Document,
+    Configuration,
+    UploadCompleteData
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Document(configuration);
+
+let writeId: string; // (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+let uploadCompleteData: UploadCompleteData; // (optional)
+
+const { status, data } = await apiInstance.documentsCompleteUpload(
+    writeId,
+    cookieName,
+    uploadCompleteData
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **uploadCompleteData** | **UploadCompleteData**|  | |
+| **writeId** | [**string**] |  | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**UploadCompleteOut**
+
+### Authorization
+
+[APIKeyHeader](/sdk/node/usage), [OAuth2PasswordBearer](/sdk/node/usage)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**403** | Usage limit exceeded. |  -  |
+|**404** | No such upload session. |  -  |
+|**409** | Blobs are missing or short, or the session is already closed. |  -  |
+|**422** | Validation Error |  -  |
+
+
+## **documentsCopyDocuments**
+```typescript
+DocumentCopyOut documentsCopyDocuments(documentCopyIn)
+```
+
+Copy documents into one place, leaving the originals where they are. With no target the copies are attachments for a new chat: send their ids with its first message. A document that cannot be copied is left out and named in `skipped`.  In a chat the copies are ready at once. Elsewhere, on a Spaces tenant, their bytes are copied in the background and ingested like an upload\'s.
+
+### Example
+
+```typescript
+import {
+    Document,
+    Configuration,
+    DocumentCopyIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Document(configuration);
+
+let documentCopyIn: DocumentCopyIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.documentsCopyDocuments(
+    documentCopyIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **documentCopyIn** | **DocumentCopyIn**|  | |
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**DocumentCopyOut**
+
+### Authorization
+
+[APIKeyHeader](/sdk/node/usage), [OAuth2PasswordBearer](/sdk/node/usage)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Usage limit exceeded, caller lacks access to the target entity, or an API-key or Entra caller may not download chat audio while the tenant\&#39;s downloads are off. |  -  |
+|**404** | The target project, chat, assistant, or library does not exist. |  -  |
+|**422** | Validation Error |  -  |
+
 
 ## **documentsDeleteChatDocument**
 ```typescript
@@ -71,6 +198,65 @@ void (empty response body)
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Caller may not access this document. |  -  |
 |**404** | No document exists with the given id. |  -  |
+|**422** | Validation Error |  -  |
+
+
+## **documentsDeleteDocuments**
+```typescript
+BulkDeleteOut documentsDeleteDocuments(bulkDeleteRequest)
+```
+
+Queue a bulk delete and return immediately.  Per-document access checks and row deletes run in the worker: inline they cost several serial queries each, so a large selection held the request open for minutes and a closed tab left the delete half done. The caller\'s own permission is still checked here, per document access in the task.  Connector-managed documents are named back instead of queued: the task\'s access check refuses them (``check_document_mutation_access`` answers 409), and would otherwise skip them in silence, leaving rows the caller was told had gone. One query, so the response stays constant-time.
+
+### Example
+
+```typescript
+import {
+    Document,
+    Configuration,
+    BulkDeleteRequest
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Document(configuration);
+
+let bulkDeleteRequest: BulkDeleteRequest; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.documentsDeleteDocuments(
+    bulkDeleteRequest,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **bulkDeleteRequest** | **BulkDeleteRequest**|  | |
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**BulkDeleteOut**
+
+### Authorization
+
+[APIKeyHeader](/sdk/node/usage), [OAuth2PasswordBearer](/sdk/node/usage)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Caller may not delete documents. |  -  |
 |**422** | Validation Error |  -  |
 
 
@@ -136,7 +322,7 @@ const { status, data } = await apiInstance.documentsDocumentUsage(
 
 ## **documentsGetFile**
 ```typescript
-any documentsGetFile()
+File documentsGetFile()
 ```
 
 Stream a document\'s content as an attachment to authorized callers.
@@ -171,7 +357,7 @@ const { status, data } = await apiInstance.documentsGetFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -180,7 +366,7 @@ const { status, data } = await apiInstance.documentsGetFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
@@ -188,7 +374,7 @@ const { status, data } = await apiInstance.documentsGetFile(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Caller may not access this document. |  -  |
+|**403** | Caller may not access this document, or an API-key or Entra caller may not download chat audio while the tenant\&#39;s downloads are off. |  -  |
 |**404** | No document exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -248,7 +434,7 @@ const { status, data } = await apiInstance.documentsGetText(
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Caller may not access this document. |  -  |
-|**404** | No such document, or its text is not extracted yet. |  -  |
+|**404** | No such document, its text is not extracted yet, or it is in the knowledge corpus. |  -  |
 |**422** | Validation Error |  -  |
 
 
@@ -333,12 +519,73 @@ const { status, data } = await apiInstance.documentsImportDocuments(
 |**422** | Validation Error |  -  |
 
 
+## **documentsMintUploadUrls**
+```typescript
+UploadTargetsOut documentsMintUploadUrls(uploadTargetsData)
+```
+
+Declare up to 1000 files and get a short-lived PUT URL per file.  Bytes go straight from the browser to storage; every chunk of one upload session (same ``session_id``) lands on one corpus write, which ``/documents/uploads/&#123;write_id&#125;/complete`` then verifies and commits.
+
+### Example
+
+```typescript
+import {
+    Document,
+    Configuration,
+    UploadTargetsData
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Document(configuration);
+
+let uploadTargetsData: UploadTargetsData; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.documentsMintUploadUrls(
+    uploadTargetsData,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **uploadTargetsData** | **UploadTargetsData**|  | |
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**UploadTargetsOut**
+
+### Authorization
+
+[APIKeyHeader](/sdk/node/usage), [OAuth2PasswordBearer](/sdk/node/usage)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Usage limit exceeded, or caller lacks access to the target entity. |  -  |
+|**404** | The referenced project, chat, assistant, or library does not exist. |  -  |
+|**409** | The upload session is closed, full, or storage cannot mint URLs. |  -  |
+|**422** | Validation Error |  -  |
+
+
 ## **documentsRetryDocument**
 ```typescript
 documentsRetryDocument()
 ```
 
-Re-run processing for a previously failed or stuck document.
+Re-run processing for a previously failed document.
 
 ### Example
 
@@ -389,6 +636,7 @@ void (empty response body)
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Usage limit exceeded, or caller may not access this document. |  -  |
 |**404** | No document exists with the given id. |  -  |
+|**409** | The document is still processing, or its file was retried the maximum number of times. |  -  |
 |**422** | Validation Error |  -  |
 
 

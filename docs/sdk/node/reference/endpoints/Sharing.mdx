@@ -1,0 +1,255 @@
+---
+title: "Sharing"
+---
+
+All URIs are relative to */api/hub*
+
+|Method | HTTP request | Description|
+|------------- | ------------- | -------------|
+|[**v1ListGrants**](#v1listgrants) | **GET** /v1/share/&#123;object_type&#125;/&#123;object_id&#125;/grants | List an object\&#39;s grants|
+|[**v1ShareObject**](#v1shareobject) | **PUT** /v1/share/&#123;object_type&#125;/&#123;object_id&#125;/grants | Share an object|
+|[**v1ShareableTypes**](#v1shareabletypes) | **GET** /v1/share/types | The types that can be shared|
+|[**v1UnshareObject**](#v1unshareobject) | **DELETE** /v1/share/&#123;object_type&#125;/&#123;object_id&#125;/grants | Stop sharing an object|
+
+## **v1ListGrants**
+```typescript
+Array<GrantOut> v1ListGrants()
+```
+
+Every DIRECT grant, for whoever may share the object. Inherited access is not listed.
+
+### Example
+
+```typescript
+import {
+    Sharing,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Sharing(configuration);
+
+let objectType: string; //One of: app, artifact, assistant, chat, collection, custom_connector, library, project, prompt, routine, space, workflow. (default to undefined)
+let objectId: string; //Public id (UUID) of the object; the internal integer id is still accepted. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.v1ListGrants(
+    objectType,
+    objectId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **objectType** | [**string**] | One of: app, artifact, assistant, chat, collection, custom_connector, library, project, prompt, routine, space, workflow. | defaults to undefined|
+| **objectId** | [**string**] | Public id (UUID) of the object; the internal integer id is still accepted. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array&lt;GrantOut>**
+
+### Authorization
+
+[APIKeyHeader](/sdk/node/usage), [OAuth2PasswordBearer](/sdk/node/usage)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**403** | Caller may not share the object. |  -  |
+|**404** | No such object, or not shareable. |  -  |
+|**422** | Validation Error |  -  |
+
+
+## **v1ShareObject**
+```typescript
+GrantOut v1ShareObject(grantIn)
+```
+
+Give a user or group a tier. Replaces any tier already held.
+
+### Example
+
+```typescript
+import {
+    Sharing,
+    Configuration,
+    GrantIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Sharing(configuration);
+
+let objectType: string; //One of: app, artifact, assistant, chat, collection, custom_connector, library, project, prompt, routine, space, workflow. (default to undefined)
+let objectId: string; //Public id (UUID) of the object; the internal integer id is still accepted. (default to undefined)
+let grantIn: GrantIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.v1ShareObject(
+    objectType,
+    objectId,
+    grantIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **grantIn** | **GrantIn**|  | |
+| **objectType** | [**string**] | One of: app, artifact, assistant, chat, collection, custom_connector, library, project, prompt, routine, space, workflow. | defaults to undefined|
+| **objectId** | [**string**] | Public id (UUID) of the object; the internal integer id is still accepted. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**GrantOut**
+
+### Authorization
+
+[APIKeyHeader](/sdk/node/usage), [OAuth2PasswordBearer](/sdk/node/usage)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**403** | The caller may not share the object, or an editor touched an owner\&#39;s access (on an artifact, also granted editor or touched an editor\&#39;s access). |  -  |
+|**404** | No such object, or no such grantee in its tenant. |  -  |
+|**422** | Role is not grantable, the grantee already owns it, or the grant would demote the object\&#39;s last owner. |  -  |
+
+
+## **v1ShareableTypes**
+```typescript
+Array<ShareableTypeOut> v1ShareableTypes()
+```
+
+Every type the sharing routes give access to.
+
+### Example
+
+```typescript
+import {
+    Sharing,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Sharing(configuration);
+
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.v1ShareableTypes(
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array&lt;ShareableTypeOut>**
+
+### Authorization
+
+[APIKeyHeader](/sdk/node/usage), [OAuth2PasswordBearer](/sdk/node/usage)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**422** | Validation Error |  -  |
+
+
+## **v1UnshareObject**
+```typescript
+v1UnshareObject(subjectRef)
+```
+
+Remove every tier a user or group holds, for whoever may share the object.
+
+### Example
+
+```typescript
+import {
+    Sharing,
+    Configuration,
+    SubjectRef
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Sharing(configuration);
+
+let objectType: string; //One of: app, artifact, assistant, chat, collection, custom_connector, library, project, prompt, routine, space, workflow. (default to undefined)
+let objectId: string; //Public id (UUID) of the object; the internal integer id is still accepted. (default to undefined)
+let subjectRef: SubjectRef; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.v1UnshareObject(
+    objectType,
+    objectId,
+    subjectRef,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectRef** | **SubjectRef**|  | |
+| **objectType** | [**string**] | One of: app, artifact, assistant, chat, collection, custom_connector, library, project, prompt, routine, space, workflow. | defaults to undefined|
+| **objectId** | [**string**] | Public id (UUID) of the object; the internal integer id is still accepted. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](/sdk/node/usage), [OAuth2PasswordBearer](/sdk/node/usage)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**403** | The caller may not share the object, or an editor touched an owner\&#39;s access (on an artifact, also granted editor or touched an editor\&#39;s access). |  -  |
+|**404** | No such object, or no such grantee in its tenant. |  -  |
+|**422** | The subject is the object\&#39;s last owner. |  -  |

@@ -1,6 +1,6 @@
 # Library
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -12,6 +12,11 @@ All URIs are relative to *https://api.your-domain.com*
 |[**librariesRemoveSingleMember**](#librariesremovesinglemember) | **DELETE** /libraries/{library_id}/members/{user_id} | Remove a library member|
 |[**librariesUpdateLibrary**](#librariesupdatelibrary) | **PATCH** /libraries/{library_id} | Update a library|
 |[**librariesUpdateLibraryGroups**](#librariesupdatelibrarygroups) | **PUT** /libraries/{library_id}/groups | Set library group access|
+|[**libraryfoldersCreateFolder**](#libraryfolderscreatefolder) | **POST** /library-folders | Create a library folder|
+|[**libraryfoldersDeleteFolder**](#libraryfoldersdeletefolder) | **DELETE** /library-folders/{folder_id} | Delete a library folder|
+|[**libraryfoldersFileItem**](#libraryfoldersfileitem) | **PUT** /library-folders/{folder_id}/items/{item_id} | File a library in a library folder|
+|[**libraryfoldersUnfileItem**](#libraryfoldersunfileitem) | **DELETE** /library-folders/{folder_id}/items/{item_id} | Take a library out of a library folder|
+|[**libraryfoldersUpdateFolder**](#libraryfoldersupdatefolder) | **PATCH** /library-folders/{folder_id} | Rename a library folder or change who sees it|
 
 # **librariesAddLibraryMembers**
 > Array<LibraryMemberOut> librariesAddLibraryMembers(libraryMemberBulkIn)
@@ -71,7 +76,7 @@ const { status, data } = await apiInstance.librariesAddLibraryMembers(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Caller is not an owner of this library. |  -  |
 |**404** | No library exists with the given id. |  -  |
-|**422** | Validation Error |  -  |
+|**422** | A tier is not grantable (&#x60;owner&#x60; moves only by succession), or the batch would demote the last owner. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -439,7 +444,7 @@ const { status, data } = await apiInstance.librariesUpdateLibrary(
 # **librariesUpdateLibraryGroups**
 > Array<LibraryGroupOut> librariesUpdateLibraryGroups(libraryGroupsIn)
 
-Grant or update library access for user groups (replaces the current set).
+Grant or update library access for user groups (replaces the current set).  A group is granted use-only access (`viewer`).
 
 ### Example
 
@@ -494,6 +499,306 @@ const { status, data } = await apiInstance.librariesUpdateLibraryGroups(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Caller is not an owner of this library. |  -  |
 |**404** | Library does not exist, or one or more groups not found. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfoldersCreateFolder**
+> LibraryFolder libraryfoldersCreateFolder(folderIn)
+
+Create a folder owned by the caller in their tenant.
+
+### Example
+
+```typescript
+import {
+    Library,
+    Configuration,
+    FolderIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Library(configuration);
+
+let folderIn: FolderIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.libraryfoldersCreateFolder(
+    folderIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderIn** | **FolderIn**|  | |
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**LibraryFolder**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Missing CREATE_LIBRARIES, or MANAGE_TENANT_LIBRARIES for a public folder. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfoldersDeleteFolder**
+> libraryfoldersDeleteFolder()
+
+Delete a folder; its creator only. Its items stay, unfiled from it.
+
+### Example
+
+```typescript
+import {
+    Library,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Library(configuration);
+
+let folderId: string; //Public id of the library folder. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.libraryfoldersDeleteFolder(
+    folderId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderId** | [**string**] | Public id of the library folder. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the folder\&#39;s creator, or missing DELETE_LIBRARIES. |  -  |
+|**404** | No library folder with this id the caller can see. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfoldersFileItem**
+> libraryfoldersFileItem()
+
+File an item the caller can read in one of their own folders. It moves the caller\'s earlier filing of the item, if any; colleagues\' filings of it stay where they are.
+
+### Example
+
+```typescript
+import {
+    Library,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Library(configuration);
+
+let folderId: string; //Public id of the library folder. (default to undefined)
+let itemId: string; //Public id of the library to file. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.libraryfoldersFileItem(
+    folderId,
+    itemId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderId** | [**string**] | Public id of the library folder. | defaults to undefined|
+| **itemId** | [**string**] | Public id of the library to file. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the folder\&#39;s creator, or missing EDIT_LIBRARIES. |  -  |
+|**404** | No library folder with this id the caller can see, or no library with this id the caller can read. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfoldersUnfileItem**
+> libraryfoldersUnfileItem()
+
+Take an item out of one of the caller\'s folders. Works without access to the item, and on one not in the folder.
+
+### Example
+
+```typescript
+import {
+    Library,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Library(configuration);
+
+let folderId: string; //Public id of the library folder. (default to undefined)
+let itemId: string; //Public id of the library to file. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.libraryfoldersUnfileItem(
+    folderId,
+    itemId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderId** | [**string**] | Public id of the library folder. | defaults to undefined|
+| **itemId** | [**string**] | Public id of the library to file. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the folder\&#39;s creator, or missing EDIT_LIBRARIES. |  -  |
+|**404** | No library folder with this id the caller can see. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfoldersUpdateFolder**
+> LibraryFolder libraryfoldersUpdateFolder(folderUpdateIn)
+
+Rename a folder or make it public or private; its creator only.
+
+### Example
+
+```typescript
+import {
+    Library,
+    Configuration,
+    FolderUpdateIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Library(configuration);
+
+let folderId: string; //Public id of the library folder. (default to undefined)
+let folderUpdateIn: FolderUpdateIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.libraryfoldersUpdateFolder(
+    folderId,
+    folderUpdateIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **folderUpdateIn** | **FolderUpdateIn**|  | |
+| **folderId** | [**string**] | Public id of the library folder. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**LibraryFolder**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Not the folder\&#39;s creator, missing EDIT_LIBRARIES, or missing MANAGE_TENANT_LIBRARIES to make it public. |  -  |
+|**404** | No library folder with this id the caller can see. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

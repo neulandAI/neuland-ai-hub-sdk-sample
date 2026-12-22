@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **assistant_public_id** | **UUID** | Public id of the assistant. | 
 **granted_via** | **str** | INVITED or DISCOVERED for a direct membership, GROUP for group-only access. | 
 **is_tool** | **bool** | Whether the caller has converted the assistant into a tool. | 
+**tier** | [**AssistantTierEnum**](AssistantTierEnum.md) | The caller&#39;s tier: &#x60;editor&#x60; if any direct or group share grants it. | 
 
 ## Example
 

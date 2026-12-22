@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **user_id** | **number** | Internal id of the member user (deprecated; use user_public_id). | [default to undefined]
 **user_public_id** | **string** | Public id of the member user. | [default to undefined]
 **granted_via** | [**AssistantMemberGrantedViaEnum**](AssistantMemberGrantedViaEnum.md) | How the membership was granted. | [default to undefined]
+**tier** | [**AssistantTierEnum**](AssistantTierEnum.md) | The member\&#39;s tier: &#x60;viewer&#x60; or &#x60;editor&#x60;. | [default to undefined]
 
 ## Example
 
@@ -23,6 +24,7 @@ const instance: AssistantMemberOut = {
     user_id,
     user_public_id,
     granted_via,
+    tier,
 };
 ```
 

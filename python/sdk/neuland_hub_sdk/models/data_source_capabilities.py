@@ -30,7 +30,8 @@ class DataSourceCapabilities(BaseModel):
     source: StrictStr = Field(description="Data source identifier.")
     root_kind: StrictStr = Field(description="Whether the source's top level is sites or drives.")
     hierarchy_depth: StrictInt = Field(description="Number of browsable levels above individual drive items.")
-    __properties: ClassVar[List[str]] = ["source", "root_kind", "hierarchy_depth"]
+    max_import_bytes: StrictInt = Field(description="Files larger than this are not imported or synced; Spaces tenants have no limit.")
+    __properties: ClassVar[List[str]] = ["source", "root_kind", "hierarchy_depth", "max_import_bytes"]
 
     @field_validator('root_kind')
     def root_kind_validate_enum(cls, value):
@@ -92,7 +93,8 @@ class DataSourceCapabilities(BaseModel):
         _obj = cls.model_validate({k: v for _keep in [set(obj) | {f.alias or n for n, f in cls.model_fields.items() if f.is_required()}] for k, v in {
             "source": obj.get("source"),
             "root_kind": obj.get("root_kind"),
-            "hierarchy_depth": obj.get("hierarchy_depth")
+            "hierarchy_depth": obj.get("hierarchy_depth"),
+            "max_import_bytes": obj.get("max_import_bytes")
         }.items() if k in _keep})
         return _obj
 

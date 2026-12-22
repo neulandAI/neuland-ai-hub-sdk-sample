@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **assistant_public_id** | **string** | Public id of the assistant. | [default to undefined]
 **granted_via** | **string** | INVITED or DISCOVERED for a direct membership, GROUP for group-only access. | [default to undefined]
 **is_tool** | **boolean** | Whether the caller has converted the assistant into a tool. | [default to undefined]
+**tier** | [**AssistantTierEnum**](AssistantTierEnum.md) | The caller\&#39;s tier: &#x60;editor&#x60; if any direct or group share grants it. | [default to undefined]
 
 ## Example
 
@@ -21,6 +22,7 @@ const instance: MyAssistantMembershipOut = {
     assistant_public_id,
     granted_via,
     is_tool,
+    tier,
 };
 ```
 

@@ -1,6 +1,6 @@
 # Files
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -8,9 +8,9 @@ All URIs are relative to *https://api.your-domain.com*
 |[**filesPresignedFileUrl**](#filespresignedfileurl) | **GET** /files/{file_id}/url | Get a short-lived direct download URL for a file|
 
 # **filesDownloadFile**
-> any filesDownloadFile()
+> File filesDownloadFile()
 
-Stream a stored file as an attachment to authorized callers.
+Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let <video>/<audio> start playing and seek instead of buffering the whole blob.
 
 ### Example
 
@@ -42,7 +42,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -51,7 +51,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
@@ -59,7 +59,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Caller may not access this file. |  -  |
+|**403** | Caller may not access this file, or an API-key or Entra caller may not download while the tenant\&#39;s downloads are off. |  -  |
 |**404** | No file exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -68,7 +68,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 # **filesPresignedFileUrl**
 > DirectFileUrl filesPresignedFileUrl()
 
-Short-lived read-only URL for streaming media straight from storage.
+Short-lived read-only URL for streaming media straight from storage. `url` is null for space files, which only the proxied stream can serve.
 
 ### Example
 
@@ -117,7 +117,7 @@ const { status, data } = await apiInstance.filesPresignedFileUrl(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Caller may not access this file. |  -  |
+|**403** | Caller may not access this file, or an API-key or Entra caller may not download while the tenant\&#39;s downloads are off. |  -  |
 |**404** | No file exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 

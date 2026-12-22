@@ -1,6 +1,6 @@
 # neuland_hub_sdk.Library
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -12,6 +12,11 @@ Method | HTTP request | Description
 [**libraries_remove_single_member**](Library.md#libraries_remove_single_member) | **DELETE** /libraries/{library_id}/members/{user_id} | Remove a library member
 [**libraries_update_library**](Library.md#libraries_update_library) | **PATCH** /libraries/{library_id} | Update a library
 [**libraries_update_library_groups**](Library.md#libraries_update_library_groups) | **PUT** /libraries/{library_id}/groups | Set library group access
+[**libraryfolders_create_folder**](Library.md#libraryfolders_create_folder) | **POST** /library-folders | Create a library folder
+[**libraryfolders_delete_folder**](Library.md#libraryfolders_delete_folder) | **DELETE** /library-folders/{folder_id} | Delete a library folder
+[**libraryfolders_file_item**](Library.md#libraryfolders_file_item) | **PUT** /library-folders/{folder_id}/items/{item_id} | File a library in a library folder
+[**libraryfolders_unfile_item**](Library.md#libraryfolders_unfile_item) | **DELETE** /library-folders/{folder_id}/items/{item_id} | Take a library out of a library folder
+[**libraryfolders_update_folder**](Library.md#libraryfolders_update_folder) | **PATCH** /library-folders/{folder_id} | Rename a library folder or change who sees it
 
 
 # **libraries_add_library_members**
@@ -35,10 +40,10 @@ from neuland_hub_sdk.models.library_member_out import LibraryMemberOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -102,7 +107,7 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authentication. |  -  |
 **403** | Caller is not an owner of this library. |  -  |
 **404** | No library exists with the given id. |  -  |
-**422** | Validation Error |  -  |
+**422** | A tier is not grantable (&#x60;owner&#x60; moves only by succession), or the batch would demote the last owner. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -125,10 +130,10 @@ from neuland_hub_sdk.api.library import Library
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -211,10 +216,10 @@ from neuland_hub_sdk.api.library import Library
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -299,10 +304,10 @@ from neuland_hub_sdk.models.library_in import LibraryIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -386,10 +391,10 @@ from neuland_hub_sdk.models.library_member_bulk_delete import LibraryMemberBulkD
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -475,10 +480,10 @@ from neuland_hub_sdk.api.library import Library
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -566,10 +571,10 @@ from neuland_hub_sdk.models.library_update_in import LibraryUpdateIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -644,6 +649,8 @@ Set library group access
 
 Grant or update library access for user groups (replaces the current set).
 
+A group is granted use-only access (`viewer`).
+
 ### Example
 
 * Api Key Authentication (APIKeyHeader):
@@ -658,10 +665,10 @@ from neuland_hub_sdk.models.library_groups_in import LibraryGroupsIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -725,6 +732,451 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authentication. |  -  |
 **403** | Caller is not an owner of this library. |  -  |
 **404** | Library does not exist, or one or more groups not found. |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfolders_create_folder**
+> LibraryFolder libraryfolders_create_folder(folder_in, cookie_name=cookie_name)
+
+Create a library folder
+
+Create a folder owned by the caller in their tenant.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+
+```python
+import os
+import neuland_hub_sdk
+from neuland_hub_sdk.api.library import Library
+from neuland_hub_sdk.models.folder_in import FolderIn
+from neuland_hub_sdk.models.library_folder import LibraryFolder
+from neuland_hub_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/hub
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neuland_hub_sdk.Configuration(
+    host = "/api/hub"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+
+# Enter a context with an instance of the API client
+with neuland_hub_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = Library(api_client)
+    folder_in = neuland_hub_sdk.FolderIn() # FolderIn | 
+    cookie_name = 'cookie_name_example' # str |  (optional)
+
+    try:
+        # Create a library folder
+        api_response = api_instance.libraryfolders_create_folder(folder_in, cookie_name=cookie_name)
+        print("The response of Library->libraryfolders_create_folder:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Library->libraryfolders_create_folder: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **folder_in** | [**FolderIn**](FolderIn.md)|  | 
+ **cookie_name** | **str**|  | [optional] 
+
+### Return type
+
+[**LibraryFolder**](LibraryFolder.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Successful Response |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Missing CREATE_LIBRARIES, or MANAGE_TENANT_LIBRARIES for a public folder. |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfolders_delete_folder**
+> libraryfolders_delete_folder(folder_id, cookie_name=cookie_name)
+
+Delete a library folder
+
+Delete a folder; its creator only. Its items stay, unfiled from it.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+
+```python
+from uuid import UUID
+import os
+import neuland_hub_sdk
+from neuland_hub_sdk.api.library import Library
+from neuland_hub_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/hub
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neuland_hub_sdk.Configuration(
+    host = "/api/hub"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+
+# Enter a context with an instance of the API client
+with neuland_hub_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = Library(api_client)
+    folder_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the library folder.
+    cookie_name = 'cookie_name_example' # str |  (optional)
+
+    try:
+        # Delete a library folder
+        api_instance.libraryfolders_delete_folder(folder_id, cookie_name=cookie_name)
+    except Exception as e:
+        print("Exception when calling Library->libraryfolders_delete_folder: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **folder_id** | **UUID**| Public id of the library folder. | 
+ **cookie_name** | **str**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | Successful Response |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Not the folder&#39;s creator, or missing DELETE_LIBRARIES. |  -  |
+**404** | No library folder with this id the caller can see. |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfolders_file_item**
+> libraryfolders_file_item(folder_id, item_id, cookie_name=cookie_name)
+
+File a library in a library folder
+
+File an item the caller can read in one of their own folders. It moves
+the caller's earlier filing of the item, if any; colleagues' filings of it
+stay where they are.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+
+```python
+from uuid import UUID
+import os
+import neuland_hub_sdk
+from neuland_hub_sdk.api.library import Library
+from neuland_hub_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/hub
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neuland_hub_sdk.Configuration(
+    host = "/api/hub"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+
+# Enter a context with an instance of the API client
+with neuland_hub_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = Library(api_client)
+    folder_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the library folder.
+    item_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the library to file.
+    cookie_name = 'cookie_name_example' # str |  (optional)
+
+    try:
+        # File a library in a library folder
+        api_instance.libraryfolders_file_item(folder_id, item_id, cookie_name=cookie_name)
+    except Exception as e:
+        print("Exception when calling Library->libraryfolders_file_item: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **folder_id** | **UUID**| Public id of the library folder. | 
+ **item_id** | **UUID**| Public id of the library to file. | 
+ **cookie_name** | **str**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | Successful Response |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Not the folder&#39;s creator, or missing EDIT_LIBRARIES. |  -  |
+**404** | No library folder with this id the caller can see, or no library with this id the caller can read. |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfolders_unfile_item**
+> libraryfolders_unfile_item(folder_id, item_id, cookie_name=cookie_name)
+
+Take a library out of a library folder
+
+Take an item out of one of the caller's folders. Works without access to
+the item, and on one not in the folder.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+
+```python
+from uuid import UUID
+import os
+import neuland_hub_sdk
+from neuland_hub_sdk.api.library import Library
+from neuland_hub_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/hub
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neuland_hub_sdk.Configuration(
+    host = "/api/hub"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+
+# Enter a context with an instance of the API client
+with neuland_hub_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = Library(api_client)
+    folder_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the library folder.
+    item_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the library to file.
+    cookie_name = 'cookie_name_example' # str |  (optional)
+
+    try:
+        # Take a library out of a library folder
+        api_instance.libraryfolders_unfile_item(folder_id, item_id, cookie_name=cookie_name)
+    except Exception as e:
+        print("Exception when calling Library->libraryfolders_unfile_item: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **folder_id** | **UUID**| Public id of the library folder. | 
+ **item_id** | **UUID**| Public id of the library to file. | 
+ **cookie_name** | **str**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | Successful Response |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Not the folder&#39;s creator, or missing EDIT_LIBRARIES. |  -  |
+**404** | No library folder with this id the caller can see. |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **libraryfolders_update_folder**
+> LibraryFolder libraryfolders_update_folder(folder_id, folder_update_in, cookie_name=cookie_name)
+
+Rename a library folder or change who sees it
+
+Rename a folder or make it public or private; its creator only.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+
+```python
+from uuid import UUID
+import os
+import neuland_hub_sdk
+from neuland_hub_sdk.api.library import Library
+from neuland_hub_sdk.models.folder_update_in import FolderUpdateIn
+from neuland_hub_sdk.models.library_folder import LibraryFolder
+from neuland_hub_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/hub
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neuland_hub_sdk.Configuration(
+    host = "/api/hub"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+
+# Enter a context with an instance of the API client
+with neuland_hub_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = Library(api_client)
+    folder_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the library folder.
+    folder_update_in = neuland_hub_sdk.FolderUpdateIn() # FolderUpdateIn | 
+    cookie_name = 'cookie_name_example' # str |  (optional)
+
+    try:
+        # Rename a library folder or change who sees it
+        api_response = api_instance.libraryfolders_update_folder(folder_id, folder_update_in, cookie_name=cookie_name)
+        print("The response of Library->libraryfolders_update_folder:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Library->libraryfolders_update_folder: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **folder_id** | **UUID**| Public id of the library folder. | 
+ **folder_update_in** | [**FolderUpdateIn**](FolderUpdateIn.md)|  | 
+ **cookie_name** | **str**|  | [optional] 
+
+### Return type
+
+[**LibraryFolder**](LibraryFolder.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Not the folder&#39;s creator, missing EDIT_LIBRARIES, or missing MANAGE_TENANT_LIBRARIES to make it public. |  -  |
+**404** | No library folder with this id the caller can see. |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

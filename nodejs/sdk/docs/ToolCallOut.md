@@ -15,6 +15,9 @@ Name | Type | Description | Notes
 **description** | **string** |  | [default to undefined]
 **parent_tool_call_id** | **number** |  | [optional] [default to undefined]
 **progress_steps** | [**Array&lt;ToolCallProgressStepOut&gt;**](ToolCallProgressStepOut.md) | Ordered progress steps emitted during the call. | [default to undefined]
+**call_input** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
+**call_output** | [**CallOutput**](CallOutput.md) |  | [optional] [default to undefined]
+**approval** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -32,6 +35,9 @@ const instance: ToolCallOut = {
     description,
     parent_tool_call_id,
     progress_steps,
+    call_input,
+    call_output,
+    approval,
 };
 ```
 

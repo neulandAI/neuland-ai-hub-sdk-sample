@@ -5,14 +5,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** |  | [optional] [default to undefined]
+**name** | **string** | Display name for the chat. | [optional] [default to undefined]
 **temperature** | **number** |  | [optional] [default to undefined]
 **reasoning_effort** | [**ReasoningEffortEnum**](ReasoningEffortEnum.md) |  | [optional] [default to undefined]
 **similarity_top_k** | **number** |  | [optional] [default to undefined]
 **system_prompt** | **string** |  | [optional] [default to undefined]
 **model** | **string** |  | [optional] [default to undefined]
-**_private** | **boolean** |  | [optional] [default to undefined]
+**_private** | **boolean** | Whether the chat is private to its creator. | [optional] [default to false]
 **disabled_tool_names** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**plugin_approvals** | **object** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: ChatIn = {
     model,
     _private,
     disabled_tool_names,
+    plugin_approvals,
 };
 ```
 

@@ -1,6 +1,6 @@
 # UserMeOut
 
-The current user\'s own profile (/users/me), extended with the effective feature-flag map for their tenant. Kept separate from ``UserOut`` so list endpoints don\'t resolve flags per row.
+The current user\'s own profile (/users/me), extended with the effective feature-flag map for their tenant and their roles. Kept separate from ``UserOut`` so list endpoints don\'t resolve flags or roles per row.
 
 ## Properties
 
@@ -18,10 +18,12 @@ Name | Type | Description | Notes
 **admin** | **boolean** | Whether the user has tenant administrator privileges. | [optional] [default to false]
 **superadmin** | **boolean** |  | [optional] [default to undefined]
 **active** | **boolean** | Whether the account is active and can authenticate. | [default to undefined]
+**spaces_key_budget_usd** | **string** |  | [optional] [default to undefined]
 **tenant_id** | **number** |  | [optional] [default to undefined]
 **tenant_public_id** | **string** |  | [optional] [default to undefined]
 **permissions** | **Array&lt;string&gt;** | Effective permission keys the user holds, including those granted through group membership. | [optional] [default to undefined]
 **features** | **{ [key: string]: boolean | null; }** | Effective feature-flag values for the user\&#39;s tenant. | [optional] [default to undefined]
+**roles** | [**Array&lt;UserRoleOut&gt;**](UserRoleOut.md) | Roles the user holds in their tenant, directly or through a group; &#x60;permissions&#x60; is what they add up to. Readable without VIEW_ROLES. | [optional] [default to undefined]
 
 ## Example
 
@@ -41,10 +43,12 @@ const instance: UserMeOut = {
     admin,
     superadmin,
     active,
+    spaces_key_budget_usd,
     tenant_id,
     tenant_public_id,
     permissions,
     features,
+    roles,
 };
 ```
 

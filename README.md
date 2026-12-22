@@ -4,7 +4,7 @@ The Neuland AI Hub SDK plus runnable sample apps that demonstrate it end-to-end.
 
 Full documentation, API reference and SDK guides: **[https://docs.neuland-hub.ai](https://docs.neuland-hub.ai)**
 
-SDK 1.4.0 needs Hub `v3.0.0-rc.101` or later. Older Hubs lack endpoints the SDK calls (for example `/assistants/my-memberships`).
+SDK 2.0.0 needs Hub `v4.0.0-rc.4` or later. Older Hubs lack endpoints the SDK calls (for example `/v1/read/chats`).
 
 This README has two paths — pick the one that matches what you're doing:
 
@@ -42,7 +42,7 @@ with ApiClient(config) as client:
 
 `requirements.txt`:
 ```
-neuland-hub-sdk==1.4.0
+neuland-hub-sdk==2.0.0
 ```
 
 Requires Python 3.9+. On macOS with the python.org installer, run
@@ -71,9 +71,11 @@ console.log(me);
 Requires Node.js 18+. The example uses top-level `await`, so your project needs
 `"type": "module"` in `package.json` (or save it as `.mjs`). Full guide: [https://docs.neuland-hub.ai/sdk/node/installation](https://docs.neuland-hub.ai/sdk/node/installation)
 
-Ids: API methods take an object's `public_id` (a UUID), never its integer `id`.
-Uploads return before processing finishes; poll the document's text endpoint
-until it has content. Details in the usage guides.
+Ids: API methods take an object's `public_id` (a UUID). Only the filters of the
+`v1_list_*` read methods and the Query endpoint use the integer `id`.
+Uploads return before processing finishes; poll the document's state with
+`v1_list_documents(public_id=[...])` until `content.state` is `COMPLETED`.
+Details in the usage guides.
 
 ## 3. Streaming (not in the generated SDK)
 

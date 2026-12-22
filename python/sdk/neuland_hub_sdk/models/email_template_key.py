@@ -41,6 +41,10 @@ class EmailTemplateKey(str, Enum):
     BUDGET_DOT_ALERT = 'budget.alert'
     SOFT_DOT_LIMIT_DOT_REACHED = 'soft.limit.reached'
     BUDGET_DOT_TOPUP_DOT_ADDED = 'budget.topup.added'
+    TENANTS_DOT_DOMAIN_DOT_LAPSED = 'tenants.domain.lapsed'
+    TENANTS_DOT_DOMAIN_DOT_VERIFY = 'tenants.domain.verify'
+    TENANTS_DOT_SCIM_DOT_SEAT_LIMIT = 'tenants.scim.seat_limit'
+    NOTIFICATIONS_DOT_GENERIC = 'notifications.generic'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

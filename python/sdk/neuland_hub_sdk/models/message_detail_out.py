@@ -36,6 +36,7 @@ class MessageDetailOut(BaseModel):
     chat_id: UUID = Field(description="Public id of the chat the message belongs to.")
     parent_id: Optional[UUID]
     role: StrictStr = Field(description="Role of the message author.")
+    creator_user_id: Optional[StrictInt] = None
     content: StrictStr = Field(description="Text content of the message.")
     state: Optional[StrictStr]
     state_reason: Optional[StrictStr] = None
@@ -46,11 +47,12 @@ class MessageDetailOut(BaseModel):
     usage: Optional[Dict[str, Any]]
     tool_calls: List[ToolCallOut] = Field(description="Tool calls made while generating the message.")
     files: List[MessageFileOut] = Field(description="Files attached to the message.")
+    attachments: Optional[List[Optional[Dict[str, Any]]]] = None
     interrupt: Optional[Dict[str, Any]] = None
-    reasoning: Optional[List[Optional[Dict[str, Any]]]] = None
+    reasoning: Optional[List[Dict[str, Any]]] = None
     turn_step_index: Optional[StrictInt] = None
     is_final_step: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["id", "public_id", "chat_id", "parent_id", "role", "content", "state", "state_reason", "error", "hint", "created_at", "updated_at", "usage", "tool_calls", "files", "interrupt", "reasoning", "turn_step_index", "is_final_step"]
+    __properties: ClassVar[List[str]] = ["id", "public_id", "chat_id", "parent_id", "role", "creator_user_id", "content", "state", "state_reason", "error", "hint", "created_at", "updated_at", "usage", "tool_calls", "files", "attachments", "interrupt", "reasoning", "turn_step_index", "is_final_step"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -110,6 +112,11 @@ class MessageDetailOut(BaseModel):
         if self.parent_id is None and "parent_id" in self.model_fields_set:
             _dict['parent_id'] = None
 
+        # set to None if creator_user_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.creator_user_id is None and "creator_user_id" in self.model_fields_set:
+            _dict['creator_user_id'] = None
+
         # set to None if state (nullable) is None
         # and model_fields_set contains the field
         if self.state is None and "state" in self.model_fields_set:
@@ -134,6 +141,11 @@ class MessageDetailOut(BaseModel):
         # and model_fields_set contains the field
         if self.usage is None and "usage" in self.model_fields_set:
             _dict['usage'] = None
+
+        # set to None if attachments (nullable) is None
+        # and model_fields_set contains the field
+        if self.attachments is None and "attachments" in self.model_fields_set:
+            _dict['attachments'] = None
 
         # set to None if interrupt (nullable) is None
         # and model_fields_set contains the field
@@ -172,6 +184,7 @@ class MessageDetailOut(BaseModel):
             "chat_id": obj.get("chat_id"),
             "parent_id": obj.get("parent_id"),
             "role": obj.get("role"),
+            "creator_user_id": obj.get("creator_user_id"),
             "content": obj.get("content"),
             "state": obj.get("state"),
             "state_reason": obj.get("state_reason"),
@@ -182,6 +195,7 @@ class MessageDetailOut(BaseModel):
             "usage": obj.get("usage"),
             "tool_calls": [ToolCallOut.from_dict(_item) for _item in obj["tool_calls"]] if obj.get("tool_calls") is not None else None,
             "files": [MessageFileOut.from_dict(_item) for _item in obj["files"]] if obj.get("files") is not None else None,
+            "attachments": obj.get("attachments"),
             "interrupt": obj.get("interrupt"),
             "reasoning": obj.get("reasoning"),
             "turn_step_index": obj.get("turn_step_index"),

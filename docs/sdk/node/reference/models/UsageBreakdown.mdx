@@ -1,0 +1,23 @@
+---
+title: "UsageBreakdown"
+---
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**month** | **string** |  | [default to undefined]
+**models** | [**Array&lt;ModelShare&gt;**](/sdk/node/reference/models/ModelShare) | Most-used model first. | [default to undefined]
+**apps** | [**Array&lt;AppShare&gt;**](/sdk/node/reference/models/AppShare) | One entry per app, zeros included. | [default to undefined]
+
+## Example
+
+```typescript
+import { UsageBreakdown } from '@neulandai/neuland-hub-sdk';
+
+const instance: UsageBreakdown = {
+    month,
+    models,
+    apps,
+};
+```

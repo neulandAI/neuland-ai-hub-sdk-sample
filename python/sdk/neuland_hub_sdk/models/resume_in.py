@@ -19,6 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
+from neuland_hub_sdk.models.attachment_ref_in import AttachmentRefIn
 from neuland_hub_sdk.models.clarification_answer import ClarificationAnswer
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,17 +30,19 @@ class ResumeIn(BaseModel):
     """
     ResumeIn
     """ # noqa: E501
-    decision: StrictStr = Field(description="How to resolve the pause: approve/reject/edit a gated tool call, or respond to answer a clarification question.")
+    decision: StrictStr = Field(description="How to resolve the pause: approve/reject/edit a gated tool call, respond to answer a clarification question, or once/always where a spaces approval offers them. Always also keeps the hosts a command asked for allowed in the chat's space.")
     edited_args: Optional[Dict[str, Any]] = None
     answers: Optional[List[ClarificationAnswer]] = None
+    gate_id: Optional[StrictStr] = None
+    attachments: Optional[Annotated[List[AttachmentRefIn], Field(max_length=150)]] = None
     model: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["decision", "edited_args", "answers", "model"]
+    __properties: ClassVar[List[str]] = ["decision", "edited_args", "answers", "gate_id", "attachments", "model"]
 
     @field_validator('decision')
     def decision_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['approve', 'reject', 'edit', 'respond']):
-            raise ValueError("must be one of enum values ('approve', 'reject', 'edit', 'respond')")
+        if value not in set(['approve', 'reject', 'edit', 'respond', 'once', 'always']):
+            raise ValueError("must be one of enum values ('approve', 'reject', 'edit', 'respond', 'once', 'always')")
         return value
 
     model_config = ConfigDict(
@@ -87,6 +91,13 @@ class ResumeIn(BaseModel):
                 if _item_answers:
                     _items.append(_item_answers.to_dict())
             _dict['answers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in attachments (list)
+        _items = []
+        if self.attachments:
+            for _item_attachments in self.attachments:
+                if _item_attachments:
+                    _items.append(_item_attachments.to_dict())
+            _dict['attachments'] = _items
         # set to None if edited_args (nullable) is None
         # and model_fields_set contains the field
         if self.edited_args is None and "edited_args" in self.model_fields_set:
@@ -96,6 +107,16 @@ class ResumeIn(BaseModel):
         # and model_fields_set contains the field
         if self.answers is None and "answers" in self.model_fields_set:
             _dict['answers'] = None
+
+        # set to None if gate_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.gate_id is None and "gate_id" in self.model_fields_set:
+            _dict['gate_id'] = None
+
+        # set to None if attachments (nullable) is None
+        # and model_fields_set contains the field
+        if self.attachments is None and "attachments" in self.model_fields_set:
+            _dict['attachments'] = None
 
         # set to None if model (nullable) is None
         # and model_fields_set contains the field
@@ -117,6 +138,8 @@ class ResumeIn(BaseModel):
             "decision": obj.get("decision"),
             "edited_args": obj.get("edited_args"),
             "answers": [ClarificationAnswer.from_dict(_item) for _item in obj["answers"]] if obj.get("answers") is not None else None,
+            "gate_id": obj.get("gate_id"),
+            "attachments": [AttachmentRefIn.from_dict(_item) for _item in obj["attachments"]] if obj.get("attachments") is not None else None,
             "model": obj.get("model")
         }.items() if k in _keep})
         return _obj

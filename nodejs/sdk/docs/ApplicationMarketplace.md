@@ -1,17 +1,13 @@
 # ApplicationMarketplace
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**applicationAddTagToCatalog**](#applicationaddtagtocatalog) | **POST** /marketplace/application/catalog/{catalog_id}/tags/{tag_id} | Attach a tag to a marketplace application|
-|[**applicationCreateCatalog**](#applicationcreatecatalog) | **POST** /marketplace/application/catalog/ | Publish a marketplace application|
 |[**applicationInstallFromCatalog**](#applicationinstallfromcatalog) | **POST** /marketplace/application/catalog/{catalog_id}/install | Install a marketplace application into the caller\&#39;s tenant|
-|[**applicationListCatalog**](#applicationlistcatalog) | **GET** /marketplace/application/catalog/ | List all application catalog items — superadmin only|
 |[**applicationRemoveTagFromCatalog**](#applicationremovetagfromcatalog) | **DELETE** /marketplace/application/catalog/{catalog_id}/tags/{tag_id} | Detach a tag from a marketplace application|
 |[**applicationUninstallFromCatalog**](#applicationuninstallfromcatalog) | **DELETE** /marketplace/application/catalog/{catalog_id}/install | Uninstall a marketplace application for the caller|
-|[**applicationUpdateCatalog**](#applicationupdatecatalog) | **PATCH** /marketplace/application/catalog/{catalog_id} | Update a marketplace application\&#39;s metadata|
-|[**applicationUpdateCatalogState**](#applicationupdatecatalogstate) | **PATCH** /marketplace/application/catalog/{catalog_id}/state | Toggle a marketplace application\&#39;s lifecycle state|
 
 # **applicationAddTagToCatalog**
 > Tagging applicationAddTagToCatalog()
@@ -74,64 +70,6 @@ const { status, data } = await apiInstance.applicationAddTagToCatalog(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **applicationCreateCatalog**
-> any applicationCreateCatalog(applicationCatalogIn)
-
-Publish a new application to the marketplace catalog (superadmin only).
-
-### Example
-
-```typescript
-import {
-    ApplicationMarketplace,
-    Configuration,
-    ApplicationCatalogIn
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new ApplicationMarketplace(configuration);
-
-let applicationCatalogIn: ApplicationCatalogIn; //
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.applicationCreateCatalog(
-    applicationCatalogIn,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **applicationCatalogIn** | **ApplicationCatalogIn**|  | |
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**any**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**201** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**422** | Payload validation failed (e.g. name over 100 chars, duplicate name/app_url). |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **applicationInstallFromCatalog**
 > Application applicationInstallFromCatalog()
 
@@ -186,63 +124,6 @@ const { status, data } = await apiInstance.applicationInstallFromCatalog(
 |**401** | Missing or invalid authentication. |  -  |
 |**404** | No catalog application exists with the given id. |  -  |
 |**409** | Catalog application is DEPRECATED and cannot be installed. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **applicationListCatalog**
-> Array<ApplicationCatalog> applicationListCatalog()
-
-Return every application catalog row (both ACTIVE and DEPRECATED).  The public marketplace view filters DEPRECATED items out; this endpoint exposes them so a superadmin UI can render them with a \"Deprecated\" badge and PATCH the state back to ACTIVE when needed.
-
-### Example
-
-```typescript
-import {
-    ApplicationMarketplace,
-    Configuration
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new ApplicationMarketplace(configuration);
-
-let state: 'ACTIVE' | 'DEPRECATED'; //Filter by state (ACTIVE / DEPRECATED). Omit for all. (optional) (default to undefined)
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.applicationListCatalog(
-    state,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **state** | [**&#39;ACTIVE&#39; | &#39;DEPRECATED&#39;**]**Array<&#39;ACTIVE&#39; &#124; &#39;DEPRECATED&#39;>** | Filter by state (ACTIVE / DEPRECATED). Omit for all. | (optional) defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**Array<ApplicationCatalog>**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -360,130 +241,6 @@ void (empty response body)
 |**204** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
 |**404** | Application is not installed in this tenant, or the caller is not a member. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **applicationUpdateCatalog**
-> ApplicationCatalog applicationUpdateCatalog(applicationCatalogUpdate)
-
-Update metadata on a marketplace application catalog item (superadmin only).
-
-### Example
-
-```typescript
-import {
-    ApplicationMarketplace,
-    Configuration,
-    ApplicationCatalogUpdate
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new ApplicationMarketplace(configuration);
-
-let catalogId: string; //Public id of the catalog application to update. (default to undefined)
-let applicationCatalogUpdate: ApplicationCatalogUpdate; //
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.applicationUpdateCatalog(
-    catalogId,
-    applicationCatalogUpdate,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **applicationCatalogUpdate** | **ApplicationCatalogUpdate**|  | |
-| **catalogId** | [**string**] | Public id of the catalog application to update. | defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**ApplicationCatalog**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**404** | No catalog application exists with the given id. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **applicationUpdateCatalogState**
-> ApplicationCatalog applicationUpdateCatalogState(marketplaceCatalogStateUpdate)
-
-Flip a catalog application between ACTIVE and DEPRECATED (superadmin only).  DEPRECATED items are hidden from the marketplace and reject new installs; existing tenant installations continue to work.
-
-### Example
-
-```typescript
-import {
-    ApplicationMarketplace,
-    Configuration,
-    MarketplaceCatalogStateUpdate
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new ApplicationMarketplace(configuration);
-
-let catalogId: string; //Public id of the catalog application to flip between states. (default to undefined)
-let marketplaceCatalogStateUpdate: MarketplaceCatalogStateUpdate; //
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.applicationUpdateCatalogState(
-    catalogId,
-    marketplaceCatalogStateUpdate,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **marketplaceCatalogStateUpdate** | **MarketplaceCatalogStateUpdate**|  | |
-| **catalogId** | [**string**] | Public id of the catalog application to flip between states. | defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**ApplicationCatalog**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**404** | No catalog application exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

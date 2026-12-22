@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **superadmin** | **bool** |  | [optional] 
 **tenant_id** | **UUID** |  | [optional] 
 **role_id** | **UUID** |  | [optional] 
+**spaces_key_budget_usd** | [**SpacesKeyBudgetUsd1**](SpacesKeyBudgetUsd1.md) |  | [optional] 
 
 ## Example
 

@@ -1,6 +1,6 @@
 # neuland_hub_sdk.Workflow
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 Cancel Workflow Run
 
-Stop a pending or running run. Creator-only. Only this run stops: no
+Stop a pending or running run. Owner-only. Only this run stops: no
 further step starts, the step in progress is aborted, and what earlier
 steps produced stays. The run ends as ``cancelled`` — neither failed nor
 done, so the next run processes its items again — and a new run can start
@@ -39,10 +39,10 @@ from neuland_hub_sdk.models.run_cancel_out import RunCancelOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -112,8 +112,9 @@ Name | Type | Description  | Notes
 
 Create Run
 
-Trigger a manual run. Creator-only. Inserts a pending run, mints a
-run-scoped stream token, and enqueues execution on the ``heavy`` queue.
+Trigger a manual run. Owner-only, because the run executes as the owner.
+Inserts a pending run, mints a run-scoped stream token, and enqueues execution
+on the ``heavy`` queue.
 
 Rejected with 409 while another run of the workflow is pending or running —
 the detail carries that run's id so the client can attach to it. Overlapping
@@ -134,10 +135,10 @@ from neuland_hub_sdk.models.run_create_out import RunCreateOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -205,7 +206,7 @@ Name | Type | Description  | Notes
 
 Create Run Stream Token
 
-Mint a fresh stream token to replay a historical run. Creator-only.
+Mint a fresh stream token to replay a historical run. Owner-only.
 
 ### Example
 
@@ -220,10 +221,10 @@ from neuland_hub_sdk.models.stream_token_out import StreamTokenOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -309,10 +310,10 @@ from neuland_hub_sdk.models.workflow_in import WorkflowIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -380,7 +381,7 @@ Name | Type | Description  | Notes
 
 Delete Workflow
 
-Delete a workflow. Only its creator may delete it.
+Delete a workflow. Owner only — an editor may change one but not remove it.
 
 ### Example
 
@@ -394,10 +395,10 @@ from neuland_hub_sdk.api.workflow import Workflow
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -464,7 +465,7 @@ void (empty response body)
 Refine Workflow
 
 Refine a workflow's spec via the main chat orchestrator. Synchronous;
-only the creator may chat.
+owner or editor.
 
 Loads the workflow's linked chat history + current spec into the same
 `achat` orchestrator (authoring prompt, no tools bound), persists the user +
@@ -491,10 +492,10 @@ from neuland_hub_sdk.models.workflow_chat_out import WorkflowChatOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -560,7 +561,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **workflows_stream_run_events**
-> object workflows_stream_run_events(workflow_id, run_id)
+> workflows_stream_run_events(workflow_id, run_id)
 
 Stream Run Events
 
@@ -586,10 +587,10 @@ from neuland_hub_sdk.api.workflow import Workflow
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -607,9 +608,7 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 
     try:
         # Stream Run Events
-        api_response = api_instance.workflows_stream_run_events(workflow_id, run_id)
-        print("The response of Workflow->workflows_stream_run_events:\n")
-        pprint(api_response)
+        api_instance.workflows_stream_run_events(workflow_id, run_id)
     except Exception as e:
         print("Exception when calling Workflow->workflows_stream_run_events: %s\n" % e)
 ```
@@ -626,7 +625,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+void (empty response body)
 
 ### Authorization
 
@@ -635,7 +634,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: text/event-stream, application/json
 
 ### HTTP response details
 
@@ -651,7 +650,7 @@ Name | Type | Description  | Notes
 
 Update Workflow
 
-Update a workflow. Only its creator may update it.
+Update a workflow. Its owner, or anyone it has been shared with as editor.
 
 Arming a disabled draft is a create as far as the quota is concerned — the
 cap counts enabled rows, so without a check here a tenant at cap would
@@ -676,10 +675,10 @@ from neuland_hub_sdk.models.workflow_update_in import WorkflowUpdateIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters

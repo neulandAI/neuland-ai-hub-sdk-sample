@@ -29,6 +29,8 @@ class ReasoningEffortEnum(str, Enum):
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
+    XHIGH = 'xhigh'
+    MAX = 'max'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

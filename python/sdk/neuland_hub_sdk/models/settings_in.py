@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from neuland_hub_sdk.models.spaces_key_budget_usd import SpacesKeyBudgetUsd
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -45,12 +46,28 @@ class SettingsIn(BaseModel):
     budget_alert_enabled: Optional[StrictBool] = None
     soft_limit_warning_enabled: Optional[StrictBool] = None
     document_retention_days: Optional[StrictInt] = None
+    chat_retention_days: Optional[StrictInt] = None
+    generated_file_downloads_enabled: Optional[StrictBool] = None
+    spaces_key_budget_usd: Optional[SpacesKeyBudgetUsd] = None
+    spaces_egress: Optional[StrictStr] = None
+    spaces_keep_hosts: Optional[StrictBool] = Field(default=True, description="Whether members may keep hosts allowed for their own turns in a chat's space.")
     default_language: Optional[StrictStr] = None
     user_level_analytics_enabled: Optional[StrictBool] = None
     user_analytics_reveal_names: Optional[StrictBool] = None
     ai_image_label_enabled: Optional[StrictBool] = None
+    spaces_trace_enabled: Optional[StrictBool] = None
     web_search_engine: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["default_llm_catalog_id", "guardrails_enabled", "sharepoint_enabled", "sharepoint_allowed_sites", "sharepoint_anonymous_links", "sharepoint_external_invites", "inbound_guardrail", "outbound_guardrail", "welcome_email_template_id", "project_member_added_email_template_id", "system_prompt", "system_prompt_extension", "errlog_webhook_url", "require_email_confirmation", "budget_alert_enabled", "soft_limit_warning_enabled", "document_retention_days", "default_language", "user_level_analytics_enabled", "user_analytics_reveal_names", "ai_image_label_enabled", "web_search_engine"]
+    __properties: ClassVar[List[str]] = ["default_llm_catalog_id", "guardrails_enabled", "sharepoint_enabled", "sharepoint_allowed_sites", "sharepoint_anonymous_links", "sharepoint_external_invites", "inbound_guardrail", "outbound_guardrail", "welcome_email_template_id", "project_member_added_email_template_id", "system_prompt", "system_prompt_extension", "errlog_webhook_url", "require_email_confirmation", "budget_alert_enabled", "soft_limit_warning_enabled", "document_retention_days", "chat_retention_days", "generated_file_downloads_enabled", "spaces_key_budget_usd", "spaces_egress", "spaces_keep_hosts", "default_language", "user_level_analytics_enabled", "user_analytics_reveal_names", "ai_image_label_enabled", "spaces_trace_enabled", "web_search_engine"]
+
+    @field_validator('spaces_egress')
+    def spaces_egress_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['none', 'packages', 'public']):
+            raise ValueError("must be one of enum values ('none', 'packages', 'public')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +108,9 @@ class SettingsIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of spaces_key_budget_usd
+        if self.spaces_key_budget_usd:
+            _dict['spaces_key_budget_usd'] = self.spaces_key_budget_usd.to_dict()
         # set to None if default_llm_catalog_id (nullable) is None
         # and model_fields_set contains the field
         if self.default_llm_catalog_id is None and "default_llm_catalog_id" in self.model_fields_set:
@@ -176,6 +196,26 @@ class SettingsIn(BaseModel):
         if self.document_retention_days is None and "document_retention_days" in self.model_fields_set:
             _dict['document_retention_days'] = None
 
+        # set to None if chat_retention_days (nullable) is None
+        # and model_fields_set contains the field
+        if self.chat_retention_days is None and "chat_retention_days" in self.model_fields_set:
+            _dict['chat_retention_days'] = None
+
+        # set to None if generated_file_downloads_enabled (nullable) is None
+        # and model_fields_set contains the field
+        if self.generated_file_downloads_enabled is None and "generated_file_downloads_enabled" in self.model_fields_set:
+            _dict['generated_file_downloads_enabled'] = None
+
+        # set to None if spaces_key_budget_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_key_budget_usd is None and "spaces_key_budget_usd" in self.model_fields_set:
+            _dict['spaces_key_budget_usd'] = None
+
+        # set to None if spaces_egress (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_egress is None and "spaces_egress" in self.model_fields_set:
+            _dict['spaces_egress'] = None
+
         # set to None if default_language (nullable) is None
         # and model_fields_set contains the field
         if self.default_language is None and "default_language" in self.model_fields_set:
@@ -195,6 +235,11 @@ class SettingsIn(BaseModel):
         # and model_fields_set contains the field
         if self.ai_image_label_enabled is None and "ai_image_label_enabled" in self.model_fields_set:
             _dict['ai_image_label_enabled'] = None
+
+        # set to None if spaces_trace_enabled (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_trace_enabled is None and "spaces_trace_enabled" in self.model_fields_set:
+            _dict['spaces_trace_enabled'] = None
 
         # set to None if web_search_engine (nullable) is None
         # and model_fields_set contains the field
@@ -230,10 +275,16 @@ class SettingsIn(BaseModel):
             "budget_alert_enabled": obj.get("budget_alert_enabled"),
             "soft_limit_warning_enabled": obj.get("soft_limit_warning_enabled"),
             "document_retention_days": obj.get("document_retention_days"),
+            "chat_retention_days": obj.get("chat_retention_days"),
+            "generated_file_downloads_enabled": obj.get("generated_file_downloads_enabled"),
+            "spaces_key_budget_usd": SpacesKeyBudgetUsd.from_dict(obj["spaces_key_budget_usd"]) if obj.get("spaces_key_budget_usd") is not None else None,
+            "spaces_egress": obj.get("spaces_egress"),
+            "spaces_keep_hosts": obj.get("spaces_keep_hosts") if obj.get("spaces_keep_hosts") is not None else True,
             "default_language": obj.get("default_language"),
             "user_level_analytics_enabled": obj.get("user_level_analytics_enabled"),
             "user_analytics_reveal_names": obj.get("user_analytics_reveal_names"),
             "ai_image_label_enabled": obj.get("ai_image_label_enabled"),
+            "spaces_trace_enabled": obj.get("spaces_trace_enabled"),
             "web_search_engine": obj.get("web_search_engine")
         }.items() if k in _keep})
         return _obj

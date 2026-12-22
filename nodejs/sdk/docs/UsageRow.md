@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **reasoning_tokens** | **number** | Reasoning tokens, already included in completion_tokens. | [optional] [default to 0]
 **group** | [**{ [key: string]: ResponseAuthGetEntraGroupsValue; }**](ResponseAuthGetEntraGroupsValue.md) | Dimension values for this group, keyed by dimension name. A null value means the dimension was unattributed for these rows. | [default to undefined]
 **bucket** | **string** |  | [optional] [default to undefined]
+**entities** | [**{ [key: string]: EntitiesValue; }**](EntitiesValue.md) | Public id of the row\&#39;s assistant and project, keyed by dimension like group; null where group is null. | [optional] [default to undefined]
 
 ## Example
 
@@ -32,6 +33,7 @@ const instance: UsageRow = {
     reasoning_tokens,
     group,
     bucket,
+    entities,
 };
 ```
 

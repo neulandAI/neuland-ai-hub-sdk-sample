@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from typing import Optional, Set
@@ -34,6 +34,7 @@ class TenantUpdateIn(BaseModel):
     domains: Optional[List[StrictStr]] = None
     parent_tenant_id: Optional[UUID] = None
     subtenants_enabled: Optional[StrictBool] = None
+    chat_runtime: Optional[StrictStr] = None
     timezone: Optional[StrictStr] = None
     locale: Optional[StrictStr] = None
     tarif_id: Optional[UUID] = None
@@ -54,7 +55,17 @@ class TenantUpdateIn(BaseModel):
     api_rate_limit: Optional[StrictInt] = None
     upstream_tenant_id: Optional[StrictStr] = None
     upstream_oidc_issuer: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["name", "domain", "domains", "parent_tenant_id", "subtenants_enabled", "timezone", "locale", "tarif_id", "tarif_expires_at", "max_users", "max_projects", "licenses", "display_name", "motto", "logo_url", "square_logo_url", "favicon_url", "chat_square_logo_url", "primary_color", "secondary_color", "theme", "storage_limit_gb", "api_rate_limit", "upstream_tenant_id", "upstream_oidc_issuer"]
+    __properties: ClassVar[List[str]] = ["name", "domain", "domains", "parent_tenant_id", "subtenants_enabled", "chat_runtime", "timezone", "locale", "tarif_id", "tarif_expires_at", "max_users", "max_projects", "licenses", "display_name", "motto", "logo_url", "square_logo_url", "favicon_url", "chat_square_logo_url", "primary_color", "secondary_color", "theme", "storage_limit_gb", "api_rate_limit", "upstream_tenant_id", "upstream_oidc_issuer"]
+
+    @field_validator('chat_runtime')
+    def chat_runtime_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['langchain', 'spaces']):
+            raise ValueError("must be one of enum values ('langchain', 'spaces')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -119,6 +130,11 @@ class TenantUpdateIn(BaseModel):
         # and model_fields_set contains the field
         if self.subtenants_enabled is None and "subtenants_enabled" in self.model_fields_set:
             _dict['subtenants_enabled'] = None
+
+        # set to None if chat_runtime (nullable) is None
+        # and model_fields_set contains the field
+        if self.chat_runtime is None and "chat_runtime" in self.model_fields_set:
+            _dict['chat_runtime'] = None
 
         # set to None if timezone (nullable) is None
         # and model_fields_set contains the field
@@ -237,6 +253,7 @@ class TenantUpdateIn(BaseModel):
             "domains": obj.get("domains"),
             "parent_tenant_id": obj.get("parent_tenant_id"),
             "subtenants_enabled": obj.get("subtenants_enabled"),
+            "chat_runtime": obj.get("chat_runtime"),
             "timezone": obj.get("timezone"),
             "locale": obj.get("locale"),
             "tarif_id": obj.get("tarif_id"),

@@ -1,97 +1,16 @@
 # neuland_hub_sdk.Auth
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**auth_confirm_email**](Auth.md#auth_confirm_email) | **GET** /auth/confirm-email | Confirm an email address
 [**auth_exchange_token**](Auth.md#auth_exchange_token) | **POST** /auth/exchange/token | Exchange for a service token
 [**auth_get_entra_group**](Auth.md#auth_get_entra_group) | **GET** /auth/entra/groups/{group_id} | Get an Entra directory group
 [**auth_get_entra_groups**](Auth.md#auth_get_entra_groups) | **GET** /auth/entra/groups | Get Entra group names
-[**auth_get_entra_scopes**](Auth.md#auth_get_entra_scopes) | **GET** /auth/entra/scopes | List Entra scopes
-[**auth_login**](Auth.md#auth_login) | **POST** /auth/token | Log in
-[**auth_logout**](Auth.md#auth_logout) | **POST** /auth/logout | Log out
-[**auth_request_password_reset**](Auth.md#auth_request_password_reset) | **POST** /auth/request-password-reset | Request a password reset
-[**auth_reset_password**](Auth.md#auth_reset_password) | **POST** /auth/reset-password | Complete a password reset
-[**auth_reset_password_form**](Auth.md#auth_reset_password_form) | **GET** /auth/reset-password | Password reset HTML form
+[**auth_login**](Auth.md#auth_login) | **POST** /auth/token | Log in, or redeem a device grant
 [**auth_search_entra_groups**](Auth.md#auth_search_entra_groups) | **GET** /auth/entra/groups/search | Search Entra directory groups
-[**auth_send_email_confirmation**](Auth.md#auth_send_email_confirmation) | **POST** /auth/send-email-confirmation | Send an email confirmation
-[**auth_sso_exchange**](Auth.md#auth_sso_exchange) | **POST** /auth/sso/{slug}/{provider}/exchange | Complete an SSO login
-[**auth_sso_init**](Auth.md#auth_sso_init) | **GET** /auth/sso/{slug}/{provider}/init | Start an SSO login
-[**auth_sso_resolve**](Auth.md#auth_sso_resolve) | **GET** /auth/sso/resolve | Resolve SSO providers for an email
+[**auth_start_device_sign_in**](Auth.md#auth_start_device_sign_in) | **POST** /auth/device | Start a device sign-in
 
-
-# **auth_confirm_email**
-> object auth_confirm_email(token, accept=accept)
-
-Confirm an email address
-
-Confirm a user's email address (or pending email change) using a token from the email link.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-    token = 'token_example' # str | JWT token from confirmation email
-    accept = 'accept_example' # str |  (optional)
-
-    try:
-        # Confirm an email address
-        api_response = api_instance.auth_confirm_email(token, accept=accept)
-        print("The response of Auth->auth_confirm_email:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling Auth->auth_confirm_email: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **token** | **str**| JWT token from confirmation email | 
- **accept** | **str**|  | [optional] 
-
-### Return type
-
-**object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**400** | Invalid or expired confirmation link. |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **auth_exchange_token**
 > str auth_exchange_token(app_id)
@@ -112,10 +31,10 @@ from neuland_hub_sdk.api.auth import Auth
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -179,11 +98,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **auth_get_entra_group**
-> Dict[str, object] auth_get_entra_group(group_id, cookie_name=cookie_name)
+> EntraGroupOut auth_get_entra_group(group_id, cookie_name=cookie_name)
 
 Get an Entra directory group
 
-Resolve the Entra directory group a HUB group is bound to (delegated).
+Resolve the Entra directory group a HUB group is bound to, with its connection.
 
 ### Example
 
@@ -194,13 +113,14 @@ from uuid import UUID
 import os
 import neuland_hub_sdk
 from neuland_hub_sdk.api.auth import Auth
+from neuland_hub_sdk.models.entra_group_out import EntraGroupOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -243,7 +163,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**Dict[str, object]**
+[**EntraGroupOut**](EntraGroupOut.md)
 
 ### Authorization
 
@@ -260,9 +180,10 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Administrator privileges required. |  -  |
-**404** | The group no longer exists in the directory. |  -  |
-**422** | Not an Azure Entra session, or its access token is missing. |  -  |
+**403** | Administrator privileges required, or no directory granted the group read: &#x60;detail.error&#x60; is &#x60;entra_groups_consent_required&#x60; and &#x60;detail.directories&#x60; lists each directory&#39;s status. |  -  |
+**422** | No Entra directory to read: the tenant has no active Entra connection and the caller did not sign in with Entra (&#x60;detail.error&#x60; is &#x60;entra_no_directory&#x60;). |  -  |
+**502** | A directory that was needed could not be reached (&#x60;detail.error&#x60; is &#x60;entra_groups_unavailable&#x60;). |  -  |
+**404** | Every directory answered and none has the group (&#x60;detail.error&#x60; is &#x60;entra_group_not_found&#x60;). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -272,6 +193,8 @@ Name | Type | Description  | Notes
 Get Entra group names
 
 Resolve Azure Entra group display names for the current user's groups.
+
+Empty for a user who did not sign in with Entra.
 
 ### Example
 
@@ -285,10 +208,10 @@ from neuland_hub_sdk.models.response_auth_get_entra_groups_value import Response
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -350,76 +273,14 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **auth_get_entra_scopes**
-> List[Optional[str]] auth_get_entra_scopes()
-
-List Entra scopes
-
-List the Azure Entra OAuth scopes the platform requests.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-
-    try:
-        # List Entra scopes
-        api_response = api_instance.auth_get_entra_scopes()
-        print("The response of Auth->auth_get_entra_scopes:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling Auth->auth_get_entra_scopes: %s\n" % e)
-```
-
-
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**List[Optional[str]]**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **auth_login**
-> TokenOut auth_login(username, password, user_agent=user_agent, x_real_ip=x_real_ip, x_forwarded_for=x_forwarded_for, x_client_ip=x_client_ip, session_id=session_id, grant_type=grant_type, scope=scope, client_id=client_id, client_secret=client_secret)
+> DeviceTokenOut auth_login(username=username, password=password, grant_type=grant_type, device_code=device_code, refresh_token=refresh_token, client_id=client_id)
 
-Log in
+Log in, or redeem a device grant
 
-Authenticate with username and password and return an access token.
+The OAuth 2.0 token endpoint. The web app logs in with the password grant. A
+device client, such as the Office pane, redeems an approved device code here
+(RFC 8628) and renews its one-hour token with the refresh grant.
 
 ### Example
 
@@ -427,14 +288,14 @@ Authenticate with username and password and return an access token.
 ```python
 import neuland_hub_sdk
 from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.models.token_out import TokenOut
+from neuland_hub_sdk.models.device_token_out import DeviceTokenOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 
@@ -442,21 +303,16 @@ configuration = neuland_hub_sdk.Configuration(
 with neuland_hub_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = Auth(api_client)
-    username = 'username_example' # str | 
-    password = 'password_example' # str | 
-    user_agent = 'user_agent_example' # str |  (optional)
-    x_real_ip = 'x_real_ip_example' # str |  (optional)
-    x_forwarded_for = 'x_forwarded_for_example' # str |  (optional)
-    x_client_ip = 'x_client_ip_example' # str |  (optional)
-    session_id = 56 # int |  (optional)
+    username = 'username_example' # str |  (optional)
+    password = 'password_example' # str |  (optional)
     grant_type = 'grant_type_example' # str |  (optional)
-    scope = '' # str |  (optional) (default to '')
+    device_code = 'device_code_example' # str |  (optional)
+    refresh_token = 'refresh_token_example' # str |  (optional)
     client_id = 'client_id_example' # str |  (optional)
-    client_secret = 'client_secret_example' # str |  (optional)
 
     try:
-        # Log in
-        api_response = api_instance.auth_login(username, password, user_agent=user_agent, x_real_ip=x_real_ip, x_forwarded_for=x_forwarded_for, x_client_ip=x_client_ip, session_id=session_id, grant_type=grant_type, scope=scope, client_id=client_id, client_secret=client_secret)
+        # Log in, or redeem a device grant
+        api_response = api_instance.auth_login(username=username, password=password, grant_type=grant_type, device_code=device_code, refresh_token=refresh_token, client_id=client_id)
         print("The response of Auth->auth_login:\n")
         pprint(api_response)
     except Exception as e:
@@ -470,21 +326,16 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
- **password** | **str**|  | 
- **user_agent** | **str**|  | [optional] 
- **x_real_ip** | **str**|  | [optional] 
- **x_forwarded_for** | **str**|  | [optional] 
- **x_client_ip** | **str**|  | [optional] 
- **session_id** | **int**|  | [optional] 
+ **username** | **str**|  | [optional] 
+ **password** | **str**|  | [optional] 
  **grant_type** | **str**|  | [optional] 
- **scope** | **str**|  | [optional] [default to &#39;&#39;]
+ **device_code** | **str**|  | [optional] 
+ **refresh_token** | **str**|  | [optional] 
  **client_id** | **str**|  | [optional] 
- **client_secret** | **str**|  | [optional] 
 
 ### Return type
 
-[**TokenOut**](TokenOut.md)
+[**DeviceTokenOut**](DeviceTokenOut.md)
 
 ### Authorization
 
@@ -500,295 +351,22 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**400** | A device-code or refresh grant was refused, or the grant type is unknown. &#x60;detail.error&#x60; is the RFC 6749 or RFC 8628 code: &#x60;authorization_pending&#x60;, &#x60;slow_down&#x60;, &#x60;access_denied&#x60;, &#x60;expired_token&#x60;, &#x60;invalid_grant&#x60;, &#x60;invalid_client&#x60; or &#x60;unsupported_grant_type&#x60;. |  -  |
 **401** | Invalid email or password. |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **auth_logout**
-> object auth_logout()
-
-Log out
-
-Revoke the current session so its token can no longer authenticate.
-
-### Example
-
-
-```python
-import os
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-
-    try:
-        # Log out
-        api_response = api_instance.auth_logout()
-        print("The response of Auth->auth_logout:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling Auth->auth_logout: %s\n" % e)
-```
-
-
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**object**
-
-### Authorization
-
-[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**401** | Missing or invalid authentication. |  -  |
-**404** | Session not found. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **auth_request_password_reset**
-> auth_request_password_reset(password_reset_request_in, origin=origin)
-
-Request a password reset
-
-Send a password reset link if the account exists; always succeeds to prevent enumeration.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.models.password_reset_request_in import PasswordResetRequestIn
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-    password_reset_request_in = neuland_hub_sdk.PasswordResetRequestIn() # PasswordResetRequestIn | 
-    origin = 'origin_example' # str |  (optional)
-
-    try:
-        # Request a password reset
-        api_instance.auth_request_password_reset(password_reset_request_in, origin=origin)
-    except Exception as e:
-        print("Exception when calling Auth->auth_request_password_reset: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **password_reset_request_in** | [**PasswordResetRequestIn**](PasswordResetRequestIn.md)|  | 
- **origin** | **str**|  | [optional] 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**204** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **auth_reset_password**
-> auth_reset_password(token)
-
-Complete a password reset
-
-Validate the reset token, set the new password, and revoke all of the user's sessions.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-    token = 'token_example' # str | Password reset JWT token
-
-    try:
-        # Complete a password reset
-        api_instance.auth_reset_password(token)
-    except Exception as e:
-        print("Exception when calling Auth->auth_reset_password: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **token** | **str**| Password reset JWT token | 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**204** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **auth_reset_password_form**
-> str auth_reset_password_form(token)
-
-Password reset HTML form
-
-Render the fallback HTML password-reset form for when no frontend is available.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-    token = 'token_example' # str | Password reset JWT token
-
-    try:
-        # Password reset HTML form
-        api_response = api_instance.auth_reset_password_form(token)
-        print("The response of Auth->auth_reset_password_form:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling Auth->auth_reset_password_form: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **token** | **str**| Password reset JWT token | 
-
-### Return type
-
-**str**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: text/html, application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
+**422** | The password grant needs a username and a password. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **auth_search_entra_groups**
-> Dict[str, object] auth_search_entra_groups(q=q, cursor=cursor, cookie_name=cookie_name)
+> EntraGroupSearchOut auth_search_entra_groups(q=q, cursor=cursor, cookie_name=cookie_name)
 
 Search Entra directory groups
 
-Search/browse Entra directory groups (delegated) for binding to a HUB group.
+Search/browse the groups of all of the tenant's Entra directories for binding to a HUB group.
+
+Each active Entra connection is read with an app-only token (application
+permission Group.Read.All); the caller's own directory falls back to their
+sign-in. A directory that cannot be read is reported in `directories`.
 
 ### Example
 
@@ -798,13 +376,14 @@ Search/browse Entra directory groups (delegated) for binding to a HUB group.
 import os
 import neuland_hub_sdk
 from neuland_hub_sdk.api.auth import Auth
+from neuland_hub_sdk.models.entra_group_search_out import EntraGroupSearchOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -849,7 +428,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**Dict[str, object]**
+[**EntraGroupSearchOut**](EntraGroupSearchOut.md)
 
 ### Authorization
 
@@ -865,100 +444,21 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**400** | Invalid page cursor. |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Administrator privileges required. |  -  |
-**422** | Not an Azure Entra session, or its access token is missing. |  -  |
+**403** | Administrator privileges required, or no directory granted the group read: &#x60;detail.error&#x60; is &#x60;entra_groups_consent_required&#x60; and &#x60;detail.directories&#x60; lists each directory&#39;s status. |  -  |
+**422** | No Entra directory to read: the tenant has no active Entra connection and the caller did not sign in with Entra (&#x60;detail.error&#x60; is &#x60;entra_no_directory&#x60;). |  -  |
+**502** | A directory that was needed could not be reached (&#x60;detail.error&#x60; is &#x60;entra_groups_unavailable&#x60;). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **auth_send_email_confirmation**
-> auth_send_email_confirmation(cookie_name=cookie_name)
+# **auth_start_device_sign_in**
+> DeviceAuthorizationOut auth_start_device_sign_in(client_id, platform=platform, installation_id=installation_id, client_version=client_version)
 
-Send an email confirmation
+Start a device sign-in
 
-Send a confirmation email to the current user unless their email is already verified.
-
-### Example
-
-* Api Key Authentication (APIKeyHeader):
-
-```python
-import os
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: APIKeyHeader
-configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-    cookie_name = 'cookie_name_example' # str |  (optional)
-
-    try:
-        # Send an email confirmation
-        api_instance.auth_send_email_confirmation(cookie_name=cookie_name)
-    except Exception as e:
-        print("Exception when calling Auth->auth_send_email_confirmation: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **cookie_name** | **str**|  | [optional] 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**204** | Successful Response |  -  |
-**401** | Missing or invalid authentication. |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **auth_sso_exchange**
-> TokenOut auth_sso_exchange(slug, provider, sso_exchange_in, user_agent=user_agent, x_real_ip=x_real_ip, x_forwarded_for=x_forwarded_for, x_client_ip=x_client_ip)
-
-Complete an SSO login
-
-Exchange an IdP authorization code (with the signed state from init)
-for a Hub access token. Stateless: state is an HMAC-signed JWT, not a cookie.
+RFC 8628 device authorization request. Needs no credential: the grant gives
+nothing until a signed-in person approves its user code.
 
 ### Example
 
@@ -966,15 +466,14 @@ for a Hub access token. Stateless: state is an HMAC-signed JWT, not a cookie.
 ```python
 import neuland_hub_sdk
 from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.models.sso_exchange_in import SsoExchangeIn
-from neuland_hub_sdk.models.token_out import TokenOut
+from neuland_hub_sdk.models.device_authorization_out import DeviceAuthorizationOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 
@@ -982,21 +481,18 @@ configuration = neuland_hub_sdk.Configuration(
 with neuland_hub_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = Auth(api_client)
-    slug = 'slug_example' # str | Tenant routing slug from sso/resolve.
-    provider = 'provider_example' # str | OAuth provider key, e.g. 'microsoft'.
-    sso_exchange_in = neuland_hub_sdk.SsoExchangeIn() # SsoExchangeIn | 
-    user_agent = 'user_agent_example' # str |  (optional)
-    x_real_ip = 'x_real_ip_example' # str |  (optional)
-    x_forwarded_for = 'x_forwarded_for_example' # str |  (optional)
-    x_client_ip = 'x_client_ip_example' # str |  (optional)
+    client_id = 'client_id_example' # str | The device client, such as `excel`.
+    platform = 'platform_example' # str |  (optional)
+    installation_id = 'installation_id_example' # str |  (optional)
+    client_version = 'client_version_example' # str |  (optional)
 
     try:
-        # Complete an SSO login
-        api_response = api_instance.auth_sso_exchange(slug, provider, sso_exchange_in, user_agent=user_agent, x_real_ip=x_real_ip, x_forwarded_for=x_forwarded_for, x_client_ip=x_client_ip)
-        print("The response of Auth->auth_sso_exchange:\n")
+        # Start a device sign-in
+        api_response = api_instance.auth_start_device_sign_in(client_id, platform=platform, installation_id=installation_id, client_version=client_version)
+        print("The response of Auth->auth_start_device_sign_in:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling Auth->auth_sso_exchange: %s\n" % e)
+        print("Exception when calling Auth->auth_start_device_sign_in: %s\n" % e)
 ```
 
 
@@ -1006,17 +502,14 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **slug** | **str**| Tenant routing slug from sso/resolve. | 
- **provider** | **str**| OAuth provider key, e.g. &#39;microsoft&#39;. | 
- **sso_exchange_in** | [**SsoExchangeIn**](SsoExchangeIn.md)|  | 
- **user_agent** | **str**|  | [optional] 
- **x_real_ip** | **str**|  | [optional] 
- **x_forwarded_for** | **str**|  | [optional] 
- **x_client_ip** | **str**|  | [optional] 
+ **client_id** | **str**| The device client, such as &#x60;excel&#x60;. | 
+ **platform** | **str**|  | [optional] 
+ **installation_id** | **str**|  | [optional] 
+ **client_version** | **str**|  | [optional] 
 
 ### Return type
 
-[**TokenOut**](TokenOut.md)
+[**DeviceAuthorizationOut**](DeviceAuthorizationOut.md)
 
 ### Authorization
 
@@ -1024,7 +517,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
+ - **Content-Type**: application/x-www-form-urlencoded
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1032,159 +525,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**400** | Unknown provider or provider does not support SSO login. |  -  |
-**403** | Invalid, expired, or mismatched SSO state token, or the identity provider returned a different account than the email entered. |  -  |
-**404** | No tenant matches the slug, or the provider is not configured. |  -  |
-**503** | Token exchange with the identity provider failed. |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **auth_sso_init**
-> SsoInitOut auth_sso_init(slug, provider)
-
-Start an SSO login
-
-Return the IdP authorize URL + signed state token. No cookies, no redirect.
-Frontend uses the response to redirect the browser to the IdP itself.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.models.sso_init_out import SsoInitOut
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-    slug = 'slug_example' # str | Tenant routing slug from sso/resolve.
-    provider = 'provider_example' # str | OAuth provider key, e.g. 'microsoft'.
-
-    try:
-        # Start an SSO login
-        api_response = api_instance.auth_sso_init(slug, provider)
-        print("The response of Auth->auth_sso_init:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling Auth->auth_sso_init: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **slug** | **str**| Tenant routing slug from sso/resolve. | 
- **provider** | **str**| OAuth provider key, e.g. &#39;microsoft&#39;. | 
-
-### Return type
-
-[**SsoInitOut**](SsoInitOut.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**400** | Unknown provider or provider does not support SSO login. |  -  |
-**404** | No tenant matches the slug, or the provider is not configured. |  -  |
-**503** | SSO is not configured for this tenant. |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **auth_sso_resolve**
-> SsoResolveOut auth_sso_resolve(email)
-
-Resolve SSO providers for an email
-
-Pre-login step: resolve a tenant from the exact (unique) email of an
-existing user, falling back to the email's domain for unknown emails, and
-return the routing slug and SSO providers.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.auth import Auth
-from neuland_hub_sdk.models.sso_resolve_out import SsoResolveOut
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Auth(api_client)
-    email = 'email_example' # str | Work email whose domain identifies the tenant.
-
-    try:
-        # Resolve SSO providers for an email
-        api_response = api_instance.auth_sso_resolve(email)
-        print("The response of Auth->auth_sso_resolve:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling Auth->auth_sso_resolve: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **email** | **str**| Work email whose domain identifies the tenant. | 
-
-### Return type
-
-[**SsoResolveOut**](SsoResolveOut.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**404** | No tenant is registered for the email&#39;s domain. |  -  |
+**400** | The client may not sign in with a device code (&#x60;invalid_client&#x60;), or a field is malformed (&#x60;invalid_request&#x60;). |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

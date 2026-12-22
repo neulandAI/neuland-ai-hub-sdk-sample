@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from uuid import UUID
+from neuland_hub_sdk.models.assistant_tier_enum import AssistantTierEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +33,8 @@ class MyAssistantMembershipOut(BaseModel):
     assistant_public_id: UUID = Field(description="Public id of the assistant.")
     granted_via: StrictStr = Field(description="INVITED or DISCOVERED for a direct membership, GROUP for group-only access.")
     is_tool: StrictBool = Field(description="Whether the caller has converted the assistant into a tool.")
-    __properties: ClassVar[List[str]] = ["assistant_id", "assistant_public_id", "granted_via", "is_tool"]
+    tier: AssistantTierEnum = Field(description="The caller's tier: `editor` if any direct or group share grants it.")
+    __properties: ClassVar[List[str]] = ["assistant_id", "assistant_public_id", "granted_via", "is_tool", "tier"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,7 +90,8 @@ class MyAssistantMembershipOut(BaseModel):
             "assistant_id": obj.get("assistant_id"),
             "assistant_public_id": obj.get("assistant_public_id"),
             "granted_via": obj.get("granted_via"),
-            "is_tool": obj.get("is_tool")
+            "is_tool": obj.get("is_tool"),
+            "tier": obj.get("tier")
         }.items() if k in _keep})
         return _obj
 

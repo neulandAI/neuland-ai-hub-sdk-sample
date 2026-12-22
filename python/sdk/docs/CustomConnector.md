@@ -1,18 +1,14 @@
 # neuland_hub_sdk.CustomConnector
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**customconnectors_create_custom_connectors**](CustomConnector.md#customconnectors_create_custom_connectors) | **POST** /custom-connectors/ | Add one or more custom MCPs
-[**customconnectors_custom_connector_client_metadata**](CustomConnector.md#customconnectors_custom_connector_client_metadata) | **GET** /custom-connectors/oauth/client-metadata.json | The Hub&#39;s OAuth client metadata document (CIMD)
 [**customconnectors_delete_custom_connector**](CustomConnector.md#customconnectors_delete_custom_connector) | **DELETE** /custom-connectors/{public_id} | Delete a custom MCP
 [**customconnectors_detect_custom_connector**](CustomConnector.md#customconnectors_detect_custom_connector) | **POST** /custom-connectors/detect | Detect how an MCP server wants to be signed in to
-[**customconnectors_finish_custom_connector_sign_in**](CustomConnector.md#customconnectors_finish_custom_connector_sign_in) | **GET** /custom-connectors/oauth/callback | Finish signing in to a custom MCP
 [**customconnectors_list_custom_connectors**](CustomConnector.md#customconnectors_list_custom_connectors) | **GET** /custom-connectors/ | List the custom MCPs I can use or manage
-[**customconnectors_sign_out_of_custom_connector**](CustomConnector.md#customconnectors_sign_out_of_custom_connector) | **DELETE** /custom-connectors/{public_id}/oauth | Sign out of a custom MCP
-[**customconnectors_start_custom_connector_sign_in**](CustomConnector.md#customconnectors_start_custom_connector_sign_in) | **POST** /custom-connectors/{public_id}/oauth/start | Start signing in to a custom MCP
-[**customconnectors_update_custom_connector**](CustomConnector.md#customconnectors_update_custom_connector) | **PATCH** /custom-connectors/{public_id} | Rename, describe or switch a custom MCP, or tell it who signs in
+[**customconnectors_update_custom_connector**](CustomConnector.md#customconnectors_update_custom_connector) | **PATCH** /custom-connectors/{public_id} | Edit a custom MCP: its name, description, connection, switch, approval or trust, or tell it who signs in
 
 
 # **customconnectors_create_custom_connectors**
@@ -40,10 +36,10 @@ from neuland_hub_sdk.models.custom_connector_out import CustomConnectorOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -106,71 +102,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **customconnectors_custom_connector_client_metadata**
-> Dict[str, object] customconnectors_custom_connector_client_metadata()
-
-The Hub's OAuth client metadata document (CIMD)
-
-Authorization servers that accept URL client ids fetch this to learn the
-Hub's name and redirect URI. Public by design: it holds no secret.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.custom_connector import CustomConnector
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = CustomConnector(api_client)
-
-    try:
-        # The Hub's OAuth client metadata document (CIMD)
-        api_response = api_instance.customconnectors_custom_connector_client_metadata()
-        print("The response of CustomConnector->customconnectors_custom_connector_client_metadata:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling CustomConnector->customconnectors_custom_connector_client_metadata: %s\n" % e)
-```
-
-
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**Dict[str, object]**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **customconnectors_delete_custom_connector**
 > customconnectors_delete_custom_connector(public_id, cookie_name=cookie_name)
 
@@ -190,10 +121,10 @@ from neuland_hub_sdk.api.custom_connector import CustomConnector
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -275,10 +206,10 @@ from neuland_hub_sdk.models.detect_out import DetectOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -341,98 +272,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **customconnectors_finish_custom_connector_sign_in**
-> CallbackOut customconnectors_finish_custom_connector_sign_in(state=state, code=code, error=error, error_description=error_description, cookie_name=cookie_name)
-
-Finish signing in to a custom MCP
-
-Called by the Hub's callback page with the query the authorization server
-redirected the browser to. The state must have been issued to this same user.
-
-### Example
-
-* Api Key Authentication (APIKeyHeader):
-
-```python
-import os
-import neuland_hub_sdk
-from neuland_hub_sdk.api.custom_connector import CustomConnector
-from neuland_hub_sdk.models.callback_out import CallbackOut
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: APIKeyHeader
-configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = CustomConnector(api_client)
-    state = 'state_example' # str |  (optional)
-    code = 'code_example' # str |  (optional)
-    error = 'error_example' # str |  (optional)
-    error_description = 'error_description_example' # str |  (optional)
-    cookie_name = 'cookie_name_example' # str |  (optional)
-
-    try:
-        # Finish signing in to a custom MCP
-        api_response = api_instance.customconnectors_finish_custom_connector_sign_in(state=state, code=code, error=error, error_description=error_description, cookie_name=cookie_name)
-        print("The response of CustomConnector->customconnectors_finish_custom_connector_sign_in:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling CustomConnector->customconnectors_finish_custom_connector_sign_in: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **state** | **str**|  | [optional] 
- **code** | **str**|  | [optional] 
- **error** | **str**|  | [optional] 
- **error_description** | **str**|  | [optional] 
- **cookie_name** | **str**|  | [optional] 
-
-### Return type
-
-[**CallbackOut**](CallbackOut.md)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **customconnectors_list_custom_connectors**
 > List[CustomConnectorOut] customconnectors_list_custom_connectors(cookie_name=cookie_name)
 
@@ -450,10 +289,10 @@ from neuland_hub_sdk.models.custom_connector_out import CustomConnectorOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -514,185 +353,15 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **customconnectors_sign_out_of_custom_connector**
-> customconnectors_sign_out_of_custom_connector(public_id, cookie_name=cookie_name)
-
-Sign out of a custom MCP
-
-Forget the caller's tokens. The server's own session is not revoked.
-
-### Example
-
-* Api Key Authentication (APIKeyHeader):
-
-```python
-from uuid import UUID
-import os
-import neuland_hub_sdk
-from neuland_hub_sdk.api.custom_connector import CustomConnector
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: APIKeyHeader
-configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = CustomConnector(api_client)
-    public_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the MCP.
-    cookie_name = 'cookie_name_example' # str |  (optional)
-
-    try:
-        # Sign out of a custom MCP
-        api_instance.customconnectors_sign_out_of_custom_connector(public_id, cookie_name=cookie_name)
-    except Exception as e:
-        print("Exception when calling CustomConnector->customconnectors_sign_out_of_custom_connector: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **public_id** | **UUID**| Public id of the MCP. | 
- **cookie_name** | **str**|  | [optional] 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**204** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **customconnectors_start_custom_connector_sign_in**
-> SignInOut customconnectors_start_custom_connector_sign_in(public_id, cookie_name=cookie_name)
-
-Start signing in to a custom MCP
-
-The authorization URL to send the browser to. The single-use `state`
-binds the callback to this user and this MCP.
-
-### Example
-
-* Api Key Authentication (APIKeyHeader):
-
-```python
-from uuid import UUID
-import os
-import neuland_hub_sdk
-from neuland_hub_sdk.api.custom_connector import CustomConnector
-from neuland_hub_sdk.models.sign_in_out import SignInOut
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: APIKeyHeader
-configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = CustomConnector(api_client)
-    public_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the MCP.
-    cookie_name = 'cookie_name_example' # str |  (optional)
-
-    try:
-        # Start signing in to a custom MCP
-        api_response = api_instance.customconnectors_start_custom_connector_sign_in(public_id, cookie_name=cookie_name)
-        print("The response of CustomConnector->customconnectors_start_custom_connector_sign_in:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling CustomConnector->customconnectors_start_custom_connector_sign_in: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **public_id** | **UUID**| Public id of the MCP. | 
- **cookie_name** | **str**|  | [optional] 
-
-### Return type
-
-[**SignInOut**](SignInOut.md)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **customconnectors_update_custom_connector**
 > CustomConnectorOut customconnectors_update_custom_connector(public_id, custom_connector_update, cookie_name=cookie_name)
 
-Rename, describe or switch a custom MCP, or tell it who signs in
+Edit a custom MCP: its name, description, connection, switch, approval or trust, or tell it who signs in
 
 `enabled` on an organisation MCP is the caller's own switch, so anyone
-who may use it may flip it. Everything else needs `_may_manage`. URL,
-headers and auth are not editable: re-add, so a changed endpoint is always
-re-validated.
+who may use it may flip it. Everything else needs `_may_manage`; `trusted`
+needs `TRUST_CUSTOM_MCP` on top. A changed URL, headers or sign-in is
+checked against the server as when it was added, and signs everyone out.
 
 ### Example
 
@@ -708,10 +377,10 @@ from neuland_hub_sdk.models.custom_connector_update import CustomConnectorUpdate
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -735,7 +404,7 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
     cookie_name = 'cookie_name_example' # str |  (optional)
 
     try:
-        # Rename, describe or switch a custom MCP, or tell it who signs in
+        # Edit a custom MCP: its name, description, connection, switch, approval or trust, or tell it who signs in
         api_response = api_instance.customconnectors_update_custom_connector(public_id, custom_connector_update, cookie_name=cookie_name)
         print("The response of CustomConnector->customconnectors_update_custom_connector:\n")
         pprint(api_response)

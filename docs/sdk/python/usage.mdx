@@ -34,6 +34,27 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
   directly from the SDK on every release.
 </Note>
 
+### Argument order and timeouts
+
+Required arguments come first, then `cookie_name` (only used by browser
+sessions; leave it out), then the optional ones. An optional request body
+therefore comes after `cookie_name`, so pass bodies by keyword:
+
+```python
+from neuland_hub_sdk.api.api_key import ApiKey
+from neuland_hub_sdk.models.api_key_create_request import ApiKeyCreateRequest
+
+ApiKey(api_client).api_create_key(api_key_create_request=ApiKeyCreateRequest(name="ci"))
+```
+
+The SDK sets no timeout: a call waits as long as the Hub takes. Every method
+accepts `_request_timeout`, in seconds, either one number or a
+`(connect, read)` pair:
+
+```python
+me = User(api_client).users_get_myself(_request_timeout=30)
+```
+
 ## Read data with Query
 
 The Hub's read-only `/query/<resource>` endpoint returns your chats, messages,
@@ -59,9 +80,11 @@ Ready-made recipes for the common cases are in
 
 ## Common questions
 
-- **How do I list my chats?** There is no list endpoint. Read them with the
-  [Query endpoint](/guides/query), which also covers messages, assistants,
-  projects and documents.
+- **How do I list my chats?** `ChatRead(api_client).v1_list_chats()` (from
+  `neuland_hub_sdk.api.chat_read`) returns the chats you may read as plain
+  dicts; the other `v1_list_*` methods do the same for documents, libraries,
+  projects and assistants. For your own filters and column selection use the
+  [Query endpoint](/guides/query).
 - **How do I create a chat?** Send a message without a `chat_id` using
   `Message(api_client).messages_create_message(MessageIn(content=...))`.
   The response carries the new `chat_public_id`.
@@ -74,23 +97,65 @@ Ready-made recipes for the common cases are in
   It is done when every step's `state` is `COMPLETED`; the answer is the
   `content` of the step whose `role` is `assistant`.
 - **Which id do I pass?** API methods take the `public_id` (a UUID). Objects
-  also carry an integer `id`, the database key; API methods reject it. The
-  [Query endpoint](/guides/query) is the one exception: it filters on database
-  columns, so there `id` and `chat_id` are the integers.
+  also carry an integer `id`, the database key. Two places use the integer:
+  the filters of the `v1_list_*` methods (`v1_list_documents(library_id=...)`,
+  `v1_list_chats(id=[...])`; their descriptions say "numeric id") and the
+  [Query endpoint](/guides/query), which filters on database columns. Everywhere
+  else the integer is rejected.
 - **Enum parameters** (for example `format`, `style`, `rateable_type`) take plain
   strings: `format="pdf"`.
 - **How do I download a converted message (PDF, DOCX, XLSX)?**
   `Message(api_client).messages_convert_message(message_id, format="pdf")`
-  returns `bytes`; write them to a file.
+  returns `bytes`; write them to a file. Every method that downloads a file
+  returns `bytes`, whatever the file type: `documents_get_file`,
+  `files_download_file`, `chats_convert_chat`, `v1_read_artifact`,
+  `v1_download_space_file` and the other workspace downloads. Decode them
+  yourself when the file is text. `llm_usage_export` returns the CSV as `str`.
 - **When is an uploaded document ready?** Upload returns before processing
-  finishes. Poll `Document(api_client).documents_get_text(document_id)`
-  until it returns text. While the document is still processing, the Hub answers
-  `404` ("Document has no extracted text (yet)"), which raises `ApiException`
-  with `status == 404`: catch it and try again a few seconds later.
+  finishes. Poll the document's processing state:
+
+  ```python
+  import time
+  from neuland_hub_sdk.api.document_read import DocumentRead
+
+  def wait_until_ready(api_client, document_id, timeout=1200):
+      deadline = time.monotonic() + timeout
+      while time.monotonic() < deadline:
+          rows = DocumentRead(api_client).v1_list_documents(public_id=[str(document_id)])
+          content = (rows[0].get("content") or {}) if rows else {}
+          if content.get("state") == "COMPLETED":
+              return
+          if content.get("state") == "FAILED":
+              raise RuntimeError(content.get("error") or "document processing failed")
+          time.sleep(3)
+      raise TimeoutError("document is still processing")
+  ```
+
+  This works for documents in a chat, a project or a knowledge library. A chat
+  document is usually ready within seconds; a document in a knowledge library
+  can take ten minutes or more, hence the long timeout.
+  `documents_get_text` is not a readiness check: it always answers `404` for a
+  document in a knowledge library, and it can answer `404` for a chat or
+  project document that is already `COMPLETED`.
+- **Comments on a workspace file.** `v1_create_space_file_comment(space_id,
+  request_body)` takes a plain dict. A new thread needs `file_key`,
+  `comment_id` (an id you generate, for example `"cm-" + uuid4().hex`), `body`
+  and `anchor` (at least `{"quote": "..."}`); a reply takes `thread_id` instead
+  of `anchor`. `v1_edit_space_file_comment(space_id, comment_id, request_body)`
+  takes `{"body": "..."}` or `{"resolved": True}`.
+- **Sending several libraries, documents or tools with a message.**
+  `messages_submit_message(library_ids=[a, b], document_ids=[...],
+  disabled_tool_names=[...])` takes lists. `library_ids`, `temperature`,
+  `model` and the other chat settings apply when the call creates the chat
+  (no `chat_id`); with a `chat_id` the Hub keeps the chat's own settings. Add a
+  library to an existing chat with `chats_add_library_to_chat`.
+- **Updating a chat right after creating it.** While the first reply is being
+  generated the chat is locked, and `chats_update_chat` answers `422`
+  ("This chat is busy!"). Wait until the turn is `COMPLETED` (see "How do I get
+  the reply?"), then update.
 - **Updating with a model.** `ChatIn(name="x")` and `ChatIn.from_dict({"name": "x"})`
   both send only `name`, so a `PATCH` leaves the other fields alone. To clear a
   field, pass it explicitly as `None`; it is sent as `null`. (Before 1.3.1,
   `from_dict` sent every missing field as `null`.)
-- **Fields that accept several shapes** (for example `LLMSettingsIn.cost_prompt_tokens`,
-  `SendEmailRequest.to`) take a small wrapper class: `CostPromptTokens("0.001")`,
-  `To1(["a@example.com"])`.
+- **Fields that accept several shapes** (for example `CustomModelIn.cost_prompt_tokens`)
+  take a small wrapper class: `CostPromptTokens("0.001")`.

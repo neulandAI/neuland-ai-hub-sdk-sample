@@ -215,6 +215,8 @@ class RESTClientObject:
                     del headers['Content-Type']
                     # Ensures that dict objects are serialized
                     post_params = [(a, json.dumps(b)) if isinstance(b, dict) else (a,b) for a, b in post_params]
+                    # urllib3 writes str, bytes and int; a float raised TypeError.
+                    post_params = [(a, str(b)) if isinstance(b, float) else (a, b) for a, b in post_params]
                     r = self.pool_manager.request_encode_body(
                         method,
                         url,

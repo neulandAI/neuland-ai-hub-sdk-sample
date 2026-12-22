@@ -1,28 +1,34 @@
 # Tenant
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**tenantsAddLibraryToTenants**](#tenantsaddlibrarytotenants) | **POST** /tenants/{tenant_id}/libraries/{library_id} | Assign a library to a tenant|
-|[**tenantsCreateTenant**](#tenantscreatetenant) | **POST** /tenants/ | Create a tenant|
-|[**tenantsCreateTenantConnector**](#tenantscreatetenantconnector) | **POST** /tenants/{tenant_id}/connectors/{connector_id} | Enable a connector for a tenant|
-|[**tenantsCreateTenantOauthClient**](#tenantscreatetenantoauthclient) | **POST** /tenants/{tenant_id}/oauth-clients/{oauth_client_id} | Create a per-tenant OAuth client config|
-|[**tenantsCreateTenantTool**](#tenantscreatetenanttool) | **POST** /tenants/{tenant_id}/tools/{tool_id} | Enable a tool for a tenant|
-|[**tenantsDeleteTenant**](#tenantsdeletetenant) | **DELETE** /tenants/{tenant_id} | Delete a tenant|
-|[**tenantsDeleteTenantConnector**](#tenantsdeletetenantconnector) | **DELETE** /tenants/{tenant_id}/connectors/{connector_id} | Disable a connector for a tenant|
+|[**tenantsCreateScimConnection**](#tenantscreatescimconnection) | **POST** /tenants/{tenant_id}/scim-connections | Add a SCIM connection to a tenant|
+|[**tenantsCreateScimToken**](#tenantscreatescimtoken) | **POST** /tenants/{tenant_id}/scim-connections/{connection_id}/tokens | Issue a SCIM bearer token|
+|[**tenantsCreateSsoConnection**](#tenantscreatessoconnection) | **POST** /tenants/{tenant_id}/sso-connections | Add an SSO connection to a tenant|
+|[**tenantsCreateTenantModel**](#tenantscreatetenantmodel) | **POST** /tenants/{tenant_id}/models | Add a custom model|
+|[**tenantsDeleteScimConnection**](#tenantsdeletescimconnection) | **DELETE** /tenants/{tenant_id}/scim-connections/{connection_id} | Delete a SCIM connection|
+|[**tenantsDeleteSsoConnection**](#tenantsdeletessoconnection) | **DELETE** /tenants/{tenant_id}/sso-connections/{connection_id} | Delete an SSO connection|
 |[**tenantsDeleteTenantModel**](#tenantsdeletetenantmodel) | **DELETE** /tenants/{tenant_id}/models/{model_id} | Disable a model for a tenant|
-|[**tenantsDeleteTenantModelsBulk**](#tenantsdeletetenantmodelsbulk) | **DELETE** /tenants/models/{model_id}/bulk | Disable a model for multiple tenants|
-|[**tenantsDeleteTenantOauthClient**](#tenantsdeletetenantoauthclient) | **DELETE** /tenants/{tenant_id}/oauth-clients/{oauth_client_id} | Delete a per-tenant OAuth client config|
-|[**tenantsDeleteTenantTool**](#tenantsdeletetenanttool) | **DELETE** /tenants/{tenant_id}/tools/{tool_id} | Disable a tool for a tenant|
 |[**tenantsGetCurrentTenant**](#tenantsgetcurrenttenant) | **GET** /tenants/current | Get current tenant|
+|[**tenantsGetScimConnection**](#tenantsgetscimconnection) | **GET** /tenants/{tenant_id}/scim-connections/{connection_id} | Get a SCIM connection|
+|[**tenantsGetSsoConnection**](#tenantsgetssoconnection) | **GET** /tenants/{tenant_id}/sso-connections/{connection_id} | Get an SSO connection|
+|[**tenantsGetTenantModelConfig**](#tenantsgettenantmodelconfig) | **GET** /tenants/{tenant_id}/models/{model_id}/config | Get a custom model\&#39;s configuration|
+|[**tenantsListScimConnections**](#tenantslistscimconnections) | **GET** /tenants/{tenant_id}/scim-connections | List a tenant\&#39;s SCIM connections|
+|[**tenantsListSsoConnections**](#tenantslistssoconnections) | **GET** /tenants/{tenant_id}/sso-connections | List a tenant\&#39;s SSO connections|
+|[**tenantsListTenantModels**](#tenantslisttenantmodels) | **GET** /tenants/{tenant_id}/models | List the tenant\&#39;s models|
 |[**tenantsPutTenantModel**](#tenantsputtenantmodel) | **PUT** /tenants/{tenant_id}/models/{model_id} | Enable a model for a tenant|
-|[**tenantsPutTenantModelsBulk**](#tenantsputtenantmodelsbulk) | **PUT** /tenants/models/{model_id}/bulk | Enable a model for multiple tenants|
 |[**tenantsRemoveTenantLibraryMember**](#tenantsremovetenantlibrarymember) | **DELETE** /tenants/{tenant_id}/libraries/{library_id} | Unassign a library from a tenant|
+|[**tenantsRevokeScimToken**](#tenantsrevokescimtoken) | **DELETE** /tenants/{tenant_id}/scim-connections/{connection_id}/tokens/{token_id} | Revoke a SCIM bearer token|
+|[**tenantsStartSsoConnectionTest**](#tenantsstartssoconnectiontest) | **POST** /tenants/{tenant_id}/sso-connections/{connection_id}/test | Start a test login through an SSO connection|
+|[**tenantsTestTenantModel**](#tenantstesttenantmodel) | **POST** /tenants/{tenant_id}/models/test | Test a custom model\&#39;s connection|
 |[**tenantsUpdateCurrentTenant**](#tenantsupdatecurrenttenant) | **PATCH** /tenants/current | Update current tenant|
-|[**tenantsUpdateTenant**](#tenantsupdatetenant) | **PATCH** /tenants/{tenant_id} | Update a tenant|
-|[**tenantsUpdateTenantOauthClient**](#tenantsupdatetenantoauthclient) | **PATCH** /tenants/{tenant_id}/oauth-clients/{oauth_client_id} | Update a per-tenant OAuth client config|
-|[**tenantsUpdateTenantOauthSecret**](#tenantsupdatetenantoauthsecret) | **PUT** /tenants/{tenant_id}/oauth-clients/{oauth_client_id}/secret | Set a per-tenant OAuth client secret|
+|[**tenantsUpdateScimConnection**](#tenantsupdatescimconnection) | **PATCH** /tenants/{tenant_id}/scim-connections/{connection_id} | Update a SCIM connection|
+|[**tenantsUpdateSsoConnection**](#tenantsupdatessoconnection) | **PATCH** /tenants/{tenant_id}/sso-connections/{connection_id} | Update an SSO connection|
+|[**tenantsUpdateTenantModel**](#tenantsupdatetenantmodel) | **PATCH** /tenants/{tenant_id}/models/{model_id} | Edit a custom model|
+|[**tenantsVerifyCurrentTenantDomain**](#tenantsverifycurrenttenantdomain) | **POST** /tenants/current/domains/{domain}/verify | Verify a domain of the current tenant via DNS|
 
 # **tenantsAddLibraryToTenants**
 > any tenantsAddLibraryToTenants()
@@ -85,10 +91,10 @@ const { status, data } = await apiInstance.tenantsAddLibraryToTenants(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **tenantsCreateTenant**
-> TenantOut tenantsCreateTenant(tenantIn)
+# **tenantsCreateScimConnection**
+> ScimConnectionOut tenantsCreateScimConnection(scimConnectionIn)
 
-Create a new tenant (platform operator or parent tenant admin).
+Created disabled unless `enabled`; issue a token, enter it with `scim_base_url` at the IdP, then enable.
 
 ### Example
 
@@ -96,17 +102,19 @@ Create a new tenant (platform operator or parent tenant admin).
 import {
     Tenant,
     Configuration,
-    TenantIn
+    ScimConnectionIn
 } from '@neulandai/neuland-hub-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new Tenant(configuration);
 
-let tenantIn: TenantIn; //
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let scimConnectionIn: ScimConnectionIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateTenant(
-    tenantIn,
+const { status, data } = await apiInstance.tenantsCreateScimConnection(
+    tenantId,
+    scimConnectionIn,
     cookieName
 );
 ```
@@ -115,13 +123,14 @@ const { status, data } = await apiInstance.tenantsCreateTenant(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **tenantIn** | **TenantIn**|  | |
+| **scimConnectionIn** | **ScimConnectionIn**|  | |
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
 
-**TenantOut**
+**ScimConnectionOut**
 
 ### Authorization
 
@@ -138,77 +147,17 @@ const { status, data } = await apiInstance.tenantsCreateTenant(
 |-------------|-------------|------------------|
 |**201** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Tenant admin privileges required, or not permitted to create this kind of tenant. |  -  |
-|**404** | Current user or parent tenant not found. |  -  |
-|**422** | Validation Error |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No such tenant or SCIM connection. |  -  |
+|**409** | The name is taken, or two tokens are already live. |  -  |
+|**422** | The SSO connection is not the tenant\&#39;s. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **tenantsCreateTenantConnector**
-> any tenantsCreateTenantConnector()
+# **tenantsCreateScimToken**
+> ScimTokenCreatedOut tenantsCreateScimToken(scimTokenIn)
 
-Enable a connector for a tenant (superadmin or parent tenant admin).
-
-### Example
-
-```typescript
-import {
-    Tenant,
-    Configuration
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new Tenant(configuration);
-
-let tenantId: string; //Public id of the tenant. (default to undefined)
-let connectorId: string; //Public id of the connector to enable. (default to undefined)
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.tenantsCreateTenantConnector(
-    tenantId,
-    connectorId,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
-| **connectorId** | [**string**] | Public id of the connector to enable. | defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**any**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**201** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin or parent tenant admin required. |  -  |
-|**404** | No connector exists with the given id. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **tenantsCreateTenantOauthClient**
-> TenantOAuthClientOut tenantsCreateTenantOauthClient(tenantOAuthClientIn)
-
-Provision per-tenant SSO config and secret for a deployment-wide template.
+The token is in this response only; at most two are live at a time.
 
 ### Example
 
@@ -216,21 +165,21 @@ Provision per-tenant SSO config and secret for a deployment-wide template.
 import {
     Tenant,
     Configuration,
-    TenantOAuthClientIn
+    ScimTokenIn
 } from '@neulandai/neuland-hub-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new Tenant(configuration);
 
-let tenantId: string; //Public id of the tenant to configure. (default to undefined)
-let oauthClientId: string; //Public id of the platform OAuth client to override. (default to undefined)
-let tenantOAuthClientIn: TenantOAuthClientIn; //
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let connectionId: string; //Public id of the SCIM connection. (default to undefined)
+let scimTokenIn: ScimTokenIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateTenantOauthClient(
+const { status, data } = await apiInstance.tenantsCreateScimToken(
     tenantId,
-    oauthClientId,
-    tenantOAuthClientIn,
+    connectionId,
+    scimTokenIn,
     cookieName
 );
 ```
@@ -239,15 +188,15 @@ const { status, data } = await apiInstance.tenantsCreateTenantOauthClient(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **tenantOAuthClientIn** | **TenantOAuthClientIn**|  | |
-| **tenantId** | [**string**] | Public id of the tenant to configure. | defaults to undefined|
-| **oauthClientId** | [**string**] | Public id of the platform OAuth client to override. | defaults to undefined|
+| **scimTokenIn** | **ScimTokenIn**|  | |
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the SCIM connection. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
 
-**TenantOAuthClientOut**
+**ScimTokenCreatedOut**
 
 ### Authorization
 
@@ -264,16 +213,143 @@ const { status, data } = await apiInstance.tenantsCreateTenantOauthClient(
 |-------------|-------------|------------------|
 |**201** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**404** | The tenant or platform OAuth client does not exist. |  -  |
-|**422** | Validation Error |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No such tenant or SCIM connection. |  -  |
+|**409** | The name is taken, or two tokens are already live. |  -  |
+|**422** | The SSO connection is not the tenant\&#39;s. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **tenantsCreateTenantTool**
-> any tenantsCreateTenantTool()
+# **tenantsCreateSsoConnection**
+> SsoConnectionOut tenantsCreateSsoConnection(ssoConnectionIn)
 
-Enable a tool for a tenant (superadmin or parent tenant admin).
+Add an identity provider; `domains` routes those email domains\' logins to it. A tenant admin\'s connection starts as a draft: activate it after a test login (`POST .../test`).
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration,
+    SsoConnectionIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let ssoConnectionIn: SsoConnectionIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsCreateSsoConnection(
+    tenantId,
+    ssoConnectionIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **ssoConnectionIn** | **SsoConnectionIn**|  | |
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**SsoConnectionOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No tenant or SSO connection exists with the given id. |  -  |
+|**409** | The issuer is taken, a domain is linked to another connection (&#x60;sso_domain_taken&#x60;), or a draft is activated without a test login (&#x60;sso_connection_untested&#x60;). |  -  |
+|**422** | Invalid issuer (https only) or provider, an own client without a secret, a domain that is not the tenant\&#39;s, or an unverified domain linked by a tenant admin (&#x60;sso_domain_unverified&#x60;). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsCreateTenantModel**
+> CustomModelConfigOut tenantsCreateTenantModel(customModelIn)
+
+Add a model only this tenant can see and use, and enable it by default.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration,
+    CustomModelIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let customModelIn: CustomModelIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsCreateTenantModel(
+    tenantId,
+    customModelIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **customModelIn** | **CustomModelIn**|  | |
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**CustomModelConfigOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_TENANT_MODELS required for the target tenant. |  -  |
+|**404** | Tenant not found. |  -  |
+|**409** | The name is already taken. |  -  |
+|**422** | The configuration is incomplete for its hosting. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsDeleteScimConnection**
+> tenantsDeleteScimConnection()
+
+Its tokens stop working; its users and groups stay, managed in the Hub.
 
 ### Example
 
@@ -287,12 +363,12 @@ const configuration = new Configuration();
 const apiInstance = new Tenant(configuration);
 
 let tenantId: string; //Public id of the tenant. (default to undefined)
-let toolId: string; //Public id of the tool to enable. (default to undefined)
+let connectionId: string; //Public id of the SCIM connection. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsCreateTenantTool(
+const { status, data } = await apiInstance.tenantsDeleteScimConnection(
     tenantId,
-    toolId,
+    connectionId,
     cookieName
 );
 ```
@@ -302,64 +378,7 @@ const { status, data } = await apiInstance.tenantsCreateTenantTool(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
-| **toolId** | [**string**] | Public id of the tool to enable. | defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-**any**
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**201** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin or parent tenant admin required. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **tenantsDeleteTenant**
-> tenantsDeleteTenant()
-
-Delete a tenant by id (superadmin or parent tenant admin).
-
-### Example
-
-```typescript
-import {
-    Tenant,
-    Configuration
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new Tenant(configuration);
-
-let tenantId: string; //Public id of the tenant to delete. (default to undefined)
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.tenantsDeleteTenant(
-    tenantId,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **tenantId** | [**string**] | Public id of the tenant to delete. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the SCIM connection. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
@@ -382,16 +401,16 @@ void (empty response body)
 |-------------|-------------|------------------|
 |**204** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin or parent tenant admin required. |  -  |
-|**404** | No tenant exists with the given id. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No such tenant or SCIM connection. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **tenantsDeleteTenantConnector**
-> tenantsDeleteTenantConnector()
+# **tenantsDeleteSsoConnection**
+> SsoConnectionDeletedOut tenantsDeleteSsoConnection()
 
-Disable a connector for a tenant (superadmin or parent tenant admin).
+Remove an identity provider: end the sessions signed in through it and deactivate the users who could sign in only through it (their data stays). Disabling it instead pauses it and keeps the users active.
 
 ### Example
 
@@ -405,12 +424,12 @@ const configuration = new Configuration();
 const apiInstance = new Tenant(configuration);
 
 let tenantId: string; //Public id of the tenant. (default to undefined)
-let connectorId: string; //Public id of the connector to disable. (default to undefined)
+let connectionId: string; //Public id of the connection. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsDeleteTenantConnector(
+const { status, data } = await apiInstance.tenantsDeleteSsoConnection(
     tenantId,
-    connectorId,
+    connectionId,
     cookieName
 );
 ```
@@ -420,13 +439,13 @@ const { status, data } = await apiInstance.tenantsDeleteTenantConnector(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
-| **connectorId** | [**string**] | Public id of the connector to disable. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the connection. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
 
-void (empty response body)
+**SsoConnectionDeletedOut**
 
 ### Authorization
 
@@ -441,10 +460,10 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**204** | Successful Response |  -  |
+|**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin or parent tenant admin required. |  -  |
-|**404** | The connector is not enabled for the tenant. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No tenant or SSO connection exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -511,190 +530,6 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **tenantsDeleteTenantModelsBulk**
-> tenantsDeleteTenantModelsBulk(tenantModelBulkIn)
-
-Disable an LLM catalog model for all tenants or a list of tenants (superadmin).
-
-### Example
-
-```typescript
-import {
-    Tenant,
-    Configuration,
-    TenantModelBulkIn
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new Tenant(configuration);
-
-let modelId: string; //Public id of the LLM catalog model to disable. (default to undefined)
-let tenantModelBulkIn: TenantModelBulkIn; //
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.tenantsDeleteTenantModelsBulk(
-    modelId,
-    tenantModelBulkIn,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **tenantModelBulkIn** | **TenantModelBulkIn**|  | |
-| **modelId** | [**string**] | Public id of the LLM catalog model to disable. | defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**204** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**404** | Catalog model not found, or a target tenant not found. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **tenantsDeleteTenantOauthClient**
-> tenantsDeleteTenantOauthClient()
-
-Delete a per-tenant OAuth client configuration and its stored secret.
-
-### Example
-
-```typescript
-import {
-    Tenant,
-    Configuration
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new Tenant(configuration);
-
-let tenantId: string; //Public id of the tenant. (default to undefined)
-let oauthClientId: string; //Public id of the platform OAuth client being overridden. (default to undefined)
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.tenantsDeleteTenantOauthClient(
-    tenantId,
-    oauthClientId,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
-| **oauthClientId** | [**string**] | Public id of the platform OAuth client being overridden. | defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**204** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**404** | No per-tenant OAuth config exists for this tenant and OAuth client. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **tenantsDeleteTenantTool**
-> tenantsDeleteTenantTool()
-
-Disable a tool for a tenant (superadmin or parent tenant admin).
-
-### Example
-
-```typescript
-import {
-    Tenant,
-    Configuration
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new Tenant(configuration);
-
-let tenantId: string; //Public id of the tenant. (default to undefined)
-let toolId: string; //Public id of the tool to disable. (default to undefined)
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.tenantsDeleteTenantTool(
-    tenantId,
-    toolId,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
-| **toolId** | [**string**] | Public id of the tool to disable. | defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**204** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin or parent tenant admin required. |  -  |
-|**404** | The tool is not enabled for the tenant. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **tenantsGetCurrentTenant**
 > TenantOut tenantsGetCurrentTenant()
 
@@ -744,6 +579,363 @@ const { status, data } = await apiInstance.tenantsGetCurrentTenant(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsGetScimConnection**
+> ScimConnectionOut tenantsGetScimConnection()
+
+One SCIM connection with its tokens (never their values).
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let connectionId: string; //Public id of the SCIM connection. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsGetScimConnection(
+    tenantId,
+    connectionId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the SCIM connection. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**ScimConnectionOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No such tenant or SCIM connection. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsGetSsoConnection**
+> SsoConnectionOut tenantsGetSsoConnection()
+
+One of the tenant\'s identity providers, with its last login and error.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let connectionId: string; //Public id of the connection. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsGetSsoConnection(
+    tenantId,
+    connectionId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the connection. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**SsoConnectionOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No tenant or SSO connection exists with the given id. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsGetTenantModelConfig**
+> CustomModelConfigOut tenantsGetTenantModelConfig()
+
+The saved configuration of one of the tenant\'s own models, to edit it. Keys are never returned; `has_api_key` says whether one is stored.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let modelId: string; //Public id of one of the tenant\'s models. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsGetTenantModelConfig(
+    tenantId,
+    modelId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **modelId** | [**string**] | Public id of one of the tenant\&#39;s models. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**CustomModelConfigOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_TENANT_MODELS required for the target tenant. |  -  |
+|**404** | Tenant or model not found. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsListScimConnections**
+> Array<ScimConnectionOut> tenantsListScimConnections()
+
+The identity providers that provision the tenant\'s users over SCIM.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsListScimConnections(
+    tenantId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array<ScimConnectionOut>**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No such tenant or SCIM connection. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsListSsoConnections**
+> Array<SsoConnectionOut> tenantsListSsoConnections()
+
+The identity providers the tenant\'s users sign in with.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsListSsoConnections(
+    tenantId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array<SsoConnectionOut>**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No tenant or SSO connection exists with the given id. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsListTenantModels**
+> Array<TenantModelOut> tenantsListTenantModels()
+
+Every model the tenant can turn on, with its enabled / default state.  In-service platform models plus the models the tenant added itself, each with its maker, hosting location code, data residency (EU / US / GLOBAL, from the GDPR flag and the code) and prices per token.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsListTenantModels(
+    tenantId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array<TenantModelOut>**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_TENANT_MODELS required for the target tenant. |  -  |
+|**404** | Tenant not found. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -809,69 +1001,7 @@ const { status, data } = await apiInstance.tenantsPutTenantModel(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | MANAGE_TENANT_MODELS required for the target tenant. |  -  |
 |**404** | Tenant or catalog model not found. |  -  |
-|**409** | Model is out of service and cannot be enabled. |  -  |
-|**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **tenantsPutTenantModelsBulk**
-> tenantsPutTenantModelsBulk(tenantModelBulkIn)
-
-Enable an LLM catalog model for all tenants or a list of tenants (superadmin).
-
-### Example
-
-```typescript
-import {
-    Tenant,
-    Configuration,
-    TenantModelBulkIn
-} from '@neulandai/neuland-hub-sdk';
-
-const configuration = new Configuration();
-const apiInstance = new Tenant(configuration);
-
-let modelId: string; //Public id of the LLM catalog model to enable. (default to undefined)
-let tenantModelBulkIn: TenantModelBulkIn; //
-let cookieName: string; // (optional) (default to undefined)
-
-const { status, data } = await apiInstance.tenantsPutTenantModelsBulk(
-    modelId,
-    tenantModelBulkIn,
-    cookieName
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **tenantModelBulkIn** | **TenantModelBulkIn**|  | |
-| **modelId** | [**string**] | Public id of the LLM catalog model to enable. | defaults to undefined|
-| **cookieName** | [**string**] |  | (optional) defaults to undefined|
-
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**204** | Successful Response |  -  |
-|**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**404** | Catalog model not found, or a target tenant not found. |  -  |
+|**409** | Model is out of service, or the tenant has its own model with the same name. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -937,6 +1067,194 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **tenantsRevokeScimToken**
+> tenantsRevokeScimToken()
+
+The IdP gets 401 with this token from now on.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let connectionId: string; //Public id of the SCIM connection. (default to undefined)
+let tokenId: string; //Public id of the token. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsRevokeScimToken(
+    tenantId,
+    connectionId,
+    tokenId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the SCIM connection. | defaults to undefined|
+| **tokenId** | [**string**] | Public id of the token. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No such tenant or SCIM connection. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsStartSsoConnectionTest**
+> SsoInitOut tenantsStartSsoConnectionTest()
+
+The IdP authorize URL of a test login, in any status. Its exchange (`POST /auth/sso/{slug}/{provider}/exchange`) checks the OAuth client and the directory and returns `{\"test_succeeded\": true}`, records it on the connection and signs nobody in.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let connectionId: string; //Public id of the connection. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsStartSsoConnectionTest(
+    tenantId,
+    connectionId,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the connection. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**SsoInitOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No tenant or SSO connection exists with the given id. |  -  |
+|**503** | The connection\&#39;s OAuth client or the redirect URI is not configured. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsTestTenantModel**
+> LLMConnectionTestOut tenantsTestTenantModel(customModelTestIn)
+
+Send one short request with an unsaved configuration.  With `model_id`, the saved model supplies whatever the payload omits, the stored key included. A reachable-but-failing configuration returns `ok=false` with HTTP 200 and the provider\'s message in `detail`.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration,
+    CustomModelTestIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let customModelTestIn: CustomModelTestIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsTestTenantModel(
+    tenantId,
+    customModelTestIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **customModelTestIn** | **CustomModelTestIn**|  | |
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**LLMConnectionTestOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | MANAGE_TENANT_MODELS required for the target tenant. |  -  |
+|**404** | Tenant or model not found. |  -  |
+|**422** | The configuration is incomplete for its hosting. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **tenantsUpdateCurrentTenant**
 > TenantOut tenantsUpdateCurrentTenant(tenantUpdateIn)
 
@@ -955,10 +1273,12 @@ const configuration = new Configuration();
 const apiInstance = new Tenant(configuration);
 
 let tenantUpdateIn: TenantUpdateIn; //
+let force: boolean; //Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.tenantsUpdateCurrentTenant(
     tenantUpdateIn,
+    force,
     cookieName
 );
 ```
@@ -968,6 +1288,7 @@ const { status, data } = await apiInstance.tenantsUpdateCurrentTenant(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **tenantUpdateIn** | **TenantUpdateIn**|  | |
+| **force** | [**boolean**] | Allow &#x60;domains&#x60; or &#x60;domain&#x60; to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way. | (optional) defaults to false|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
@@ -991,14 +1312,15 @@ const { status, data } = await apiInstance.tenantsUpdateCurrentTenant(
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Tenant admin privileges required, or superadmin required to change protected fields. |  -  |
+|**409** | &#x60;verified_domain_removal&#x60;: &#x60;domains&#x60; or &#x60;domain&#x60; would remove a verified domain; repeat with &#x60;force&#x3D;true&#x60; to remove it. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **tenantsUpdateTenant**
-> TenantOut tenantsUpdateTenant(tenantUpdateIn)
+# **tenantsUpdateScimConnection**
+> ScimConnectionOut tenantsUpdateScimConnection(scimConnectionUpdateIn)
 
-Update a tenant by id (superadmin or parent tenant admin).
+Rename, enable or disable (its tokens then get 401), or link another SSO connection.
 
 ### Example
 
@@ -1006,19 +1328,21 @@ Update a tenant by id (superadmin or parent tenant admin).
 import {
     Tenant,
     Configuration,
-    TenantUpdateIn
+    ScimConnectionUpdateIn
 } from '@neulandai/neuland-hub-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new Tenant(configuration);
 
-let tenantId: string; //Public id of the tenant to update. (default to undefined)
-let tenantUpdateIn: TenantUpdateIn; //
+let tenantId: string; //Public id of the tenant. (default to undefined)
+let connectionId: string; //Public id of the SCIM connection. (default to undefined)
+let scimConnectionUpdateIn: ScimConnectionUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsUpdateTenant(
+const { status, data } = await apiInstance.tenantsUpdateScimConnection(
     tenantId,
-    tenantUpdateIn,
+    connectionId,
+    scimConnectionUpdateIn,
     cookieName
 );
 ```
@@ -1027,14 +1351,15 @@ const { status, data } = await apiInstance.tenantsUpdateTenant(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **tenantUpdateIn** | **TenantUpdateIn**|  | |
-| **tenantId** | [**string**] | Public id of the tenant to update. | defaults to undefined|
+| **scimConnectionUpdateIn** | **ScimConnectionUpdateIn**|  | |
+| **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the SCIM connection. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
 
-**TenantOut**
+**ScimConnectionOut**
 
 ### Authorization
 
@@ -1051,16 +1376,17 @@ const { status, data } = await apiInstance.tenantsUpdateTenant(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin or parent tenant admin required; some fields require superadmin. |  -  |
-|**404** | No tenant exists with the given id. |  -  |
-|**422** | Validation Error |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No such tenant or SCIM connection. |  -  |
+|**409** | The name is taken, or two tokens are already live. |  -  |
+|**422** | The SSO connection is not the tenant\&#39;s. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **tenantsUpdateTenantOauthClient**
-> TenantOAuthClientOut tenantsUpdateTenantOauthClient(tenantOAuthClientUpdate)
+# **tenantsUpdateSsoConnection**
+> SsoConnectionOut tenantsUpdateSsoConnection(ssoConnectionUpdateIn)
 
-Update an existing per-tenant OAuth client configuration.
+Rename, activate or disable (ending its sessions: see `sessions_ended`), change the own client, the JIT rule or the linked domains. The issuer cannot change. A new OAuth client needs a new test login before a draft activates.
 
 ### Example
 
@@ -1068,21 +1394,21 @@ Update an existing per-tenant OAuth client configuration.
 import {
     Tenant,
     Configuration,
-    TenantOAuthClientUpdate
+    SsoConnectionUpdateIn
 } from '@neulandai/neuland-hub-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new Tenant(configuration);
 
 let tenantId: string; //Public id of the tenant. (default to undefined)
-let oauthClientId: string; //Public id of the platform OAuth client being overridden. (default to undefined)
-let tenantOAuthClientUpdate: TenantOAuthClientUpdate; //
+let connectionId: string; //Public id of the connection. (default to undefined)
+let ssoConnectionUpdateIn: SsoConnectionUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsUpdateTenantOauthClient(
+const { status, data } = await apiInstance.tenantsUpdateSsoConnection(
     tenantId,
-    oauthClientId,
-    tenantOAuthClientUpdate,
+    connectionId,
+    ssoConnectionUpdateIn,
     cookieName
 );
 ```
@@ -1091,15 +1417,15 @@ const { status, data } = await apiInstance.tenantsUpdateTenantOauthClient(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **tenantOAuthClientUpdate** | **TenantOAuthClientUpdate**|  | |
+| **ssoConnectionUpdateIn** | **SsoConnectionUpdateIn**|  | |
 | **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
-| **oauthClientId** | [**string**] | Public id of the platform OAuth client being overridden. | defaults to undefined|
+| **connectionId** | [**string**] | Public id of the connection. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
 
-**TenantOAuthClientOut**
+**SsoConnectionOut**
 
 ### Authorization
 
@@ -1116,16 +1442,17 @@ const { status, data } = await apiInstance.tenantsUpdateTenantOauthClient(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**404** | No per-tenant OAuth config exists for this tenant and OAuth client. |  -  |
-|**422** | Validation Error |  -  |
+|**403** | MANAGE_IDENTITY required. |  -  |
+|**404** | No tenant or SSO connection exists with the given id. |  -  |
+|**409** | The issuer is taken, a domain is linked to another connection (&#x60;sso_domain_taken&#x60;), or a draft is activated without a test login (&#x60;sso_connection_untested&#x60;). |  -  |
+|**422** | Invalid issuer (https only) or provider, an own client without a secret, a domain that is not the tenant\&#39;s, or an unverified domain linked by a tenant admin (&#x60;sso_domain_unverified&#x60;). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **tenantsUpdateTenantOauthSecret**
-> tenantsUpdateTenantOauthSecret(secretUpdateIn)
+# **tenantsUpdateTenantModel**
+> CustomModelConfigOut tenantsUpdateTenantModel(customModelUpdate)
 
-Replace the stored OAuth client secret for a per-tenant configuration.
+Change one of the tenant\'s own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
 
 ### Example
 
@@ -1133,21 +1460,21 @@ Replace the stored OAuth client secret for a per-tenant configuration.
 import {
     Tenant,
     Configuration,
-    SecretUpdateIn
+    CustomModelUpdate
 } from '@neulandai/neuland-hub-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new Tenant(configuration);
 
 let tenantId: string; //Public id of the tenant. (default to undefined)
-let oauthClientId: string; //Public id of the platform OAuth client being overridden. (default to undefined)
-let secretUpdateIn: SecretUpdateIn; //
+let modelId: string; //Public id of one of the tenant\'s models. (default to undefined)
+let customModelUpdate: CustomModelUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsUpdateTenantOauthSecret(
+const { status, data } = await apiInstance.tenantsUpdateTenantModel(
     tenantId,
-    oauthClientId,
-    secretUpdateIn,
+    modelId,
+    customModelUpdate,
     cookieName
 );
 ```
@@ -1156,15 +1483,15 @@ const { status, data } = await apiInstance.tenantsUpdateTenantOauthSecret(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **secretUpdateIn** | **SecretUpdateIn**|  | |
+| **customModelUpdate** | **CustomModelUpdate**|  | |
 | **tenantId** | [**string**] | Public id of the tenant. | defaults to undefined|
-| **oauthClientId** | [**string**] | Public id of the platform OAuth client being overridden. | defaults to undefined|
+| **modelId** | [**string**] | Public id of one of the tenant\&#39;s models. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
 
-void (empty response body)
+**CustomModelConfigOut**
 
 ### Authorization
 
@@ -1179,11 +1506,72 @@ void (empty response body)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**204** | Successful Response |  -  |
+|**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Superadmin privileges required. |  -  |
-|**404** | No per-tenant OAuth config exists for this tenant and OAuth client. |  -  |
-|**422** | Validation Error |  -  |
+|**403** | MANAGE_TENANT_MODELS required for the target tenant. |  -  |
+|**404** | Tenant or model not found. |  -  |
+|**409** | The name is already taken. |  -  |
+|**422** | The configuration is incomplete for its hosting. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tenantsVerifyCurrentTenantDomain**
+> TenantDomainOut tenantsVerifyCurrentTenantDomain()
+
+Look up the TXT record at `_neuland-verification.<domain>`. On a verified or lapsed domain this checks again; a match clears the lapse.
+
+### Example
+
+```typescript
+import {
+    Tenant,
+    Configuration
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Tenant(configuration);
+
+let domain: string; //Email domain to verify. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.tenantsVerifyCurrentTenantDomain(
+    domain,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **domain** | [**string**] | Email domain to verify. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**TenantDomainOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**404** | &#x60;domain_not_claimed&#x60;: the tenant has not claimed the domain. |  -  |
+|**422** | &#x60;txt_not_found&#x60;: the TXT record was not found; &#x60;invalid_domain&#x60;: not a valid domain. |  -  |
+|**429** | &#x60;verify_rate_limited&#x60;: the domain was checked moments ago; retry after &#x60;Retry-After&#x60; seconds. |  -  |
+|**503** | &#x60;dns_unavailable&#x60;: the DNS record could not be checked; try again. |  -  |
+|**403** | Tenant admin privileges required. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -34,4 +34,6 @@ Enum for OAuth providers.
 
 * `topdesk` (value: `'topdesk'`)
 
+* `sap_s4hana` (value: `'sap_s4hana'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

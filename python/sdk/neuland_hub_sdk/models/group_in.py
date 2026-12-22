@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from neuland_hub_sdk.models.user_group_source import UserGroupSource
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,7 +34,8 @@ class GroupIn(BaseModel):
     description: Optional[StrictStr] = None
     source: Optional[UserGroupSource] = Field(default=None, description="Whether the group is managed manually or synced from an external directory.")
     external_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["name", "description", "source", "external_id"]
+    sso_connection_id: Optional[UUID] = None
+    __properties: ClassVar[List[str]] = ["name", "description", "source", "external_id", "sso_connection_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +86,11 @@ class GroupIn(BaseModel):
         if self.external_id is None and "external_id" in self.model_fields_set:
             _dict['external_id'] = None
 
+        # set to None if sso_connection_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.sso_connection_id is None and "sso_connection_id" in self.model_fields_set:
+            _dict['sso_connection_id'] = None
+
         return _dict
 
     @classmethod
@@ -99,7 +106,8 @@ class GroupIn(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "source": obj.get("source"),
-            "external_id": obj.get("external_id")
+            "external_id": obj.get("external_id"),
+            "sso_connection_id": obj.get("sso_connection_id")
         }.items() if k in _keep})
         return _obj
 

@@ -6,7 +6,7 @@ Payload for adding a budget top-up.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**amount** | **int** | Whole euros to add to the tenant&#39;s monthly pool. | 
+**amount** | **int** | Whole US dollars to add to the tenant&#39;s monthly pool. | 
 
 ## Example
 
