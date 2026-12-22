@@ -2,6 +2,12 @@
 
 Python (`neuland-hub-sdk`) and Node (`@neulandai/neuland-hub-sdk`) share one version.
 
+## 2.0.1
+
+No code change. The link to the documentation in the package READMEs pointed to
+`docs.neuland-hub.ai`, where the SDK pages no longer are. It now points to
+<https://legacy-docs.neuland-hub.ai>.
+
 ## 2.0.0
 
 Generated from Hub `v4.0.0-rc.4`. A breaking release: 80 methods that 1.4.0 shipped are

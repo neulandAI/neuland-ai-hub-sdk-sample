@@ -5,9 +5,9 @@ header. Create one in the Hub under **Settings → API Keys**. API methods take
 an object's `public_id` (a UUID). Only the `/v1/read` methods that filter or
 look up by a numeric id, and the Query endpoint, use the integer `id`.
 
-Full guides, quickstart and API reference: https://docs.neuland-hub.ai
+Full guides, quickstart and API reference: https://legacy-docs.neuland-hub.ai
 
-## @neulandai/neuland-hub-sdk@2.0.0
+## @neulandai/neuland-hub-sdk@2.0.1
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -41,7 +41,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @neulandai/neuland-hub-sdk@2.0.0 --save
+npm install @neulandai/neuland-hub-sdk@2.0.1 --save
 ```
 
 
