@@ -11,7 +11,7 @@ All URIs are relative to */api/hub*
 
 ## **filesDownloadFile**
 ```typescript
-any filesDownloadFile()
+File filesDownloadFile()
 ```
 
 Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let &lt;video>/&lt;audio> start playing and seek instead of buffering the whole blob.
@@ -46,7 +46,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -55,7 +55,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details

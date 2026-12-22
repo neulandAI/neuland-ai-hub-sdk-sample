@@ -20,7 +20,6 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from uuid import UUID
 from neuland_hub_sdk.models.model_source_enum import ModelSourceEnum
 from neuland_hub_sdk.models.model_tier_enum import ModelTierEnum
@@ -50,10 +49,10 @@ class TenantModelOut(BaseModel):
     active: StrictBool = Field(description="False once an operator took it out of service.")
     max_tokens: StrictInt = Field(description="Chat-history budget in tokens.")
     context_window: Optional[StrictInt] = None
-    cost_prompt_tokens: Annotated[str, Field(strict=True)]
-    cost_completion_tokens: Annotated[str, Field(strict=True)]
-    cost_cached_tokens: Optional[Annotated[str, Field(strict=True)]] = None
-    cost_audio_per_minute: Optional[Annotated[str, Field(strict=True)]] = None
+    cost_prompt_tokens: StrictStr
+    cost_completion_tokens: StrictStr
+    cost_cached_tokens: Optional[StrictStr] = None
+    cost_audio_per_minute: Optional[StrictStr] = None
     created_at: datetime
     __properties: ClassVar[List[str]] = ["id", "name", "description", "type", "source", "editable", "provider", "hosted_on", "region", "data_residency", "gdpr_compliant", "tier", "multi_modal", "enabled", "is_default", "active", "max_tokens", "context_window", "cost_prompt_tokens", "cost_completion_tokens", "cost_cached_tokens", "cost_audio_per_minute", "created_at"]
 
@@ -69,40 +68,6 @@ class TenantModelOut(BaseModel):
         """Validates the enum"""
         if value not in set(['EU', 'US', 'GLOBAL']):
             raise ValueError("must be one of enum values ('EU', 'US', 'GLOBAL')")
-        return value
-
-    @field_validator('cost_prompt_tokens')
-    def cost_prompt_tokens_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('cost_completion_tokens')
-    def cost_completion_tokens_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('cost_cached_tokens')
-    def cost_cached_tokens_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('cost_audio_per_minute')
-    def cost_audio_per_minute_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
         return value
 
     model_config = ConfigDict(

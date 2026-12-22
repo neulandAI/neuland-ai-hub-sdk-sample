@@ -12,9 +12,13 @@
 #    calls `.value`, which crashes on a plain string. Also unwraps
 #    anyOf:[<enum ref>, null].
 # 3. Endpoints that return files are declared `application/json` (or a media type
-#    with no schema) in the spec but serve binary. Their 200 response is set to `application/octet-stream` so the
-#    Python client returns `bytes` instead of decoding as text. Node callers pass
-#    `{ responseType: "arraybuffer" }`.
+#    with no schema) in the spec but serve binary. Their 200 response is set to
+#    `application/octet-stream` (BINARY_RESPONSE_OPERATIONS) so the Python client
+#    returns `bytes`; before, it decoded the body as UTF-8 text (UnicodeDecodeError
+#    on a PDF or a zip) or returned None. Node callers pass
+#    `{ responseType: "arraybuffer" }`. Downloads that are always text keep their
+#    media type and get a string schema (TEXT_RESPONSE_OPERATIONS), so Python
+#    returns `str`. A listed operation that is not in the spec stops the script.
 # 4. The `File` API tag is renamed `Files`: in the Node SDK a class named `File`
 #    shadows the web `File` type, so upload methods typed `Array<File>` were wrong.
 # 5. Only the `X-API-KEY` and OAuth2 schemes are kept. The Hub also declares
@@ -28,6 +32,7 @@
 #    plain strings in Python ("low") and rejects null in Node.
 # 7. Request bodies the Hub reads by hand and does not declare get a free-form
 #    JSON object body (REQUEST_BODY_OVERRIDES), so the method takes a body.
+#    A listed operation that is not in the spec stops the script.
 # 8. Query parameters added after a release are dropped from the SDK when they
 #    shift Node's positional `options` argument (DROPPED_PARAMETERS). A 1.2.1
 #    call `workflowsStreamRunEvents(wf, run, { headers })` would otherwise send
@@ -57,6 +62,16 @@
 #    `authLogin(email, password)` would have sent the password as the
 #    `X-Forwarded-For` header. The headers and the cookie of that operation
 #    are dropped by rule 8 for the same reason.
+# 12. Decimal fields lose their `pattern`. The Hub (pydantic) describes a Decimal
+#    as a string with a pattern that only allows plain digits, but it sends small
+#    values in scientific notation ("5.500E-7"). The Python models enforce the
+#    pattern, so reading a tenant model's token prices raised a validation
+#    error. The field stays a string; the Hub accepts both notations as input.
+# 13. Array fields of form bodies (multipart and urlencoded) are sent as one
+#    field per value (`encoding: {style: form, explode: true}`). The Hub reads
+#    every list form field that way (`library_ids=a`, `library_ids=b`); the
+#    generator's default is one comma-joined field, which the Hub rejects (422)
+#    as soon as there are two values. File arrays are not touched.
 #
 # Usage: python3 scripts/normalize-openapi.py <input.json> <output.json>
 
@@ -112,6 +127,27 @@ BINARY_RESPONSE_OPERATIONS = {
     ("get", "/messages/{message_id}/convert"),
     # Declared `application/pdf` with no schema; Python returned None.
     ("get", "/chats/{chat_id}/convert"),
+    # Declared `image/png` and `image/jpeg` with no schema; Python returned None.
+    ("get", "/company-templates/{file_type}/preview"),
+    # The stored file, with its own content type. Declared as untyped JSON, so
+    # Python decoded the bytes as text: fine for a .txt, a crash for a PDF.
+    ("get", "/documents/{document_id}"),
+    ("get", "/files/{file_id}"),
+    ("get", "/v1/artifacts/{artifact_id}/{version_id}/content"),
+    ("get", "/v1/spaces/{space_id}/files/raw"),
+    # Always a PDF.
+    ("get", "/v1/artifacts/{artifact_id}/{version_id}/preview"),
+    ("get", "/v1/spaces/{space_id}/files/preview"),
+    ("post", "/v1/spaces/{space_id}/files/convert"),
+    # Always a zip.
+    ("get", "/v1/spaces/{space_id}/files/archive"),
+    ("post", "/v1/spaces/{space_id}/files/archive-selection"),
+}
+
+# {(method, path): media type} of downloads that are always text (rule 3). The
+# Hub declares the media type with no schema, so Python returned None.
+TEXT_RESPONSE_OPERATIONS = {
+    ("post", "/llm/usage/export"): "text/csv",
 }
 
 # API tags to rename before generation: {spec tag: SDK class name}.
@@ -135,7 +171,46 @@ REQUEST_BODY_OVERRIDES = {
             }
         },
     },
+    # The Hub passes these two bodies on to the workspace service unread, so
+    # there is no model to point at; the fields are the ones the service takes.
+    ("post", "/v1/spaces/{space_id}/file-comments"): {
+        "required": True,
+        "content": {
+            "application/json": {
+                "schema": {
+                    "type": "object",
+                    "additionalProperties": True,
+                    "description": "The comment. `file_key` (the file's workspace path), "
+                                   "`comment_id` (a new id you choose: `cm-` and 32 hex "
+                                   "characters) and `body` (the text) are required. A new "
+                                   "thread also takes `anchor`, the quoted passage: an object "
+                                   "with `quote`, `prefix`, `suffix`, `start`, `page` and "
+                                   "`rects`. A reply takes `thread_id`, the `comment_id` of "
+                                   "the thread's first comment, and no anchor.",
+                }
+            }
+        },
+    },
+    ("patch", "/v1/spaces/{space_id}/file-comments/{comment_id}"): {
+        "required": True,
+        "content": {
+            "application/json": {
+                "schema": {
+                    "type": "object",
+                    "additionalProperties": True,
+                    "description": "Either `body` (the new text of a comment you wrote) or "
+                                   "`resolved` (true or false, on a thread's first comment).",
+                }
+            }
+        },
+    },
 }
+
+# The pattern pydantic puts on every Decimal it describes as a string (rule 12).
+DECIMAL_PATTERN = r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$"
+
+# Request body media types that carry form fields (rule 13).
+FORM_MEDIA_TYPES = ("multipart/form-data", "application/x-www-form-urlencoded")
 
 # {(method, path): {parameter names}} removed from the SDK (rule 8).
 DROPPED_PARAMETERS = {
@@ -334,11 +409,20 @@ def inline_enum_params(spec):
 
 
 def binary_responses(spec):
+    _require_listed(spec, BINARY_RESPONSE_OPERATIONS, "BINARY_RESPONSE_OPERATIONS")
+    _require_listed(spec, TEXT_RESPONSE_OPERATIONS, "TEXT_RESPONSE_OPERATIONS")
     count = 0
     for method, path, op in _operations(spec):
-        if (method, path) in BINARY_RESPONSE_OPERATIONS and "200" in op.get("responses", {}):
+        if "200" not in op.get("responses", {}):
+            continue
+        if (method, path) in BINARY_RESPONSE_OPERATIONS:
             op["responses"]["200"]["content"] = {
                 "application/octet-stream": {"schema": {"type": "string", "format": "binary"}}
+            }
+            count += 1
+        elif (method, path) in TEXT_RESPONSE_OPERATIONS:
+            op["responses"]["200"]["content"] = {
+                TEXT_RESPONSE_OPERATIONS[(method, path)]: {"schema": {"type": "string"}}
             }
             count += 1
     return count
@@ -416,6 +500,7 @@ def merge_enum_unions(spec):
 
 
 def override_request_bodies(spec):
+    _require_listed(spec, REQUEST_BODY_OVERRIDES, "REQUEST_BODY_OVERRIDES")
     count = 0
     for method, path, op in _operations(spec):
         body = REQUEST_BODY_OVERRIDES.get((method, path))
@@ -454,6 +539,44 @@ def order_form_fields(spec):
             schema["properties"] = {**{n: props[n] for n in first},
                                     **{n: v for n, v in props.items() if n not in first}}
             count += 1
+    return count
+
+
+def drop_decimal_patterns(spec):
+    count = 0
+
+    def visit(node):
+        nonlocal count
+        if isinstance(node, list):
+            for v in node:
+                visit(v)
+        elif isinstance(node, dict):
+            if node.get("type") == "string" and node.get("pattern") == DECIMAL_PATTERN:
+                del node["pattern"]
+                count += 1
+            for v in node.values():
+                visit(v)
+
+    visit(spec)
+    return count
+
+
+def explode_form_arrays(spec):
+    count = 0
+    schemas = spec.get("components", {}).get("schemas", {})
+    for _method, _path, op in _operations(spec):
+        for media_type, media in op.get("requestBody", {}).get("content", {}).items():
+            if media_type not in FORM_MEDIA_TYPES:
+                continue
+            schema = media.get("schema", {})
+            if "$ref" in schema:
+                schema = schemas[schema["$ref"].rsplit("/", 1)[-1]]
+            for name, prop in schema.get("properties", {}).items():
+                branches = [b for b in prop.get("anyOf", [prop]) if b.get("type") == "array"]
+                if not branches or branches[0].get("items", {}).get("format") == "binary":
+                    continue
+                media.setdefault("encoding", {})[name] = {"style": "form", "explode": True}
+                count += 1
     return count
 
 
@@ -580,6 +703,8 @@ def main():
         "parameters dropped": drop_parameters(normalized),
         "operation ids fixed": fix_operation_ids(normalized),
         "form bodies reordered": order_form_fields(normalized),
+        "decimal patterns dropped": drop_decimal_patterns(normalized),
+        "form array fields exploded": explode_form_arrays(normalized),
         "operations dropped": dropped,
         "schemas pruned": pruned,
     }

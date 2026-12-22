@@ -59,7 +59,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """Download an archive of selected workspace paths
 
 
@@ -102,7 +102,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -134,7 +134,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """Download an archive of selected workspace paths
 
 
@@ -177,7 +177,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -252,7 +252,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -306,6 +306,7 @@ class Spaces:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )
@@ -366,7 +367,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """Download a workspace folder as a zip
 
 
@@ -409,7 +410,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -441,7 +442,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """Download a workspace folder as a zip
 
 
@@ -484,7 +485,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -559,7 +560,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -615,6 +616,7 @@ class Spaces:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )
@@ -662,7 +664,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """Render a workspace page or Markdown file to PDF
 
         The PDF behind \"Download as PDF\" for an HTML page or a Markdown file, rendered in the space's own sandbox: a page from its path, Markdown from its text. An office file's PDF is its preview. nnext refuses a caller who may not write to the space.
@@ -706,7 +708,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -738,7 +740,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """Render a workspace page or Markdown file to PDF
 
         The PDF behind \"Download as PDF\" for an HTML page or a Markdown file, rendered in the space's own sandbox: a page from its path, Markdown from its text. An office file's PDF is its preview. nnext refuses a caller who may not write to the space.
@@ -782,7 +784,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -858,7 +860,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -912,6 +914,7 @@ class Spaces:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )
@@ -958,6 +961,7 @@ class Spaces:
     def v1_create_space_file_comment(
         self,
         space_id: Annotated[StrictStr, Field(description="`sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place.")],
+        request_body: Dict[str, Any],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -977,6 +981,8 @@ class Spaces:
 
         :param space_id: `sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place. (required)
         :type space_id: str
+        :param request_body: (required)
+        :type request_body: Dict[str, object]
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1003,6 +1009,7 @@ class Spaces:
 
         _param = self._v1_create_space_file_comment_serialize(
             space_id=space_id,
+            request_body=request_body,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1029,6 +1036,7 @@ class Spaces:
     def v1_create_space_file_comment_with_http_info(
         self,
         space_id: Annotated[StrictStr, Field(description="`sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place.")],
+        request_body: Dict[str, Any],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -1048,6 +1056,8 @@ class Spaces:
 
         :param space_id: `sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place. (required)
         :type space_id: str
+        :param request_body: (required)
+        :type request_body: Dict[str, object]
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1074,6 +1084,7 @@ class Spaces:
 
         _param = self._v1_create_space_file_comment_serialize(
             space_id=space_id,
+            request_body=request_body,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1100,6 +1111,7 @@ class Spaces:
     def v1_create_space_file_comment_without_preload_content(
         self,
         space_id: Annotated[StrictStr, Field(description="`sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place.")],
+        request_body: Dict[str, Any],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -1119,6 +1131,8 @@ class Spaces:
 
         :param space_id: `sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place. (required)
         :type space_id: str
+        :param request_body: (required)
+        :type request_body: Dict[str, object]
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1145,6 +1159,7 @@ class Spaces:
 
         _param = self._v1_create_space_file_comment_serialize(
             space_id=space_id,
+            request_body=request_body,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1166,6 +1181,7 @@ class Spaces:
     def _v1_create_space_file_comment_serialize(
         self,
         space_id,
+        request_body,
         cookie_name,
         _request_auth,
         _content_type,
@@ -1198,6 +1214,8 @@ class Spaces:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if request_body is not None:
+            _body_params = request_body
 
 
         # set the HTTP header `Accept`
@@ -1208,6 +1226,19 @@ class Spaces:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1842,7 +1873,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """Download a workspace file
 
 
@@ -1888,7 +1919,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -1921,7 +1952,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """Download a workspace file
 
 
@@ -1967,7 +1998,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2046,7 +2077,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2107,6 +2138,7 @@ class Spaces:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )
@@ -2141,6 +2173,7 @@ class Spaces:
         self,
         space_id: Annotated[StrictStr, Field(description="`sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place.")],
         comment_id: StrictStr,
+        request_body: Dict[str, Any],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2162,6 +2195,8 @@ class Spaces:
         :type space_id: str
         :param comment_id: (required)
         :type comment_id: str
+        :param request_body: (required)
+        :type request_body: Dict[str, object]
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2189,6 +2224,7 @@ class Spaces:
         _param = self._v1_edit_space_file_comment_serialize(
             space_id=space_id,
             comment_id=comment_id,
+            request_body=request_body,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2216,6 +2252,7 @@ class Spaces:
         self,
         space_id: Annotated[StrictStr, Field(description="`sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place.")],
         comment_id: StrictStr,
+        request_body: Dict[str, Any],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2237,6 +2274,8 @@ class Spaces:
         :type space_id: str
         :param comment_id: (required)
         :type comment_id: str
+        :param request_body: (required)
+        :type request_body: Dict[str, object]
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2264,6 +2303,7 @@ class Spaces:
         _param = self._v1_edit_space_file_comment_serialize(
             space_id=space_id,
             comment_id=comment_id,
+            request_body=request_body,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2291,6 +2331,7 @@ class Spaces:
         self,
         space_id: Annotated[StrictStr, Field(description="`sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place.")],
         comment_id: StrictStr,
+        request_body: Dict[str, Any],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2312,6 +2353,8 @@ class Spaces:
         :type space_id: str
         :param comment_id: (required)
         :type comment_id: str
+        :param request_body: (required)
+        :type request_body: Dict[str, object]
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2339,6 +2382,7 @@ class Spaces:
         _param = self._v1_edit_space_file_comment_serialize(
             space_id=space_id,
             comment_id=comment_id,
+            request_body=request_body,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2361,6 +2405,7 @@ class Spaces:
         self,
         space_id,
         comment_id,
+        request_body,
         cookie_name,
         _request_auth,
         _content_type,
@@ -2395,6 +2440,8 @@ class Spaces:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if request_body is not None:
+            _body_params = request_body
 
 
         # set the HTTP header `Accept`
@@ -2405,6 +2452,19 @@ class Spaces:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3633,7 +3693,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """Preview a workspace file
 
 
@@ -3679,7 +3739,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -3712,7 +3772,7 @@ class Spaces:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """Preview a workspace file
 
 
@@ -3758,7 +3818,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -3837,7 +3897,7 @@ class Spaces:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -3898,6 +3958,7 @@ class Spaces:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )

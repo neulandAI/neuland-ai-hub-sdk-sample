@@ -18,9 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from uuid import UUID
 from neuland_hub_sdk.models.user_role_out import UserRoleOut
 from typing import Optional, Set
@@ -43,23 +42,13 @@ class UserMeOut(BaseModel):
     admin: Optional[StrictBool] = Field(default=False, description="Whether the user has tenant administrator privileges.")
     superadmin: Optional[StrictBool] = None
     active: StrictBool = Field(description="Whether the account is active and can authenticate.")
-    spaces_key_budget_usd: Optional[Annotated[str, Field(strict=True)]] = None
+    spaces_key_budget_usd: Optional[StrictStr] = None
     tenant_id: Optional[StrictInt] = None
     tenant_public_id: Optional[UUID] = None
     permissions: Optional[List[StrictStr]] = Field(default=None, description="Effective permission keys the user holds, including those granted through group membership.")
     features: Optional[Dict[str, Optional[StrictBool]]] = Field(default=None, description="Effective feature-flag values for the user's tenant.")
     roles: Optional[List[UserRoleOut]] = Field(default=None, description="Roles the user holds in their tenant, directly or through a group; `permissions` is what they add up to. Readable without VIEW_ROLES.")
     __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "email", "email_confirmed", "pending_email", "name", "first_name", "last_name", "admin", "superadmin", "active", "spaces_key_budget_usd", "tenant_id", "tenant_public_id", "permissions", "features", "roles"]
-
-    @field_validator('spaces_key_budget_usd')
-    def spaces_key_budget_usd_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         validate_by_name=True,

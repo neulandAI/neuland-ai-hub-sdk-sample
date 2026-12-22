@@ -92,6 +92,42 @@ The SDK now has 395 methods (1.4.0: 305): 235 carried over from 1.4.0, 160 new.
   `workflows_stream_run_events` returns `None` (was `object`).
 - `documentsUploadDocuments` / `documents_upload_documents` now calls `POST /documents`
   (the Hub renamed `POST /documents/`). Name and arguments are unchanged.
+- **Python: `documents_get_file` and `files_download_file` return `bytes`** (were `object`:
+  a `str` for a text file, an error for any other file). Decode the bytes yourself when
+  the file is text. Node: the declared type is now `File`; pass
+  `{ responseType: "arraybuffer" }` as before.
+
+### Fixed
+
+Present in 1.4.0 as well, fixed here:
+
+- **Several ids in a form field were sent as one comma-joined value**, which the Hub rejects
+  (`422 uuid_parsing`) or reads as one id. Both SDKs now send one field per value:
+  `documentIds` and `disabledToolNames` (and the new `libraryIds`) of
+  `messagesSubmitMessage`, `documentIds` of `chatsDeactivateDocuments` and
+  `chatsRemoveInactiveDocuments`, `driveItemIds` of `documentsImportDocuments` and
+  `documentsUnimportDocuments`. A list with one value was sent correctly before.
+- **Python: a float in a multipart call raised `TypeError`** ("a bytes-like object is
+  required, not 'float'") before anything was sent: `temperature=0.3` in
+  `messages_submit_message` and `assistants_submit_assistant`.
+- **Python: downloading a file that is not text raised `UnicodeDecodeError`**
+  (`documents_get_file`, `files_download_file`). See "Changed" for the new result type.
+- **Python: a decimal the Hub sends in scientific notation (`"5.500E-7"`) failed model
+  validation.** In 1.4.0 this could hit `BudgetAlert.current_spend`; the new tenant model
+  prices (`TenantModelOut`, `CustomModelConfigOut`) and `spaces_key_budget_usd` are read
+  the same way. These fields stay strings and are no longer checked against a pattern.
+
+Found while testing 2.0.0 against a Hub, in methods that are new in this release:
+
+- Python: the new download methods return `bytes` (`v1_read_artifact`,
+  `v1_preview_artifact`, `v1_download_space_file`, `v1_preview_space_file`,
+  `v1_convert_space_file`, `v1_archive_space_file`, `v1_archive_selected_space_files`,
+  `companytemplates_read_company_template_preview`), and `llm_usage_export` returns the
+  CSV as `str`. Node callers pass `{ responseType: "arraybuffer" }` for the binary ones.
+- `v1CreateSpaceFileComment` / `v1_create_space_file_comment` and
+  `v1EditSpaceFileComment` / `v1_edit_space_file_comment` take the comment as a request
+  body (a plain object) after the path arguments. The Hub does not declare that body, so
+  the methods had none.
 
 ### Removed
 

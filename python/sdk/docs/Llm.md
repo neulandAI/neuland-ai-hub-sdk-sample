@@ -726,7 +726,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llm_usage_export**
-> llm_usage_export(usage_query_request, cookie_name=cookie_name)
+> str llm_usage_export(usage_query_request, cookie_name=cookie_name)
 
 Usage aggregation as a CSV download
 
@@ -779,7 +779,9 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 
     try:
         # Usage aggregation as a CSV download
-        api_instance.llm_usage_export(usage_query_request, cookie_name=cookie_name)
+        api_response = api_instance.llm_usage_export(usage_query_request, cookie_name=cookie_name)
+        print("The response of Llm->llm_usage_export:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling Llm->llm_usage_export: %s\n" % e)
 ```
@@ -796,7 +798,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+**str**
 
 ### Authorization
 

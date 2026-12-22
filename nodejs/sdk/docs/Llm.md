@@ -485,7 +485,7 @@ const { status, data } = await apiInstance.llmSubtenantUsage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmUsageExport**
-> llmUsageExport(usageQueryRequest)
+> string llmUsageExport(usageQueryRequest)
 
 Export what `/llm/usage` returns for the same body as a CSV file.  The same gates apply: personal dimensions need the tenant\'s user-level analytics opt-in, and users and API keys carry names (users also an email) only when the tenant reveals names; otherwise their pseudonyms. Group ids become names, and assistant and project ids too where the caller may read them, as on the dashboard; the rest stay ids. Only the caller\'s tenant is ever read. The file is never cut short: a result over the export cap is a 400 unless the body asks for a top-N `limit`.
 
@@ -520,7 +520,7 @@ const { status, data } = await apiInstance.llmUsageExport(
 
 ### Return type
 
-void (empty response body)
+**string**
 
 ### Authorization
 

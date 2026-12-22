@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 
 # **v1_archive_selected_space_files**
-> object v1_archive_selected_space_files(space_id, archive_selection_body, cookie_name=cookie_name)
+> bytes v1_archive_selected_space_files(space_id, archive_selection_body, cookie_name=cookie_name)
 
 Download an archive of selected workspace paths
 
@@ -86,7 +86,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -95,7 +95,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 
@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1_archive_space_file**
-> object v1_archive_space_file(space_id, path, cookie_name=cookie_name)
+> bytes v1_archive_space_file(space_id, path, cookie_name=cookie_name)
 
 Download a workspace folder as a zip
 
@@ -170,7 +170,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -179,7 +179,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 
@@ -191,7 +191,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1_convert_space_file**
-> object v1_convert_space_file(space_id, convert_body, cookie_name=cookie_name)
+> bytes v1_convert_space_file(space_id, convert_body, cookie_name=cookie_name)
 
 Render a workspace page or Markdown file to PDF
 
@@ -259,7 +259,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -268,7 +268,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 
@@ -280,7 +280,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1_create_space_file_comment**
-> Dict[str, object] v1_create_space_file_comment(space_id, cookie_name=cookie_name)
+> Dict[str, object] v1_create_space_file_comment(space_id, request_body, cookie_name=cookie_name)
 
 Start a comment thread on a passage, or reply to one
 
@@ -318,11 +318,12 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = Spaces(api_client)
     space_id = 'space_id_example' # str | `sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place.
+    request_body = None # Dict[str, object] | 
     cookie_name = 'cookie_name_example' # str |  (optional)
 
     try:
         # Start a comment thread on a passage, or reply to one
-        api_response = api_instance.v1_create_space_file_comment(space_id, cookie_name=cookie_name)
+        api_response = api_instance.v1_create_space_file_comment(space_id, request_body, cookie_name=cookie_name)
         print("The response of Spaces->v1_create_space_file_comment:\n")
         pprint(api_response)
     except Exception as e:
@@ -337,6 +338,7 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **space_id** | **str**| &#x60;sp-&#x60; and 32 lowercase hex characters. A chat&#39;s space is &#x60;sp-&#x60; and the chat&#39;s public id without its dashes; the chat&#39;s public id itself (a UUID) is accepted in its place. | 
+ **request_body** | [**Dict[str, object]**](object.md)|  | 
  **cookie_name** | **str**|  | [optional] 
 
 ### Return type
@@ -349,7 +351,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -530,7 +532,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1_download_space_file**
-> object v1_download_space_file(space_id, path, version=version, cookie_name=cookie_name)
+> bytes v1_download_space_file(space_id, path, version=version, cookie_name=cookie_name)
 
 Download a workspace file
 
@@ -595,7 +597,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -604,7 +606,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 
@@ -616,7 +618,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1_edit_space_file_comment**
-> Dict[str, object] v1_edit_space_file_comment(space_id, comment_id, cookie_name=cookie_name)
+> Dict[str, object] v1_edit_space_file_comment(space_id, comment_id, request_body, cookie_name=cookie_name)
 
 Rewrite a comment you wrote, or resolve or reopen a thread by its root
 
@@ -655,11 +657,12 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
     api_instance = Spaces(api_client)
     space_id = 'space_id_example' # str | `sp-` and 32 lowercase hex characters. A chat's space is `sp-` and the chat's public id without its dashes; the chat's public id itself (a UUID) is accepted in its place.
     comment_id = 'comment_id_example' # str | 
+    request_body = None # Dict[str, object] | 
     cookie_name = 'cookie_name_example' # str |  (optional)
 
     try:
         # Rewrite a comment you wrote, or resolve or reopen a thread by its root
-        api_response = api_instance.v1_edit_space_file_comment(space_id, comment_id, cookie_name=cookie_name)
+        api_response = api_instance.v1_edit_space_file_comment(space_id, comment_id, request_body, cookie_name=cookie_name)
         print("The response of Spaces->v1_edit_space_file_comment:\n")
         pprint(api_response)
     except Exception as e:
@@ -675,6 +678,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **space_id** | **str**| &#x60;sp-&#x60; and 32 lowercase hex characters. A chat&#39;s space is &#x60;sp-&#x60; and the chat&#39;s public id without its dashes; the chat&#39;s public id itself (a UUID) is accepted in its place. | 
  **comment_id** | **str**|  | 
+ **request_body** | [**Dict[str, object]**](object.md)|  | 
  **cookie_name** | **str**|  | [optional] 
 
 ### Return type
@@ -687,7 +691,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1041,7 +1045,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1_preview_space_file**
-> object v1_preview_space_file(space_id, path, version=version, cookie_name=cookie_name)
+> bytes v1_preview_space_file(space_id, path, version=version, cookie_name=cookie_name)
 
 Preview a workspace file
 
@@ -1106,7 +1110,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -1115,7 +1119,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 

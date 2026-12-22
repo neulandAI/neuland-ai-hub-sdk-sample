@@ -181,7 +181,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **companytemplates_read_company_template_preview**
-> companytemplates_read_company_template_preview(file_type, version, path, cookie_name=cookie_name)
+> bytes companytemplates_read_company_template_preview(file_type, version, path, cookie_name=cookie_name)
 
 One sample slide or page of a company template
 
@@ -227,7 +227,9 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 
     try:
         # One sample slide or page of a company template
-        api_instance.companytemplates_read_company_template_preview(file_type, version, path, cookie_name=cookie_name)
+        api_response = api_instance.companytemplates_read_company_template_preview(file_type, version, path, cookie_name=cookie_name)
+        print("The response of CompanyTemplate->companytemplates_read_company_template_preview:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling CompanyTemplate->companytemplates_read_company_template_preview: %s\n" % e)
 ```
@@ -246,7 +248,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+**bytes**
 
 ### Authorization
 
@@ -255,7 +257,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: image/png, image/jpeg, application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 

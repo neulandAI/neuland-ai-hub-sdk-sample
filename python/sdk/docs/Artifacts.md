@@ -606,7 +606,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1_preview_artifact**
-> object v1_preview_artifact(artifact_id, version_id, cookie_name=cookie_name)
+> bytes v1_preview_artifact(artifact_id, version_id, cookie_name=cookie_name)
 
 A published office file as the PDF its chat shows
 
@@ -669,7 +669,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -678,7 +678,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 
@@ -775,7 +775,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1_read_artifact**
-> object v1_read_artifact(artifact_id, version_id, cookie_name=cookie_name)
+> bytes v1_read_artifact(artifact_id, version_id, cookie_name=cookie_name)
 
 A published version's bytes
 
@@ -838,7 +838,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -847,7 +847,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 

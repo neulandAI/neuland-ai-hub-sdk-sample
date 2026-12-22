@@ -15,8 +15,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
-from typing import Any, Optional
+from pydantic import StrictBytes, StrictStr
+from typing import Optional, Tuple, Union
 from uuid import UUID
 from neuland_hub_sdk.models.direct_file_url import DirectFileUrl
 
@@ -55,7 +55,7 @@ class Files:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """Download a file
 
         Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let <video>/<audio> start playing and seek instead of buffering the whole blob.
@@ -96,7 +96,7 @@ class Files:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '401': None,
             '403': None,
             '404': None,
@@ -130,7 +130,7 @@ class Files:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """Download a file
 
         Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let <video>/<audio> start playing and seek instead of buffering the whole blob.
@@ -171,7 +171,7 @@ class Files:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '401': None,
             '403': None,
             '404': None,
@@ -246,7 +246,7 @@ class Files:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '401': None,
             '403': None,
             '404': None,
@@ -300,6 +300,7 @@ class Files:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )

@@ -17,9 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from typing_extensions import Annotated
 from uuid import UUID
 from neuland_hub_sdk.models.hosting import Hosting
 from neuland_hub_sdk.models.model_tier_enum import ModelTierEnum
@@ -52,9 +51,9 @@ class CustomModelConfigOut(BaseModel):
     max_tokens: StrictInt
     timeout: StrictInt
     temperature: Optional[Union[StrictFloat, StrictInt]] = None
-    cost_prompt_tokens: Annotated[str, Field(strict=True)]
-    cost_completion_tokens: Annotated[str, Field(strict=True)]
-    cost_cached_tokens: Optional[Annotated[str, Field(strict=True)]] = None
+    cost_prompt_tokens: StrictStr
+    cost_completion_tokens: StrictStr
+    cost_cached_tokens: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["id", "hosting", "name", "description", "provider", "deployment_name", "endpoint", "api_version", "project_id", "region", "has_api_key", "has_service_account", "type", "tier", "multi_modal", "gdpr_compliant", "supports_reasoning_effort", "reasoning_efforts", "max_tokens", "timeout", "temperature", "cost_prompt_tokens", "cost_completion_tokens", "cost_cached_tokens"]
 
     @field_validator('type')
@@ -73,30 +72,6 @@ class CustomModelConfigOut(BaseModel):
         for i in value:
             if i not in set(['minimal', 'low', 'medium', 'high', 'xhigh', 'max']):
                 raise ValueError("each list item must be one of ('minimal', 'low', 'medium', 'high', 'xhigh', 'max')")
-        return value
-
-    @field_validator('cost_prompt_tokens')
-    def cost_prompt_tokens_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('cost_completion_tokens')
-    def cost_completion_tokens_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
-
-    @field_validator('cost_cached_tokens')
-    def cost_cached_tokens_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
         return value
 
     model_config = ConfigDict(

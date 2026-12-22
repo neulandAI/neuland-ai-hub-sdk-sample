@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**filesPresignedFileUrl**](#filespresignedfileurl) | **GET** /files/{file_id}/url | Get a short-lived direct download URL for a file|
 
 # **filesDownloadFile**
-> any filesDownloadFile()
+> File filesDownloadFile()
 
 Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let <video>/<audio> start playing and seek instead of buffering the whole blob.
 
@@ -42,7 +42,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -51,7 +51,7 @@ const { status, data } = await apiInstance.filesDownloadFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details

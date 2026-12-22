@@ -119,7 +119,7 @@ const { status, data } = await apiInstance.companytemplatesReadCompanyTemplateNo
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **companytemplatesReadCompanyTemplatePreview**
-> companytemplatesReadCompanyTemplatePreview()
+> File companytemplatesReadCompanyTemplatePreview()
 
 The image at `path`, one of the template\'s `previews`.
 
@@ -159,7 +159,7 @@ const { status, data } = await apiInstance.companytemplatesReadCompanyTemplatePr
 
 ### Return type
 
-void (empty response body)
+**File**
 
 ### Authorization
 
@@ -168,7 +168,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: image/png, image/jpeg, application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details

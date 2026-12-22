@@ -34,7 +34,7 @@ class SpacesKeyBudgetUsd1(BaseModel):
     # data type: float
     anyof_schema_1_validator: Optional[Union[Annotated[float, Field(strict=True, gt=0.0)], Annotated[int, Field(strict=True, gt=0)]]] = None
     # data type: str
-    anyof_schema_2_validator: Optional[Annotated[str, Field(strict=True)]] = None
+    anyof_schema_2_validator: Optional[StrictStr] = None
     if TYPE_CHECKING:
         actual_instance: Optional[Union[float, str]] = None
     else:

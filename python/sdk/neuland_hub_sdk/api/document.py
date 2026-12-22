@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBytes, StrictStr
-from typing import Any, List, Optional, Tuple, Union
+from typing import List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from uuid import UUID
 from neuland_hub_sdk.models.bulk_delete_out import BulkDeleteOut
@@ -1586,7 +1586,7 @@ class Document:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """Download a document
 
         Stream a document's content as an attachment to authorized callers.
@@ -1627,7 +1627,7 @@ class Document:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '401': None,
             '403': None,
             '404': None,
@@ -1661,7 +1661,7 @@ class Document:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """Download a document
 
         Stream a document's content as an attachment to authorized callers.
@@ -1702,7 +1702,7 @@ class Document:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '401': None,
             '403': None,
             '404': None,
@@ -1777,7 +1777,7 @@ class Document:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '401': None,
             '403': None,
             '404': None,
@@ -1831,6 +1831,7 @@ class Document:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )
@@ -2479,7 +2480,7 @@ class Document:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'drive_item_ids': 'csv',
+            'drive_item_ids': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -3480,7 +3481,7 @@ class Document:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'drive_item_ids': 'csv',
+            'drive_item_ids': 'multi',
         }
 
         _path_params: Dict[str, str] = {}

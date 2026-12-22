@@ -416,7 +416,7 @@ const { status, data } = await apiInstance.v1ListSharedArtifacts(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1PreviewArtifact**
-> any v1PreviewArtifact()
+> File v1PreviewArtifact()
 
 
 ### Example
@@ -452,7 +452,7 @@ const { status, data } = await apiInstance.v1PreviewArtifact(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -461,7 +461,7 @@ const { status, data } = await apiInstance.v1PreviewArtifact(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
@@ -531,7 +531,7 @@ const { status, data } = await apiInstance.v1PublishArtifact(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ReadArtifact**
-> any v1ReadArtifact()
+> File v1ReadArtifact()
 
 
 ### Example
@@ -567,7 +567,7 @@ const { status, data } = await apiInstance.v1ReadArtifact(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -576,7 +576,7 @@ const { status, data } = await apiInstance.v1ReadArtifact(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details

@@ -611,7 +611,7 @@ class CompanyTemplate:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> bytes:
         """One sample slide or page of a company template
 
         The image at `path`, one of the template's `previews`.
@@ -658,7 +658,7 @@ class CompanyTemplate:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "bytes",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -692,7 +692,7 @@ class CompanyTemplate:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[bytes]:
         """One sample slide or page of a company template
 
         The image at `path`, one of the template's `previews`.
@@ -739,7 +739,7 @@ class CompanyTemplate:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "bytes",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -820,7 +820,7 @@ class CompanyTemplate:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "bytes",
             '404': None,
             '422': "HTTPValidationError",
         }
@@ -882,8 +882,7 @@ class CompanyTemplate:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
-                    'image/png', 
-                    'image/jpeg', 
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )

@@ -15,8 +15,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr, field_validator
-from typing import Any, Dict, List, Optional
+from pydantic import Field, StrictBytes, StrictStr, field_validator
+from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from neuland_hub_sdk.models.grant_body import GrantBody
 from neuland_hub_sdk.models.grantee_candidate import GranteeCandidate
@@ -2131,7 +2131,7 @@ class Artifacts:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """A published office file as the PDF its chat shows
 
 
@@ -2174,7 +2174,7 @@ class Artifacts:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2206,7 +2206,7 @@ class Artifacts:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """A published office file as the PDF its chat shows
 
 
@@ -2249,7 +2249,7 @@ class Artifacts:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2324,7 +2324,7 @@ class Artifacts:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2378,6 +2378,7 @@ class Artifacts:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )
@@ -2732,7 +2733,7 @@ class Artifacts:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> bytes:
         """A published version's bytes
 
 
@@ -2775,7 +2776,7 @@ class Artifacts:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2807,7 +2808,7 @@ class Artifacts:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[bytes]:
         """A published version's bytes
 
 
@@ -2850,7 +2851,7 @@ class Artifacts:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2925,7 +2926,7 @@ class Artifacts:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "bytes",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2979,6 +2980,7 @@ class Artifacts:
         if 'Accept' not in _header_params:
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
+                    'application/octet-stream', 
                     'application/json'
                 ]
             )

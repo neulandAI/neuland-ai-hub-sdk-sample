@@ -9458,7 +9458,7 @@ export const ArtifactsAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -9559,7 +9559,7 @@ export const ArtifactsAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -9846,7 +9846,7 @@ export const ArtifactsFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1PreviewArtifact(artifactId: string, versionId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async v1PreviewArtifact(artifactId: string, versionId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.v1PreviewArtifact(artifactId, versionId, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Artifacts.v1PreviewArtifact']?.[localVarOperationServerIndex]?.url;
@@ -9876,7 +9876,7 @@ export const ArtifactsFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1ReadArtifact(artifactId: string, versionId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async v1ReadArtifact(artifactId: string, versionId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.v1ReadArtifact(artifactId, versionId, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Artifacts.v1ReadArtifact']?.[localVarOperationServerIndex]?.url;
@@ -10028,7 +10028,7 @@ export const ArtifactsFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1PreviewArtifact(artifactId: string, versionId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        v1PreviewArtifact(artifactId: string, versionId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.v1PreviewArtifact(artifactId, versionId, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10052,7 +10052,7 @@ export const ArtifactsFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1ReadArtifact(artifactId: string, versionId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        v1ReadArtifact(artifactId: string, versionId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.v1ReadArtifact(artifactId, versionId, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -15241,7 +15241,9 @@ export const ChatAxiosParamCreator = function (configuration?: Configuration) {
             }
 
             if (documentIds) {
-                localVarFormParams.set('document_ids', documentIds.join(COLLECTION_FORMATS.csv));
+                documentIds.forEach((element) => {
+                    localVarFormParams.append('document_ids', element as any);
+                })
             }
 
             localVarHeaderParameter['Content-Type'] = 'application/x-www-form-urlencoded';
@@ -15496,7 +15498,9 @@ export const ChatAxiosParamCreator = function (configuration?: Configuration) {
             }
 
             if (documentIds) {
-                localVarFormParams.set('document_ids', documentIds.join(COLLECTION_FORMATS.csv));
+                documentIds.forEach((element) => {
+                    localVarFormParams.append('document_ids', element as any);
+                })
             }
 
             localVarHeaderParameter['Content-Type'] = 'application/x-www-form-urlencoded';
@@ -17382,7 +17386,7 @@ export const CompanyTemplateAxiosParamCreator = function (configuration?: Config
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
-            localVarHeaderParameter['Accept'] = 'image/png,image/jpeg,application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -17543,7 +17547,7 @@ export const CompanyTemplateFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async companytemplatesReadCompanyTemplatePreview(fileType: CompanytemplatesReadCompanyTemplatePreviewFileTypeEnum, version: string, path: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async companytemplatesReadCompanyTemplatePreview(fileType: CompanytemplatesReadCompanyTemplatePreviewFileTypeEnum, version: string, path: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.companytemplatesReadCompanyTemplatePreview(fileType, version, path, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CompanyTemplate.companytemplatesReadCompanyTemplatePreview']?.[localVarOperationServerIndex]?.url;
@@ -17618,7 +17622,7 @@ export const CompanyTemplateFactory = function (configuration?: Configuration, b
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        companytemplatesReadCompanyTemplatePreview(fileType: CompanytemplatesReadCompanyTemplatePreviewFileTypeEnum, version: string, path: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+        companytemplatesReadCompanyTemplatePreview(fileType: CompanytemplatesReadCompanyTemplatePreviewFileTypeEnum, version: string, path: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.companytemplatesReadCompanyTemplatePreview(fileType, version, path, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -18754,7 +18758,7 @@ export const DocumentAxiosParamCreator = function (configuration?: Configuration
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -18866,7 +18870,9 @@ export const DocumentAxiosParamCreator = function (configuration?: Configuration
                 localVarFormParams.set('drive_id', driveId as any);
             }
             if (driveItemIds) {
-                localVarFormParams.set('drive_item_ids', driveItemIds.join(COLLECTION_FORMATS.csv));
+                driveItemIds.forEach((element) => {
+                    localVarFormParams.append('drive_item_ids', element as any);
+                })
             }
 
 
@@ -19049,7 +19055,9 @@ export const DocumentAxiosParamCreator = function (configuration?: Configuration
                 localVarFormParams.set('drive_id', driveId as any);
             }
             if (driveItemIds) {
-                localVarFormParams.set('drive_item_ids', driveItemIds.join(COLLECTION_FORMATS.csv));
+                driveItemIds.forEach((element) => {
+                    localVarFormParams.append('drive_item_ids', element as any);
+                })
             }
 
 
@@ -19248,7 +19256,7 @@ export const DocumentFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async documentsGetFile(documentId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async documentsGetFile(documentId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentsGetFile(documentId, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Document.documentsGetFile']?.[localVarOperationServerIndex]?.url;
@@ -19429,7 +19437,7 @@ export const DocumentFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        documentsGetFile(documentId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        documentsGetFile(documentId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.documentsGetFile(documentId, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -21445,7 +21453,7 @@ export const FilesAxiosParamCreator = function (configuration?: Configuration) {
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -21519,7 +21527,7 @@ export const FilesFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async filesDownloadFile(fileId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async filesDownloadFile(fileId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.filesDownloadFile(fileId, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Files.filesDownloadFile']?.[localVarOperationServerIndex]?.url;
@@ -21556,7 +21564,7 @@ export const FilesFactory = function (configuration?: Configuration, basePath?: 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        filesDownloadFile(fileId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        filesDownloadFile(fileId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.filesDownloadFile(fileId, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -24736,7 +24744,7 @@ export const LlmFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async llmUsageExport(usageQueryRequest: UsageQueryRequest, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async llmUsageExport(usageQueryRequest: UsageQueryRequest, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.llmUsageExport(usageQueryRequest, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Llm.llmUsageExport']?.[localVarOperationServerIndex]?.url;
@@ -24878,7 +24886,7 @@ export const LlmFactory = function (configuration?: Configuration, basePath?: st
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        llmUsageExport(usageQueryRequest: UsageQueryRequest, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+        llmUsageExport(usageQueryRequest: UsageQueryRequest, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<string> {
             return localVarFp.llmUsageExport(usageQueryRequest, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -25642,7 +25650,9 @@ export const MessageAxiosParamCreator = function (configuration?: Configuration)
                 localVarFormParams.append('chat_id', chatId as any);
             }
             if (documentIds) {
-                localVarFormParams.append('document_ids', documentIds.join(COLLECTION_FORMATS.csv));
+                documentIds.forEach((element) => {
+                    localVarFormParams.append('document_ids', element as any);
+                })
             }
 
             if (files) {
@@ -25684,7 +25694,9 @@ export const MessageAxiosParamCreator = function (configuration?: Configuration)
                 localVarFormParams.append('library_id', libraryId as any);
             }
             if (libraryIds) {
-                localVarFormParams.append('library_ids', libraryIds.join(COLLECTION_FORMATS.csv));
+                libraryIds.forEach((element) => {
+                    localVarFormParams.append('library_ids', element as any);
+                })
             }
 
 
@@ -25700,7 +25712,9 @@ export const MessageAxiosParamCreator = function (configuration?: Configuration)
                 localVarFormParams.append('playground', String(playground) as any);
             }
             if (disabledToolNames) {
-                localVarFormParams.append('disabled_tool_names', disabledToolNames.join(COLLECTION_FORMATS.csv));
+                disabledToolNames.forEach((element) => {
+                    localVarFormParams.append('disabled_tool_names', element as any);
+                })
             }
 
 
@@ -35878,7 +35892,7 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
             }
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -35932,7 +35946,7 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -35982,7 +35996,7 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
             }
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -35998,13 +36012,16 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
          * 
          * @summary Start a comment thread on a passage, or reply to one
          * @param {string} spaceId &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place.
+         * @param {{ [key: string]: any; }} requestBody 
          * @param {string | null} [cookieName] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1CreateSpaceFileComment: async (spaceId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        v1CreateSpaceFileComment: async (spaceId: string, requestBody: { [key: string]: any; }, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'spaceId' is not null or undefined
             assertParamExists('v1CreateSpaceFileComment', 'spaceId', spaceId)
+            // verify required parameter 'requestBody' is not null or undefined
+            assertParamExists('v1CreateSpaceFileComment', 'requestBody', requestBody)
             const localVarPath = `/v1/spaces/{space_id}/file-comments`
                 .replace(`{${"space_id"}}`, encodeURIComponent(String(spaceId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -36029,11 +36046,13 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -36190,7 +36209,7 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -36206,15 +36225,18 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
          * @summary Rewrite a comment you wrote, or resolve or reopen a thread by its root
          * @param {string} spaceId &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place.
          * @param {string} commentId 
+         * @param {{ [key: string]: any; }} requestBody 
          * @param {string | null} [cookieName] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1EditSpaceFileComment: async (spaceId: string, commentId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        v1EditSpaceFileComment: async (spaceId: string, commentId: string, requestBody: { [key: string]: any; }, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'spaceId' is not null or undefined
             assertParamExists('v1EditSpaceFileComment', 'spaceId', spaceId)
             // verify required parameter 'commentId' is not null or undefined
             assertParamExists('v1EditSpaceFileComment', 'commentId', commentId)
+            // verify required parameter 'requestBody' is not null or undefined
+            assertParamExists('v1EditSpaceFileComment', 'requestBody', requestBody)
             const localVarPath = `/v1/spaces/{space_id}/file-comments/{comment_id}`
                 .replace(`{${"space_id"}}`, encodeURIComponent(String(spaceId)))
                 .replace(`{${"comment_id"}}`, encodeURIComponent(String(commentId)));
@@ -36240,11 +36262,13 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
+            localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(requestBody, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -36501,7 +36525,7 @@ export const SpacesAxiosParamCreator = function (configuration?: Configuration) 
                 localVarQueryParameter['cookie_name'] = cookieName;
             }
 
-            localVarHeaderParameter['Accept'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/octet-stream,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -36647,7 +36671,7 @@ export const SpacesFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1ArchiveSelectedSpaceFiles(spaceId: string, archiveSelectionBody: ArchiveSelectionBody, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async v1ArchiveSelectedSpaceFiles(spaceId: string, archiveSelectionBody: ArchiveSelectionBody, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.v1ArchiveSelectedSpaceFiles(spaceId, archiveSelectionBody, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Spaces.v1ArchiveSelectedSpaceFiles']?.[localVarOperationServerIndex]?.url;
@@ -36662,7 +36686,7 @@ export const SpacesFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1ArchiveSpaceFile(spaceId: string, path: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async v1ArchiveSpaceFile(spaceId: string, path: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.v1ArchiveSpaceFile(spaceId, path, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Spaces.v1ArchiveSpaceFile']?.[localVarOperationServerIndex]?.url;
@@ -36677,7 +36701,7 @@ export const SpacesFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1ConvertSpaceFile(spaceId: string, convertBody: ConvertBody, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async v1ConvertSpaceFile(spaceId: string, convertBody: ConvertBody, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.v1ConvertSpaceFile(spaceId, convertBody, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Spaces.v1ConvertSpaceFile']?.[localVarOperationServerIndex]?.url;
@@ -36687,12 +36711,13 @@ export const SpacesFp = function(configuration?: Configuration) {
          * 
          * @summary Start a comment thread on a passage, or reply to one
          * @param {string} spaceId &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place.
+         * @param {{ [key: string]: any; }} requestBody 
          * @param {string | null} [cookieName] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1CreateSpaceFileComment(spaceId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.v1CreateSpaceFileComment(spaceId, cookieName, options);
+        async v1CreateSpaceFileComment(spaceId: string, requestBody: { [key: string]: any; }, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.v1CreateSpaceFileComment(spaceId, requestBody, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Spaces.v1CreateSpaceFileComment']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -36737,7 +36762,7 @@ export const SpacesFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1DownloadSpaceFile(spaceId: string, path: string, version?: string | null, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async v1DownloadSpaceFile(spaceId: string, path: string, version?: string | null, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.v1DownloadSpaceFile(spaceId, path, version, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Spaces.v1DownloadSpaceFile']?.[localVarOperationServerIndex]?.url;
@@ -36748,12 +36773,13 @@ export const SpacesFp = function(configuration?: Configuration) {
          * @summary Rewrite a comment you wrote, or resolve or reopen a thread by its root
          * @param {string} spaceId &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place.
          * @param {string} commentId 
+         * @param {{ [key: string]: any; }} requestBody 
          * @param {string | null} [cookieName] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1EditSpaceFileComment(spaceId: string, commentId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.v1EditSpaceFileComment(spaceId, commentId, cookieName, options);
+        async v1EditSpaceFileComment(spaceId: string, commentId: string, requestBody: { [key: string]: any; }, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.v1EditSpaceFileComment(spaceId, commentId, requestBody, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Spaces.v1EditSpaceFileComment']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -36827,7 +36853,7 @@ export const SpacesFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async v1PreviewSpaceFile(spaceId: string, path: string, version?: string | null, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+        async v1PreviewSpaceFile(spaceId: string, path: string, version?: string | null, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.v1PreviewSpaceFile(spaceId, path, version, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Spaces.v1PreviewSpaceFile']?.[localVarOperationServerIndex]?.url;
@@ -36883,7 +36909,7 @@ export const SpacesFactory = function (configuration?: Configuration, basePath?:
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1ArchiveSelectedSpaceFiles(spaceId: string, archiveSelectionBody: ArchiveSelectionBody, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        v1ArchiveSelectedSpaceFiles(spaceId: string, archiveSelectionBody: ArchiveSelectionBody, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.v1ArchiveSelectedSpaceFiles(spaceId, archiveSelectionBody, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -36895,7 +36921,7 @@ export const SpacesFactory = function (configuration?: Configuration, basePath?:
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1ArchiveSpaceFile(spaceId: string, path: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        v1ArchiveSpaceFile(spaceId: string, path: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.v1ArchiveSpaceFile(spaceId, path, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -36907,19 +36933,20 @@ export const SpacesFactory = function (configuration?: Configuration, basePath?:
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1ConvertSpaceFile(spaceId: string, convertBody: ConvertBody, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        v1ConvertSpaceFile(spaceId: string, convertBody: ConvertBody, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.v1ConvertSpaceFile(spaceId, convertBody, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary Start a comment thread on a passage, or reply to one
          * @param {string} spaceId &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place.
+         * @param {{ [key: string]: any; }} requestBody 
          * @param {string | null} [cookieName] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1CreateSpaceFileComment(spaceId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
-            return localVarFp.v1CreateSpaceFileComment(spaceId, cookieName, options).then((request) => request(axios, basePath));
+        v1CreateSpaceFileComment(spaceId: string, requestBody: { [key: string]: any; }, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
+            return localVarFp.v1CreateSpaceFileComment(spaceId, requestBody, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -36955,7 +36982,7 @@ export const SpacesFactory = function (configuration?: Configuration, basePath?:
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1DownloadSpaceFile(spaceId: string, path: string, version?: string | null, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        v1DownloadSpaceFile(spaceId: string, path: string, version?: string | null, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.v1DownloadSpaceFile(spaceId, path, version, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -36963,12 +36990,13 @@ export const SpacesFactory = function (configuration?: Configuration, basePath?:
          * @summary Rewrite a comment you wrote, or resolve or reopen a thread by its root
          * @param {string} spaceId &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place.
          * @param {string} commentId 
+         * @param {{ [key: string]: any; }} requestBody 
          * @param {string | null} [cookieName] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1EditSpaceFileComment(spaceId: string, commentId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
-            return localVarFp.v1EditSpaceFileComment(spaceId, commentId, cookieName, options).then((request) => request(axios, basePath));
+        v1EditSpaceFileComment(spaceId: string, commentId: string, requestBody: { [key: string]: any; }, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
+            return localVarFp.v1EditSpaceFileComment(spaceId, commentId, requestBody, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
          * Roots and replies together, oldest first, plus `can_write`.
@@ -37027,7 +37055,7 @@ export const SpacesFactory = function (configuration?: Configuration, basePath?:
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        v1PreviewSpaceFile(spaceId: string, path: string, version?: string | null, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+        v1PreviewSpaceFile(spaceId: string, path: string, version?: string | null, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.v1PreviewSpaceFile(spaceId, path, version, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
@@ -37106,12 +37134,13 @@ export class Spaces extends BaseAPI {
      * 
      * @summary Start a comment thread on a passage, or reply to one
      * @param {string} spaceId &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place.
+     * @param {{ [key: string]: any; }} requestBody 
      * @param {string | null} [cookieName] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public v1CreateSpaceFileComment(spaceId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return SpacesFp(this.configuration).v1CreateSpaceFileComment(spaceId, cookieName, options).then((request) => request(this.axios, this.basePath));
+    public v1CreateSpaceFileComment(spaceId: string, requestBody: { [key: string]: any; }, cookieName?: string | null, options?: RawAxiosRequestConfig) {
+        return SpacesFp(this.configuration).v1CreateSpaceFileComment(spaceId, requestBody, cookieName, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -37159,12 +37188,13 @@ export class Spaces extends BaseAPI {
      * @summary Rewrite a comment you wrote, or resolve or reopen a thread by its root
      * @param {string} spaceId &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place.
      * @param {string} commentId 
+     * @param {{ [key: string]: any; }} requestBody 
      * @param {string | null} [cookieName] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public v1EditSpaceFileComment(spaceId: string, commentId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return SpacesFp(this.configuration).v1EditSpaceFileComment(spaceId, commentId, cookieName, options).then((request) => request(this.axios, this.basePath));
+    public v1EditSpaceFileComment(spaceId: string, commentId: string, requestBody: { [key: string]: any; }, cookieName?: string | null, options?: RawAxiosRequestConfig) {
+        return SpacesFp(this.configuration).v1EditSpaceFileComment(spaceId, commentId, requestBody, cookieName, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

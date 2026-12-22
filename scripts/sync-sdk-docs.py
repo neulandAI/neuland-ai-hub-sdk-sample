@@ -695,9 +695,13 @@ def fix_sdk_metadata() -> None:
     AUTH_OLD = ("Most endpoints require authentication. Obtain a token via the **Auth**\n"
                 "endpoints (or use an **ApiKey**) and send it as a bearer token in the\n"
                 "`Authorization` header.")
+    ID_OLD = ("header. Create one in the Hub under **Settings → API Keys**. API methods take\n"
+              "an object's `public_id` (a UUID), never its integer `id`.\n\n")
+    ID_NEW = ("header. Create one in the Hub under **Settings → API Keys**. API methods take\n"
+              "an object's `public_id` (a UUID). Only the `/v1/read` methods that filter or\n"
+              "look up by a numeric id, and the Query endpoint, use the integer `id`.\n\n")
     AUTH_NEW = ("Every request is authenticated with an **API key** sent in the `X-API-KEY`\n"
-                "header. Create one in the Hub under **Settings → API Keys**. API methods take\n"
-                "an object's `public_id` (a UUID), never its integer `id`.\n\n"
+                + ID_NEW +
                 f"Full guides, quickstart and API reference: {DOCS_URL}")
     NODE_INTRO = (f"## {NPM_NAME}@")
     NODE_INTRO_NEW = ("TypeScript/JavaScript client for the **Neuland AI Hub API**: chat, "
@@ -708,9 +712,8 @@ def fix_sdk_metadata() -> None:
         text = readme.read_text(); new = text
         new = new.replace(AUTH_OLD, AUTH_NEW)
         # Upgrade the paragraph from earlier releases, where this sentence was shorter.
-        new = new.replace("header. Create one in the Hub under **Settings → API Keys**.\n\n",
-                          "header. Create one in the Hub under **Settings → API Keys**. API methods take\n"
-                          "an object's `public_id` (a UUID), never its integer `id`.\n\n")
+        new = new.replace("header. Create one in the Hub under **Settings → API Keys**.\n\n", ID_NEW)
+        new = new.replace(ID_OLD, ID_NEW)
         if readme.parent.parent.name == "nodejs" and DOCS_URL not in new:
             new = new.replace(NODE_INTRO, NODE_INTRO_NEW, 1)
         new = new.replace("All URIs are relative to *http://localhost*", f"All URIs are relative to *{PUBLIC_BASE_URL}*")
@@ -764,8 +767,15 @@ def fix_sdk_metadata() -> None:
     print("  fixed SDK metadata in: " + (", ".join(changed) if changed else "(nothing to change)"))
 
 
+PY_MULTIPART_ANCHOR = (
+    "                    post_params = [(a, json.dumps(b)) if isinstance(b, dict) else (a,b) for a, b in post_params]\n")
+PY_MULTIPART_PATCH = (
+    "                    # urllib3 writes str, bytes and int; a float raised TypeError.\n"
+    "                    post_params = [(a, str(b)) if isinstance(b, float) else (a, b) for a, b in post_params]\n")
+
+
 def fix_python_sdk_code() -> None:
-    """Patch two generator defects in the generated Python SDK runtime (this repo).
+    """Patch generator defects in the generated Python SDK runtime (this repo).
 
     1. rest.py sends form-urlencoded and multipart bodies through
        ``pool_manager.request()``. urllib3 treats DELETE as a body-less method
@@ -776,6 +786,11 @@ def fix_python_sdk_code() -> None:
        ``Optional[...]`` (the generator emits ``List[Optional[str]]`` for plain
        string arrays) and raises AttributeError on a successful response.
        Unwrap the Optional before resolving the inner type.
+    3. See below: credential headers on cross-host redirects.
+    4. rest.py hands multipart form fields to urllib3 as they are. urllib3
+       writes str, bytes and int (so bool too) and raises TypeError on a float,
+       so ``temperature=0.3`` could not be sent in any multipart call. Floats
+       are turned into their string form first.
     Idempotent; reapplied after every regeneration.
     """
     changed: list[str] = []
@@ -814,6 +829,15 @@ def fix_python_sdk_code() -> None:
         imp = "from neuland_hub_sdk.exceptions import ApiException, ApiValueError\n"
         text = text.replace(imp, imp + const, 1)
         rest.write_text(text, encoding="utf-8")
+        if rest.name not in changed:
+            changed.append(rest.name)
+    # 4. Float values of multipart form fields (see the docstring).
+    text = rest.read_text(encoding="utf-8")
+    if PY_MULTIPART_PATCH not in text:
+        if PY_MULTIPART_ANCHOR not in text:
+            sys.exit("rest.py: the multipart branch changed shape; update PY_MULTIPART_ANCHOR")
+        rest.write_text(text.replace(PY_MULTIPART_ANCHOR, PY_MULTIPART_ANCHOR + PY_MULTIPART_PATCH, 1),
+                        encoding="utf-8")
         if rest.name not in changed:
             changed.append(rest.name)
     print("  patched python SDK runtime: " + (", ".join(changed) if changed else "(already patched)"))
@@ -903,6 +927,28 @@ function redactError(error: unknown): unknown {
 """
 
 
+NODE_FORM_ARRAY_RE = re.compile(
+    r"(\.forEach\(\(element\) => \{\n\s+localVarFormParams\.)set\(")
+
+
+def fix_node_form_arrays() -> None:
+    """Send every value of an array field in a urlencoded form body (api.ts).
+
+    For a form array the generator loops over the values and calls
+    ``localVarFormParams.set(name, value)``. On a urlencoded body that is a
+    URLSearchParams, where ``set`` replaces the previous value, so only the last
+    id of ``document_ids`` or ``drive_item_ids`` was sent. ``append`` adds one
+    field per value, which is what the Hub reads. (Multipart bodies already use
+    ``append``.) Idempotent.
+    """
+    api = REPO_ROOT / "nodejs/sdk/api.ts"
+    text = api.read_text(encoding="utf-8")
+    new, count = NODE_FORM_ARRAY_RE.subn(r"\1append(", text)
+    if count:
+        api.write_text(new, encoding="utf-8")
+    print(f"  patched node form arrays: {count} field(s)" if count else "  patched node form arrays: (already patched)")
+
+
 def fix_node_sdk_code() -> None:
     """Patch the generated Node SDK's request function (common.ts).
 
@@ -910,6 +956,7 @@ def fix_node_sdk_code() -> None:
     see NODE_HELPERS. Idempotent; reapplied after every regeneration. Rebuild
     the Node SDK (`npm run build`) after running this script.
     """
+    fix_node_form_arrays()
     common = REPO_ROOT / "nodejs/sdk/common.ts"
     text = common.read_text(encoding="utf-8")
     if "function redactError" in text:

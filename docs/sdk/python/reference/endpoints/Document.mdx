@@ -489,7 +489,7 @@ Name | Type | Description  | Notes
 
 ## **documents_get_file**
 ```python
-object documents_get_file(document_id, cookie_name=cookie_name)
+bytes documents_get_file(document_id, cookie_name=cookie_name)
 ```
 
 Download a document
@@ -554,7 +554,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -563,7 +563,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 

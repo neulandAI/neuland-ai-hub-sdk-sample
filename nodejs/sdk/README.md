@@ -2,7 +2,8 @@ TypeScript/JavaScript client for the **Neuland AI Hub API**: chat, retrieval-aug
 
 Every request is authenticated with an **API key** sent in the `X-API-KEY`
 header. Create one in the Hub under **Settings → API Keys**. API methods take
-an object's `public_id` (a UUID), never its integer `id`.
+an object's `public_id` (a UUID). Only the `/v1/read` methods that filter or
+look up by a numeric id, and the Query endpoint, use the integer `id`.
 
 Full guides, quickstart and API reference: https://docs.neuland-hub.ai
 

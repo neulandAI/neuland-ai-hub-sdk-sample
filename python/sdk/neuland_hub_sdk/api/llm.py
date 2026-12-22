@@ -2498,7 +2498,7 @@ class Llm:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> str:
         """Usage aggregation as a CSV download
 
         Export what `/llm/usage` returns for the same body as a CSV file.  The same gates apply: personal dimensions need the tenant's user-level analytics opt-in, and users and API keys carry names (users also an email) only when the tenant reveals names; otherwise their pseudonyms. Group ids become names, and assistant and project ids too where the caller may read them, as on the dashboard; the rest stay ids. Only the caller's tenant is ever read. The file is never cut short: a result over the export cap is a 400 unless the body asks for a top-N `limit`.
@@ -2539,7 +2539,7 @@ class Llm:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "str",
             '400': None,
             '401': None,
             '403': None,
@@ -2573,7 +2573,7 @@ class Llm:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[str]:
         """Usage aggregation as a CSV download
 
         Export what `/llm/usage` returns for the same body as a CSV file.  The same gates apply: personal dimensions need the tenant's user-level analytics opt-in, and users and API keys carry names (users also an email) only when the tenant reveals names; otherwise their pseudonyms. Group ids become names, and assistant and project ids too where the caller may read them, as on the dashboard; the rest stay ids. Only the caller's tenant is ever read. The file is never cut short: a result over the export cap is a 400 unless the body asks for a top-N `limit`.
@@ -2614,7 +2614,7 @@ class Llm:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "str",
             '400': None,
             '401': None,
             '403': None,
@@ -2689,7 +2689,7 @@ class Llm:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '200': "str",
             '400': None,
             '401': None,
             '403': None,

@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **files_download_file**
-> object files_download_file(file_id, cookie_name=cookie_name)
+> bytes files_download_file(file_id, cookie_name=cookie_name)
 
 Download a file
 
@@ -76,7 +76,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+**bytes**
 
 ### Authorization
 
@@ -85,7 +85,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 

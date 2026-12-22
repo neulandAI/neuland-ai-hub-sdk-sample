@@ -314,7 +314,7 @@ const { status, data } = await apiInstance.documentsDocumentUsage(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsGetFile**
-> any documentsGetFile()
+> File documentsGetFile()
 
 Stream a document\'s content as an attachment to authorized callers.
 
@@ -348,7 +348,7 @@ const { status, data } = await apiInstance.documentsGetFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -357,7 +357,7 @@ const { status, data } = await apiInstance.documentsGetFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details

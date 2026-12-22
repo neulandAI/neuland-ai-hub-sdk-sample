@@ -71,9 +71,11 @@ console.log(me);
 Requires Node.js 18+. The example uses top-level `await`, so your project needs
 `"type": "module"` in `package.json` (or save it as `.mjs`). Full guide: [https://docs.neuland-hub.ai/sdk/node/installation](https://docs.neuland-hub.ai/sdk/node/installation)
 
-Ids: API methods take an object's `public_id` (a UUID), never its integer `id`.
-Uploads return before processing finishes; poll the document's text endpoint
-until it has content. Details in the usage guides.
+Ids: API methods take an object's `public_id` (a UUID). Only the filters of the
+`v1_list_*` read methods and the Query endpoint use the integer `id`.
+Uploads return before processing finishes; poll the document's state with
+`v1_list_documents(public_id=[...])` until `content.state` is `COMPLETED`.
+Details in the usage guides.
 
 ## 3. Streaming (not in the generated SDK)
 

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
@@ -55,7 +55,7 @@ class Settings(BaseModel):
     chat_retention_days: Optional[StrictInt] = None
     chat_retention_changed_at: Optional[datetime] = None
     generated_file_downloads_enabled: Optional[StrictBool] = Field(default=True, description="Whether non-admin users may download files that chats, agents and workflows generate. Previews stay available either way.")
-    spaces_key_budget_usd: Optional[Annotated[str, Field(strict=True)]] = None
+    spaces_key_budget_usd: Optional[StrictStr] = None
     spaces_egress: Optional[StrictStr] = None
     spaces_network_operator: Optional[StrictStr] = None
     spaces_keep_hosts: Optional[StrictBool] = Field(default=True, description="Whether this tenant's members may keep hosts allowed for their own turns in a chat's space.")
@@ -67,16 +67,6 @@ class Settings(BaseModel):
     corpus_enabled: StrictBool = Field(description="Derived from the tenant, not a setting: documents ingest into the nnext corpus (direct uploads available); when false, uploads go through the multipart `POST /documents` and the pgvector pipeline.")
     sandbox_network_enabled: StrictBool = Field(description="Derived from the deployment, not a setting: nnext obeys this Hub's sandbox network switches, so the governance level takes effect.")
     __properties: ClassVar[List[str]] = ["id", "public_id", "tenant_id", "default_llm_catalog_id", "created_at", "guardrails_enabled", "sharepoint_enabled", "sharepoint_allowed_sites", "sharepoint_anonymous_links", "sharepoint_external_invites", "inbound_guardrail", "outbound_guardrail", "system_prompt", "system_prompt_extension", "inserted_by", "errlog_webhook_url", "default_language", "notification_email_delay_minutes", "require_email_confirmation", "budget_alert_enabled", "soft_limit_warning_enabled", "document_retention_days", "chat_retention_days", "chat_retention_changed_at", "generated_file_downloads_enabled", "spaces_key_budget_usd", "spaces_egress", "spaces_network_operator", "spaces_keep_hosts", "user_level_analytics_enabled", "user_analytics_reveal_names", "ai_image_label_enabled", "web_search_engine", "spaces_trace_enabled", "corpus_enabled", "sandbox_network_enabled"]
-
-    @field_validator('spaces_key_budget_usd')
-    def spaces_key_budget_usd_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         validate_by_name=True,

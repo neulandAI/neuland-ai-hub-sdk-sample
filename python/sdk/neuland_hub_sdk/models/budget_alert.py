@@ -18,9 +18,8 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from typing_extensions import Annotated
 from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
@@ -35,7 +34,7 @@ class BudgetAlert(BaseModel):
     tenant_id: StrictInt = Field(description="ID of the tenant the budget alert belongs to.")
     name: Optional[StrictStr] = Field(default=None, description="Name of the alert.")
     threshold_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Budget threshold, for notification.")
-    current_spend: Optional[Annotated[str, Field(strict=True)]] = Field(default='0.000000', description="Total Spent. In decimal to have more accuracy")
+    current_spend: Optional[StrictStr] = Field(default='0.000000', description="Total Spent. In decimal to have more accuracy")
     triggered: Optional[StrictBool] = Field(default=False, description="If the alert is triggered or not")
     triggered_at: Optional[datetime] = None
     active: Optional[StrictBool] = Field(default=True, description="If the alert is enabled")
@@ -43,16 +42,6 @@ class BudgetAlert(BaseModel):
     updated_at: Optional[datetime] = Field(default=None, description="Timestamp when alert was updated.")
     created_user_id: Optional[StrictInt] = None
     __properties: ClassVar[List[str]] = ["id", "public_id", "tenant_id", "name", "threshold_amount", "current_spend", "triggered", "triggered_at", "active", "created_at", "updated_at", "created_user_id"]
-
-    @field_validator('current_spend')
-    def current_spend_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if value is None:
-            return value
-
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
-        return value
 
     model_config = ConfigDict(
         validate_by_name=True,

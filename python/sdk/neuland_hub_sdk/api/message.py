@@ -3037,10 +3037,10 @@ class Message:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'document_ids': 'csv',
+            'document_ids': 'multi',
             'files': 'csv',
-            'library_ids': 'csv',
-            'disabled_tool_names': 'csv',
+            'library_ids': 'multi',
+            'disabled_tool_names': 'multi',
         }
 
         _path_params: Dict[str, str] = {}

@@ -21,7 +21,7 @@ All URIs are relative to */api/hub*
 |[**v1UploadWorkspaceFile**](#v1uploadworkspacefile) | **POST** /v1/spaces/{space_id}/attachments | Upload a file into the workspace|
 
 # **v1ArchiveSelectedSpaceFiles**
-> any v1ArchiveSelectedSpaceFiles(archiveSelectionBody)
+> File v1ArchiveSelectedSpaceFiles(archiveSelectionBody)
 
 
 ### Example
@@ -58,7 +58,7 @@ const { status, data } = await apiInstance.v1ArchiveSelectedSpaceFiles(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -67,7 +67,7 @@ const { status, data } = await apiInstance.v1ArchiveSelectedSpaceFiles(
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
@@ -79,7 +79,7 @@ const { status, data } = await apiInstance.v1ArchiveSelectedSpaceFiles(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ArchiveSpaceFile**
-> any v1ArchiveSpaceFile()
+> File v1ArchiveSpaceFile()
 
 
 ### Example
@@ -115,7 +115,7 @@ const { status, data } = await apiInstance.v1ArchiveSpaceFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -124,7 +124,7 @@ const { status, data } = await apiInstance.v1ArchiveSpaceFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
@@ -136,7 +136,7 @@ const { status, data } = await apiInstance.v1ArchiveSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ConvertSpaceFile**
-> any v1ConvertSpaceFile(convertBody)
+> File v1ConvertSpaceFile(convertBody)
 
 The PDF behind \"Download as PDF\" for an HTML page or a Markdown file, rendered in the space\'s own sandbox: a page from its path, Markdown from its text. An office file\'s PDF is its preview. nnext refuses a caller who may not write to the space.
 
@@ -174,7 +174,7 @@ const { status, data } = await apiInstance.v1ConvertSpaceFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -183,7 +183,7 @@ const { status, data } = await apiInstance.v1ConvertSpaceFile(
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
@@ -195,7 +195,7 @@ const { status, data } = await apiInstance.v1ConvertSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1CreateSpaceFileComment**
-> { [key: string]: any; } v1CreateSpaceFileComment()
+> { [key: string]: any; } v1CreateSpaceFileComment(requestBody)
 
 
 ### Example
@@ -210,10 +210,12 @@ const configuration = new Configuration();
 const apiInstance = new Spaces(configuration);
 
 let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is `sp-` and the chat\'s public id without its dashes; the chat\'s public id itself (a UUID) is accepted in its place. (default to undefined)
+let requestBody: { [key: string]: any; }; //
 let cookieName: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.v1CreateSpaceFileComment(
     spaceId,
+    requestBody,
     cookieName
 );
 ```
@@ -222,6 +224,7 @@ const { status, data } = await apiInstance.v1CreateSpaceFileComment(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **requestBody** | **{ [key: string]: any; }**|  | |
 | **spaceId** | [**string**] | &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
@@ -236,7 +239,7 @@ const { status, data } = await apiInstance.v1CreateSpaceFileComment(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -363,7 +366,7 @@ const { status, data } = await apiInstance.v1DeleteSpaceFileComment(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1DownloadSpaceFile**
-> any v1DownloadSpaceFile()
+> File v1DownloadSpaceFile()
 
 
 ### Example
@@ -402,7 +405,7 @@ const { status, data } = await apiInstance.v1DownloadSpaceFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -411,7 +414,7 @@ const { status, data } = await apiInstance.v1DownloadSpaceFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
@@ -423,7 +426,7 @@ const { status, data } = await apiInstance.v1DownloadSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1EditSpaceFileComment**
-> { [key: string]: any; } v1EditSpaceFileComment()
+> { [key: string]: any; } v1EditSpaceFileComment(requestBody)
 
 
 ### Example
@@ -439,11 +442,13 @@ const apiInstance = new Spaces(configuration);
 
 let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is `sp-` and the chat\'s public id without its dashes; the chat\'s public id itself (a UUID) is accepted in its place. (default to undefined)
 let commentId: string; // (default to undefined)
+let requestBody: { [key: string]: any; }; //
 let cookieName: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.v1EditSpaceFileComment(
     spaceId,
     commentId,
+    requestBody,
     cookieName
 );
 ```
@@ -452,6 +457,7 @@ const { status, data } = await apiInstance.v1EditSpaceFileComment(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **requestBody** | **{ [key: string]: any; }**|  | |
 | **spaceId** | [**string**] | &#x60;sp-&#x60; and 32 lowercase hex characters. A chat\&#39;s space is &#x60;sp-&#x60; and the chat\&#39;s public id without its dashes; the chat\&#39;s public id itself (a UUID) is accepted in its place. | defaults to undefined|
 | **commentId** | [**string**] |  | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
@@ -467,7 +473,7 @@ const { status, data } = await apiInstance.v1EditSpaceFileComment(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -708,7 +714,7 @@ const { status, data } = await apiInstance.v1MoveSpaceFile(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1PreviewSpaceFile**
-> any v1PreviewSpaceFile()
+> File v1PreviewSpaceFile()
 
 
 ### Example
@@ -747,7 +753,7 @@ const { status, data } = await apiInstance.v1PreviewSpaceFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -756,7 +762,7 @@ const { status, data } = await apiInstance.v1PreviewSpaceFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details

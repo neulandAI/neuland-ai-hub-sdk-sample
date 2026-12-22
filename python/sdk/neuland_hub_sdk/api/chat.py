@@ -2742,7 +2742,7 @@ class Chat:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'document_ids': 'csv',
+            'document_ids': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -4282,7 +4282,7 @@ class Chat:
         _host = None
 
         _collection_formats: Dict[str, str] = {
-            'document_ids': 'csv',
+            'document_ids': 'multi',
         }
 
         _path_params: Dict[str, str] = {}

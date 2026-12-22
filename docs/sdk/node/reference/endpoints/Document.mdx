@@ -322,7 +322,7 @@ const { status, data } = await apiInstance.documentsDocumentUsage(
 
 ## **documentsGetFile**
 ```typescript
-any documentsGetFile()
+File documentsGetFile()
 ```
 
 Stream a document\'s content as an attachment to authorized callers.
@@ -357,7 +357,7 @@ const { status, data } = await apiInstance.documentsGetFile(
 
 ### Return type
 
-**any**
+**File**
 
 ### Authorization
 
@@ -366,7 +366,7 @@ const { status, data } = await apiInstance.documentsGetFile(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/octet-stream, application/json
 
 
 ### HTTP response details
