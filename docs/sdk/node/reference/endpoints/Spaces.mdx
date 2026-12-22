@@ -24,7 +24,7 @@ All URIs are relative to */api/hub*
 
 ## **v1ArchiveSelectedSpaceFiles**
 ```typescript
-any v1ArchiveSelectedSpaceFiles(requestParameters: SpacesV1ArchiveSelectedSpaceFilesRequest)
+any v1ArchiveSelectedSpaceFiles(archiveSelectionBody)
 ```
 
 
@@ -44,16 +44,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let archiveSelectionBody: ArchiveSelectionBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ArchiveSelectedSpaceFiles({
+const { status, data } = await apiInstance.v1ArchiveSelectedSpaceFiles(
     spaceId,
     archiveSelectionBody,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1ArchiveSelectedSpaceFilesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -85,7 +83,7 @@ Pass these as properties of one request object (`SpacesV1ArchiveSelectedSpaceFil
 
 ## **v1ArchiveSpaceFile**
 ```typescript
-any v1ArchiveSpaceFile(requestParameters: SpacesV1ArchiveSpaceFileRequest)
+any v1ArchiveSpaceFile()
 ```
 
 
@@ -104,16 +102,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let path: string; //Workspace-relative folder path (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ArchiveSpaceFile({
+const { status, data } = await apiInstance.v1ArchiveSpaceFile(
     spaceId,
     path,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1ArchiveSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -145,7 +141,7 @@ Pass these as properties of one request object (`SpacesV1ArchiveSpaceFileRequest
 
 ## **v1ConvertSpaceFile**
 ```typescript
-any v1ConvertSpaceFile(requestParameters: SpacesV1ConvertSpaceFileRequest)
+any v1ConvertSpaceFile(convertBody)
 ```
 
 The PDF behind \"Download as PDF\" for an HTML page or a Markdown file, rendered in the space\'s own sandbox: a page from its path, Markdown from its text. An office file\'s PDF is its preview. nnext refuses a caller who may not write to the space.
@@ -166,16 +162,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let convertBody: ConvertBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ConvertSpaceFile({
+const { status, data } = await apiInstance.v1ConvertSpaceFile(
     spaceId,
     convertBody,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1ConvertSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -207,7 +201,7 @@ Pass these as properties of one request object (`SpacesV1ConvertSpaceFileRequest
 
 ## **v1CreateSpaceFileComment**
 ```typescript
-{ [key: string]: any; } v1CreateSpaceFileComment(requestParameters: SpacesV1CreateSpaceFileCommentRequest)
+{ [key: string]: any; } v1CreateSpaceFileComment()
 ```
 
 
@@ -225,15 +219,13 @@ const apiInstance = new Spaces(configuration);
 let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is `sp-` and the chat\'s public id without its dashes; the chat\'s public id itself (a UUID) is accepted in its place. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1CreateSpaceFileComment({
+const { status, data } = await apiInstance.v1CreateSpaceFileComment(
     spaceId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1CreateSpaceFileCommentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -264,7 +256,7 @@ Pass these as properties of one request object (`SpacesV1CreateSpaceFileCommentR
 
 ## **v1DeleteSpaceFile**
 ```typescript
-{ [key: string]: any; } v1DeleteSpaceFile(requestParameters: SpacesV1DeleteSpaceFileRequest)
+{ [key: string]: any; } v1DeleteSpaceFile()
 ```
 
 
@@ -283,16 +275,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let path: string; //Workspace-relative file path (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1DeleteSpaceFile({
+const { status, data } = await apiInstance.v1DeleteSpaceFile(
     spaceId,
     path,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1DeleteSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -324,7 +314,7 @@ Pass these as properties of one request object (`SpacesV1DeleteSpaceFileRequest`
 
 ## **v1DeleteSpaceFileComment**
 ```typescript
-{ [key: string]: any; } v1DeleteSpaceFileComment(requestParameters: SpacesV1DeleteSpaceFileCommentRequest)
+{ [key: string]: any; } v1DeleteSpaceFileComment()
 ```
 
 
@@ -343,16 +333,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let commentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1DeleteSpaceFileComment({
+const { status, data } = await apiInstance.v1DeleteSpaceFileComment(
     spaceId,
     commentId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1DeleteSpaceFileCommentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -384,7 +372,7 @@ Pass these as properties of one request object (`SpacesV1DeleteSpaceFileCommentR
 
 ## **v1DownloadSpaceFile**
 ```typescript
-any v1DownloadSpaceFile(requestParameters: SpacesV1DownloadSpaceFileRequest)
+any v1DownloadSpaceFile()
 ```
 
 
@@ -404,17 +392,15 @@ let path: string; //Workspace-relative file path (default to undefined)
 let version: string; //A version from the file\'s history, instead of the file now (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1DownloadSpaceFile({
+const { status, data } = await apiInstance.v1DownloadSpaceFile(
     spaceId,
     path,
     version,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1DownloadSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -447,7 +433,7 @@ Pass these as properties of one request object (`SpacesV1DownloadSpaceFileReques
 
 ## **v1EditSpaceFileComment**
 ```typescript
-{ [key: string]: any; } v1EditSpaceFileComment(requestParameters: SpacesV1EditSpaceFileCommentRequest)
+{ [key: string]: any; } v1EditSpaceFileComment()
 ```
 
 
@@ -466,16 +452,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let commentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1EditSpaceFileComment({
+const { status, data } = await apiInstance.v1EditSpaceFileComment(
     spaceId,
     commentId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1EditSpaceFileCommentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -507,7 +491,7 @@ Pass these as properties of one request object (`SpacesV1EditSpaceFileCommentReq
 
 ## **v1ListSpaceFileComments**
 ```typescript
-{ [key: string]: any; } v1ListSpaceFileComments(requestParameters: SpacesV1ListSpaceFileCommentsRequest)
+{ [key: string]: any; } v1ListSpaceFileComments()
 ```
 
 Roots and replies together, oldest first, plus `can_write`.
@@ -527,16 +511,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let path: string; //Workspace-relative file path (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListSpaceFileComments({
+const { status, data } = await apiInstance.v1ListSpaceFileComments(
     spaceId,
     path,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1ListSpaceFileCommentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -568,7 +550,7 @@ Pass these as properties of one request object (`SpacesV1ListSpaceFileCommentsRe
 
 ## **v1ListSpaceFileVersions**
 ```typescript
-Array<{ [key: string]: any; }> v1ListSpaceFileVersions(requestParameters: SpacesV1ListSpaceFileVersionsRequest)
+Array<{ [key: string]: any; }> v1ListSpaceFileVersions()
 ```
 
 Newest first, as nnext keeps them: `id`, `size`, `at` (epoch seconds), `reason` and `who` (`{kind: person, id}`, the id a Hub user\'s; `{kind: agent, turn}`; or `{kind: files, source}`). `/files/raw` and `/files/preview` read one by its id.
@@ -588,16 +570,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let path: string; //Workspace-relative file path (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListSpaceFileVersions({
+const { status, data } = await apiInstance.v1ListSpaceFileVersions(
     spaceId,
     path,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1ListSpaceFileVersionsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -629,7 +609,7 @@ Pass these as properties of one request object (`SpacesV1ListSpaceFileVersionsRe
 
 ## **v1ListSpaceFiles**
 ```typescript
-Array<{ [key: string]: any; }> v1ListSpaceFiles(requestParameters: SpacesV1ListSpaceFilesRequest)
+Array<{ [key: string]: any; }> v1ListSpaceFiles()
 ```
 
 
@@ -647,15 +627,13 @@ const apiInstance = new Spaces(configuration);
 let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is `sp-` and the chat\'s public id without its dashes; the chat\'s public id itself (a UUID) is accepted in its place. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListSpaceFiles({
+const { status, data } = await apiInstance.v1ListSpaceFiles(
     spaceId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1ListSpaceFilesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -686,7 +664,7 @@ Pass these as properties of one request object (`SpacesV1ListSpaceFilesRequest`)
 
 ## **v1MoveSpaceFile**
 ```typescript
-{ [key: string]: any; } v1MoveSpaceFile(requestParameters: SpacesV1MoveSpaceFileRequest)
+{ [key: string]: any; } v1MoveSpaceFile(moveBody)
 ```
 
 
@@ -706,16 +684,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let moveBody: MoveBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1MoveSpaceFile({
+const { status, data } = await apiInstance.v1MoveSpaceFile(
     spaceId,
     moveBody,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1MoveSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -747,7 +723,7 @@ Pass these as properties of one request object (`SpacesV1MoveSpaceFileRequest`).
 
 ## **v1PreviewSpaceFile**
 ```typescript
-any v1PreviewSpaceFile(requestParameters: SpacesV1PreviewSpaceFileRequest)
+any v1PreviewSpaceFile()
 ```
 
 
@@ -767,17 +743,15 @@ let path: string; //Workspace-relative file path (default to undefined)
 let version: string; //A version from the file\'s history, instead of the file now (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1PreviewSpaceFile({
+const { status, data } = await apiInstance.v1PreviewSpaceFile(
     spaceId,
     path,
     version,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1PreviewSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -810,7 +784,7 @@ Pass these as properties of one request object (`SpacesV1PreviewSpaceFileRequest
 
 ## **v1RestoreSpaceFile**
 ```typescript
-{ [key: string]: any; } v1RestoreSpaceFile(requestParameters: SpacesV1RestoreSpaceFileRequest)
+{ [key: string]: any; } v1RestoreSpaceFile(restoreBody)
 ```
 
 nnext keeps the file as it is now first, so a restore can be undone by another. It writes the file like an upload does, but adds nothing a plan counts, so a used-up budget does not refuse it.
@@ -831,16 +805,14 @@ let spaceId: string; //`sp-` and 32 lowercase hex characters. A chat\'s space is
 let restoreBody: RestoreBody; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RestoreSpaceFile({
+const { status, data } = await apiInstance.v1RestoreSpaceFile(
     spaceId,
     restoreBody,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1RestoreSpaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -872,7 +844,7 @@ Pass these as properties of one request object (`SpacesV1RestoreSpaceFileRequest
 
 ## **v1UploadWorkspaceFile**
 ```typescript
-{ [key: string]: any; } v1UploadWorkspaceFile(requestParameters: SpacesV1UploadWorkspaceFileRequest)
+{ [key: string]: any; } v1UploadWorkspaceFile()
 ```
 
 
@@ -893,18 +865,16 @@ let cookieName: string; // (optional) (default to undefined)
 let staged: boolean; // (optional) (default to false)
 let onConflict: string; //What a file already at the name gets: `replace` writes over it; `fail` is 409 with nothing written. (optional) (default to 'replace')
 
-const { status, data } = await apiInstance.v1UploadWorkspaceFile({
+const { status, data } = await apiInstance.v1UploadWorkspaceFile(
     spaceId,
     file,
     cookieName,
     staged,
     onConflict
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SpacesV1UploadWorkspaceFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

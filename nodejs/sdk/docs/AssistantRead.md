@@ -13,7 +13,7 @@ All URIs are relative to */api/hub*
 |[**v1RecentlyUsed**](#v1recentlyused) | **GET** /v1/read/assistants/recently-used | Assistants the caller chatted with lately|
 
 # **v1AssistantGroups**
-> any v1AssistantGroups(requestParameters: AssistantReadV1AssistantGroupsRequest)
+> any v1AssistantGroups()
 
 The groups with a grant on it; needs a grant, not just tenant sharing.
 
@@ -31,15 +31,13 @@ const apiInstance = new AssistantRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1AssistantGroups({
+const { status, data } = await apiInstance.v1AssistantGroups(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantReadV1AssistantGroupsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -71,7 +69,7 @@ Pass these as properties of one request object (`AssistantReadV1AssistantGroupsR
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1AssistantMembers**
-> any v1AssistantMembers(requestParameters: AssistantReadV1AssistantMembersRequest)
+> any v1AssistantMembers()
 
 The user members and how each joined; needs a grant, not just tenant sharing.
 
@@ -89,15 +87,13 @@ const apiInstance = new AssistantRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1AssistantMembers({
+const { status, data } = await apiInstance.v1AssistantMembers(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantReadV1AssistantMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -129,7 +125,7 @@ Pass these as properties of one request object (`AssistantReadV1AssistantMembers
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1AssistantVersions**
-> Array<AssistantVersionOut> v1AssistantVersions(requestParameters: AssistantReadV1AssistantVersionsRequest)
+> Array<AssistantVersionOut> v1AssistantVersions()
 
 Newest first, each with its model\'s name; for the creator and editors, who may restore one. Seeing the whole tenant is not enough.
 
@@ -147,15 +143,13 @@ const apiInstance = new AssistantRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1AssistantVersions({
+const { status, data } = await apiInstance.v1AssistantVersions(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantReadV1AssistantVersionsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -187,7 +181,7 @@ Pass these as properties of one request object (`AssistantReadV1AssistantVersion
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1GetAssistant**
-> any v1GetAssistant(requestParameters: AssistantReadV1GetAssistantRequest)
+> any v1GetAssistant()
 
 The assistant with the caller\'s tier; tenant sharing is enough to read it.
 
@@ -205,15 +199,13 @@ const apiInstance = new AssistantRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetAssistant({
+const { status, data } = await apiInstance.v1GetAssistant(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantReadV1GetAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -245,7 +237,7 @@ Pass these as properties of one request object (`AssistantReadV1GetAssistantRequ
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListAssistants**
-> any v1ListAssistants(requestParameters: AssistantReadV1ListAssistantsRequest = {})
+> any v1ListAssistants()
 
 Assistants the caller holds a grant on, with the caller\'s tier, ordered by `sort` (newest first by default).
 
@@ -271,7 +263,7 @@ let offset: number; //Rows to skip. (optional) (default to 0)
 let count: boolean; //Return only {\'count\': n} for the same filters. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListAssistants({
+const { status, data } = await apiInstance.v1ListAssistants(
     search,
     id,
     ownership,
@@ -282,12 +274,10 @@ const { status, data } = await apiInstance.v1ListAssistants({
     offset,
     count,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantReadV1ListAssistantsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -326,7 +316,7 @@ Pass these as properties of one request object (`AssistantReadV1ListAssistantsRe
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1MyMemberships**
-> any v1MyMemberships(requestParameters: AssistantReadV1MyMembershipsRequest = {})
+> any v1MyMemberships()
 
 The caller\'s memberships, group-reached agents included: how each was granted, whether it is a tool, and the caller\'s tier.
 
@@ -343,14 +333,12 @@ const apiInstance = new AssistantRead(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1MyMemberships({
+const { status, data } = await apiInstance.v1MyMemberships(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantReadV1MyMembershipsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -380,7 +368,7 @@ Pass these as properties of one request object (`AssistantReadV1MyMembershipsReq
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1RecentlyUsed**
-> any v1RecentlyUsed(requestParameters: AssistantReadV1RecentlyUsedRequest = {})
+> any v1RecentlyUsed()
 
 The caller\'s own newest assistant chats, one row per assistant.
 
@@ -398,15 +386,13 @@ const apiInstance = new AssistantRead(configuration);
 let limit: number; //Page size, at most 200. (optional) (default to 10)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RecentlyUsed({
+const { status, data } = await apiInstance.v1RecentlyUsed(
     limit,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantReadV1RecentlyUsedRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

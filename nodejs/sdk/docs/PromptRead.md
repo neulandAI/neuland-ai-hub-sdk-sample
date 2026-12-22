@@ -7,7 +7,7 @@ All URIs are relative to */api/hub*
 |[**v1ListPrompts**](#v1listprompts) | **GET** /v1/read/prompts | List the prompts the caller may read|
 
 # **v1ListPrompts**
-> any v1ListPrompts(requestParameters: PromptReadV1ListPromptsRequest = {})
+> any v1ListPrompts()
 
 The caller\'s own, shared and public prompts, newest first.
 
@@ -31,7 +31,7 @@ let offset: number; //Rows to skip. (optional) (default to 0)
 let count: boolean; //Return only {\'count\': n} for the same filters. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListPrompts({
+const { status, data } = await apiInstance.v1ListPrompts(
     search,
     isPublic,
     createdFrom,
@@ -40,12 +40,10 @@ const { status, data } = await apiInstance.v1ListPrompts({
     offset,
     count,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptReadV1ListPromptsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

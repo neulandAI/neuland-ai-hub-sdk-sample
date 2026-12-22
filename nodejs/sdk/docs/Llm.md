@@ -17,7 +17,7 @@ All URIs are relative to */api/hub*
 |[**llmUtilization**](#llmutilization) | **POST** /llm/insights/utilization | Idle assistants and license utilization|
 
 # **llmAgentUsage**
-> AgentUsageResponse llmAgentUsage(requestParameters: LlmLlmAgentUsageRequest)
+> AgentUsageResponse llmAgentUsage(dateWindowRequest)
 
 Per-agent usage, sessions and users for the tenant.
 
@@ -36,15 +36,13 @@ const apiInstance = new Llm(configuration);
 let dateWindowRequest: DateWindowRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmAgentUsage({
+const { status, data } = await apiInstance.llmAgentUsage(
     dateWindowRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmAgentUsageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -77,7 +75,7 @@ Pass these as properties of one request object (`LlmLlmAgentUsageRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmApiKeyInventory**
-> ApiKeyInventoryResponse llmApiKeyInventory(requestParameters: LlmLlmApiKeyInventoryRequest)
+> ApiKeyInventoryResponse llmApiKeyInventory(apiKeyInventoryRequest)
 
 List the tenant\'s API keys, flagging idle and soon-expiring ones.
 
@@ -96,15 +94,13 @@ const apiInstance = new Llm(configuration);
 let apiKeyInventoryRequest: ApiKeyInventoryRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmApiKeyInventory({
+const { status, data } = await apiInstance.llmApiKeyInventory(
     apiKeyInventoryRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmApiKeyInventoryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -137,7 +133,7 @@ Pass these as properties of one request object (`LlmLlmApiKeyInventoryRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmCostMovers**
-> MoversResponse llmCostMovers(requestParameters: LlmLlmCostMoversRequest)
+> MoversResponse llmCostMovers(dateWindowRequest)
 
 Period-over-period per-model cost deltas for the tenant.
 
@@ -156,15 +152,13 @@ const apiInstance = new Llm(configuration);
 let dateWindowRequest: DateWindowRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmCostMovers({
+const { status, data } = await apiInstance.llmCostMovers(
     dateWindowRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmCostMoversRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -198,7 +192,7 @@ Pass these as properties of one request object (`LlmLlmCostMoversRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmGetCost**
-> TimeseriesResponse llmGetCost(requestParameters: LlmLlmGetCostRequest)
+> TimeseriesResponse llmGetCost(usageRequest)
 
 Return current-month total LLM cost and per-model cost timeseries for the tenant.
 
@@ -217,15 +211,13 @@ const apiInstance = new Llm(configuration);
 let usageRequest: UsageRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmGetCost({
+const { status, data } = await apiInstance.llmGetCost(
     usageRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmGetCostRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -259,7 +251,7 @@ Pass these as properties of one request object (`LlmLlmGetCostRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmGetUsageCosts**
-> UsageCostResponse llmGetUsageCosts(requestParameters: LlmLlmGetUsageCostsRequest)
+> UsageCostResponse llmGetUsageCosts(usageCostRequest)
 
 Return non-LLM service usage costs aggregated by source, model, and time period.
 
@@ -278,15 +270,13 @@ const apiInstance = new Llm(configuration);
 let usageCostRequest: UsageCostRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmGetUsageCosts({
+const { status, data } = await apiInstance.llmGetUsageCosts(
     usageCostRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmGetUsageCostsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -320,7 +310,7 @@ Pass these as properties of one request object (`LlmLlmGetUsageCostsRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmLlmTotalTokens**
-> TokensTimeseriesResponse llmLlmTotalTokens(requestParameters: LlmLlmLlmTotalTokensRequest)
+> TokensTimeseriesResponse llmLlmTotalTokens(usageRequest)
 
 Return current-month token totals and per-model token timeseries for the tenant.
 
@@ -339,15 +329,13 @@ const apiInstance = new Llm(configuration);
 let usageRequest: UsageRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmLlmTotalTokens({
+const { status, data } = await apiInstance.llmLlmTotalTokens(
     usageRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmLlmTotalTokensRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -381,7 +369,7 @@ Pass these as properties of one request object (`LlmLlmLlmTotalTokensRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmMessageTokens**
-> MessageTokensResponse llmMessageTokens(requestParameters: LlmLlmMessageTokensRequest)
+> MessageTokensResponse llmMessageTokens(dateWindowRequest)
 
 Tenant-wide message-level token usage (count, totals, average).
 
@@ -400,15 +388,13 @@ const apiInstance = new Llm(configuration);
 let dateWindowRequest: DateWindowRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmMessageTokens({
+const { status, data } = await apiInstance.llmMessageTokens(
     dateWindowRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmMessageTokensRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -441,7 +427,7 @@ Pass these as properties of one request object (`LlmLlmMessageTokensRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmSubtenantUsage**
-> SubtenantUsageResponse llmSubtenantUsage(requestParameters: LlmLlmSubtenantUsageRequest)
+> SubtenantUsageResponse llmSubtenantUsage(dateWindowRequest)
 
 Per-tenant usage for the caller\'s tenant plus its direct child tenants.
 
@@ -460,15 +446,13 @@ const apiInstance = new Llm(configuration);
 let dateWindowRequest: DateWindowRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmSubtenantUsage({
+const { status, data } = await apiInstance.llmSubtenantUsage(
     dateWindowRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmSubtenantUsageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -501,7 +485,7 @@ Pass these as properties of one request object (`LlmLlmSubtenantUsageRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmUsageExport**
-> llmUsageExport(requestParameters: LlmLlmUsageExportRequest)
+> llmUsageExport(usageQueryRequest)
 
 Export what `/llm/usage` returns for the same body as a CSV file.  The same gates apply: personal dimensions need the tenant\'s user-level analytics opt-in, and users and API keys carry names (users also an email) only when the tenant reveals names; otherwise their pseudonyms. Group ids become names, and assistant and project ids too where the caller may read them, as on the dashboard; the rest stay ids. Only the caller\'s tenant is ever read. The file is never cut short: a result over the export cap is a 400 unless the body asks for a top-N `limit`.
 
@@ -520,15 +504,13 @@ const apiInstance = new Llm(configuration);
 let usageQueryRequest: UsageQueryRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmUsageExport({
+const { status, data } = await apiInstance.llmUsageExport(
     usageQueryRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmUsageExportRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -562,7 +544,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmUsageQuery**
-> UsageQueryResponse llmUsageQuery(requestParameters: LlmLlmUsageQueryRequest)
+> UsageQueryResponse llmUsageQuery(usageQueryRequest)
 
 Aggregate the tenant\'s usage by any combination of dimensions and time bucket.
 
@@ -581,15 +563,13 @@ const apiInstance = new Llm(configuration);
 let usageQueryRequest: UsageQueryRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmUsageQuery({
+const { status, data } = await apiInstance.llmUsageQuery(
     usageQueryRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmUsageQueryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -623,7 +603,7 @@ Pass these as properties of one request object (`LlmLlmUsageQueryRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **llmUtilization**
-> UtilizationResponse llmUtilization(requestParameters: LlmLlmUtilizationRequest)
+> UtilizationResponse llmUtilization(utilizationRequest)
 
 Idle assistants and license-utilization counts for the tenant.
 
@@ -642,15 +622,13 @@ const apiInstance = new Llm(configuration);
 let utilizationRequest: UtilizationRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.llmUtilization({
+const { status, data } = await apiInstance.llmUtilization(
     utilizationRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LlmLlmUtilizationRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

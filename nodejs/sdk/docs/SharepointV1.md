@@ -13,7 +13,7 @@ All URIs are relative to */api/hub*
 |[**sharepointv1ListRoots**](#sharepointv1listroots) | **GET** /integrations/sharepoint/v1/roots | List top-level browse entries|
 
 # **sharepointv1Capabilities**
-> DataSourceCapabilities sharepointv1Capabilities(requestParameters: SharepointV1Sharepointv1CapabilitiesRequest = {})
+> DataSourceCapabilities sharepointv1Capabilities()
 
 Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
@@ -30,14 +30,12 @@ const apiInstance = new SharepointV1(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sharepointv1Capabilities({
+const { status, data } = await apiInstance.sharepointv1Capabilities(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SharepointV1Sharepointv1CapabilitiesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -67,7 +65,7 @@ Pass these as properties of one request object (`SharepointV1Sharepointv1Capabil
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sharepointv1GetItemInfo**
-> DataSourceItemModel sharepointv1GetItemInfo(requestParameters: SharepointV1Sharepointv1GetItemInfoRequest)
+> DataSourceItemModel sharepointv1GetItemInfo()
 
 Fetch a single drive item\'s metadata, with imported flag/count.
 
@@ -90,7 +88,7 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sharepointv1GetItemInfo({
+const { status, data } = await apiInstance.sharepointv1GetItemInfo(
     driveId,
     driveItemId,
     chatId,
@@ -98,12 +96,10 @@ const { status, data } = await apiInstance.sharepointv1GetItemInfo({
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SharepointV1Sharepointv1GetItemInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -142,7 +138,7 @@ Pass these as properties of one request object (`SharepointV1Sharepointv1GetItem
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sharepointv1GetUserInfo**
-> DataSourceUserModel sharepointv1GetUserInfo(requestParameters: SharepointV1Sharepointv1GetUserInfoRequest = {})
+> DataSourceUserModel sharepointv1GetUserInfo()
 
 Return the current user\'s profile on the data source.
 
@@ -159,14 +155,12 @@ const apiInstance = new SharepointV1(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sharepointv1GetUserInfo({
+const { status, data } = await apiInstance.sharepointv1GetUserInfo(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SharepointV1Sharepointv1GetUserInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -198,7 +192,7 @@ Pass these as properties of one request object (`SharepointV1Sharepointv1GetUser
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sharepointv1IsConnected**
-> boolean sharepointv1IsConnected(requestParameters: SharepointV1Sharepointv1IsConnectedRequest = {})
+> boolean sharepointv1IsConnected()
 
 Report whether the current user has granted consent to browse this source.
 
@@ -215,14 +209,12 @@ const apiInstance = new SharepointV1(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sharepointv1IsConnected({
+const { status, data } = await apiInstance.sharepointv1IsConnected(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SharepointV1Sharepointv1IsConnectedRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -253,7 +245,7 @@ Pass these as properties of one request object (`SharepointV1Sharepointv1IsConne
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sharepointv1ListChildren**
-> Array<DataSourceItemModel> sharepointv1ListChildren(requestParameters: SharepointV1Sharepointv1ListChildrenRequest)
+> Array<DataSourceItemModel> sharepointv1ListChildren()
 
 List the immediate children of a drive item, with imported flags/counts.
 
@@ -277,7 +269,7 @@ let projectId: string; //Scope imported counts to this project. (optional) (defa
 let recursive: boolean; //Recurse into subfolders and return all descendant files. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sharepointv1ListChildren({
+const { status, data } = await apiInstance.sharepointv1ListChildren(
     driveId,
     driveItemId,
     chatId,
@@ -286,12 +278,10 @@ const { status, data } = await apiInstance.sharepointv1ListChildren({
     projectId,
     recursive,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SharepointV1Sharepointv1ListChildrenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -331,7 +321,7 @@ Pass these as properties of one request object (`SharepointV1Sharepointv1ListChi
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sharepointv1ListDrives**
-> Array<DataSourceDriveModel> sharepointv1ListDrives(requestParameters: SharepointV1Sharepointv1ListDrivesRequest)
+> Array<DataSourceDriveModel> sharepointv1ListDrives()
 
 List drives under a site, with imported counts per drive.
 
@@ -353,19 +343,17 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sharepointv1ListDrives({
+const { status, data } = await apiInstance.sharepointv1ListDrives(
     siteId,
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SharepointV1Sharepointv1ListDrivesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -403,7 +391,7 @@ Pass these as properties of one request object (`SharepointV1Sharepointv1ListDri
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sharepointv1ListRoots**
-> ResponseSharepointv1ListRoots sharepointv1ListRoots(requestParameters: SharepointV1Sharepointv1ListRootsRequest = {})
+> ResponseSharepointv1ListRoots sharepointv1ListRoots()
 
 List the top-level browse entries (sites or drives), with imported counts.
 
@@ -424,18 +412,16 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.sharepointv1ListRoots({
+const { status, data } = await apiInstance.sharepointv1ListRoots(
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`SharepointV1Sharepointv1ListRootsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

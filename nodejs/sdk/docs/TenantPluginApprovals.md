@@ -9,7 +9,7 @@ All URIs are relative to */api/hub*
 |[**tenantsSetPluginApproval**](#tenantssetpluginapproval) | **PUT** /tenants/{tenant_id}/plugins/{tool_id}/approval | Set a tenant\&#39;s approval for a plugin|
 
 # **tenantsDeletePluginApproval**
-> tenantsDeletePluginApproval(requestParameters: TenantPluginApprovalsTenantsDeletePluginApprovalRequest)
+> tenantsDeletePluginApproval()
 
 
 ### Example
@@ -27,16 +27,14 @@ let tenantId: string; //Public id of the tenant. (default to undefined)
 let toolId: string; //Public id of the plugin\'s tool row. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsDeletePluginApproval({
+const { status, data } = await apiInstance.tenantsDeletePluginApproval(
     tenantId,
     toolId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`TenantPluginApprovalsTenantsDeletePluginApprovalRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -68,7 +66,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsListPluginApprovals**
-> Array<PluginApprovalOut> tenantsListPluginApprovals(requestParameters: TenantPluginApprovalsTenantsListPluginApprovalsRequest)
+> Array<PluginApprovalOut> tenantsListPluginApprovals()
 
 
 ### Example
@@ -85,15 +83,13 @@ const apiInstance = new TenantPluginApprovals(configuration);
 let tenantId: string; //Public id of the tenant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsListPluginApprovals({
+const { status, data } = await apiInstance.tenantsListPluginApprovals(
     tenantId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`TenantPluginApprovalsTenantsListPluginApprovalsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -124,7 +120,7 @@ Pass these as properties of one request object (`TenantPluginApprovalsTenantsLis
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tenantsSetPluginApproval**
-> tenantsSetPluginApproval(requestParameters: TenantPluginApprovalsTenantsSetPluginApprovalRequest)
+> tenantsSetPluginApproval(pluginApprovalIn)
 
 
 ### Example
@@ -144,17 +140,15 @@ let toolId: string; //Public id of the plugin\'s tool row. (default to undefined
 let pluginApprovalIn: PluginApprovalIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tenantsSetPluginApproval({
+const { status, data } = await apiInstance.tenantsSetPluginApproval(
     tenantId,
     toolId,
     pluginApprovalIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`TenantPluginApprovalsTenantsSetPluginApprovalRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

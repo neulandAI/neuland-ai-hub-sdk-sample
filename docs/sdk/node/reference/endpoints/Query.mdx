@@ -17,7 +17,7 @@ All URIs are relative to */api/hub*
 
 ## **queryQuery**
 ```typescript
-any queryQuery(requestParameters: QueryQueryQueryRequest)
+any queryQuery()
 ```
 
 Forward the request to the upstream PostgREST service and return its response.
@@ -36,15 +36,13 @@ const apiInstance = new Query(configuration);
 let path: string; //PostgREST resource path to proxy. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.queryQuery({
+const { status, data } = await apiInstance.queryQuery(
     path,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`QueryQueryQueryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -77,7 +75,7 @@ Pass these as properties of one request object (`QueryQueryQueryRequest`).
 
 ## **queryQueryRpc**
 ```typescript
-any queryQueryRpc(requestParameters: QueryQueryQueryRpcRequest)
+any queryQueryRpc()
 ```
 
 Forward the request to an upstream PostgREST RPC endpoint and return its response.
@@ -96,15 +94,13 @@ const apiInstance = new Query(configuration);
 let path: string; //PostgREST RPC function name to invoke. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.queryQueryRpc({
+const { status, data } = await apiInstance.queryQueryRpc(
     path,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`QueryQueryQueryRpcRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

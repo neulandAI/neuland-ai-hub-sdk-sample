@@ -9,7 +9,7 @@ All URIs are relative to */api/hub*
 |[**tagsUpdateTag**](#tagsupdatetag) | **PATCH** /tags/{tag_id} | Rename a tag|
 
 # **tagsDeleteTag**
-> tagsDeleteTag(requestParameters: TagTagsDeleteTagRequest)
+> tagsDeleteTag()
 
 Delete a tag. CASCADE removes all taggings.
 
@@ -27,15 +27,13 @@ const apiInstance = new Tag(configuration);
 let tagId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tagsDeleteTag({
+const { status, data } = await apiInstance.tagsDeleteTag(
     tagId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`TagTagsDeleteTagRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -69,7 +67,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tagsNewTag**
-> Tag tagsNewTag(requestParameters: TagTagsNewTagRequest)
+> Tag tagsNewTag(tagIn)
 
 Create a new tag in the caller\'s tenant.
 
@@ -88,15 +86,13 @@ const apiInstance = new Tag(configuration);
 let tagIn: TagIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tagsNewTag({
+const { status, data } = await apiInstance.tagsNewTag(
     tagIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`TagTagsNewTagRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -128,7 +124,7 @@ Pass these as properties of one request object (`TagTagsNewTagRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tagsUpdateTag**
-> Tag tagsUpdateTag(requestParameters: TagTagsUpdateTagRequest)
+> Tag tagsUpdateTag(tagIn)
 
 Rename a tag in the caller\'s tenant.
 
@@ -148,16 +144,14 @@ let tagId: string; // (default to undefined)
 let tagIn: TagIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.tagsUpdateTag({
+const { status, data } = await apiInstance.tagsUpdateTag(
     tagId,
     tagIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`TagTagsUpdateTagRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

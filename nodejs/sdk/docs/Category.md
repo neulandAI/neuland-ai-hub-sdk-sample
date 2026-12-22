@@ -7,7 +7,7 @@ All URIs are relative to */api/hub*
 |[**categoriesListCategories**](#categorieslistcategories) | **GET** /categories/ | List categories|
 
 # **categoriesListCategories**
-> Array<CategoryOut> categoriesListCategories(requestParameters: CategoryCategoriesListCategoriesRequest = {})
+> Array<CategoryOut> categoriesListCategories()
 
 List the active category taxonomy, ordered by sort_order then name.
 
@@ -24,14 +24,12 @@ const apiInstance = new Category(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.categoriesListCategories({
+const { status, data } = await apiInstance.categoriesListCategories(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`CategoryCategoriesListCategoriesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

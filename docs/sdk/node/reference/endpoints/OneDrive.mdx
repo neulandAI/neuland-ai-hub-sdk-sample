@@ -16,7 +16,7 @@ All URIs are relative to */api/hub*
 
 ## **onedriveCapabilities**
 ```typescript
-DataSourceCapabilities onedriveCapabilities(requestParameters: OneDriveOnedriveCapabilitiesRequest = {})
+DataSourceCapabilities onedriveCapabilities()
 ```
 
 Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
@@ -34,14 +34,12 @@ const apiInstance = new OneDrive(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.onedriveCapabilities({
+const { status, data } = await apiInstance.onedriveCapabilities(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`OneDriveOnedriveCapabilitiesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -71,7 +69,7 @@ Pass these as properties of one request object (`OneDriveOnedriveCapabilitiesReq
 
 ## **onedriveGetItemInfo**
 ```typescript
-DataSourceItemModel onedriveGetItemInfo(requestParameters: OneDriveOnedriveGetItemInfoRequest)
+DataSourceItemModel onedriveGetItemInfo()
 ```
 
 Fetch a single drive item\'s metadata, with imported flag/count.
@@ -95,7 +93,7 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.onedriveGetItemInfo({
+const { status, data } = await apiInstance.onedriveGetItemInfo(
     driveId,
     driveItemId,
     chatId,
@@ -103,12 +101,10 @@ const { status, data } = await apiInstance.onedriveGetItemInfo({
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`OneDriveOnedriveGetItemInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -147,7 +143,7 @@ Pass these as properties of one request object (`OneDriveOnedriveGetItemInfoRequ
 
 ## **onedriveGetUserInfo**
 ```typescript
-DataSourceUserModel onedriveGetUserInfo(requestParameters: OneDriveOnedriveGetUserInfoRequest = {})
+DataSourceUserModel onedriveGetUserInfo()
 ```
 
 Return the current user\'s profile on the data source.
@@ -165,14 +161,12 @@ const apiInstance = new OneDrive(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.onedriveGetUserInfo({
+const { status, data } = await apiInstance.onedriveGetUserInfo(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`OneDriveOnedriveGetUserInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -204,7 +198,7 @@ Pass these as properties of one request object (`OneDriveOnedriveGetUserInfoRequ
 
 ## **onedriveIsConnected**
 ```typescript
-boolean onedriveIsConnected(requestParameters: OneDriveOnedriveIsConnectedRequest = {})
+boolean onedriveIsConnected()
 ```
 
 Report whether the current user has granted consent to browse this source.
@@ -222,14 +216,12 @@ const apiInstance = new OneDrive(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.onedriveIsConnected({
+const { status, data } = await apiInstance.onedriveIsConnected(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`OneDriveOnedriveIsConnectedRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -260,7 +252,7 @@ Pass these as properties of one request object (`OneDriveOnedriveIsConnectedRequ
 
 ## **onedriveListChildren**
 ```typescript
-Array<DataSourceItemModel> onedriveListChildren(requestParameters: OneDriveOnedriveListChildrenRequest)
+Array<DataSourceItemModel> onedriveListChildren()
 ```
 
 List the immediate children of a drive item, with imported flags/counts.
@@ -285,7 +277,7 @@ let projectId: string; //Scope imported counts to this project. (optional) (defa
 let recursive: boolean; //Recurse into subfolders and return all descendant files. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.onedriveListChildren({
+const { status, data } = await apiInstance.onedriveListChildren(
     driveId,
     driveItemId,
     chatId,
@@ -294,12 +286,10 @@ const { status, data } = await apiInstance.onedriveListChildren({
     projectId,
     recursive,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`OneDriveOnedriveListChildrenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -339,7 +329,7 @@ Pass these as properties of one request object (`OneDriveOnedriveListChildrenReq
 
 ## **onedriveListDrives**
 ```typescript
-Array<DataSourceDriveModel> onedriveListDrives(requestParameters: OneDriveOnedriveListDrivesRequest)
+Array<DataSourceDriveModel> onedriveListDrives()
 ```
 
 List drives under a site, with imported counts per drive.
@@ -362,19 +352,17 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.onedriveListDrives({
+const { status, data } = await apiInstance.onedriveListDrives(
     siteId,
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`OneDriveOnedriveListDrivesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -412,7 +400,7 @@ Pass these as properties of one request object (`OneDriveOnedriveListDrivesReque
 
 ## **onedriveListRoots**
 ```typescript
-ResponseOnedriveListRoots onedriveListRoots(requestParameters: OneDriveOnedriveListRootsRequest = {})
+ResponseOnedriveListRoots onedriveListRoots()
 ```
 
 List the top-level browse entries (sites or drives), with imported counts.
@@ -434,18 +422,16 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.onedriveListRoots({
+const { status, data } = await apiInstance.onedriveListRoots(
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`OneDriveOnedriveListRootsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

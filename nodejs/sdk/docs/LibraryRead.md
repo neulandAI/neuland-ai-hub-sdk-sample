@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**v1ListLibraries**](#v1listlibraries) | **GET** /v1/read/libraries | List the libraries the caller may read|
 
 # **v1GetLibrary**
-> any v1GetLibrary(requestParameters: LibraryReadV1GetLibraryRequest)
+> any v1GetLibrary()
 
 The library with the caller\'s tier and the ids of its linked projects, assistants and tenants.
 
@@ -26,15 +26,13 @@ const apiInstance = new LibraryRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetLibrary({
+const { status, data } = await apiInstance.v1GetLibrary(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LibraryReadV1GetLibraryRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -66,7 +64,7 @@ Pass these as properties of one request object (`LibraryReadV1GetLibraryRequest`
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListLibraries**
-> any v1ListLibraries(requestParameters: LibraryReadV1ListLibrariesRequest = {})
+> any v1ListLibraries()
 
 Visible libraries with the caller\'s tier and document counts, ordered by `sort` (newest first by default).
 
@@ -92,7 +90,7 @@ let offset: number; //Rows to skip. (optional) (default to 0)
 let count: boolean; //Return only {\'count\': n} for the same filters. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListLibraries({
+const { status, data } = await apiInstance.v1ListLibraries(
     search,
     id,
     ownership,
@@ -103,12 +101,10 @@ const { status, data } = await apiInstance.v1ListLibraries({
     offset,
     count,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`LibraryReadV1ListLibrariesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

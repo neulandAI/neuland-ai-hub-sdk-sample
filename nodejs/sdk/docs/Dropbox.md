@@ -13,7 +13,7 @@ All URIs are relative to */api/hub*
 |[**dropboxListRoots**](#dropboxlistroots) | **GET** /integrations/dropbox/roots | List top-level browse entries|
 
 # **dropboxCapabilities**
-> DataSourceCapabilities dropboxCapabilities(requestParameters: DropboxDropboxCapabilitiesRequest = {})
+> DataSourceCapabilities dropboxCapabilities()
 
 Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
@@ -30,14 +30,12 @@ const apiInstance = new Dropbox(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.dropboxCapabilities({
+const { status, data } = await apiInstance.dropboxCapabilities(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DropboxDropboxCapabilitiesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -67,7 +65,7 @@ Pass these as properties of one request object (`DropboxDropboxCapabilitiesReque
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **dropboxGetItemInfo**
-> DataSourceItemModel dropboxGetItemInfo(requestParameters: DropboxDropboxGetItemInfoRequest)
+> DataSourceItemModel dropboxGetItemInfo()
 
 Fetch a single drive item\'s metadata, with imported flag/count.
 
@@ -90,7 +88,7 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.dropboxGetItemInfo({
+const { status, data } = await apiInstance.dropboxGetItemInfo(
     driveId,
     driveItemId,
     chatId,
@@ -98,12 +96,10 @@ const { status, data } = await apiInstance.dropboxGetItemInfo({
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DropboxDropboxGetItemInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -142,7 +138,7 @@ Pass these as properties of one request object (`DropboxDropboxGetItemInfoReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **dropboxGetUserInfo**
-> DataSourceUserModel dropboxGetUserInfo(requestParameters: DropboxDropboxGetUserInfoRequest = {})
+> DataSourceUserModel dropboxGetUserInfo()
 
 Return the current user\'s profile on the data source.
 
@@ -159,14 +155,12 @@ const apiInstance = new Dropbox(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.dropboxGetUserInfo({
+const { status, data } = await apiInstance.dropboxGetUserInfo(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DropboxDropboxGetUserInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -198,7 +192,7 @@ Pass these as properties of one request object (`DropboxDropboxGetUserInfoReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **dropboxIsConnected**
-> boolean dropboxIsConnected(requestParameters: DropboxDropboxIsConnectedRequest = {})
+> boolean dropboxIsConnected()
 
 Report whether the current user has granted consent to browse this source.
 
@@ -215,14 +209,12 @@ const apiInstance = new Dropbox(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.dropboxIsConnected({
+const { status, data } = await apiInstance.dropboxIsConnected(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DropboxDropboxIsConnectedRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -253,7 +245,7 @@ Pass these as properties of one request object (`DropboxDropboxIsConnectedReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **dropboxListChildren**
-> Array<DataSourceItemModel> dropboxListChildren(requestParameters: DropboxDropboxListChildrenRequest)
+> Array<DataSourceItemModel> dropboxListChildren()
 
 List the immediate children of a drive item, with imported flags/counts.
 
@@ -277,7 +269,7 @@ let projectId: string; //Scope imported counts to this project. (optional) (defa
 let recursive: boolean; //Recurse into subfolders and return all descendant files. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.dropboxListChildren({
+const { status, data } = await apiInstance.dropboxListChildren(
     driveId,
     driveItemId,
     chatId,
@@ -286,12 +278,10 @@ const { status, data } = await apiInstance.dropboxListChildren({
     projectId,
     recursive,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DropboxDropboxListChildrenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -331,7 +321,7 @@ Pass these as properties of one request object (`DropboxDropboxListChildrenReque
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **dropboxListDrives**
-> Array<DataSourceDriveModel> dropboxListDrives(requestParameters: DropboxDropboxListDrivesRequest)
+> Array<DataSourceDriveModel> dropboxListDrives()
 
 List drives under a site, with imported counts per drive.
 
@@ -353,19 +343,17 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.dropboxListDrives({
+const { status, data } = await apiInstance.dropboxListDrives(
     siteId,
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DropboxDropboxListDrivesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -403,7 +391,7 @@ Pass these as properties of one request object (`DropboxDropboxListDrivesRequest
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **dropboxListRoots**
-> ResponseDropboxListRoots dropboxListRoots(requestParameters: DropboxDropboxListRootsRequest = {})
+> ResponseDropboxListRoots dropboxListRoots()
 
 List the top-level browse entries (sites or drives), with imported counts.
 
@@ -424,18 +412,16 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.dropboxListRoots({
+const { status, data } = await apiInstance.dropboxListRoots(
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DropboxDropboxListRootsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

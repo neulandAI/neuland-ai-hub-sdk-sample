@@ -13,7 +13,7 @@ All URIs are relative to */api/hub*
 |[**googledriveListRoots**](#googledrivelistroots) | **GET** /integrations/googledrive/roots | List top-level browse entries|
 
 # **googledriveCapabilities**
-> DataSourceCapabilities googledriveCapabilities(requestParameters: GoogleDriveGoogledriveCapabilitiesRequest = {})
+> DataSourceCapabilities googledriveCapabilities()
 
 Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
@@ -30,14 +30,12 @@ const apiInstance = new GoogleDrive(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.googledriveCapabilities({
+const { status, data } = await apiInstance.googledriveCapabilities(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`GoogleDriveGoogledriveCapabilitiesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -67,7 +65,7 @@ Pass these as properties of one request object (`GoogleDriveGoogledriveCapabilit
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **googledriveGetItemInfo**
-> DataSourceItemModel googledriveGetItemInfo(requestParameters: GoogleDriveGoogledriveGetItemInfoRequest)
+> DataSourceItemModel googledriveGetItemInfo()
 
 Fetch a single drive item\'s metadata, with imported flag/count.
 
@@ -90,7 +88,7 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.googledriveGetItemInfo({
+const { status, data } = await apiInstance.googledriveGetItemInfo(
     driveId,
     driveItemId,
     chatId,
@@ -98,12 +96,10 @@ const { status, data } = await apiInstance.googledriveGetItemInfo({
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`GoogleDriveGoogledriveGetItemInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -142,7 +138,7 @@ Pass these as properties of one request object (`GoogleDriveGoogledriveGetItemIn
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **googledriveGetUserInfo**
-> DataSourceUserModel googledriveGetUserInfo(requestParameters: GoogleDriveGoogledriveGetUserInfoRequest = {})
+> DataSourceUserModel googledriveGetUserInfo()
 
 Return the current user\'s profile on the data source.
 
@@ -159,14 +155,12 @@ const apiInstance = new GoogleDrive(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.googledriveGetUserInfo({
+const { status, data } = await apiInstance.googledriveGetUserInfo(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`GoogleDriveGoogledriveGetUserInfoRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -198,7 +192,7 @@ Pass these as properties of one request object (`GoogleDriveGoogledriveGetUserIn
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **googledriveIsConnected**
-> boolean googledriveIsConnected(requestParameters: GoogleDriveGoogledriveIsConnectedRequest = {})
+> boolean googledriveIsConnected()
 
 Report whether the current user has granted consent to browse this source.
 
@@ -215,14 +209,12 @@ const apiInstance = new GoogleDrive(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.googledriveIsConnected({
+const { status, data } = await apiInstance.googledriveIsConnected(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`GoogleDriveGoogledriveIsConnectedRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -253,7 +245,7 @@ Pass these as properties of one request object (`GoogleDriveGoogledriveIsConnect
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **googledriveListChildren**
-> Array<DataSourceItemModel> googledriveListChildren(requestParameters: GoogleDriveGoogledriveListChildrenRequest)
+> Array<DataSourceItemModel> googledriveListChildren()
 
 List the immediate children of a drive item, with imported flags/counts.
 
@@ -277,7 +269,7 @@ let projectId: string; //Scope imported counts to this project. (optional) (defa
 let recursive: boolean; //Recurse into subfolders and return all descendant files. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.googledriveListChildren({
+const { status, data } = await apiInstance.googledriveListChildren(
     driveId,
     driveItemId,
     chatId,
@@ -286,12 +278,10 @@ const { status, data } = await apiInstance.googledriveListChildren({
     projectId,
     recursive,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`GoogleDriveGoogledriveListChildrenRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -331,7 +321,7 @@ Pass these as properties of one request object (`GoogleDriveGoogledriveListChild
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **googledriveListDrives**
-> Array<DataSourceDriveModel> googledriveListDrives(requestParameters: GoogleDriveGoogledriveListDrivesRequest)
+> Array<DataSourceDriveModel> googledriveListDrives()
 
 List drives under a site, with imported counts per drive.
 
@@ -353,19 +343,17 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.googledriveListDrives({
+const { status, data } = await apiInstance.googledriveListDrives(
     siteId,
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`GoogleDriveGoogledriveListDrivesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -403,7 +391,7 @@ Pass these as properties of one request object (`GoogleDriveGoogledriveListDrive
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **googledriveListRoots**
-> ResponseGoogledriveListRoots googledriveListRoots(requestParameters: GoogleDriveGoogledriveListRootsRequest = {})
+> ResponseGoogledriveListRoots googledriveListRoots()
 
 List the top-level browse entries (sites or drives), with imported counts.
 
@@ -424,18 +412,16 @@ let assistantId: string; //Scope imported counts to this assistant. (optional) (
 let projectId: string; //Scope imported counts to this project. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.googledriveListRoots({
+const { status, data } = await apiInstance.googledriveListRoots(
     chatId,
     libraryId,
     assistantId,
     projectId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`GoogleDriveGoogledriveListRootsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

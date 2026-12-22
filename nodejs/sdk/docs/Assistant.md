@@ -28,7 +28,7 @@ All URIs are relative to */api/hub*
 |[**assistantsUpdateAssistantVisibility**](#assistantsupdateassistantvisibility) | **PATCH** /assistants/{assistant_id}/visibility | Set assistant (agent) visibility|
 
 # **assistantsAddLibraryToAssistant**
-> AssistantLibrary assistantsAddLibraryToAssistant(requestParameters: AssistantAssistantsAddLibraryToAssistantRequest)
+> AssistantLibrary assistantsAddLibraryToAssistant()
 
 Enables a library for a assistant by creating a new association
 
@@ -47,16 +47,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let libraryId: string; //Public id of the library to enable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsAddLibraryToAssistant({
+const { status, data } = await apiInstance.assistantsAddLibraryToAssistant(
     assistantId,
     libraryId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsAddLibraryToAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -91,7 +89,7 @@ Pass these as properties of one request object (`AssistantAssistantsAddLibraryTo
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsAddMembers**
-> Array<AssistantMemberOut> assistantsAddMembers(requestParameters: AssistantAssistantsAddMembersRequest)
+> Array<AssistantMemberOut> assistantsAddMembers(assistantMembersIn)
 
 Idempotent on re-add. A pre-existing DISCOVERED (self-joined) row is promoted to INVITED so it survives a later TENANT->PRIVATE downgrade.  Race-safe via ON CONFLICT DO UPDATE. ASSISTANT_MEMBER_ADDED fires only for rows that didn\'t exist before this call — promoting a self-joiner from DISCOVERED to INVITED is a bookkeeping change, not a new grant.
 
@@ -111,16 +109,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let assistantMembersIn: AssistantMembersIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsAddMembers({
+const { status, data } = await apiInstance.assistantsAddMembers(
     assistantId,
     assistantMembersIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsAddMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -155,7 +151,7 @@ Pass these as properties of one request object (`AssistantAssistantsAddMembersRe
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsAddTagToAssistant**
-> NeulandAssistantsTaggingOut assistantsAddTagToAssistant(requestParameters: AssistantAssistantsAddTagToAssistantRequest)
+> NeulandAssistantsTaggingOut assistantsAddTagToAssistant()
 
 Attach a tag to an assistant.
 
@@ -174,16 +170,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let tagId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsAddTagToAssistant({
+const { status, data } = await apiInstance.assistantsAddTagToAssistant(
     assistantId,
     tagId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsAddTagToAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -218,7 +212,7 @@ Pass these as properties of one request object (`AssistantAssistantsAddTagToAssi
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsAddToolToAssistant**
-> AssistantTool assistantsAddToolToAssistant(requestParameters: AssistantAssistantsAddToolToAssistantRequest)
+> AssistantTool assistantsAddToolToAssistant()
 
 Enable a tenant tool for the assistant.
 
@@ -237,16 +231,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let toolId: string; //Public id of the tool to enable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsAddToolToAssistant({
+const { status, data } = await apiInstance.assistantsAddToolToAssistant(
     assistantId,
     toolId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsAddToolToAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -281,7 +273,7 @@ Pass these as properties of one request object (`AssistantAssistantsAddToolToAss
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsConvertAssistantToTool**
-> Assistant assistantsConvertAssistantToTool(requestParameters: AssistantAssistantsConvertAssistantToToolRequest)
+> Assistant assistantsConvertAssistantToTool()
 
 Make the assistant consultable in every chat of the calling user.  Anyone the assistant is shared with may convert it, creator or not, a marketplace-installed copy included: the flag is set on the caller\'s own row, so it changes nothing for the other users it is shared with, and a catalog-sourced row is never itself written.  Pure flag flip: `is_tool` alone makes the assistant consultable via the `consult_assistant` meta-tool (see `neuland.llm.tools.builtins.consult_assistant`, which also derives the handle). Nothing is written to the global `tools` registry — per-user rows do not belong in a platform table. Form-input assistants convert too: consulting one takes the form\'s values as tool arguments and renders the instruction template server-side.
 
@@ -299,15 +291,13 @@ const apiInstance = new Assistant(configuration);
 let assistantId: string; //Public id of the assistant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsConvertAssistantToTool({
+const { status, data } = await apiInstance.assistantsConvertAssistantToTool(
     assistantId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsConvertAssistantToToolRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -342,7 +332,7 @@ Pass these as properties of one request object (`AssistantAssistantsConvertAssis
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsCreateAssistant**
-> Assistant assistantsCreateAssistant(requestParameters: AssistantAssistantsCreateAssistantRequest)
+> Assistant assistantsCreateAssistant(assistantIn)
 
 Create an assistant from a JSON payload.
 
@@ -361,15 +351,13 @@ const apiInstance = new Assistant(configuration);
 let assistantIn: AssistantIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsCreateAssistant({
+const { status, data } = await apiInstance.assistantsCreateAssistant(
     assistantIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsCreateAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -402,7 +390,7 @@ Pass these as properties of one request object (`AssistantAssistantsCreateAssist
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsDeleteAssistant**
-> assistantsDeleteAssistant(requestParameters: AssistantAssistantsDeleteAssistantRequest)
+> assistantsDeleteAssistant()
 
 Delete an assistant and orphan its associated chats.
 
@@ -420,15 +408,13 @@ const apiInstance = new Assistant(configuration);
 let assistantId: string; //Public id of the assistant to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsDeleteAssistant({
+const { status, data } = await apiInstance.assistantsDeleteAssistant(
     assistantId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsDeleteAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -462,7 +448,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsDeleteMembers**
-> assistantsDeleteMembers(requestParameters: AssistantAssistantsDeleteMembersRequest)
+> assistantsDeleteMembers(assistantMembersIn)
 
 Remove one or more users from the assistant\'s membership.
 
@@ -482,16 +468,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let assistantMembersIn: AssistantMembersIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsDeleteMembers({
+const { status, data } = await apiInstance.assistantsDeleteMembers(
     assistantId,
     assistantMembersIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsDeleteMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -527,7 +511,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsDuplicateAssistant**
-> AssistantDuplicateOut assistantsDuplicateAssistant(requestParameters: AssistantAssistantsDuplicateAssistantRequest)
+> AssistantDuplicateOut assistantsDuplicateAssistant()
 
 Copy an assistant into a new one private to the caller: its settings, tools, tags, knowledge bases and own files, never its members or chats. What the routes adding each would refuse the caller is left out and counted. The copy is not a tool: `is_tool` is each user\'s own choice.
 
@@ -547,16 +531,14 @@ let assistantId: string; //Public id of the assistant to copy. (default to undef
 let cookieName: string; // (optional) (default to undefined)
 let assistantDuplicateIn: AssistantDuplicateIn; // (optional)
 
-const { status, data } = await apiInstance.assistantsDuplicateAssistant({
+const { status, data } = await apiInstance.assistantsDuplicateAssistant(
     assistantId,
     cookieName,
     assistantDuplicateIn
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsDuplicateAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -591,7 +573,7 @@ Pass these as properties of one request object (`AssistantAssistantsDuplicateAss
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsJoinAssistant**
-> AssistantMemberOut assistantsJoinAssistant(requestParameters: AssistantAssistantsJoinAssistantRequest)
+> AssistantMemberOut assistantsJoinAssistant()
 
 self-add to a tenant-shared community assistant.
 
@@ -609,15 +591,13 @@ const apiInstance = new Assistant(configuration);
 let assistantId: string; //Public id of the assistant to join. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsJoinAssistant({
+const { status, data } = await apiInstance.assistantsJoinAssistant(
     assistantId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsJoinAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -652,7 +632,7 @@ Pass these as properties of one request object (`AssistantAssistantsJoinAssistan
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsLeaveAssitant**
-> assistantsLeaveAssitant(requestParameters: AssistantAssistantsLeaveAssitantRequest)
+> assistantsLeaveAssitant()
 
 user can leave the assistant by themselves.
 
@@ -670,15 +650,13 @@ const apiInstance = new Assistant(configuration);
 let assistantId: string; //Public id of the assistant to leave. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsLeaveAssitant({
+const { status, data } = await apiInstance.assistantsLeaveAssitant(
     assistantId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsLeaveAssitantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -712,7 +690,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsMyMemberships**
-> Array<MyAssistantMembershipOut> assistantsMyMemberships(requestParameters: AssistantAssistantsMyMembershipsRequest = {})
+> Array<MyAssistantMembershipOut> assistantsMyMemberships()
 
 The caller\'s direct memberships and the assistants they reach only through a group — what the tool badge and convert gating read.
 
@@ -729,14 +707,12 @@ const apiInstance = new Assistant(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsMyMemberships({
+const { status, data } = await apiInstance.assistantsMyMemberships(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsMyMembershipsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -767,7 +743,7 @@ Pass these as properties of one request object (`AssistantAssistantsMyMembership
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsRemoveAssistantAsTool**
-> assistantsRemoveAssistantAsTool(requestParameters: AssistantAssistantsRemoveAssistantAsToolRequest)
+> assistantsRemoveAssistantAsTool()
 
 Clear the caller\'s own `is_tool` flag; the assistant stops being consultable from their chats at once (every consultability query keys on that flag). Other users\' conversions are untouched.
 
@@ -785,15 +761,13 @@ const apiInstance = new Assistant(configuration);
 let assistantId: string; //Public id of the assistant. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsRemoveAssistantAsTool({
+const { status, data } = await apiInstance.assistantsRemoveAssistantAsTool(
     assistantId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsRemoveAssistantAsToolRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -827,7 +801,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsRemoveLibraryFromAssistant**
-> assistantsRemoveLibraryFromAssistant(requestParameters: AssistantAssistantsRemoveLibraryFromAssistantRequest)
+> assistantsRemoveLibraryFromAssistant()
 
 Disables a library from an assistant by removing the association
 
@@ -846,16 +820,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let libraryId: string; //Public id of the library to disable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsRemoveLibraryFromAssistant({
+const { status, data } = await apiInstance.assistantsRemoveLibraryFromAssistant(
     assistantId,
     libraryId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsRemoveLibraryFromAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -890,7 +862,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsRemoveMember**
-> assistantsRemoveMember(requestParameters: AssistantAssistantsRemoveMemberRequest)
+> assistantsRemoveMember()
 
 Remove a specific user from the assistant\'s membership.
 
@@ -909,16 +881,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let userId: string; //Public id of the member to remove. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsRemoveMember({
+const { status, data } = await apiInstance.assistantsRemoveMember(
     assistantId,
     userId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsRemoveMemberRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -953,7 +923,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsRemoveTagFromAssistant**
-> assistantsRemoveTagFromAssistant(requestParameters: AssistantAssistantsRemoveTagFromAssistantRequest)
+> assistantsRemoveTagFromAssistant()
 
 Detach a tag from an assistant.
 
@@ -972,16 +942,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let tagId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsRemoveTagFromAssistant({
+const { status, data } = await apiInstance.assistantsRemoveTagFromAssistant(
     assistantId,
     tagId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsRemoveTagFromAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1016,7 +984,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsRemoveToolFromAssistant**
-> assistantsRemoveToolFromAssistant(requestParameters: AssistantAssistantsRemoveToolFromAssistantRequest)
+> assistantsRemoveToolFromAssistant()
 
 Disable a tool for the assistant by removing the association.
 
@@ -1035,16 +1003,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let toolId: string; //Public id of the tool to disable. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsRemoveToolFromAssistant({
+const { status, data } = await apiInstance.assistantsRemoveToolFromAssistant(
     assistantId,
     toolId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsRemoveToolFromAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1079,7 +1045,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsRestoreAssistantVersion**
-> Assistant assistantsRestoreAssistantVersion(requestParameters: AssistantAssistantsRestoreAssistantVersionRequest)
+> Assistant assistantsRestoreAssistantVersion()
 
 Copy a version snapshot onto the live assistant and append a new version.  Restoring a version identical to the live config is a no-op: nothing is written and no version is appended, mirroring update semantics.
 
@@ -1098,16 +1064,14 @@ let assistantId: string; //Public id of the assistant to restore. (default to un
 let version: number; //Version number to restore. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsRestoreAssistantVersion({
+const { status, data } = await apiInstance.assistantsRestoreAssistantVersion(
     assistantId,
     version,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsRestoreAssistantVersionRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1142,7 +1106,7 @@ Pass these as properties of one request object (`AssistantAssistantsRestoreAssis
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsSubmitAssistant**
-> Assistant assistantsSubmitAssistant(requestParameters: AssistantAssistantsSubmitAssistantRequest)
+> Assistant assistantsSubmitAssistant()
 
 Create an assistant via multipart form, with optional knowledge-file uploads.
 
@@ -1173,7 +1137,7 @@ let inputType: AssistantInputTypeEnum; // (optional) (default to undefined)
 let formFields: string; // (optional) (default to undefined)
 let files: Array<File>; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsSubmitAssistant({
+const { status, data } = await apiInstance.assistantsSubmitAssistant(
     name,
     cookieName,
     model,
@@ -1189,12 +1153,10 @@ const { status, data } = await apiInstance.assistantsSubmitAssistant({
     inputType,
     formFields,
     files
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsSubmitAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1240,7 +1202,7 @@ Pass these as properties of one request object (`AssistantAssistantsSubmitAssist
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsUpdateAssistant**
-> Assistant assistantsUpdateAssistant(requestParameters: AssistantAssistantsUpdateAssistantRequest)
+> Assistant assistantsUpdateAssistant(assistantUpdate)
 
 Update an assistant\'s configuration.
 
@@ -1260,16 +1222,14 @@ let assistantId: string; //Public id of the assistant to update. (default to und
 let assistantUpdate: AssistantUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsUpdateAssistant({
+const { status, data } = await apiInstance.assistantsUpdateAssistant(
     assistantId,
     assistantUpdate,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsUpdateAssistantRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1304,7 +1264,7 @@ Pass these as properties of one request object (`AssistantAssistantsUpdateAssist
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsUpdateAssistantGroups**
-> Array<AssistantGroupOut> assistantsUpdateAssistantGroups(requestParameters: AssistantAssistantsUpdateAssistantGroupsRequest)
+> Array<AssistantGroupOut> assistantsUpdateAssistantGroups(assistantGroupsIn)
 
 Grant or update assistant access for user groups (replaces the current set).
 
@@ -1324,16 +1284,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let assistantGroupsIn: AssistantGroupsIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsUpdateAssistantGroups({
+const { status, data } = await apiInstance.assistantsUpdateAssistantGroups(
     assistantId,
     assistantGroupsIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsUpdateAssistantGroupsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -1368,7 +1326,7 @@ Pass these as properties of one request object (`AssistantAssistantsUpdateAssist
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsUpdateAssistantVisibility**
-> Assistant assistantsUpdateAssistantVisibility(requestParameters: AssistantAssistantsUpdateAssistantVisibilityRequest)
+> Assistant assistantsUpdateAssistantVisibility(assistantVisibilityUpdate)
 
 creator-only visibility toggle. on TENANT -> PRIVATE, revokes marketplace-added members.
 
@@ -1388,16 +1346,14 @@ let assistantId: string; //Public id of the assistant. (default to undefined)
 let assistantVisibilityUpdate: AssistantVisibilityUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.assistantsUpdateAssistantVisibility({
+const { status, data } = await apiInstance.assistantsUpdateAssistantVisibility(
     assistantId,
     assistantVisibilityUpdate,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AssistantAssistantsUpdateAssistantVisibilityRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

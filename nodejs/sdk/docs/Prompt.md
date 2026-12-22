@@ -16,7 +16,7 @@ All URIs are relative to */api/hub*
 |[**promptsUpdatePromptGroups**](#promptsupdatepromptgroups) | **PUT** /prompts/{prompt_id}/groups | Set prompt group access|
 
 # **promptfoldersCreateFolder**
-> PromptFolder promptfoldersCreateFolder(requestParameters: PromptPromptfoldersCreateFolderRequest)
+> PromptFolder promptfoldersCreateFolder(folderIn)
 
 Create a folder owned by the caller in their tenant.
 
@@ -35,15 +35,13 @@ const apiInstance = new Prompt(configuration);
 let folderIn: FolderIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptfoldersCreateFolder({
+const { status, data } = await apiInstance.promptfoldersCreateFolder(
     folderIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptfoldersCreateFolderRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -76,7 +74,7 @@ Pass these as properties of one request object (`PromptPromptfoldersCreateFolder
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptfoldersDeleteFolder**
-> promptfoldersDeleteFolder(requestParameters: PromptPromptfoldersDeleteFolderRequest)
+> promptfoldersDeleteFolder()
 
 Delete a folder; its creator only. Its items stay, unfiled from it.
 
@@ -94,15 +92,13 @@ const apiInstance = new Prompt(configuration);
 let folderId: string; //Public id of the prompt folder. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptfoldersDeleteFolder({
+const { status, data } = await apiInstance.promptfoldersDeleteFolder(
     folderId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptfoldersDeleteFolderRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -136,7 +132,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptfoldersFileItem**
-> promptfoldersFileItem(requestParameters: PromptPromptfoldersFileItemRequest)
+> promptfoldersFileItem()
 
 File an item the caller can read in one of their own folders. It moves the caller\'s earlier filing of the item, if any; colleagues\' filings of it stay where they are.
 
@@ -155,16 +151,14 @@ let folderId: string; //Public id of the prompt folder. (default to undefined)
 let itemId: string; //Public id of the prompt to file. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptfoldersFileItem({
+const { status, data } = await apiInstance.promptfoldersFileItem(
     folderId,
     itemId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptfoldersFileItemRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -199,7 +193,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptfoldersUnfileItem**
-> promptfoldersUnfileItem(requestParameters: PromptPromptfoldersUnfileItemRequest)
+> promptfoldersUnfileItem()
 
 Take an item out of one of the caller\'s folders. Works without access to the item, and on one not in the folder.
 
@@ -218,16 +212,14 @@ let folderId: string; //Public id of the prompt folder. (default to undefined)
 let itemId: string; //Public id of the prompt to file. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptfoldersUnfileItem({
+const { status, data } = await apiInstance.promptfoldersUnfileItem(
     folderId,
     itemId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptfoldersUnfileItemRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -262,7 +254,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptfoldersUpdateFolder**
-> PromptFolder promptfoldersUpdateFolder(requestParameters: PromptPromptfoldersUpdateFolderRequest)
+> PromptFolder promptfoldersUpdateFolder(folderUpdateIn)
 
 Rename a folder or make it public or private; its creator only.
 
@@ -282,16 +274,14 @@ let folderId: string; //Public id of the prompt folder. (default to undefined)
 let folderUpdateIn: FolderUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptfoldersUpdateFolder({
+const { status, data } = await apiInstance.promptfoldersUpdateFolder(
     folderId,
     folderUpdateIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptfoldersUpdateFolderRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -326,7 +316,7 @@ Pass these as properties of one request object (`PromptPromptfoldersUpdateFolder
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptsCreatePrompt**
-> Prompt promptsCreatePrompt(requestParameters: PromptPromptsCreatePromptRequest)
+> Prompt promptsCreatePrompt(promptIn)
 
 Create a saved prompt for the current user.
 
@@ -345,15 +335,13 @@ const apiInstance = new Prompt(configuration);
 let promptIn: PromptIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptsCreatePrompt({
+const { status, data } = await apiInstance.promptsCreatePrompt(
     promptIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptsCreatePromptRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -386,7 +374,7 @@ Pass these as properties of one request object (`PromptPromptsCreatePromptReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptsDeletePrompt**
-> promptsDeletePrompt(requestParameters: PromptPromptsDeletePromptRequest)
+> promptsDeletePrompt()
 
 Delete a prompt owned by the current user. Editors may not delete.
 
@@ -404,15 +392,13 @@ const apiInstance = new Prompt(configuration);
 let promptId: string; //Public id of the prompt to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptsDeletePrompt({
+const { status, data } = await apiInstance.promptsDeletePrompt(
     promptId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptsDeletePromptRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -446,7 +432,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptsOptimizePrompt**
-> PromptOptimizeOut promptsOptimizePrompt(requestParameters: PromptPromptsOptimizePromptRequest)
+> PromptOptimizeOut promptsOptimizePrompt(promptOptimizeIn)
 
 Rewrite a draft prompt into a clearer, better-structured version using an LLM.
 
@@ -465,15 +451,13 @@ const apiInstance = new Prompt(configuration);
 let promptOptimizeIn: PromptOptimizeIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptsOptimizePrompt({
+const { status, data } = await apiInstance.promptsOptimizePrompt(
     promptOptimizeIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptsOptimizePromptRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -507,7 +491,7 @@ Pass these as properties of one request object (`PromptPromptsOptimizePromptRequ
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptsUpdatePrompt**
-> Prompt promptsUpdatePrompt(requestParameters: PromptPromptsUpdatePromptRequest)
+> Prompt promptsUpdatePrompt(promptIn)
 
 Update a prompt the current user owns or has been given edit rights on.
 
@@ -527,16 +511,14 @@ let promptId: string; //Public id of the prompt to update. (default to undefined
 let promptIn: PromptIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptsUpdatePrompt({
+const { status, data } = await apiInstance.promptsUpdatePrompt(
     promptId,
     promptIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptsUpdatePromptRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -571,7 +553,7 @@ Pass these as properties of one request object (`PromptPromptsUpdatePromptReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **promptsUpdatePromptGroups**
-> Array<PromptGroupOut> promptsUpdatePromptGroups(requestParameters: PromptPromptsUpdatePromptGroupsRequest)
+> Array<PromptGroupOut> promptsUpdatePromptGroups(promptGroupsIn)
 
 Grant or update prompt access for user groups (replaces the current set).  A group is granted use of the prompt (`viewer`).
 
@@ -591,16 +573,14 @@ let promptId: string; //Public id of the prompt. (default to undefined)
 let promptGroupsIn: PromptGroupsIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.promptsUpdatePromptGroups({
+const { status, data } = await apiInstance.promptsUpdatePromptGroups(
     promptId,
     promptGroupsIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`PromptPromptsUpdatePromptGroupsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

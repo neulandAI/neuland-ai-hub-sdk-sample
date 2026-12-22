@@ -18,7 +18,7 @@ All URIs are relative to */api/hub*
 |[**documentsUploadDocuments**](#documentsuploaddocuments) | **POST** /documents | Upload documents|
 
 # **documentsCompleteUpload**
-> UploadCompleteOut documentsCompleteUpload(requestParameters: DocumentDocumentsCompleteUploadRequest)
+> UploadCompleteOut documentsCompleteUpload()
 
 Verify every declared blob landed, commit the write and start ingestion.  A 409 ``blobs_missing`` lists what to re-PUT; the session stays open for a retry. With ``drop_missing`` the files still absent are forgotten instead and the rest commits.
 
@@ -38,16 +38,14 @@ let writeId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 let uploadCompleteData: UploadCompleteData; // (optional)
 
-const { status, data } = await apiInstance.documentsCompleteUpload({
+const { status, data } = await apiInstance.documentsCompleteUpload(
     writeId,
     cookieName,
     uploadCompleteData
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsCompleteUploadRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -82,7 +80,7 @@ Pass these as properties of one request object (`DocumentDocumentsCompleteUpload
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsCopyDocuments**
-> DocumentCopyOut documentsCopyDocuments(requestParameters: DocumentDocumentsCopyDocumentsRequest)
+> DocumentCopyOut documentsCopyDocuments(documentCopyIn)
 
 Copy documents into one place, leaving the originals where they are. With no target the copies are attachments for a new chat: send their ids with its first message. A document that cannot be copied is left out and named in `skipped`.  In a chat the copies are ready at once. Elsewhere, on a Spaces tenant, their bytes are copied in the background and ingested like an upload\'s.
 
@@ -101,15 +99,13 @@ const apiInstance = new Document(configuration);
 let documentCopyIn: DocumentCopyIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsCopyDocuments({
+const { status, data } = await apiInstance.documentsCopyDocuments(
     documentCopyIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsCopyDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -143,7 +139,7 @@ Pass these as properties of one request object (`DocumentDocumentsCopyDocumentsR
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsDeleteChatDocument**
-> documentsDeleteChatDocument(requestParameters: DocumentDocumentsDeleteChatDocumentRequest)
+> documentsDeleteChatDocument()
 
 Delete a document and its associated content.
 
@@ -161,15 +157,13 @@ const apiInstance = new Document(configuration);
 let documentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsDeleteChatDocument({
+const { status, data } = await apiInstance.documentsDeleteChatDocument(
     documentId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsDeleteChatDocumentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -203,7 +197,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsDeleteDocuments**
-> BulkDeleteOut documentsDeleteDocuments(requestParameters: DocumentDocumentsDeleteDocumentsRequest)
+> BulkDeleteOut documentsDeleteDocuments(bulkDeleteRequest)
 
 Queue a bulk delete and return immediately.  Per-document access checks and row deletes run in the worker: inline they cost several serial queries each, so a large selection held the request open for minutes and a closed tab left the delete half done. The caller\'s own permission is still checked here, per document access in the task.  Connector-managed documents are named back instead of queued: the task\'s access check refuses them (``check_document_mutation_access`` answers 409), and would otherwise skip them in silence, leaving rows the caller was told had gone. One query, so the response stays constant-time.
 
@@ -222,15 +216,13 @@ const apiInstance = new Document(configuration);
 let bulkDeleteRequest: BulkDeleteRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsDeleteDocuments({
+const { status, data } = await apiInstance.documentsDeleteDocuments(
     bulkDeleteRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsDeleteDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -263,7 +255,7 @@ Pass these as properties of one request object (`DocumentDocumentsDeleteDocument
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsDocumentUsage**
-> DocumentUsageResponse documentsDocumentUsage(requestParameters: DocumentDocumentsDocumentUsageRequest)
+> DocumentUsageResponse documentsDocumentUsage(documentUsageRequest)
 
 Aggregate the tenant\'s document storage by dimension and time bucket.
 
@@ -282,15 +274,13 @@ const apiInstance = new Document(configuration);
 let documentUsageRequest: DocumentUsageRequest; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsDocumentUsage({
+const { status, data } = await apiInstance.documentsDocumentUsage(
     documentUsageRequest,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsDocumentUsageRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -324,7 +314,7 @@ Pass these as properties of one request object (`DocumentDocumentsDocumentUsageR
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsGetFile**
-> any documentsGetFile(requestParameters: DocumentDocumentsGetFileRequest)
+> any documentsGetFile()
 
 Stream a document\'s content as an attachment to authorized callers.
 
@@ -342,15 +332,13 @@ const apiInstance = new Document(configuration);
 let documentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsGetFile({
+const { status, data } = await apiInstance.documentsGetFile(
     documentId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsGetFileRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -384,7 +372,7 @@ Pass these as properties of one request object (`DocumentDocumentsGetFileRequest
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsGetText**
-> DocumentTextOut documentsGetText(requestParameters: DocumentDocumentsGetTextRequest)
+> DocumentTextOut documentsGetText()
 
 Return the text extracted from a document by the processing pipeline.  Type-agnostic: a PDF yields its extracted text, an audio/video upload yields its transcript — both are stored in the same place by the same pipeline.
 
@@ -402,15 +390,13 @@ const apiInstance = new Document(configuration);
 let documentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsGetText({
+const { status, data } = await apiInstance.documentsGetText(
     documentId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsGetTextRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -444,7 +430,7 @@ Pass these as properties of one request object (`DocumentDocumentsGetTextRequest
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsImportDocuments**
-> string documentsImportDocuments(requestParameters: DocumentDocumentsImportDocumentsRequest)
+> string documentsImportDocuments()
 
 Import drive items from a connected source as documents; returns an import token.
 
@@ -469,7 +455,7 @@ let assistantId: string; // (optional) (default to undefined)
 let messageId: string; // (optional) (default to undefined)
 let libraryId: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsImportDocuments({
+const { status, data } = await apiInstance.documentsImportDocuments(
     src,
     driveId,
     driveItemIds,
@@ -479,12 +465,10 @@ const { status, data } = await apiInstance.documentsImportDocuments({
     assistantId,
     messageId,
     libraryId
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsImportDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -526,7 +510,7 @@ Pass these as properties of one request object (`DocumentDocumentsImportDocument
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsMintUploadUrls**
-> UploadTargetsOut documentsMintUploadUrls(requestParameters: DocumentDocumentsMintUploadUrlsRequest)
+> UploadTargetsOut documentsMintUploadUrls(uploadTargetsData)
 
 Declare up to 1000 files and get a short-lived PUT URL per file.  Bytes go straight from the browser to storage; every chunk of one upload session (same ``session_id``) lands on one corpus write, which ``/documents/uploads/{write_id}/complete`` then verifies and commits.
 
@@ -545,15 +529,13 @@ const apiInstance = new Document(configuration);
 let uploadTargetsData: UploadTargetsData; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsMintUploadUrls({
+const { status, data } = await apiInstance.documentsMintUploadUrls(
     uploadTargetsData,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsMintUploadUrlsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -588,7 +570,7 @@ Pass these as properties of one request object (`DocumentDocumentsMintUploadUrls
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsRetryDocument**
-> documentsRetryDocument(requestParameters: DocumentDocumentsRetryDocumentRequest)
+> documentsRetryDocument()
 
 Re-run processing for a previously failed document.
 
@@ -606,15 +588,13 @@ const apiInstance = new Document(configuration);
 let documentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsRetryDocument({
+const { status, data } = await apiInstance.documentsRetryDocument(
     documentId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsRetryDocumentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -649,7 +629,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsUnimportDocuments**
-> documentsUnimportDocuments(requestParameters: DocumentDocumentsUnimportDocumentsRequest)
+> documentsUnimportDocuments()
 
 Delete documents previously imported from a source for the given entity.
 
@@ -673,7 +653,7 @@ let chatId: string; // (optional) (default to undefined)
 let assistantId: string; // (optional) (default to undefined)
 let libraryId: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsUnimportDocuments({
+const { status, data } = await apiInstance.documentsUnimportDocuments(
     src,
     driveId,
     driveItemIds,
@@ -682,12 +662,10 @@ const { status, data } = await apiInstance.documentsUnimportDocuments({
     chatId,
     assistantId,
     libraryId
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsUnimportDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -728,7 +706,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **documentsUploadDocuments**
-> Array<Document> documentsUploadDocuments(requestParameters: DocumentDocumentsUploadDocumentsRequest)
+> Array<Document> documentsUploadDocuments()
 
 Upload files as documents and kick off async processing for the given entity.
 
@@ -751,7 +729,7 @@ let assistantId: string; // (optional) (default to undefined)
 let messageId: string; // (optional) (default to undefined)
 let libraryId: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.documentsUploadDocuments({
+const { status, data } = await apiInstance.documentsUploadDocuments(
     files,
     cookieName,
     projectId,
@@ -759,12 +737,10 @@ const { status, data } = await apiInstance.documentsUploadDocuments({
     assistantId,
     messageId,
     libraryId
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`DocumentDocumentsUploadDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

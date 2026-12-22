@@ -12,7 +12,7 @@ All URIs are relative to */api/hub*
 |[**authSetUserCredential**](#authsetusercredential) | **PUT** /auth/connectors/{connector_id}/credential/user | Set the caller\&#39;s connector credential|
 
 # **authGetCredentialTemplate**
-> CredentialTemplateOut authGetCredentialTemplate(requestParameters: AuthConnectorAuthGetCredentialTemplateRequest)
+> CredentialTemplateOut authGetCredentialTemplate()
 
 The admin and/or user parts this connector needs and whether each is set. Never returns stored secret values — only which fields are present.
 
@@ -30,15 +30,13 @@ const apiInstance = new AuthConnector(configuration);
 let connectorId: string; //Public id of the connector whose credential is being accessed. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authGetCredentialTemplate({
+const { status, data } = await apiInstance.authGetCredentialTemplate(
     connectorId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AuthConnectorAuthGetCredentialTemplateRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -71,7 +69,7 @@ Pass these as properties of one request object (`AuthConnectorAuthGetCredentialT
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authListConnectorStatus**
-> Array<ConnectorStatusOut> authListConnectorStatus(requestParameters: AuthConnectorAuthListConnectorStatusRequest = {})
+> Array<ConnectorStatusOut> authListConnectorStatus()
 
 List the connectors the user may use with their per-user consent status.
 
@@ -88,14 +86,12 @@ const apiInstance = new AuthConnector(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authListConnectorStatus({
+const { status, data } = await apiInstance.authListConnectorStatus(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AuthConnectorAuthListConnectorStatusRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -127,7 +123,7 @@ Pass these as properties of one request object (`AuthConnectorAuthListConnectorS
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authRemoveAdminCredential**
-> authRemoveAdminCredential(requestParameters: AuthConnectorAuthRemoveAdminCredentialRequest)
+> authRemoveAdminCredential()
 
 Remove the tenant-wide (admin) credential. Admin only.
 
@@ -145,15 +141,13 @@ const apiInstance = new AuthConnector(configuration);
 let connectorId: string; //Public id of the connector whose credential is being accessed. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authRemoveAdminCredential({
+const { status, data } = await apiInstance.authRemoveAdminCredential(
     connectorId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AuthConnectorAuthRemoveAdminCredentialRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -187,7 +181,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authRevokeConsent**
-> authRevokeConsent(requestParameters: AuthConnectorAuthRevokeConsentRequest)
+> authRevokeConsent()
 
 Disconnect a connector for the caller: revoke OAuth consent for OAuth connectors, or clear the caller\'s own credential for non-OAuth ones.
 
@@ -205,15 +199,13 @@ const apiInstance = new AuthConnector(configuration);
 let connectorId: string; //Public id of the connector to revoke consent for. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authRevokeConsent({
+const { status, data } = await apiInstance.authRevokeConsent(
     connectorId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AuthConnectorAuthRevokeConsentRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -246,7 +238,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authSetAdminCredential**
-> authSetAdminCredential(requestParameters: AuthConnectorAuthSetAdminCredentialRequest)
+> authSetAdminCredential(credentialIn)
 
 Store the tenant-wide (admin) credential fields. Admin only.
 
@@ -266,16 +258,14 @@ let connectorId: string; //Public id of the connector whose credential is being 
 let credentialIn: CredentialIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authSetAdminCredential({
+const { status, data } = await apiInstance.authSetAdminCredential(
     connectorId,
     credentialIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AuthConnectorAuthSetAdminCredentialRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -310,7 +300,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authSetUserCredential**
-> authSetUserCredential(requestParameters: AuthConnectorAuthSetUserCredentialRequest)
+> authSetUserCredential(credentialIn)
 
 Store the caller\'s per-user credential fields.
 
@@ -330,16 +320,14 @@ let connectorId: string; //Public id of the connector whose credential is being 
 let credentialIn: CredentialIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.authSetUserCredential({
+const { status, data } = await apiInstance.authSetUserCredential(
     connectorId,
     credentialIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AuthConnectorAuthSetUserCredentialRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

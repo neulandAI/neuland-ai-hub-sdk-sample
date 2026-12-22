@@ -11,7 +11,7 @@ All URIs are relative to */api/hub*
 |[**customconnectorsUpdateCustomConnector**](#customconnectorsupdatecustomconnector) | **PATCH** /custom-connectors/{public_id} | Edit a custom MCP: its name, description, connection, switch, approval or trust, or tell it who signs in|
 
 # **customconnectorsCreateCustomConnectors**
-> Array<CustomConnectorOut> customconnectorsCreateCustomConnectors(requestParameters: CustomConnectorCustomconnectorsCreateCustomConnectorsRequest)
+> Array<CustomConnectorOut> customconnectorsCreateCustomConnectors(customConnectorCreate)
 
 Add MCP servers from a URL or a pasted JSON config.  A JSON config can declare several servers; all of them are added, so pasting a real config does not silently drop the entries after the first. The whole request is rejected if any entry is invalid. An OAuth server is checked for sign-in metadata and its client is set up here, once for all its users.
 
@@ -30,15 +30,13 @@ const apiInstance = new CustomConnector(configuration);
 let customConnectorCreate: CustomConnectorCreate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.customconnectorsCreateCustomConnectors({
+const { status, data } = await apiInstance.customconnectorsCreateCustomConnectors(
     customConnectorCreate,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`CustomConnectorCustomconnectorsCreateCustomConnectorsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -69,7 +67,7 @@ Pass these as properties of one request object (`CustomConnectorCustomconnectors
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **customconnectorsDeleteCustomConnector**
-> customconnectorsDeleteCustomConnector(requestParameters: CustomConnectorCustomconnectorsDeleteCustomConnectorRequest)
+> customconnectorsDeleteCustomConnector()
 
 Deletes every user\'s sign-in with it (cascade).
 
@@ -87,15 +85,13 @@ const apiInstance = new CustomConnector(configuration);
 let publicId: string; //Public id of the MCP. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.customconnectorsDeleteCustomConnector({
+const { status, data } = await apiInstance.customconnectorsDeleteCustomConnector(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`CustomConnectorCustomconnectorsDeleteCustomConnectorRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -126,7 +122,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **customconnectorsDetectCustomConnector**
-> DetectOut customconnectorsDetectCustomConnector(requestParameters: CustomConnectorCustomconnectorsDetectCustomConnectorRequest)
+> DetectOut customconnectorsDetectCustomConnector(detectIn)
 
 Connect once without signing in. A server that lists its tools needs no sign-in; one that answers 401 is checked for OAuth metadata.
 
@@ -145,15 +141,13 @@ const apiInstance = new CustomConnector(configuration);
 let detectIn: DetectIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.customconnectorsDetectCustomConnector({
+const { status, data } = await apiInstance.customconnectorsDetectCustomConnector(
     detectIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`CustomConnectorCustomconnectorsDetectCustomConnectorRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -184,7 +178,7 @@ Pass these as properties of one request object (`CustomConnectorCustomconnectors
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **customconnectorsListCustomConnectors**
-> Array<CustomConnectorOut> customconnectorsListCustomConnectors(requestParameters: CustomConnectorCustomconnectorsListCustomConnectorsRequest = {})
+> Array<CustomConnectorOut> customconnectorsListCustomConnectors()
 
 
 ### Example
@@ -200,14 +194,12 @@ const apiInstance = new CustomConnector(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.customconnectorsListCustomConnectors({
+const { status, data } = await apiInstance.customconnectorsListCustomConnectors(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`CustomConnectorCustomconnectorsListCustomConnectorsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -237,7 +229,7 @@ Pass these as properties of one request object (`CustomConnectorCustomconnectors
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **customconnectorsUpdateCustomConnector**
-> CustomConnectorOut customconnectorsUpdateCustomConnector(requestParameters: CustomConnectorCustomconnectorsUpdateCustomConnectorRequest)
+> CustomConnectorOut customconnectorsUpdateCustomConnector(customConnectorUpdate)
 
 `enabled` on an organisation MCP is the caller\'s own switch, so anyone who may use it may flip it. Everything else needs `_may_manage`; `trusted` needs `TRUST_CUSTOM_MCP` on top. A changed URL, headers or sign-in is checked against the server as when it was added, and signs everyone out.
 
@@ -257,16 +249,14 @@ let publicId: string; //Public id of the MCP. (default to undefined)
 let customConnectorUpdate: CustomConnectorUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.customconnectorsUpdateCustomConnector({
+const { status, data } = await apiInstance.customconnectorsUpdateCustomConnector(
     publicId,
     customConnectorUpdate,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`CustomConnectorCustomconnectorsUpdateCustomConnectorRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

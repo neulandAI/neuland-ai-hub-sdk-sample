@@ -11,7 +11,7 @@ All URIs are relative to */api/hub*
 |[**v1ListMessages**](#v1listmessages) | **GET** /v1/read/chats/{public_id}/messages | The chat transcript, incrementally|
 
 # **v1GetChat**
-> any v1GetChat(requestParameters: ChatReadV1GetChatRequest)
+> any v1GetChat()
 
 The chat with its project and assistant ids and the caller\'s tier.
 
@@ -29,15 +29,13 @@ const apiInstance = new ChatRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetChat({
+const { status, data } = await apiInstance.v1GetChat(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`ChatReadV1GetChatRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -69,7 +67,7 @@ Pass these as properties of one request object (`ChatReadV1GetChatRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1GetChatById**
-> any v1GetChatById(requestParameters: ChatReadV1GetChatByIdRequest)
+> any v1GetChatById()
 
 The chat with the caller\'s tier, looked up by its numeric id.
 
@@ -87,15 +85,13 @@ const apiInstance = new ChatRead(configuration);
 let chatId: number; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1GetChatById({
+const { status, data } = await apiInstance.v1GetChatById(
     chatId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`ChatReadV1GetChatByIdRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -127,7 +123,7 @@ Pass these as properties of one request object (`ChatReadV1GetChatByIdRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListChats**
-> any v1ListChats(requestParameters: ChatReadV1ListChatsRequest = {})
+> any v1ListChats()
 
 Visible chats, newest first, each with its project/assistant public id and the caller\'s tier.  Each row\'s status for the sidebar: `needs_input` while its turn waits on the user (an approval or a question), generating while `busy` and not `needs_input`.
 
@@ -159,7 +155,7 @@ let count: boolean; //Return only {\'count\': n} for the same filters. (optional
 let withCount: boolean; //Also send the total for these filters in X-Total-Count. (optional) (default to false)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListChats({
+const { status, data } = await apiInstance.v1ListChats(
     search,
     project,
     assistant,
@@ -176,12 +172,10 @@ const { status, data } = await apiInstance.v1ListChats({
     count,
     withCount,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`ChatReadV1ListChatsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -226,7 +220,7 @@ Pass these as properties of one request object (`ChatReadV1ListChatsRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListInactiveDocuments**
-> any v1ListInactiveDocuments(requestParameters: ChatReadV1ListInactiveDocumentsRequest)
+> any v1ListInactiveDocuments()
 
 Ids of the documents switched off in this chat, which its answers leave out.
 
@@ -244,15 +238,13 @@ const apiInstance = new ChatRead(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListInactiveDocuments({
+const { status, data } = await apiInstance.v1ListInactiveDocuments(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`ChatReadV1ListInactiveDocumentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -284,7 +276,7 @@ Pass these as properties of one request object (`ChatReadV1ListInactiveDocuments
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListMessages**
-> any v1ListMessages(requestParameters: ChatReadV1ListMessagesRequest)
+> any v1ListMessages()
 
 Newest messages first, with their tool calls, files and documents; `since_id` polls for newer messages and `before_id` scrolls back.
 
@@ -308,7 +300,7 @@ let embeds: boolean; //False returns only each message\'s state columns: id, pub
 let fingerprint: string; //With since_id: the last answer\'s fingerprint header, or empty for none; an unchanged page then answers an empty list. (optional) (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListMessages({
+const { status, data } = await apiInstance.v1ListMessages(
     publicId,
     sinceId,
     beforeId,
@@ -317,12 +309,10 @@ const { status, data } = await apiInstance.v1ListMessages({
     embeds,
     fingerprint,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`ChatReadV1ListMessagesRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

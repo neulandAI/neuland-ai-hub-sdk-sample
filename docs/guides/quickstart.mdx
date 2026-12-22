@@ -87,18 +87,17 @@ account; admins can also manage other users' keys.
 
   const configuration = new Configuration({ basePath: "https://api.your-domain.com" });
 
-  const { data: token } = await new Auth(configuration).authLogin({
-    grantType: "password",
-    username: "you@example.com",
-    password: "<your password>",
-  });
+  // authLogin(userAgent, xForwardedFor, sessionId, grantType, username, password)
+  const { data: token } = await new Auth(configuration).authLogin(
+    undefined, undefined, undefined, "password",
+    "you@example.com", "<your password>",
+  );
   configuration.accessToken = token.access_token;
 
-  const { data } = await new ApiKey(configuration).apiCreateKey({
-    apiKeyCreateRequest: {
-      name: "ci-pipeline",
-      description: "Used by the CI deploy job",
-    },
+  // apiCreateKey(cookieName?, apiKeyCreateRequest?) — the body is the 2nd argument.
+  const { data } = await new ApiKey(configuration).apiCreateKey(undefined, {
+    name: "ci-pipeline",
+    description: "Used by the CI deploy job",
   });
   console.log(data.key); // full secret — shown once
   ```

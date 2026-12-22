@@ -18,7 +18,7 @@ All URIs are relative to */api/hub*
 |[**usersUpsertMembers**](#usersupsertmembers) | **PUT** /users/members/{group_id} | Set user group members|
 
 # **usersActivateUser**
-> UserOut usersActivateUser(requestParameters: UserUsersActivateUserRequest)
+> UserOut usersActivateUser()
 
 Re-activate a user so they can authenticate again.
 
@@ -36,15 +36,13 @@ const apiInstance = new User(configuration);
 let userId: string; //Public id of the user to activate. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersActivateUser({
+const { status, data } = await apiInstance.usersActivateUser(
     userId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersActivateUserRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -78,7 +76,7 @@ Pass these as properties of one request object (`UserUsersActivateUserRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersCreateGroup**
-> UserGroup usersCreateGroup(requestParameters: UserUsersCreateGroupRequest)
+> UserGroup usersCreateGroup(groupIn)
 
 Create a new user group
 
@@ -97,15 +95,13 @@ const apiInstance = new User(configuration);
 let groupIn: GroupIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersCreateGroup({
+const { status, data } = await apiInstance.usersCreateGroup(
     groupIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersCreateGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -138,7 +134,7 @@ Pass these as properties of one request object (`UserUsersCreateGroupRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersCreateUser**
-> UserOut usersCreateUser(requestParameters: UserUsersCreateUserRequest)
+> UserOut usersCreateUser(userIn)
 
 Create a user in the caller\'s (or specified) tenant and send a confirmation email.
 
@@ -157,15 +153,13 @@ const apiInstance = new User(configuration);
 let userIn: UserIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersCreateUser({
+const { status, data } = await apiInstance.usersCreateUser(
     userIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersCreateUserRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -198,7 +192,7 @@ Pass these as properties of one request object (`UserUsersCreateUserRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersDeactivateUser**
-> UserOut usersDeactivateUser(requestParameters: UserUsersDeactivateUserRequest)
+> UserOut usersDeactivateUser()
 
 Deactivate a user so they can no longer authenticate; you cannot deactivate yourself.
 
@@ -216,15 +210,13 @@ const apiInstance = new User(configuration);
 let userId: string; //Public id of the user to deactivate. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersDeactivateUser({
+const { status, data } = await apiInstance.usersDeactivateUser(
     userId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersDeactivateUserRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -258,7 +250,7 @@ Pass these as properties of one request object (`UserUsersDeactivateUserRequest`
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersDeleteGroup**
-> usersDeleteGroup(requestParameters: UserUsersDeleteGroupRequest)
+> usersDeleteGroup()
 
 Delete a user group.
 
@@ -276,15 +268,13 @@ const apiInstance = new User(configuration);
 let groupId: string; //Public id of the user group to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersDeleteGroup({
+const { status, data } = await apiInstance.usersDeleteGroup(
     groupId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersDeleteGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -319,7 +309,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersDeleteUser**
-> usersDeleteUser(requestParameters: UserUsersDeleteUserRequest)
+> usersDeleteUser()
 
 Schedule permanent deletion (irreversible): deactivate + flag the user and revoke their sessions synchronously, then reassign shared resources and hard-delete async.
 
@@ -337,15 +327,13 @@ const apiInstance = new User(configuration);
 let userId: string; //Public id of the user to delete. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersDeleteUser({
+const { status, data } = await apiInstance.usersDeleteUser(
     userId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersDeleteUserRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -379,7 +367,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersGetMyself**
-> UserMeOut usersGetMyself(requestParameters: UserUsersGetMyselfRequest = {})
+> UserMeOut usersGetMyself()
 
 Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant and the roles they hold.
 
@@ -396,14 +384,12 @@ const apiInstance = new User(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersGetMyself({
+const { status, data } = await apiInstance.usersGetMyself(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersGetMyselfRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -435,7 +421,7 @@ Pass these as properties of one request object (`UserUsersGetMyselfRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersResetSsoIdentityRoute**
-> ResetSsoIdentityOut usersResetSsoIdentityRoute(requestParameters: UserUsersResetSsoIdentityRouteRequest)
+> ResetSsoIdentityOut usersResetSsoIdentityRoute()
 
 Forget the user\'s stored IdP identities and end their sessions. For a person whose directory account was recreated: their next SSO login links by email again, with the checks of a first link. A user without a stored identity is left as is.
 
@@ -453,15 +439,13 @@ const apiInstance = new User(configuration);
 let userId: string; //Public id of the user. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersResetSsoIdentityRoute({
+const { status, data } = await apiInstance.usersResetSsoIdentityRoute(
     userId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersResetSsoIdentityRouteRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -496,7 +480,7 @@ Pass these as properties of one request object (`UserUsersResetSsoIdentityRouteR
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersSyncExternalGroup**
-> GroupSyncOut usersSyncExternalGroup(requestParameters: UserUsersSyncExternalGroupRequest)
+> GroupSyncOut usersSyncExternalGroup()
 
 Reconcile an external group\'s membership against its bound directory group.
 
@@ -514,15 +498,13 @@ const apiInstance = new User(configuration);
 let groupId: string; //Public id of the external group to sync. (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersSyncExternalGroup({
+const { status, data } = await apiInstance.usersSyncExternalGroup(
     groupId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersSyncExternalGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -559,7 +541,7 @@ Pass these as properties of one request object (`UserUsersSyncExternalGroupReque
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersUpdateGroup**
-> UserGroup usersUpdateGroup(requestParameters: UserUsersUpdateGroupRequest)
+> UserGroup usersUpdateGroup(groupIn)
 
 Update an existing user group.
 
@@ -579,16 +561,14 @@ let groupId: string; //Public id of the user group to update. (default to undefi
 let groupIn: GroupIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersUpdateGroup({
+const { status, data } = await apiInstance.usersUpdateGroup(
     groupId,
     groupIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersUpdateGroupRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -624,7 +604,7 @@ Pass these as properties of one request object (`UserUsersUpdateGroupRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersUpdateUser**
-> UserOut usersUpdateUser(requestParameters: UserUsersUpdateUserRequest)
+> UserOut usersUpdateUser(userUpdateIn)
 
 Update a user\'s profile, role, tenant, or email (not for SSO accounts); password changes are restricted.
 
@@ -644,16 +624,14 @@ let userId: string; //Public id of the user to update. (default to undefined)
 let userUpdateIn: UserUpdateIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersUpdateUser({
+const { status, data } = await apiInstance.usersUpdateUser(
     userId,
     userUpdateIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersUpdateUserRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -688,7 +666,7 @@ Pass these as properties of one request object (`UserUsersUpdateUserRequest`).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **usersUpsertMembers**
-> Array<UserGroupMember> usersUpsertMembers(requestParameters: UserUsersUpsertMembersRequest)
+> Array<UserGroupMember> usersUpsertMembers(requestBody)
 
 Synchronize group members — add new ones and remove missing ones.
 
@@ -707,16 +685,14 @@ let groupId: string; //Public id of the user group to update. (default to undefi
 let requestBody: Array<string | null>; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.usersUpsertMembers({
+const { status, data } = await apiInstance.usersUpsertMembers(
     groupId,
     requestBody,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`UserUsersUpsertMembersRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

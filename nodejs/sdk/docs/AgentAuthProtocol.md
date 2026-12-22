@@ -19,7 +19,7 @@ All URIs are relative to */api/hub*
 |[**v1Waiting**](#v1waiting) | **GET** /v1/agent-approvals | Approval requests waiting on the caller|
 
 # **v1Answer**
-> { [key: string]: any; } v1Answer(requestParameters: AgentAuthProtocolV1AnswerRequest)
+> { [key: string]: any; } v1Answer()
 
 Approve some, all or none of an approval request as the session\'s user.
 
@@ -38,16 +38,14 @@ let userCode: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 let requestBody: { [key: string]: any; }; // (optional)
 
-const { status, data } = await apiInstance.v1Answer({
+const { status, data } = await apiInstance.v1Answer(
     userCode,
     cookieName,
     requestBody
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1AnswerRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -79,7 +77,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1AnswerReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1Creations**
-> Array<{ [key: string]: any; }> v1Creations(requestParameters: AgentAuthProtocolV1CreationsRequest = {})
+> Array<{ [key: string]: any; }> v1Creations()
 
 List a page of what agents created for the caller, or the tenant with MANAGE_AGENTS, newest first.
 
@@ -99,17 +97,15 @@ let limit: number; // (optional) (default to 200)
 let offset: number; // (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1Creations({
+const { status, data } = await apiInstance.v1Creations(
     agentId,
     limit,
     offset,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1CreationsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -142,7 +138,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1CreationsReq
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1Detail**
-> { [key: string]: any; } v1Detail(requestParameters: AgentAuthProtocolV1DetailRequest)
+> { [key: string]: any; } v1Detail()
 
 
 ### Example
@@ -159,15 +155,13 @@ const apiInstance = new AgentAuthProtocol(configuration);
 let userCode: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1Detail({
+const { status, data } = await apiInstance.v1Detail(
     userCode,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1DetailRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -198,7 +192,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1DetailReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1Enable**
-> { [key: string]: any; } v1Enable(requestParameters: AgentAuthProtocolV1EnableRequest)
+> { [key: string]: any; } v1Enable(requestBody)
 
 Register a runtime\'s host key and link it to the caller in one call. Idempotent per caller, name and key; a key once unlinked or revoked is refused.
 
@@ -216,15 +210,13 @@ const apiInstance = new AgentAuthProtocol(configuration);
 let requestBody: { [key: string]: any; }; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1Enable({
+const { status, data } = await apiInstance.v1Enable(
     requestBody,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1EnableRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -255,7 +247,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1EnableReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1Link**
-> { [key: string]: any; } v1Link(requestParameters: AgentAuthProtocolV1LinkRequest)
+> { [key: string]: any; } v1Link()
 
 Link a host to the caller so its agents act with the caller\'s authority.
 
@@ -273,15 +265,13 @@ const apiInstance = new AgentAuthProtocol(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1Link({
+const { status, data } = await apiInstance.v1Link(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1LinkRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -312,7 +302,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1LinkRequest`
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1ListHosts**
-> Array<{ [key: string]: any; }> v1ListHosts(requestParameters: AgentAuthProtocolV1ListHostsRequest = {})
+> Array<{ [key: string]: any; }> v1ListHosts()
 
 The tenant\'s hosts for whoever manages agents; anyone else\'s own hosts only.
 
@@ -329,14 +319,12 @@ const apiInstance = new AgentAuthProtocol(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1ListHosts({
+const { status, data } = await apiInstance.v1ListHosts(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1ListHostsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -366,7 +354,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1ListHostsReq
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1Mine**
-> Array<{ [key: string]: any; }> v1Mine(requestParameters: AgentAuthProtocolV1MineRequest = {})
+> Array<{ [key: string]: any; }> v1Mine()
 
 
 ### Example
@@ -382,14 +370,12 @@ const apiInstance = new AgentAuthProtocol(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1Mine({
+const { status, data } = await apiInstance.v1Mine(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1MineRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -419,7 +405,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1MineRequest`
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1RegisterHost**
-> { [key: string]: any; } v1RegisterHost(requestParameters: AgentAuthProtocolV1RegisterHostRequest)
+> { [key: string]: any; } v1RegisterHost(requestBody)
 
 
 ### Example
@@ -436,15 +422,13 @@ const apiInstance = new AgentAuthProtocol(configuration);
 let requestBody: { [key: string]: any; }; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RegisterHost({
+const { status, data } = await apiInstance.v1RegisterHost(
     requestBody,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1RegisterHostRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -475,7 +459,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1RegisterHost
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1RevokeHostById**
-> { [key: string]: any; } v1RevokeHostById(requestParameters: AgentAuthProtocolV1RevokeHostByIdRequest)
+> { [key: string]: any; } v1RevokeHostById()
 
 
 ### Example
@@ -492,15 +476,13 @@ const apiInstance = new AgentAuthProtocol(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RevokeHostById({
+const { status, data } = await apiInstance.v1RevokeHostById(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1RevokeHostByIdRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -531,7 +513,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1RevokeHostBy
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1RevokeMine**
-> { [key: string]: any; } v1RevokeMine(requestParameters: AgentAuthProtocolV1RevokeMineRequest)
+> { [key: string]: any; } v1RevokeMine()
 
 Permanently revoke one of the caller\'s own agents and its object access.
 
@@ -549,15 +531,13 @@ const apiInstance = new AgentAuthProtocol(configuration);
 let agentId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1RevokeMine({
+const { status, data } = await apiInstance.v1RevokeMine(
     agentId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1RevokeMineRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -588,7 +568,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1RevokeMineRe
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1TenantAgents**
-> Array<DirAgent> v1TenantAgents(requestParameters: AgentAuthProtocolV1TenantAgentsRequest = {})
+> Array<DirAgent> v1TenantAgents()
 
 One page of the caller\'s tenant\'s agents, newest first, with who answers for it.
 
@@ -607,16 +587,14 @@ let limit: number; // (optional) (default to 200)
 let offset: number; // (optional) (default to 0)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1TenantAgents({
+const { status, data } = await apiInstance.v1TenantAgents(
     limit,
     offset,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1TenantAgentsRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -648,7 +626,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1TenantAgents
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1Unlink**
-> { [key: string]: any; } v1Unlink(requestParameters: AgentAuthProtocolV1UnlinkRequest)
+> { [key: string]: any; } v1Unlink()
 
 
 ### Example
@@ -665,15 +643,13 @@ const apiInstance = new AgentAuthProtocol(configuration);
 let publicId: string; // (default to undefined)
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1Unlink({
+const { status, data } = await apiInstance.v1Unlink(
     publicId,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1UnlinkRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -704,7 +680,7 @@ Pass these as properties of one request object (`AgentAuthProtocolV1UnlinkReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v1Waiting**
-> Array<{ [key: string]: any; }> v1Waiting(requestParameters: AgentAuthProtocolV1WaitingRequest = {})
+> Array<{ [key: string]: any; }> v1Waiting()
 
 
 ### Example
@@ -720,14 +696,12 @@ const apiInstance = new AgentAuthProtocol(configuration);
 
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.v1Waiting({
+const { status, data } = await apiInstance.v1Waiting(
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`AgentAuthProtocolV1WaitingRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|

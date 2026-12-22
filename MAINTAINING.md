@@ -96,20 +96,9 @@ npx --yes @openapitools/openapi-generator-cli generate \
   -o nodejs/sdk \
   --skip-validate-spec \
   --git-user-id neulandAI --git-repo-id neuland-ai-hub-sdk-sample \
-  --additional-properties=npmName=@neulandai/neuland-hub-sdk,npmVersion=$SDK_VERSION,enumPropertyNaming=original,apiNameSuffix=,useSingleRequestParameter=true
+  --additional-properties=npmName=@neulandai/neuland-hub-sdk,npmVersion=$SDK_VERSION,enumPropertyNaming=original,apiNameSuffix=
 ( cd nodejs/sdk && npm ci --ignore-scripts && npm run build )
 ```
-
-> `useSingleRequestParameter=true` makes every Node method take one request
-> object with named properties (`auth.authLogin({ username, password })`)
-> instead of positional arguments. With positional arguments, every parameter
-> the Hub adds shifts the ones after it: a 1.4.0 call
-> `authLogin(email, password)` against the 2.0.0 signature would have sent the
-> password as the `X-Forwarded-For` header. Named properties do not shift. Do
-> not drop the option: it changes all 392 methods that take parameters. The
-> generator's docs template ignores it and still prints positional example
-> calls; the sync script rewrites them and checks every example against the
-> `*Request` interfaces in `api.ts` (`fix_node_examples`, step 5).
 
 > Keep `package-lock.json` and install with `npm ci`, not `npm install`. The
 > unpatched generated `common.ts` does not compile against axios 1.20+ with
@@ -144,12 +133,7 @@ email; see `SDK_AUTHOR_*` at the top of the script) and the generated runtime:
 Python `rest.py` strips credential headers on cross-host redirects, Python
 `from_dict` keeps only the keys it was given (a PATCH no longer nulls every
 other field), and Node `common.ts` strips credentials on cross-host redirects
-and redacts them from axios errors. It also fixes the generated examples in
-place before copying them: the Python examples import API classes from their
-module (`fix_python_examples`), and the Node examples, signature lines and
-parameter tables show the single request object (`fix_node_examples`), which
-stops with an error if an example names a method or a property that `api.ts`
-does not have. Then it writes to
+and redacts them from axios errors. Then it writes to
 `docs/sdk/python/reference/` and `docs/sdk/node/reference/`, and
 rebuilds each SDK tab's navigation: the per-resource method pages are listed
 flat in the spec's tag order (no individual headers), followed by a single

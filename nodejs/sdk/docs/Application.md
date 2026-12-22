@@ -8,7 +8,7 @@ All URIs are relative to */api/hub*
 |[**applicationsUpdateUserMembership**](#applicationsupdateusermembership) | **PUT** /applications/user/access | Set application access for users|
 
 # **applicationsUpdateGroupMembership**
-> Array<ApplicationGroupOut> applicationsUpdateGroupMembership(requestParameters: ApplicationApplicationsUpdateGroupMembershipRequest)
+> Array<ApplicationGroupOut> applicationsUpdateGroupMembership(groupAppAccessIn)
 
 Grant or update application access for a user group (tenant admin only).
 
@@ -27,15 +27,13 @@ const apiInstance = new Application(configuration);
 let groupAppAccessIn: GroupAppAccessIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.applicationsUpdateGroupMembership({
+const { status, data } = await apiInstance.applicationsUpdateGroupMembership(
     groupAppAccessIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`ApplicationApplicationsUpdateGroupMembershipRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
@@ -69,7 +67,7 @@ Pass these as properties of one request object (`ApplicationApplicationsUpdateGr
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **applicationsUpdateUserMembership**
-> Array<ApplicationMemberOut> applicationsUpdateUserMembership(requestParameters: ApplicationApplicationsUpdateUserMembershipRequest)
+> Array<ApplicationMemberOut> applicationsUpdateUserMembership(applicationAccessIn)
 
 Grant or update application access for a list of users (tenant admin only).
 
@@ -88,15 +86,13 @@ const apiInstance = new Application(configuration);
 let applicationAccessIn: ApplicationAccessIn; //
 let cookieName: string; // (optional) (default to undefined)
 
-const { status, data } = await apiInstance.applicationsUpdateUserMembership({
+const { status, data } = await apiInstance.applicationsUpdateUserMembership(
     applicationAccessIn,
     cookieName
-});
+);
 ```
 
 ### Parameters
-
-Pass these as properties of one request object (`ApplicationApplicationsUpdateUserMembershipRequest`).
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
