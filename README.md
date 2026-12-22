@@ -2,9 +2,9 @@
 
 The Neuland AI Hub SDK plus runnable sample apps that demonstrate it end-to-end.
 
-Full documentation, API reference and SDK guides: **[https://docs.neuland-hub.ai](https://docs.neuland-hub.ai)**
+Full documentation, API reference and SDK guides: **[https://legacy-docs.neuland-hub.ai](https://legacy-docs.neuland-hub.ai)**
 
-SDK 2.0.0 needs Hub `v4.0.0-rc.4` or later. Older Hubs lack endpoints the SDK calls (for example `/v1/read/chats`).
+SDK 2.0.1 needs Hub `v4.0.0-rc.4` or later. Older Hubs lack endpoints the SDK calls (for example `/v1/read/chats`).
 
 This README has two paths — pick the one that matches what you're doing:
 
@@ -42,13 +42,13 @@ with ApiClient(config) as client:
 
 `requirements.txt`:
 ```
-neuland-hub-sdk==2.0.0
+neuland-hub-sdk==2.0.1
 ```
 
 Requires Python 3.9+. On macOS with the python.org installer, run
 `Install Certificates.command` once so HTTPS works (or point `SSL_CERT_FILE`
 at a CA bundle such as certifi's).
-Full guide: [https://docs.neuland-hub.ai/sdk/python/installation](https://docs.neuland-hub.ai/sdk/python/installation)
+Full guide: [https://legacy-docs.neuland-hub.ai/sdk/python/installation](https://legacy-docs.neuland-hub.ai/sdk/python/installation)
 
 ### Node.js
 
@@ -69,7 +69,7 @@ console.log(me);
 ```
 
 Requires Node.js 18+. The example uses top-level `await`, so your project needs
-`"type": "module"` in `package.json` (or save it as `.mjs`). Full guide: [https://docs.neuland-hub.ai/sdk/node/installation](https://docs.neuland-hub.ai/sdk/node/installation)
+`"type": "module"` in `package.json` (or save it as `.mjs`). Full guide: [https://legacy-docs.neuland-hub.ai/sdk/node/installation](https://legacy-docs.neuland-hub.ai/sdk/node/installation)
 
 Ids: API methods take an object's `public_id` (a UUID). Only the filters of the
 `v1_list_*` read methods and the Query endpoint use the integer `id`.
