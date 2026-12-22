@@ -42,7 +42,8 @@
 #    removed. The Hub emits `.wellknown_jwks`, which became the private-looking
 #    `_wellknown_jwks` in Python.
 # 10. Operations the SDK does not ship are deleted from `paths`
-#    (DROPPED_OPERATIONS): the ones only a platform operator can call, the
+#    (DROPPED_OPERATIONS): the ones only a platform operator can call (or a
+#    parent organisation's admin on a sub-organisation), the
 #    ones that serve the Hub's web app, and service-to-service calls. A path
 #    item with no operation left goes with them. Component schemas only those
 #    operations used are pruned, so the SDK has no orphan models; a schema a
@@ -374,6 +375,22 @@ DROPPED_OPERATIONS = {
     ("post", "/host/rotate-key"),
     ("post", "/transcriptions/callback"),
     ("post", "/v1/agent-capabilities"),
+    # A platform operator, or the admin of a parent organisation acting on one
+    # of its sub-organisations. An organisation's own admin is refused. (14)
+    ("post", "/tarifs/"),
+    ("delete", "/tarifs/{tarif_id}"),
+    ("patch", "/tarifs/{tarif_id}"),
+    ("post", "/tenants/"),
+    ("delete", "/tenants/{tenant_id}"),
+    ("patch", "/tenants/{tenant_id}"),
+    ("delete", "/tenants/{tenant_id}/connectors/{connector_id}"),
+    ("post", "/tenants/{tenant_id}/connectors/{connector_id}"),
+    ("get", "/tenants/{tenant_id}/plugins/approvals"),
+    ("delete", "/tenants/{tenant_id}/plugins/{tool_id}/approval"),
+    ("put", "/tenants/{tenant_id}/plugins/{tool_id}/approval"),
+    ("delete", "/tenants/{tenant_id}/tarif"),
+    ("delete", "/tenants/{tenant_id}/tools/{tool_id}"),
+    ("post", "/tenants/{tenant_id}/tools/{tool_id}"),
 }
 
 # The spec of the previous release; new operations are reported against it.

@@ -93,8 +93,8 @@ Ready-made recipes for the common cases are in
 - **How do I download a converted message (PDF, DOCX, XLSX)?**
   `new Message(configuration).messagesConvertMessage(messageId, "pdf", undefined, { responseType: "arraybuffer" })`
   and write `data` to a file. Without `responseType` axios decodes the body as text.
-  The declared return type says `File`; with `arraybuffer` the `data` is an
-  `ArrayBuffer`. The same goes for every method that downloads a file
+  The declared return type says `File`; with `arraybuffer` the `data` is a
+  `Buffer` in Node.js (an `ArrayBuffer` in a browser). The same goes for every method that downloads a file
   (`documentsGetFile`, `filesDownloadFile`, `chatsConvertChat`,
   `v1ReadArtifact`, `v1DownloadSpaceFile` and the other workspace downloads):
   pass `{ responseType: "arraybuffer" }` as `options`. `llmUsageExport` returns
@@ -105,7 +105,7 @@ Ready-made recipes for the common cases are in
   ```typescript
   import { DocumentRead } from "@neulandai/neuland-hub-sdk";
 
-  async function waitUntilReady(documentId: string, timeoutMs = 300_000) {
+  async function waitUntilReady(documentId: string, timeoutMs = 1_200_000) {
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
       // publicId is the 13th argument of v1ListDocuments.
@@ -122,10 +122,18 @@ Ready-made recipes for the common cases are in
   }
   ```
 
-  This works for documents in a chat, a project or a knowledge library.
-  `documentsGetText` is not a readiness check: it returns the extracted text of
-  chat and project documents only, and always answers `404` for a document in a
-  knowledge library.
+  This works for documents in a chat, a project or a knowledge library. A chat
+  document is usually ready within seconds; a document in a knowledge library
+  can take ten minutes or more, hence the long timeout.
+  `documentsGetText` is not a readiness check: it always answers `404` for a
+  document in a knowledge library, and it can answer `404` for a chat or
+  project document that is already `COMPLETED`.
+- **Comments on a workspace file.** `v1CreateSpaceFileComment(spaceId,
+  requestBody)` takes a plain object. A new thread needs `file_key`,
+  `comment_id` (an id you generate, for example `"cm-"` plus 32 hex
+  characters), `body` and `anchor` (at least `{ quote: "..." }`); a reply takes
+  `thread_id` instead of `anchor`. `v1EditSpaceFileComment(spaceId, commentId,
+  requestBody)` takes `{ body: "..." }` or `{ resolved: true }`.
 - **Sending several libraries, documents or tools with a message.**
   `messagesSubmitMessage` takes arrays for `libraryIds`, `documentIds` and
   `disabledToolNames`. `libraryIds`, `temperature`, `model` and the other chat

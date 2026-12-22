@@ -233,8 +233,6 @@ docs/OpenFileIn.md
 docs/OutputFormat.md
 docs/Ownership.md
 docs/PlanStatus.md
-docs/PluginApprovalIn.md
-docs/PluginApprovalOut.md
 docs/Project.md
 docs/Project.md
 docs/ProjectGroupOut.md
@@ -331,10 +329,6 @@ docs/Tag.md
 docs/TagIn.md
 docs/TaggableTypeEnum.md
 docs/Tagging.md
-docs/Tarif.md
-docs/Tarif.md
-docs/TarifIn.md
-docs/TarifStatusEnum.md
 docs/Template.md
 docs/TemplateChatOut.md
 docs/TemplateIn.md
@@ -346,12 +340,10 @@ docs/TenantCell.md
 docs/TenantCellOut.md
 docs/TenantCellsIn.md
 docs/TenantDomainOut.md
-docs/TenantIn.md
 docs/TenantLLM.md
 docs/TenantModelIn.md
 docs/TenantModelOut.md
 docs/TenantOut.md
-docs/TenantPluginApprovals.md
 docs/TenantUpdateIn.md
 docs/TestSendIn.md
 docs/TestSendOut.md

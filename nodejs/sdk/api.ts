@@ -3592,20 +3592,6 @@ export const PlanStatus = {
 export type PlanStatus = typeof PlanStatus[keyof typeof PlanStatus];
 
 
-export interface PluginApprovalIn {
-    'approval': PluginApprovalInApprovalEnum;
-}
-
-export const PluginApprovalInApprovalEnum = {
-    deny: 'deny',
-} as const;
-
-export type PluginApprovalInApprovalEnum = typeof PluginApprovalInApprovalEnum[keyof typeof PluginApprovalInApprovalEnum];
-
-export interface PluginApprovalOut {
-    'tool_id': string;
-    'approval': string;
-}
 export interface Project {
     'id'?: number | null;
     /**
@@ -4869,93 +4855,6 @@ export interface Tagging {
     'tenant_id': number;
     'creator_user_id'?: number | null;
 }
-/**
- * Model for creating or updating a tarif.
- */
-export interface Tarif {
-    /**
-     * Primary key for the tarif record.
-     */
-    'id'?: number;
-    /**
-     * Public, non-enumerable external identifier for the tarif. Exposed to clients instead of the internal integer id.
-     */
-    'public_id'?: string;
-    /**
-     * Name for the tarif to be created. Max 100 characters.
-     */
-    'name': string;
-    /**
-     * The price of the tarif. This field is required.
-     */
-    'price': number;
-    'hard_limit'?: number | null;
-    'licenses'?: number | null;
-    'monthly_limit_per_license'?: number | null;
-    'soft_limit_fraction'?: number | null;
-    /**
-     * Bypass usage checks if True.
-     */
-    'is_unlimited'?: boolean;
-    'description'?: string | null;
-    /**
-     * active = offered; retired = not for new signups.
-     */
-    'status'?: TarifStatusEnum;
-    /**
-     * Whether this tarif is the default plan for new tenants.
-     */
-    'is_default'?: boolean;
-    'creator_user_id': number | null;
-    /**
-     * Timestamp when the tarif was created.
-     */
-    'created_at'?: string;
-    /**
-     * Timestamp when the tarif was last updated.
-     */
-    'updated_at'?: string;
-}
-
-
-/**
- * Model for creating or updating a tarif.
- */
-export interface TarifIn {
-    /**
-     * Name for the tarif to be created. Max 100 characters.
-     */
-    'name': string;
-    /**
-     * The price of the tarif. This field is required.
-     */
-    'price': number;
-    /**
-     * The hard limit to restrict the user.
-     */
-    'hard_limit': number;
-    'licenses'?: number | null;
-    'monthly_limit_per_license'?: number | null;
-    'soft_limit_fraction'?: number | null;
-    'status'?: TarifStatusEnum | null;
-    'expires_at'?: string | null;
-    'description'?: string | null;
-    'is_unlimited'?: boolean | null;
-}
-
-
-/**
- * Enum for Tarif status in Tarif
- */
-
-export const TarifStatusEnum = {
-    ACTIVE: 'ACTIVE',
-    RETIRED: 'RETIRED',
-} as const;
-
-export type TarifStatusEnum = typeof TarifStatusEnum[keyof typeof TarifStatusEnum];
-
-
 export interface TemplateChatOut {
     /**
      * Public id of the chat that does it.
@@ -5084,40 +4983,6 @@ export const TenantDomainOutVerifiedViaEnum = {
 
 export type TenantDomainOutVerifiedViaEnum = typeof TenantDomainOutVerifiedViaEnum[keyof typeof TenantDomainOutVerifiedViaEnum];
 
-export interface TenantIn {
-    /**
-     * Internal name of the tenant.
-     */
-    'name': string;
-    /**
-     * URL-safe unique identifier for the tenant.
-     */
-    'slug': string;
-    'domain'?: string | null;
-    'domains'?: Array<string> | null;
-    'parent_tenant_id'?: string | null;
-    'subtenants_enabled'?: boolean | null;
-    'timezone'?: string | null;
-    'locale'?: string | null;
-    'tarif_id'?: string | null;
-    'tarif_expires_at'?: string | null;
-    'max_users'?: number | null;
-    'max_projects'?: number | null;
-    'licenses'?: number | null;
-    'display_name'?: string | null;
-    'motto'?: string | null;
-    'logo_url'?: string | null;
-    'square_logo_url'?: string | null;
-    'favicon_url'?: string | null;
-    'chat_square_logo_url'?: string | null;
-    'primary_color'?: string | null;
-    'secondary_color'?: string | null;
-    'theme'?: string | null;
-    'storage_limit_gb'?: number | null;
-    'api_rate_limit'?: number | null;
-    'upstream_tenant_id'?: string | null;
-    'upstream_oidc_issuer'?: string | null;
-}
 /**
  * Availability rows for tenant-enabled LLM models.
  */
@@ -37590,297 +37455,6 @@ export class Tag extends BaseAPI {
 
 
 /**
- * Tarif - axios parameter creator
- */
-export const TarifAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * Create a new tarif plan.
-         * @summary Create a tarif plan
-         * @param {TarifIn} tarifIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tarifsCreateTarif: async (tarifIn: TarifIn, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tarifIn' is not null or undefined
-            assertParamExists('tarifsCreateTarif', 'tarifIn', tarifIn)
-            const localVarPath = `/tarifs/`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(tarifIn, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Delete a tarif plan.
-         * @summary Delete a tarif plan
-         * @param {string} tarifId Public id of the tarif to delete.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tarifsDeleteTarif: async (tarifId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tarifId' is not null or undefined
-            assertParamExists('tarifsDeleteTarif', 'tarifId', tarifId)
-            const localVarPath = `/tarifs/{tarif_id}`
-                .replace(`{${"tarif_id"}}`, encodeURIComponent(String(tarifId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Update an existing tarif plan.
-         * @summary Update a tarif plan
-         * @param {string} tarifId Public id of the tarif to update.
-         * @param {TarifIn} tarifIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tarifsUpdateTarif: async (tarifId: string, tarifIn: TarifIn, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tarifId' is not null or undefined
-            assertParamExists('tarifsUpdateTarif', 'tarifId', tarifId)
-            // verify required parameter 'tarifIn' is not null or undefined
-            assertParamExists('tarifsUpdateTarif', 'tarifIn', tarifIn)
-            const localVarPath = `/tarifs/{tarif_id}`
-                .replace(`{${"tarif_id"}}`, encodeURIComponent(String(tarifId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(tarifIn, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * Tarif - functional programming interface
- */
-export const TarifFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TarifAxiosParamCreator(configuration)
-    return {
-        /**
-         * Create a new tarif plan.
-         * @summary Create a tarif plan
-         * @param {TarifIn} tarifIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tarifsCreateTarif(tarifIn: TarifIn, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Tarif>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tarifsCreateTarif(tarifIn, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tarif.tarifsCreateTarif']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Delete a tarif plan.
-         * @summary Delete a tarif plan
-         * @param {string} tarifId Public id of the tarif to delete.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tarifsDeleteTarif(tarifId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tarifsDeleteTarif(tarifId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tarif.tarifsDeleteTarif']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Update an existing tarif plan.
-         * @summary Update a tarif plan
-         * @param {string} tarifId Public id of the tarif to update.
-         * @param {TarifIn} tarifIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tarifsUpdateTarif(tarifId: string, tarifIn: TarifIn, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Tarif>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tarifsUpdateTarif(tarifId, tarifIn, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tarif.tarifsUpdateTarif']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * Tarif - factory interface
- */
-export const TarifFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TarifFp(configuration)
-    return {
-        /**
-         * Create a new tarif plan.
-         * @summary Create a tarif plan
-         * @param {TarifIn} tarifIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tarifsCreateTarif(tarifIn: TarifIn, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Tarif> {
-            return localVarFp.tarifsCreateTarif(tarifIn, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Delete a tarif plan.
-         * @summary Delete a tarif plan
-         * @param {string} tarifId Public id of the tarif to delete.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tarifsDeleteTarif(tarifId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.tarifsDeleteTarif(tarifId, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Update an existing tarif plan.
-         * @summary Update a tarif plan
-         * @param {string} tarifId Public id of the tarif to update.
-         * @param {TarifIn} tarifIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tarifsUpdateTarif(tarifId: string, tarifIn: TarifIn, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Tarif> {
-            return localVarFp.tarifsUpdateTarif(tarifId, tarifIn, cookieName, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * Tarif - object-oriented interface
- */
-export class Tarif extends BaseAPI {
-    /**
-     * Create a new tarif plan.
-     * @summary Create a tarif plan
-     * @param {TarifIn} tarifIn 
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tarifsCreateTarif(tarifIn: TarifIn, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TarifFp(this.configuration).tarifsCreateTarif(tarifIn, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Delete a tarif plan.
-     * @summary Delete a tarif plan
-     * @param {string} tarifId Public id of the tarif to delete.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tarifsDeleteTarif(tarifId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TarifFp(this.configuration).tarifsDeleteTarif(tarifId, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Update an existing tarif plan.
-     * @summary Update a tarif plan
-     * @param {string} tarifId Public id of the tarif to update.
-     * @param {TarifIn} tarifIn 
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tarifsUpdateTarif(tarifId: string, tarifIn: TarifIn, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TarifFp(this.configuration).tarifsUpdateTarif(tarifId, tarifIn, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
  * Template - axios parameter creator
  */
 export const TemplateAxiosParamCreator = function (configuration?: Configuration) {
@@ -38551,103 +38125,6 @@ export const TenantAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Create a new tenant (platform operator or parent tenant admin).
-         * @summary Create a tenant
-         * @param {TenantIn} tenantIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsCreateTenant: async (tenantIn: TenantIn, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantIn' is not null or undefined
-            assertParamExists('tenantsCreateTenant', 'tenantIn', tenantIn)
-            const localVarPath = `/tenants/`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(tenantIn, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Enable a connector for a tenant (superadmin or parent tenant admin).
-         * @summary Enable a connector for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} connectorId Public id of the connector to enable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsCreateTenantConnector: async (tenantId: string, connectorId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsCreateTenantConnector', 'tenantId', tenantId)
-            // verify required parameter 'connectorId' is not null or undefined
-            assertParamExists('tenantsCreateTenantConnector', 'connectorId', connectorId)
-            const localVarPath = `/tenants/{tenant_id}/connectors/{connector_id}`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)))
-                .replace(`{${"connector_id"}}`, encodeURIComponent(String(connectorId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Add a model only this tenant can see and use, and enable it by default.
          * @summary Add a custom model
          * @param {string} tenantId Public id of the tenant.
@@ -38692,56 +38169,6 @@ export const TenantAxiosParamCreator = function (configuration?: Configuration) 
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(customModelIn, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Enable a tool for a tenant (superadmin or parent tenant admin).
-         * @summary Enable a tool for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the tool to enable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsCreateTenantTool: async (tenantId: string, toolId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsCreateTenantTool', 'tenantId', tenantId)
-            // verify required parameter 'toolId' is not null or undefined
-            assertParamExists('tenantsCreateTenantTool', 'toolId', toolId)
-            const localVarPath = `/tenants/{tenant_id}/tools/{tool_id}`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)))
-                .replace(`{${"tool_id"}}`, encodeURIComponent(String(toolId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -38849,102 +38276,6 @@ export const TenantAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Delete a tenant by id (superadmin or parent tenant admin).
-         * @summary Delete a tenant
-         * @param {string} tenantId Public id of the tenant to delete.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsDeleteTenant: async (tenantId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsDeleteTenant', 'tenantId', tenantId)
-            const localVarPath = `/tenants/{tenant_id}`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Disable a connector for a tenant (superadmin or parent tenant admin).
-         * @summary Disable a connector for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} connectorId Public id of the connector to disable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsDeleteTenantConnector: async (tenantId: string, connectorId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsDeleteTenantConnector', 'tenantId', tenantId)
-            // verify required parameter 'connectorId' is not null or undefined
-            assertParamExists('tenantsDeleteTenantConnector', 'connectorId', connectorId)
-            const localVarPath = `/tenants/{tenant_id}/connectors/{connector_id}`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)))
-                .replace(`{${"connector_id"}}`, encodeURIComponent(String(connectorId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Disable an LLM catalog model for a tenant.
          * @summary Disable a model for a tenant
          * @param {string} tenantId Public id of the tenant.
@@ -38961,56 +38292,6 @@ export const TenantAxiosParamCreator = function (configuration?: Configuration) 
             const localVarPath = `/tenants/{tenant_id}/models/{model_id}`
                 .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)))
                 .replace(`{${"model_id"}}`, encodeURIComponent(String(modelId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Disable a tool for a tenant (superadmin or parent tenant admin).
-         * @summary Disable a tool for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the tool to disable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsDeleteTenantTool: async (tenantId: string, toolId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsDeleteTenantTool', 'tenantId', tenantId)
-            // verify required parameter 'toolId' is not null or undefined
-            assertParamExists('tenantsDeleteTenantTool', 'toolId', toolId)
-            const localVarPath = `/tenants/{tenant_id}/tools/{tool_id}`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)))
-                .replace(`{${"tool_id"}}`, encodeURIComponent(String(toolId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -39478,52 +38759,6 @@ export const TenantAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * End the tenant\'s active tariff. The tenant is then on no plan, which the budget gate does not limit.
-         * @summary Remove a tenant\'s tariff
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsRemoveTenantTarif: async (tenantId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsRemoveTenantTarif', 'tenantId', tenantId)
-            const localVarPath = `/tenants/{tenant_id}/tarif`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * The IdP gets 401 with this token from now on.
          * @summary Revoke a SCIM bearer token
          * @param {string} tenantId Public id of the tenant.
@@ -39841,62 +39076,6 @@ export const TenantAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Update a tenant by id (superadmin or parent tenant admin).
-         * @summary Update a tenant
-         * @param {string} tenantId Public id of the tenant to update.
-         * @param {TenantUpdateIn} tenantUpdateIn 
-         * @param {boolean} [force] Allow &#x60;domains&#x60; or &#x60;domain&#x60; to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsUpdateTenant: async (tenantId: string, tenantUpdateIn: TenantUpdateIn, force?: boolean, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsUpdateTenant', 'tenantId', tenantId)
-            // verify required parameter 'tenantUpdateIn' is not null or undefined
-            assertParamExists('tenantsUpdateTenant', 'tenantUpdateIn', tenantUpdateIn)
-            const localVarPath = `/tenants/{tenant_id}`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (force !== undefined) {
-                localVarQueryParameter['force'] = force;
-            }
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(tenantUpdateIn, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Change one of the tenant\'s own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
          * @summary Edit a custom model
          * @param {string} tenantId Public id of the tenant.
@@ -40068,35 +39247,6 @@ export const TenantFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Create a new tenant (platform operator or parent tenant admin).
-         * @summary Create a tenant
-         * @param {TenantIn} tenantIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsCreateTenant(tenantIn: TenantIn, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TenantOut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsCreateTenant(tenantIn, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsCreateTenant']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Enable a connector for a tenant (superadmin or parent tenant admin).
-         * @summary Enable a connector for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} connectorId Public id of the connector to enable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsCreateTenantConnector(tenantId: string, connectorId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsCreateTenantConnector(tenantId, connectorId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsCreateTenantConnector']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Add a model only this tenant can see and use, and enable it by default.
          * @summary Add a custom model
          * @param {string} tenantId Public id of the tenant.
@@ -40109,21 +39259,6 @@ export const TenantFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsCreateTenantModel(tenantId, customModelIn, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsCreateTenantModel']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Enable a tool for a tenant (superadmin or parent tenant admin).
-         * @summary Enable a tool for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the tool to enable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsCreateTenantTool(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsCreateTenantTool(tenantId, toolId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsCreateTenantTool']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -40157,35 +39292,6 @@ export const TenantFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delete a tenant by id (superadmin or parent tenant admin).
-         * @summary Delete a tenant
-         * @param {string} tenantId Public id of the tenant to delete.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsDeleteTenant(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsDeleteTenant(tenantId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsDeleteTenant']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Disable a connector for a tenant (superadmin or parent tenant admin).
-         * @summary Disable a connector for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} connectorId Public id of the connector to disable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsDeleteTenantConnector(tenantId: string, connectorId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsDeleteTenantConnector(tenantId, connectorId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsDeleteTenantConnector']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Disable an LLM catalog model for a tenant.
          * @summary Disable a model for a tenant
          * @param {string} tenantId Public id of the tenant.
@@ -40198,21 +39304,6 @@ export const TenantFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsDeleteTenantModel(tenantId, modelId, cookieName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsDeleteTenantModel']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Disable a tool for a tenant (superadmin or parent tenant admin).
-         * @summary Disable a tool for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the tool to disable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsDeleteTenantTool(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsDeleteTenantTool(tenantId, toolId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsDeleteTenantTool']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -40347,20 +39438,6 @@ export const TenantFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * End the tenant\'s active tariff. The tenant is then on no plan, which the budget gate does not limit.
-         * @summary Remove a tenant\'s tariff
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsRemoveTenantTarif(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsRemoveTenantTarif(tenantId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsRemoveTenantTarif']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * The IdP gets 401 with this token from now on.
          * @summary Revoke a SCIM bearer token
          * @param {string} tenantId Public id of the tenant.
@@ -40454,22 +39531,6 @@ export const TenantFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Update a tenant by id (superadmin or parent tenant admin).
-         * @summary Update a tenant
-         * @param {string} tenantId Public id of the tenant to update.
-         * @param {TenantUpdateIn} tenantUpdateIn 
-         * @param {boolean} [force] Allow &#x60;domains&#x60; or &#x60;domain&#x60; to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsUpdateTenant(tenantId: string, tenantUpdateIn: TenantUpdateIn, force?: boolean, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TenantOut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsUpdateTenant(tenantId, tenantUpdateIn, force, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['Tenant.tenantsUpdateTenant']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Change one of the tenant\'s own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
          * @summary Edit a custom model
          * @param {string} tenantId Public id of the tenant.
@@ -40558,29 +39619,6 @@ export const TenantFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.tenantsCreateSsoConnection(tenantId, ssoConnectionIn, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
-         * Create a new tenant (platform operator or parent tenant admin).
-         * @summary Create a tenant
-         * @param {TenantIn} tenantIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsCreateTenant(tenantIn: TenantIn, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<TenantOut> {
-            return localVarFp.tenantsCreateTenant(tenantIn, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Enable a connector for a tenant (superadmin or parent tenant admin).
-         * @summary Enable a connector for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} connectorId Public id of the connector to enable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsCreateTenantConnector(tenantId: string, connectorId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.tenantsCreateTenantConnector(tenantId, connectorId, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Add a model only this tenant can see and use, and enable it by default.
          * @summary Add a custom model
          * @param {string} tenantId Public id of the tenant.
@@ -40591,18 +39629,6 @@ export const TenantFactory = function (configuration?: Configuration, basePath?:
          */
         tenantsCreateTenantModel(tenantId: string, customModelIn: CustomModelIn, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<CustomModelConfigOut> {
             return localVarFp.tenantsCreateTenantModel(tenantId, customModelIn, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Enable a tool for a tenant (superadmin or parent tenant admin).
-         * @summary Enable a tool for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the tool to enable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsCreateTenantTool(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.tenantsCreateTenantTool(tenantId, toolId, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
          * Its tokens stop working; its users and groups stay, managed in the Hub.
@@ -40629,29 +39655,6 @@ export const TenantFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.tenantsDeleteSsoConnection(tenantId, connectionId, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
-         * Delete a tenant by id (superadmin or parent tenant admin).
-         * @summary Delete a tenant
-         * @param {string} tenantId Public id of the tenant to delete.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsDeleteTenant(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.tenantsDeleteTenant(tenantId, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Disable a connector for a tenant (superadmin or parent tenant admin).
-         * @summary Disable a connector for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} connectorId Public id of the connector to disable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsDeleteTenantConnector(tenantId: string, connectorId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.tenantsDeleteTenantConnector(tenantId, connectorId, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Disable an LLM catalog model for a tenant.
          * @summary Disable a model for a tenant
          * @param {string} tenantId Public id of the tenant.
@@ -40662,18 +39665,6 @@ export const TenantFactory = function (configuration?: Configuration, basePath?:
          */
         tenantsDeleteTenantModel(tenantId: string, modelId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.tenantsDeleteTenantModel(tenantId, modelId, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Disable a tool for a tenant (superadmin or parent tenant admin).
-         * @summary Disable a tool for a tenant
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the tool to disable.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsDeleteTenantTool(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.tenantsDeleteTenantTool(tenantId, toolId, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
          * Get the tenant the current user belongs to.
@@ -40780,17 +39771,6 @@ export const TenantFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.tenantsRemoveTenantLibraryMember(libraryId, tenantId, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
-         * End the tenant\'s active tariff. The tenant is then on no plan, which the budget gate does not limit.
-         * @summary Remove a tenant\'s tariff
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsRemoveTenantTarif(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.tenantsRemoveTenantTarif(tenantId, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
          * The IdP gets 401 with this token from now on.
          * @summary Revoke a SCIM bearer token
          * @param {string} tenantId Public id of the tenant.
@@ -40864,19 +39844,6 @@ export const TenantFactory = function (configuration?: Configuration, basePath?:
          */
         tenantsUpdateSsoConnection(tenantId: string, connectionId: string, ssoConnectionUpdateIn: SsoConnectionUpdateIn, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<SsoConnectionOut> {
             return localVarFp.tenantsUpdateSsoConnection(tenantId, connectionId, ssoConnectionUpdateIn, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Update a tenant by id (superadmin or parent tenant admin).
-         * @summary Update a tenant
-         * @param {string} tenantId Public id of the tenant to update.
-         * @param {TenantUpdateIn} tenantUpdateIn 
-         * @param {boolean} [force] Allow &#x60;domains&#x60; or &#x60;domain&#x60; to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsUpdateTenant(tenantId: string, tenantUpdateIn: TenantUpdateIn, force?: boolean, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<TenantOut> {
-            return localVarFp.tenantsUpdateTenant(tenantId, tenantUpdateIn, force, cookieName, options).then((request) => request(axios, basePath));
         },
         /**
          * Change one of the tenant\'s own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
@@ -40963,31 +39930,6 @@ export class Tenant extends BaseAPI {
     }
 
     /**
-     * Create a new tenant (platform operator or parent tenant admin).
-     * @summary Create a tenant
-     * @param {TenantIn} tenantIn 
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsCreateTenant(tenantIn: TenantIn, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantFp(this.configuration).tenantsCreateTenant(tenantIn, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Enable a connector for a tenant (superadmin or parent tenant admin).
-     * @summary Enable a connector for a tenant
-     * @param {string} tenantId Public id of the tenant.
-     * @param {string} connectorId Public id of the connector to enable.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsCreateTenantConnector(tenantId: string, connectorId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantFp(this.configuration).tenantsCreateTenantConnector(tenantId, connectorId, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Add a model only this tenant can see and use, and enable it by default.
      * @summary Add a custom model
      * @param {string} tenantId Public id of the tenant.
@@ -40998,19 +39940,6 @@ export class Tenant extends BaseAPI {
      */
     public tenantsCreateTenantModel(tenantId: string, customModelIn: CustomModelIn, cookieName?: string | null, options?: RawAxiosRequestConfig) {
         return TenantFp(this.configuration).tenantsCreateTenantModel(tenantId, customModelIn, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Enable a tool for a tenant (superadmin or parent tenant admin).
-     * @summary Enable a tool for a tenant
-     * @param {string} tenantId Public id of the tenant.
-     * @param {string} toolId Public id of the tool to enable.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsCreateTenantTool(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantFp(this.configuration).tenantsCreateTenantTool(tenantId, toolId, cookieName, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -41040,31 +39969,6 @@ export class Tenant extends BaseAPI {
     }
 
     /**
-     * Delete a tenant by id (superadmin or parent tenant admin).
-     * @summary Delete a tenant
-     * @param {string} tenantId Public id of the tenant to delete.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsDeleteTenant(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantFp(this.configuration).tenantsDeleteTenant(tenantId, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Disable a connector for a tenant (superadmin or parent tenant admin).
-     * @summary Disable a connector for a tenant
-     * @param {string} tenantId Public id of the tenant.
-     * @param {string} connectorId Public id of the connector to disable.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsDeleteTenantConnector(tenantId: string, connectorId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantFp(this.configuration).tenantsDeleteTenantConnector(tenantId, connectorId, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Disable an LLM catalog model for a tenant.
      * @summary Disable a model for a tenant
      * @param {string} tenantId Public id of the tenant.
@@ -41075,19 +39979,6 @@ export class Tenant extends BaseAPI {
      */
     public tenantsDeleteTenantModel(tenantId: string, modelId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
         return TenantFp(this.configuration).tenantsDeleteTenantModel(tenantId, modelId, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Disable a tool for a tenant (superadmin or parent tenant admin).
-     * @summary Disable a tool for a tenant
-     * @param {string} tenantId Public id of the tenant.
-     * @param {string} toolId Public id of the tool to disable.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsDeleteTenantTool(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantFp(this.configuration).tenantsDeleteTenantTool(tenantId, toolId, cookieName, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -41204,18 +40095,6 @@ export class Tenant extends BaseAPI {
     }
 
     /**
-     * End the tenant\'s active tariff. The tenant is then on no plan, which the budget gate does not limit.
-     * @summary Remove a tenant\'s tariff
-     * @param {string} tenantId Public id of the tenant.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsRemoveTenantTarif(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantFp(this.configuration).tenantsRemoveTenantTarif(tenantId, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * The IdP gets 401 with this token from now on.
      * @summary Revoke a SCIM bearer token
      * @param {string} tenantId Public id of the tenant.
@@ -41297,20 +40176,6 @@ export class Tenant extends BaseAPI {
     }
 
     /**
-     * Update a tenant by id (superadmin or parent tenant admin).
-     * @summary Update a tenant
-     * @param {string} tenantId Public id of the tenant to update.
-     * @param {TenantUpdateIn} tenantUpdateIn 
-     * @param {boolean} [force] Allow &#x60;domains&#x60; or &#x60;domain&#x60; to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsUpdateTenant(tenantId: string, tenantUpdateIn: TenantUpdateIn, force?: boolean, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantFp(this.configuration).tenantsUpdateTenant(tenantId, tenantUpdateIn, force, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Change one of the tenant\'s own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
      * @summary Edit a custom model
      * @param {string} tenantId Public id of the tenant.
@@ -41334,310 +40199,6 @@ export class Tenant extends BaseAPI {
      */
     public tenantsVerifyCurrentTenantDomain(domain: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
         return TenantFp(this.configuration).tenantsVerifyCurrentTenantDomain(domain, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * TenantPluginApprovals - axios parameter creator
- */
-export const TenantPluginApprovalsAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * 
-         * @summary Remove a tenant\'s approval for a plugin (nnext\'s own rule applies)
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the plugin\&#39;s tool row.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsDeletePluginApproval: async (tenantId: string, toolId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsDeletePluginApproval', 'tenantId', tenantId)
-            // verify required parameter 'toolId' is not null or undefined
-            assertParamExists('tenantsDeletePluginApproval', 'toolId', toolId)
-            const localVarPath = `/tenants/{tenant_id}/plugins/{tool_id}/approval`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)))
-                .replace(`{${"tool_id"}}`, encodeURIComponent(String(toolId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary List a tenant\'s plugin approvals
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsListPluginApprovals: async (tenantId: string, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsListPluginApprovals', 'tenantId', tenantId)
-            const localVarPath = `/tenants/{tenant_id}/plugins/approvals`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Set a tenant\'s approval for a plugin
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the plugin\&#39;s tool row.
-         * @param {PluginApprovalIn} pluginApprovalIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsSetPluginApproval: async (tenantId: string, toolId: string, pluginApprovalIn: PluginApprovalIn, cookieName?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'tenantId' is not null or undefined
-            assertParamExists('tenantsSetPluginApproval', 'tenantId', tenantId)
-            // verify required parameter 'toolId' is not null or undefined
-            assertParamExists('tenantsSetPluginApproval', 'toolId', toolId)
-            // verify required parameter 'pluginApprovalIn' is not null or undefined
-            assertParamExists('tenantsSetPluginApproval', 'pluginApprovalIn', pluginApprovalIn)
-            const localVarPath = `/tenants/{tenant_id}/plugins/{tool_id}/approval`
-                .replace(`{${"tenant_id"}}`, encodeURIComponent(String(tenantId)))
-                .replace(`{${"tool_id"}}`, encodeURIComponent(String(toolId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication APIKeyHeader required
-            await setApiKeyToObject(localVarHeaderParameter, "X-API-KEY", configuration)
-
-            // authentication OAuth2PasswordBearer required
-            // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2PasswordBearer", [], configuration)
-
-            if (cookieName !== undefined) {
-                localVarQueryParameter['cookie_name'] = cookieName;
-            }
-
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(pluginApprovalIn, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TenantPluginApprovals - functional programming interface
- */
-export const TenantPluginApprovalsFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TenantPluginApprovalsAxiosParamCreator(configuration)
-    return {
-        /**
-         * 
-         * @summary Remove a tenant\'s approval for a plugin (nnext\'s own rule applies)
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the plugin\&#39;s tool row.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsDeletePluginApproval(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsDeletePluginApproval(tenantId, toolId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TenantPluginApprovals.tenantsDeletePluginApproval']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary List a tenant\'s plugin approvals
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsListPluginApprovals(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PluginApprovalOut>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsListPluginApprovals(tenantId, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TenantPluginApprovals.tenantsListPluginApprovals']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Set a tenant\'s approval for a plugin
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the plugin\&#39;s tool row.
-         * @param {PluginApprovalIn} pluginApprovalIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async tenantsSetPluginApproval(tenantId: string, toolId: string, pluginApprovalIn: PluginApprovalIn, cookieName?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.tenantsSetPluginApproval(tenantId, toolId, pluginApprovalIn, cookieName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TenantPluginApprovals.tenantsSetPluginApproval']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * TenantPluginApprovals - factory interface
- */
-export const TenantPluginApprovalsFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TenantPluginApprovalsFp(configuration)
-    return {
-        /**
-         * 
-         * @summary Remove a tenant\'s approval for a plugin (nnext\'s own rule applies)
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the plugin\&#39;s tool row.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsDeletePluginApproval(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.tenantsDeletePluginApproval(tenantId, toolId, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary List a tenant\'s plugin approvals
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsListPluginApprovals(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Array<PluginApprovalOut>> {
-            return localVarFp.tenantsListPluginApprovals(tenantId, cookieName, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Set a tenant\'s approval for a plugin
-         * @param {string} tenantId Public id of the tenant.
-         * @param {string} toolId Public id of the plugin\&#39;s tool row.
-         * @param {PluginApprovalIn} pluginApprovalIn 
-         * @param {string | null} [cookieName] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        tenantsSetPluginApproval(tenantId: string, toolId: string, pluginApprovalIn: PluginApprovalIn, cookieName?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.tenantsSetPluginApproval(tenantId, toolId, pluginApprovalIn, cookieName, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TenantPluginApprovals - object-oriented interface
- */
-export class TenantPluginApprovals extends BaseAPI {
-    /**
-     * 
-     * @summary Remove a tenant\'s approval for a plugin (nnext\'s own rule applies)
-     * @param {string} tenantId Public id of the tenant.
-     * @param {string} toolId Public id of the plugin\&#39;s tool row.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsDeletePluginApproval(tenantId: string, toolId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantPluginApprovalsFp(this.configuration).tenantsDeletePluginApproval(tenantId, toolId, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary List a tenant\'s plugin approvals
-     * @param {string} tenantId Public id of the tenant.
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsListPluginApprovals(tenantId: string, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantPluginApprovalsFp(this.configuration).tenantsListPluginApprovals(tenantId, cookieName, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Set a tenant\'s approval for a plugin
-     * @param {string} tenantId Public id of the tenant.
-     * @param {string} toolId Public id of the plugin\&#39;s tool row.
-     * @param {PluginApprovalIn} pluginApprovalIn 
-     * @param {string | null} [cookieName] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public tenantsSetPluginApproval(tenantId: string, toolId: string, pluginApprovalIn: PluginApprovalIn, cookieName?: string | null, options?: RawAxiosRequestConfig) {
-        return TenantPluginApprovalsFp(this.configuration).tenantsSetPluginApproval(tenantId, toolId, pluginApprovalIn, cookieName, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

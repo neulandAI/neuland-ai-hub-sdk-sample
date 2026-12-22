@@ -228,8 +228,6 @@ docs/OpenFileIn.md
 docs/OutputFormat.md
 docs/Ownership.md
 docs/PlanStatus.md
-docs/PluginApprovalIn.md
-docs/PluginApprovalOut.md
 docs/Project.md
 docs/Project.md
 docs/ProjectGroupOut.md
@@ -326,10 +324,6 @@ docs/Tag.md
 docs/TagIn.md
 docs/TaggableTypeEnum.md
 docs/Tagging.md
-docs/Tarif.md
-docs/Tarif.md
-docs/TarifIn.md
-docs/TarifStatusEnum.md
 docs/Template.md
 docs/TemplateChatOut.md
 docs/TemplateIn.md
@@ -341,12 +335,10 @@ docs/TenantCell.md
 docs/TenantCellOut.md
 docs/TenantCellsIn.md
 docs/TenantDomainOut.md
-docs/TenantIn.md
 docs/TenantLLM.md
 docs/TenantModelIn.md
 docs/TenantModelOut.md
 docs/TenantOut.md
-docs/TenantPluginApprovals.md
 docs/TenantUpdateIn.md
 docs/TestSendIn.md
 docs/TestSendOut.md
@@ -465,10 +457,8 @@ neuland_hub_sdk/api/sharepoint_v1.py
 neuland_hub_sdk/api/sharing.py
 neuland_hub_sdk/api/spaces.py
 neuland_hub_sdk/api/tag.py
-neuland_hub_sdk/api/tarif.py
 neuland_hub_sdk/api/template.py
 neuland_hub_sdk/api/tenant.py
-neuland_hub_sdk/api/tenant_plugin_approvals.py
 neuland_hub_sdk/api/transcription.py
 neuland_hub_sdk/api/usage.py
 neuland_hub_sdk/api/user.py
@@ -671,8 +661,6 @@ neuland_hub_sdk/models/open_file_in.py
 neuland_hub_sdk/models/output_format.py
 neuland_hub_sdk/models/ownership.py
 neuland_hub_sdk/models/plan_status.py
-neuland_hub_sdk/models/plugin_approval_in.py
-neuland_hub_sdk/models/plugin_approval_out.py
 neuland_hub_sdk/models/project.py
 neuland_hub_sdk/models/project_group_out.py
 neuland_hub_sdk/models/project_groups_in.py
@@ -752,9 +740,6 @@ neuland_hub_sdk/models/tag.py
 neuland_hub_sdk/models/tag_in.py
 neuland_hub_sdk/models/taggable_type_enum.py
 neuland_hub_sdk/models/tagging.py
-neuland_hub_sdk/models/tarif.py
-neuland_hub_sdk/models/tarif_in.py
-neuland_hub_sdk/models/tarif_status_enum.py
 neuland_hub_sdk/models/template_chat_out.py
 neuland_hub_sdk/models/template_in.py
 neuland_hub_sdk/models/template_notes_out.py
@@ -764,7 +749,6 @@ neuland_hub_sdk/models/tenant_cell.py
 neuland_hub_sdk/models/tenant_cell_out.py
 neuland_hub_sdk/models/tenant_cells_in.py
 neuland_hub_sdk/models/tenant_domain_out.py
-neuland_hub_sdk/models/tenant_in.py
 neuland_hub_sdk/models/tenant_llm.py
 neuland_hub_sdk/models/tenant_model_in.py
 neuland_hub_sdk/models/tenant_model_out.py

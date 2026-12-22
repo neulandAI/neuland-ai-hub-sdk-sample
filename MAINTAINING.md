@@ -29,7 +29,8 @@ declare (`REQUEST_BODY_OVERRIDES`: `/v1/chat/completions` and the workspace
 file comments), query parameters dropped where they would
 shift Node's positional `options` argument, operation ids that give an
 unusable method name (`.wellknown_jwks`), and operations the SDK does not ship
-(`DROPPED_OPERATIONS`: platform-operator-only, web-app-only and
+(`DROPPED_OPERATIONS`: platform-operator-only (including those a parent
+organisation's admin may call on a sub-organisation), web-app-only and
 service-to-service endpoints), removed together with the models only they
 used, form fields that must stay the first arguments (`FORM_FIELD_ORDER`:
 `username` and `password` of `POST /auth/token`), the pattern removed from

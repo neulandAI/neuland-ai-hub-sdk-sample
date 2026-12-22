@@ -4,11 +4,11 @@ Python (`neuland-hub-sdk`) and Node (`@neulandai/neuland-hub-sdk`) share one ver
 
 ## 2.0.0
 
-Generated from Hub `v4.0.0-rc.4`. A breaking release: 70 methods that 1.4.0 shipped are
+Generated from Hub `v4.0.0-rc.4`. A breaking release: 80 methods that 1.4.0 shipped are
 removed, and a few signatures changed with the Hub. Read "Removed" and "Changed" before
 upgrading from 1.4.0.
 
-The SDK now has 395 methods (1.4.0: 305): 235 carried over from 1.4.0, 160 new.
+The SDK now has 381 methods (1.4.0: 305): 225 carried over from 1.4.0, 156 new.
 
 ### Added
 
@@ -51,8 +51,7 @@ The SDK now has 395 methods (1.4.0: 305): 235 carried over from 1.4.0, 160 new.
   `tenantsCreateTenantModel`, `tenantsUpdateTenantModel`, `tenantsTestTenantModel`,
   `tenantsGetTenantModelConfig`), SSO connections (7 methods, `tenantsListSsoConnections`
   ...), SCIM connections and tokens (7 methods, `tenantsListScimConnections` ...),
-  `tenantsVerifyCurrentTenantDomain`, `tenantsRemoveTenantTarif`, plugin approvals (class
-  `TenantPluginApprovals`), sandbox network rules (class `SandboxNetwork`), tenant
+  `tenantsVerifyCurrentTenantDomain`, sandbox network rules (class `SandboxNetwork`), tenant
   notification settings (class `Notification`), `usersResetSsoIdentityRoute`.
 - **Own usage** (class `Usage`): `llmMyUsageSummary`, `llmMyDailyUsage`,
   `llmMyUsageBreakdown`, `llmMyAgentsUsage`, `llmMyUsageMonths`, `llmMyData`; and
@@ -76,7 +75,7 @@ The SDK now has 395 methods (1.4.0: 305): 235 carried over from 1.4.0, 160 new.
   `formData`, `formFields`, `playground` and `disabledToolNames` move one place. New at the
   end, before `options`: `pluginApprovals`, `autoMode`, `annotations`, `attachments`,
   `clientAttachment`, `openFiles`.
-- **Node: `tenantsUpdateTenant` and `tenantsUpdateCurrentTenant` have a new `force` argument
+- **Node: `tenantsUpdateCurrentTenant` has a new `force` argument
   before `cookieName`.** A call that passes `cookieName` or `options` must add `undefined`
   for `force`.
 - **Node: `transcriptionsCreateTranscription` has new `language`, `diarize` and `prompt`
@@ -131,7 +130,7 @@ Found while testing 2.0.0 against a Hub, in methods that are new in this release
 
 ### Removed
 
-70 methods that 1.4.0 shipped. They are out of scope for the SDK; they are removed
+80 methods that 1.4.0 shipped. They are out of scope for the SDK; they are removed
 from the SDK only, the Hub still has the endpoints. Node name / Python name, by class.
 
 Only a platform operator can call these (37):
@@ -204,23 +203,38 @@ of the web app (32):
 - `User`: `usersResetPassword` / `users_reset_password`, `usersUpsertMyPreferences` /
   `users_upsert_my_preferences`.
 
+Only a platform operator, or the admin of a parent organisation acting on one of its
+sub-organisations, can call these; an organisation's own admin is refused (10):
+
+- `Tarif`: `tarifsCreateTarif` / `tarifs_create_tarif`, `tarifsDeleteTarif` /
+  `tarifs_delete_tarif`, `tarifsUpdateTarif` / `tarifs_update_tarif`.
+- `Tenant`: `tenantsCreateTenant` / `tenants_create_tenant`, `tenantsDeleteTenant` /
+  `tenants_delete_tenant`, `tenantsUpdateTenant` / `tenants_update_tenant`,
+  `tenantsCreateTenantConnector` / `tenants_create_tenant_connector`,
+  `tenantsDeleteTenantConnector` / `tenants_delete_tenant_connector`,
+  `tenantsCreateTenantTool` / `tenants_create_tenant_tool`, `tenantsDeleteTenantTool` /
+  `tenants_delete_tenant_tool`. To change your own organisation, use
+  `tenantsUpdateCurrentTenant` / `tenants_update_current_tenant`.
+
 A service callback, called by the transcription service (1):
 
 - `Transcription`: `transcriptionsTranscriptionCallback` /
   `transcriptions_transcription_callback`.
 
-The classes `Atlassian`, `LlmCatalog`, `LlmSetting`, `Storage`, `System`, `Tool` and
-`ToolAction` had no other methods and are gone. So are 54 models that only the removed
+The classes `Atlassian`, `LlmCatalog`, `LlmSetting`, `Storage`, `System`, `Tarif`, `Tool`
+and `ToolAction` had no other methods and are gone. So are 57 models that only the removed
 methods used (for example `TokenOut`, `SsoExchangeIn`, `ToolCreate`, `LLMSettingsIn`,
-`SystemSettings`, `SendEmailRequest`), and `ProjectMember`, which the Hub replaced with
+`SystemSettings`, `SendEmailRequest`, `TenantIn`, `TarifIn`), and `ProjectMember`, which the Hub replaced with
 `ProjectMemberOut`.
 
 ### Not included
 
-63 endpoints that are new in the Hub since 1.4.0 are left out, for the same three reasons:
+67 endpoints that are new in the Hub since 1.4.0 are left out, for the same reasons:
 
 - **Platform operator only (3):** verifying a domain of another tenant, and reading or
   switching a tenant's sandbox network.
+- **Platform operator or parent organisation's admin (4):** plugin approvals for an
+  organisation (3) and removing an organisation's tariff.
 - **Web app only (47):** Spaces live documents, canvases, presence, the Office pane, sandbox
   hosts, reach and auto mode, chat trace (27 endpoints under `/v1/spaces/`); the user's
   notification inbox and preferences (7 under `/v1/notifications/`); confirming the

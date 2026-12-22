@@ -61,7 +61,6 @@
           "sdk/python/reference/endpoints/Nextcloud",
           "sdk/python/reference/endpoints/Application",
           "sdk/python/reference/endpoints/ApiKey",
-          "sdk/python/reference/endpoints/Tarif",
           "sdk/python/reference/endpoints/Alert",
           "sdk/python/reference/endpoints/ProjectRead",
           "sdk/python/reference/endpoints/ChatRead",
@@ -97,7 +96,6 @@
           "sdk/python/reference/endpoints/SharepointV1",
           "sdk/python/reference/endpoints/Sharing",
           "sdk/python/reference/endpoints/Spaces",
-          "sdk/python/reference/endpoints/TenantPluginApprovals",
           "sdk/python/reference/endpoints/Usage",
           "sdk/python/reference/endpoints/WellKnown",
           "sdk/python/reference/endpoints/Workflow",
@@ -164,8 +162,6 @@
                   "sdk/python/reference/models/LLMConnectionTestOut",
                   "sdk/python/reference/models/ModelSourceEnum",
                   "sdk/python/reference/models/OAuth2ProviderEnum",
-                  "sdk/python/reference/models/PluginApprovalIn",
-                  "sdk/python/reference/models/PluginApprovalOut",
                   "sdk/python/reference/models/ScimConnectionIn",
                   "sdk/python/reference/models/ScimConnectionOut",
                   "sdk/python/reference/models/ScimConnectionUpdateIn",
@@ -179,7 +175,6 @@
                   "sdk/python/reference/models/SsoInitOut",
                   "sdk/python/reference/models/SsoLinkedDomainOut",
                   "sdk/python/reference/models/TenantDomainOut",
-                  "sdk/python/reference/models/TenantIn",
                   "sdk/python/reference/models/TenantLLM",
                   "sdk/python/reference/models/TenantModelIn",
                   "sdk/python/reference/models/TenantModelOut",
@@ -437,13 +432,6 @@
                   "sdk/python/reference/models/ApiKeyCreateRequest",
                   "sdk/python/reference/models/ApiKeyCreateResponse",
                   "sdk/python/reference/models/ApiKeyObject"
-                ]
-              },
-              {
-                "group": "Tarif",
-                "pages": [
-                  "sdk/python/reference/models/TarifIn",
-                  "sdk/python/reference/models/TarifStatusEnum"
                 ]
               },
               {
@@ -735,7 +723,6 @@
           "sdk/node/reference/endpoints/Nextcloud",
           "sdk/node/reference/endpoints/Application",
           "sdk/node/reference/endpoints/ApiKey",
-          "sdk/node/reference/endpoints/Tarif",
           "sdk/node/reference/endpoints/Alert",
           "sdk/node/reference/endpoints/ProjectRead",
           "sdk/node/reference/endpoints/ChatRead",
@@ -771,7 +758,6 @@
           "sdk/node/reference/endpoints/SharepointV1",
           "sdk/node/reference/endpoints/Sharing",
           "sdk/node/reference/endpoints/Spaces",
-          "sdk/node/reference/endpoints/TenantPluginApprovals",
           "sdk/node/reference/endpoints/Usage",
           "sdk/node/reference/endpoints/WellKnown",
           "sdk/node/reference/endpoints/Workflow",
@@ -838,8 +824,6 @@
                   "sdk/node/reference/models/LLMConnectionTestOut",
                   "sdk/node/reference/models/ModelSourceEnum",
                   "sdk/node/reference/models/OAuth2ProviderEnum",
-                  "sdk/node/reference/models/PluginApprovalIn",
-                  "sdk/node/reference/models/PluginApprovalOut",
                   "sdk/node/reference/models/ScimConnectionIn",
                   "sdk/node/reference/models/ScimConnectionOut",
                   "sdk/node/reference/models/ScimConnectionUpdateIn",
@@ -853,7 +837,6 @@
                   "sdk/node/reference/models/SsoInitOut",
                   "sdk/node/reference/models/SsoLinkedDomainOut",
                   "sdk/node/reference/models/TenantDomainOut",
-                  "sdk/node/reference/models/TenantIn",
                   "sdk/node/reference/models/TenantLLM",
                   "sdk/node/reference/models/TenantModelIn",
                   "sdk/node/reference/models/TenantModelOut",
@@ -1111,13 +1094,6 @@
                   "sdk/node/reference/models/ApiKeyCreateRequest",
                   "sdk/node/reference/models/ApiKeyCreateResponse",
                   "sdk/node/reference/models/ApiKeyObject"
-                ]
-              },
-              {
-                "group": "Tarif",
-                "pages": [
-                  "sdk/node/reference/models/TarifIn",
-                  "sdk/node/reference/models/TarifStatusEnum"
                 ]
               },
               {

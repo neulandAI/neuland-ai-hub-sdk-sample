@@ -51,10 +51,8 @@ from neuland_hub_sdk.api.sharepoint import Sharepoint
 from neuland_hub_sdk.api.sharepoint_v1 import SharepointV1
 from neuland_hub_sdk.api.sharing import Sharing
 from neuland_hub_sdk.api.tag import Tag
-from neuland_hub_sdk.api.tarif import Tarif
 from neuland_hub_sdk.api.template import Template
 from neuland_hub_sdk.api.tenant import Tenant
-from neuland_hub_sdk.api.tenant_plugin_approvals import TenantPluginApprovals
 from neuland_hub_sdk.api.transcription import Transcription
 from neuland_hub_sdk.api.usage import Usage
 from neuland_hub_sdk.api.user import User

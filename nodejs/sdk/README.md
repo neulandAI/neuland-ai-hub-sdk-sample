@@ -370,9 +370,6 @@ Class | Method | HTTP request | Description
 *Tag* | [**tagsDeleteTag**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tag.md#tagsdeletetag) | **DELETE** /tags/{tag_id} | Delete a tag
 *Tag* | [**tagsNewTag**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tag.md#tagsnewtag) | **POST** /tags/ | Create a tag
 *Tag* | [**tagsUpdateTag**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tag.md#tagsupdatetag) | **PATCH** /tags/{tag_id} | Rename a tag
-*Tarif* | [**tarifsCreateTarif**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tarif.md#tarifscreatetarif) | **POST** /tarifs/ | Create a tarif plan
-*Tarif* | [**tarifsDeleteTarif**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tarif.md#tarifsdeletetarif) | **DELETE** /tarifs/{tarif_id} | Delete a tarif plan
-*Tarif* | [**tarifsUpdateTarif**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tarif.md#tarifsupdatetarif) | **PATCH** /tarifs/{tarif_id} | Update a tarif plan
 *Template* | [**templatesCreate**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Template.md#templatescreate) | **POST** /templates/ | Create an email template
 *Template* | [**templatesDelete**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Template.md#templatesdelete) | **DELETE** /templates/{template_id} | Delete an email template
 *Template* | [**templatesGetEmailCatalog**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Template.md#templatesgetemailcatalog) | **GET** /templates/email-catalog | List customizable emails and their variables
@@ -382,16 +379,10 @@ Class | Method | HTTP request | Description
 *Tenant* | [**tenantsCreateScimConnection**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantscreatescimconnection) | **POST** /tenants/{tenant_id}/scim-connections | Add a SCIM connection to a tenant
 *Tenant* | [**tenantsCreateScimToken**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantscreatescimtoken) | **POST** /tenants/{tenant_id}/scim-connections/{connection_id}/tokens | Issue a SCIM bearer token
 *Tenant* | [**tenantsCreateSsoConnection**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantscreatessoconnection) | **POST** /tenants/{tenant_id}/sso-connections | Add an SSO connection to a tenant
-*Tenant* | [**tenantsCreateTenant**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantscreatetenant) | **POST** /tenants/ | Create a tenant
-*Tenant* | [**tenantsCreateTenantConnector**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantscreatetenantconnector) | **POST** /tenants/{tenant_id}/connectors/{connector_id} | Enable a connector for a tenant
 *Tenant* | [**tenantsCreateTenantModel**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantscreatetenantmodel) | **POST** /tenants/{tenant_id}/models | Add a custom model
-*Tenant* | [**tenantsCreateTenantTool**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantscreatetenanttool) | **POST** /tenants/{tenant_id}/tools/{tool_id} | Enable a tool for a tenant
 *Tenant* | [**tenantsDeleteScimConnection**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsdeletescimconnection) | **DELETE** /tenants/{tenant_id}/scim-connections/{connection_id} | Delete a SCIM connection
 *Tenant* | [**tenantsDeleteSsoConnection**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsdeletessoconnection) | **DELETE** /tenants/{tenant_id}/sso-connections/{connection_id} | Delete an SSO connection
-*Tenant* | [**tenantsDeleteTenant**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsdeletetenant) | **DELETE** /tenants/{tenant_id} | Delete a tenant
-*Tenant* | [**tenantsDeleteTenantConnector**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsdeletetenantconnector) | **DELETE** /tenants/{tenant_id}/connectors/{connector_id} | Disable a connector for a tenant
 *Tenant* | [**tenantsDeleteTenantModel**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsdeletetenantmodel) | **DELETE** /tenants/{tenant_id}/models/{model_id} | Disable a model for a tenant
-*Tenant* | [**tenantsDeleteTenantTool**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsdeletetenanttool) | **DELETE** /tenants/{tenant_id}/tools/{tool_id} | Disable a tool for a tenant
 *Tenant* | [**tenantsGetCurrentTenant**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsgetcurrenttenant) | **GET** /tenants/current | Get current tenant
 *Tenant* | [**tenantsGetScimConnection**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsgetscimconnection) | **GET** /tenants/{tenant_id}/scim-connections/{connection_id} | Get a SCIM connection
 *Tenant* | [**tenantsGetSsoConnection**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsgetssoconnection) | **GET** /tenants/{tenant_id}/sso-connections/{connection_id} | Get an SSO connection
@@ -401,19 +392,14 @@ Class | Method | HTTP request | Description
 *Tenant* | [**tenantsListTenantModels**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantslisttenantmodels) | **GET** /tenants/{tenant_id}/models | List the tenant\&#39;s models
 *Tenant* | [**tenantsPutTenantModel**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsputtenantmodel) | **PUT** /tenants/{tenant_id}/models/{model_id} | Enable a model for a tenant
 *Tenant* | [**tenantsRemoveTenantLibraryMember**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsremovetenantlibrarymember) | **DELETE** /tenants/{tenant_id}/libraries/{library_id} | Unassign a library from a tenant
-*Tenant* | [**tenantsRemoveTenantTarif**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsremovetenanttarif) | **DELETE** /tenants/{tenant_id}/tarif | Remove a tenant\&#39;s tariff
 *Tenant* | [**tenantsRevokeScimToken**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsrevokescimtoken) | **DELETE** /tenants/{tenant_id}/scim-connections/{connection_id}/tokens/{token_id} | Revoke a SCIM bearer token
 *Tenant* | [**tenantsStartSsoConnectionTest**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsstartssoconnectiontest) | **POST** /tenants/{tenant_id}/sso-connections/{connection_id}/test | Start a test login through an SSO connection
 *Tenant* | [**tenantsTestTenantModel**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantstesttenantmodel) | **POST** /tenants/{tenant_id}/models/test | Test a custom model\&#39;s connection
 *Tenant* | [**tenantsUpdateCurrentTenant**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsupdatecurrenttenant) | **PATCH** /tenants/current | Update current tenant
 *Tenant* | [**tenantsUpdateScimConnection**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsupdatescimconnection) | **PATCH** /tenants/{tenant_id}/scim-connections/{connection_id} | Update a SCIM connection
 *Tenant* | [**tenantsUpdateSsoConnection**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsupdatessoconnection) | **PATCH** /tenants/{tenant_id}/sso-connections/{connection_id} | Update an SSO connection
-*Tenant* | [**tenantsUpdateTenant**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsupdatetenant) | **PATCH** /tenants/{tenant_id} | Update a tenant
 *Tenant* | [**tenantsUpdateTenantModel**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsupdatetenantmodel) | **PATCH** /tenants/{tenant_id}/models/{model_id} | Edit a custom model
 *Tenant* | [**tenantsVerifyCurrentTenantDomain**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tenant.md#tenantsverifycurrenttenantdomain) | **POST** /tenants/current/domains/{domain}/verify | Verify a domain of the current tenant via DNS
-*TenantPluginApprovals* | [**tenantsDeletePluginApproval**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantPluginApprovals.md#tenantsdeletepluginapproval) | **DELETE** /tenants/{tenant_id}/plugins/{tool_id}/approval | Remove a tenant\&#39;s approval for a plugin (nnext\&#39;s own rule applies)
-*TenantPluginApprovals* | [**tenantsListPluginApprovals**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantPluginApprovals.md#tenantslistpluginapprovals) | **GET** /tenants/{tenant_id}/plugins/approvals | List a tenant\&#39;s plugin approvals
-*TenantPluginApprovals* | [**tenantsSetPluginApproval**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantPluginApprovals.md#tenantssetpluginapproval) | **PUT** /tenants/{tenant_id}/plugins/{tool_id}/approval | Set a tenant\&#39;s approval for a plugin
 *Transcription* | [**transcriptionsCreateTranscription**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Transcription.md#transcriptionscreatetranscription) | **POST** /transcriptions/ | Transcribe an audio file
 *Usage* | [**llmMyAgentsUsage**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Usage.md#llmmyagentsusage) | **GET** /llm/usage/me/agents | Get the agents I used
 *Usage* | [**llmMyDailyUsage**](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Usage.md#llmmydailyusage) | **GET** /llm/usage/me/daily | Get my tokens per day
@@ -641,8 +627,6 @@ Class | Method | HTTP request | Description
  - [OutputFormat](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/OutputFormat.md)
  - [Ownership](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Ownership.md)
  - [PlanStatus](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/PlanStatus.md)
- - [PluginApprovalIn](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/PluginApprovalIn.md)
- - [PluginApprovalOut](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/PluginApprovalOut.md)
  - [Project](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Project.md)
  - [ProjectGroupOut](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/ProjectGroupOut.md)
  - [ProjectGroupsIn](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/ProjectGroupsIn.md)
@@ -722,9 +706,6 @@ Class | Method | HTTP request | Description
  - [TagIn](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TagIn.md)
  - [TaggableTypeEnum](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TaggableTypeEnum.md)
  - [Tagging](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tagging.md)
- - [Tarif](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/Tarif.md)
- - [TarifIn](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TarifIn.md)
- - [TarifStatusEnum](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TarifStatusEnum.md)
  - [TemplateChatOut](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TemplateChatOut.md)
  - [TemplateIn](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TemplateIn.md)
  - [TemplateNotesOut](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TemplateNotesOut.md)
@@ -734,7 +715,6 @@ Class | Method | HTTP request | Description
  - [TenantCellOut](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantCellOut.md)
  - [TenantCellsIn](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantCellsIn.md)
  - [TenantDomainOut](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantDomainOut.md)
- - [TenantIn](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantIn.md)
  - [TenantLLM](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantLLM.md)
  - [TenantModelIn](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantModelIn.md)
  - [TenantModelOut](https://github.com/neulandAI/neuland-ai-hub-sdk-sample/blob/dev/nodejs/sdk/docs/TenantModelOut.md)

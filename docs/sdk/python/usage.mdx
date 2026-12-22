@@ -118,7 +118,7 @@ Ready-made recipes for the common cases are in
   import time
   from neuland_hub_sdk.api.document_read import DocumentRead
 
-  def wait_until_ready(api_client, document_id, timeout=300):
+  def wait_until_ready(api_client, document_id, timeout=1200):
       deadline = time.monotonic() + timeout
       while time.monotonic() < deadline:
           rows = DocumentRead(api_client).v1_list_documents(public_id=[str(document_id)])
@@ -131,10 +131,18 @@ Ready-made recipes for the common cases are in
       raise TimeoutError("document is still processing")
   ```
 
-  This works for documents in a chat, a project or a knowledge library.
-  `documents_get_text` is not a readiness check: it returns the extracted text
-  of chat and project documents only, and always answers `404` for a document
-  in a knowledge library.
+  This works for documents in a chat, a project or a knowledge library. A chat
+  document is usually ready within seconds; a document in a knowledge library
+  can take ten minutes or more, hence the long timeout.
+  `documents_get_text` is not a readiness check: it always answers `404` for a
+  document in a knowledge library, and it can answer `404` for a chat or
+  project document that is already `COMPLETED`.
+- **Comments on a workspace file.** `v1_create_space_file_comment(space_id,
+  request_body)` takes a plain dict. A new thread needs `file_key`,
+  `comment_id` (an id you generate, for example `"cm-" + uuid4().hex`), `body`
+  and `anchor` (at least `{"quote": "..."}`); a reply takes `thread_id` instead
+  of `anchor`. `v1_edit_space_file_comment(space_id, comment_id, request_body)`
+  takes `{"body": "..."}` or `{"resolved": True}`.
 - **Sending several libraries, documents or tools with a message.**
   `messages_submit_message(library_ids=[a, b], document_ids=[...],
   disabled_tool_names=[...])` takes lists. `library_ids`, `temperature`,
