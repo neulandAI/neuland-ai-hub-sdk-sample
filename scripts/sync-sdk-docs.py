@@ -32,7 +32,7 @@ OPENAPI = DOCS_ROOT / "openapi.json"
 # Public base URL to substitute for the generator's `http://localhost` default.
 PUBLIC_BASE_URL = "https://api.your-domain.com"
 # Public docs site; linked from both SDK READMEs (which ship to PyPI / npm).
-DOCS_URL = "https://docs.neuland-hub.ai"
+DOCS_URL = "https://legacy-docs.neuland-hub.ai"
 
 # Read from the manifest rather than hardcoded: the generator writes this name
 # (from `npmName=`) into the README heading this script anchors on, so a rename
