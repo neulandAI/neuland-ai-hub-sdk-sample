@@ -1,9 +1,10 @@
 # Message
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**messagesAnswerSharedQuestion**](#messagesanswersharedquestion) | **PUT** /messages/{message_id}/hil/answers/{index} | Answer one question of a pause shared by everyone in the chat|
 |[**messagesContinueMessage**](#messagescontinuemessage) | **POST** /messages/{message_id}/continue | Continue a truncated assistant message|
 |[**messagesConvertMessage**](#messagesconvertmessage) | **GET** /messages/{message_id}/convert | Convert a message to a document|
 |[**messagesCreateMessage**](#messagescreatemessage) | **POST** /messages/ | Create a message|
@@ -13,6 +14,71 @@ All URIs are relative to *https://api.your-domain.com*
 |[**messagesResumeMessage**](#messagesresumemessage) | **POST** /messages/{message_id}/hil | Resume a turn awaiting approval or user input|
 |[**messagesSubmitMessage**](#messagessubmitmessage) | **POST** /messages/submit | Submit a message with attachments|
 |[**messagesTranslateMessage**](#messagestranslatemessage) | **GET** /messages/{message_id}/translate | Translate a message|
+
+# **messagesAnswerSharedQuestion**
+> any messagesAnswerSharedQuestion(sharedAnswerIn)
+
+Anyone who may write in the chat answers one question; everyone sees the answer and who gave it, and the answer to the last open question resumes the turn.
+
+### Example
+
+```typescript
+import {
+    Message,
+    Configuration,
+    SharedAnswerIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Message(configuration);
+
+let messageId: string; //Public id of the paused assistant reply. (default to undefined)
+let index: number; //The question, in `interrupt.action_requests` order. (default to undefined)
+let sharedAnswerIn: SharedAnswerIn; //
+let cookieName: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.messagesAnswerSharedQuestion(
+    messageId,
+    index,
+    sharedAnswerIn,
+    cookieName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sharedAnswerIn** | **SharedAnswerIn**|  | |
+| **messageId** | [**string**] | Public id of the paused assistant reply. | defaults to undefined|
+| **index** | [**number**] | The question, in &#x60;interrupt.action_requests&#x60; order. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**any**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**403** | No access to the chat, or only read access to it. |  -  |
+|**404** | Message or its chat does not exist. |  -  |
+|**409** | The question was answered or replaced in the meantime. |  -  |
+|**422** | No such question, or the answer does not fit it. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messagesContinueMessage**
 > MessageSubmitOut messagesContinueMessage()
@@ -189,6 +255,7 @@ const { status, data } = await apiInstance.messagesCreateMessage(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | No access to the chat/project/assistant, or usage budget exceeded. |  -  |
 |**404** | Referenced chat or assistant does not exist. |  -  |
+|**409** | The chat\&#39;s agent was deleted. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -463,10 +530,17 @@ let assistantId: string; // (optional) (default to undefined)
 let model: string; // (optional) (default to undefined)
 let _private: boolean; // (optional) (default to false)
 let libraryId: string; // (optional) (default to undefined)
+let libraryIds: Array<string>; // (optional) (default to undefined)
 let formData: string; // (optional) (default to undefined)
 let formFields: string; // (optional) (default to undefined)
 let playground: boolean; // (optional) (default to false)
 let disabledToolNames: Array<string>; // (optional) (default to undefined)
+let pluginApprovals: string; // (optional) (default to undefined)
+let autoMode: boolean; // (optional) (default to false)
+let annotations: string; // (optional) (default to undefined)
+let attachments: string; // (optional) (default to undefined)
+let clientAttachment: string; // (optional) (default to undefined)
+let openFiles: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.messagesSubmitMessage(
     cookieName,
@@ -483,10 +557,17 @@ const { status, data } = await apiInstance.messagesSubmitMessage(
     model,
     _private,
     libraryId,
+    libraryIds,
     formData,
     formFields,
     playground,
-    disabledToolNames
+    disabledToolNames,
+    pluginApprovals,
+    autoMode,
+    annotations,
+    attachments,
+    clientAttachment,
+    openFiles
 );
 ```
 
@@ -508,10 +589,17 @@ const { status, data } = await apiInstance.messagesSubmitMessage(
 | **model** | [**string**] |  | (optional) defaults to undefined|
 | **_private** | [**boolean**] |  | (optional) defaults to false|
 | **libraryId** | [**string**] |  | (optional) defaults to undefined|
+| **libraryIds** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 | **formData** | [**string**] |  | (optional) defaults to undefined|
 | **formFields** | [**string**] |  | (optional) defaults to undefined|
 | **playground** | [**boolean**] |  | (optional) defaults to false|
 | **disabledToolNames** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
+| **pluginApprovals** | [**string**] |  | (optional) defaults to undefined|
+| **autoMode** | [**boolean**] |  | (optional) defaults to false|
+| **annotations** | [**string**] |  | (optional) defaults to undefined|
+| **attachments** | [**string**] |  | (optional) defaults to undefined|
+| **clientAttachment** | [**string**] |  | (optional) defaults to undefined|
+| **openFiles** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -535,6 +623,7 @@ const { status, data } = await apiInstance.messagesSubmitMessage(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | No access to the chat/project/assistant, or usage budget exceeded. |  -  |
 |**404** | Referenced chat or assistant does not exist. |  -  |
+|**409** | The chat\&#39;s agent was deleted. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

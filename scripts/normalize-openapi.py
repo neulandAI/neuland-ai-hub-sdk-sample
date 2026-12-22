@@ -36,11 +36,26 @@
 #    replaced (OPERATION_ID_OVERRIDES), and duplicate tags on an operation are
 #    removed. The Hub emits `.wellknown_jwks`, which became the private-looking
 #    `_wellknown_jwks` in Python.
+# 10. Operations the SDK does not ship are deleted from `paths`
+#    (DROPPED_OPERATIONS): the ones only a platform operator can call, the
+#    ones that serve the Hub's web app, and service-to-service calls. A path
+#    item with no operation left goes with them. Component schemas only those
+#    operations used are pruned, so the SDK has no orphan models; a schema a
+#    kept operation still reaches, directly or through another schema, is
+#    never touched, and schemas that were already unreferenced in the Hub
+#    spec stay (they shipped as models before).
+#    The rule stops with an error when a listed operation is not in the spec:
+#    after a Hub rename the old entry would match nothing and the endpoint
+#    would come back into the SDK unnoticed. Fix the table, then rerun.
+#    Operations that are new since docs/openapi.json (the previous release)
+#    and not in the table are listed as a warning: decide for each whether it
+#    ships.
 #
 # Usage: python3 scripts/normalize-openapi.py <input.json> <output.json>
 
 import json
 import sys
+from pathlib import Path
 
 
 def is_octet_string(node):
@@ -129,6 +144,150 @@ DROPPED_PARAMETERS = {
 
 # {spec operationId: SDK operationId} (rule 9).
 OPERATION_ID_OVERRIDES = {".wellknown_jwks": "well_known_jwks"}
+
+# {(method, path)} left out of the SDK and of docs/openapi.json (rule 10).
+# SDK 1.4.0 shipped 70 of them; they were removed in 2.0.0.
+DROPPED_OPERATIONS = {
+    # Only a platform operator can call these. (40)
+    ("post", "/applications/"),
+    ("delete", "/applications/{app_id}"),
+    ("patch", "/applications/{app_id}"),
+    ("patch", "/auth/connectors/oauth-clients/{oauth_client_id}"),
+    ("patch", "/auth/connectors/{connector_id}"),
+    ("post", "/llm/catalog"),
+    ("delete", "/llm/catalog/{catalog_id}"),
+    ("patch", "/llm/catalog/{catalog_id}"),
+    ("post", "/llm/settings"),
+    ("post", "/llm/settings/test"),
+    ("post", "/llm/settings/test/transcription"),
+    ("delete", "/llm/settings/{settings_id}"),
+    ("patch", "/llm/settings/{settings_id}"),
+    ("get", "/marketplace/application/catalog/"),
+    ("post", "/marketplace/application/catalog/"),
+    ("patch", "/marketplace/application/catalog/{catalog_id}"),
+    ("patch", "/marketplace/application/catalog/{catalog_id}/state"),
+    ("get", "/marketplace/assistant/catalog/"),
+    ("post", "/marketplace/assistant/catalog/"),
+    ("patch", "/marketplace/assistant/catalog/{catalog_id}"),
+    ("patch", "/marketplace/assistant/catalog/{catalog_id}/state"),
+    ("delete", "/marketplace/assistant/catalog/{catalog_id}/tools/{tool_id}"),
+    ("post", "/marketplace/assistant/catalog/{catalog_id}/tools/{tool_id}"),
+    ("post", "/post"),
+    ("get", "/stat"),
+    ("get", "/system/settings"),
+    ("patch", "/system/settings"),
+    ("delete", "/tenants/models/{model_id}/bulk"),
+    ("put", "/tenants/models/{model_id}/bulk"),
+    ("post", "/tenants/{tenant_id}/domains/{domain}/verify"),
+    ("delete", "/tenants/{tenant_id}/oauth-clients/{oauth_client_id}"),
+    ("patch", "/tenants/{tenant_id}/oauth-clients/{oauth_client_id}"),
+    ("post", "/tenants/{tenant_id}/oauth-clients/{oauth_client_id}"),
+    ("put", "/tenants/{tenant_id}/oauth-clients/{oauth_client_id}/secret"),
+    ("get", "/tenants/{tenant_id}/sandbox-network"),
+    ("put", "/tenants/{tenant_id}/sandbox-network"),
+    ("post", "/tools/"),
+    ("delete", "/tools/{tool_id}"),
+    ("patch", "/tools/{tool_id}"),
+    ("post", "/users/{survivor_user_id}/relink-sso"),
+    # These serve the Hub's web app: sign-in pages, browser redirects, its own screens. (79)
+    ("get", "/"),
+    ("post", "/assistants/setup/draft"),
+    ("post", "/assistants/setup/reply"),
+    ("get", "/auth/confirm-email"),
+    ("post", "/auth/confirm/password"),
+    ("get", "/auth/confirm/sso"),
+    ("post", "/auth/confirm/sso"),
+    ("get", "/auth/connectors/callback"),
+    ("get", "/auth/connectors/google/picker-token"),
+    ("get", "/auth/connectors/{connector_id}/consent"),
+    ("get", "/auth/connectors/{connector_id}/consent/admin"),
+    ("get", "/auth/device/{user_code}"),
+    ("post", "/auth/device/{user_code}"),
+    ("get", "/auth/entra/scopes"),
+    ("post", "/auth/logout"),
+    ("post", "/auth/request-password-reset"),
+    ("get", "/auth/reset-password"),
+    ("post", "/auth/reset-password"),
+    ("post", "/auth/send-email-confirmation"),
+    ("get", "/auth/sso/resolve"),
+    ("post", "/auth/sso/{slug}/{provider}/exchange"),
+    ("get", "/auth/sso/{slug}/{provider}/init"),
+    ("get", "/custom-connectors/oauth/callback"),
+    ("get", "/custom-connectors/oauth/client-metadata.json"),
+    ("delete", "/custom-connectors/{public_id}/oauth"),
+    ("post", "/custom-connectors/{public_id}/oauth/start"),
+    ("put", "/integrations/atlassian/{connector_id}/cloudid"),
+    ("get", "/invitations/accept"),
+    ("post", "/invitations/accept"),
+    ("post", "/messages/{message_id}/hil/answering"),
+    ("get", "/storage/{path}"),
+    ("post", "/support/reports"),
+    ("post", "/support/reports/with-screenshots"),
+    ("get", "/theme"),
+    ("post", "/tool-actions/email/draft"),
+    ("post", "/tool-actions/email/send"),
+    ("get", "/tool-actions/email/shared-mailboxes"),
+    ("post", "/tool-actions/email/shared-mailboxes"),
+    ("get", "/tool-actions/email/shared-mailboxes/search"),
+    ("delete", "/tool-actions/email/shared-mailboxes/{address}"),
+    ("post", "/transcriptions/stream"),
+    ("get", "/users/me/photo"),
+    ("patch", "/users/me/preferences"),
+    ("post", "/users/passwd"),
+    ("get", "/v1/notifications/catalog"),
+    ("get", "/v1/notifications/email-delay"),
+    ("put", "/v1/notifications/email-delay"),
+    ("get", "/v1/notifications/preferences"),
+    ("put", "/v1/notifications/preferences"),
+    ("post", "/v1/notifications/read"),
+    ("post", "/v1/notifications/read-all"),
+    ("get", "/v1/spaces/attachment-limits"),
+    ("get", "/v1/spaces/consult-agents"),
+    ("get", "/v1/spaces/hosts"),
+    ("post", "/v1/spaces/login-asks/{ask_id}"),
+    ("get", "/v1/spaces/models"),
+    ("post", "/v1/spaces/{space_id}/attachments/parts"),
+    ("delete", "/v1/spaces/{space_id}/auto-mode"),
+    ("put", "/v1/spaces/{space_id}/auto-mode"),
+    ("get", "/v1/spaces/{space_id}/connections"),
+    ("post", "/v1/spaces/{space_id}/docs/canvases"),
+    ("post", "/v1/spaces/{space_id}/docs/open"),
+    ("get", "/v1/spaces/{space_id}/docs/stream"),
+    ("delete", "/v1/spaces/{space_id}/docs/subscriptions/{subscription}"),
+    ("post", "/v1/spaces/{space_id}/docs/updates"),
+    ("get", "/v1/spaces/{space_id}/hosts"),
+    ("delete", "/v1/spaces/{space_id}/hosts/{host}"),
+    ("put", "/v1/spaces/{space_id}/hosts/{host}"),
+    ("put", "/v1/spaces/{space_id}/open-web"),
+    ("get", "/v1/spaces/{space_id}/pane/requests"),
+    ("post", "/v1/spaces/{space_id}/pane/results"),
+    ("post", "/v1/spaces/{space_id}/presence/sessions"),
+    ("get", "/v1/spaces/{space_id}/reach"),
+    ("delete", "/v1/spaces/{space_id}/reach/{grant_id}"),
+    ("get", "/v1/spaces/{space_id}/trace"),
+    ("get", "/v1/spaces/{space_id}/trace/details"),
+    ("get", "/v1/spaces/{space_id}/turned-off"),
+    ("put", "/v1/spaces/{space_id}/turned-off"),
+    ("post", "/voice/sessions"),
+    # Service to service: callbacks and the agent auth protocol. (14)
+    ("post", "/agent/operations/{capability}"),
+    ("post", "/agent/reactivate"),
+    ("post", "/agent/register"),
+    ("post", "/agent/request-capability"),
+    ("post", "/agent/revoke"),
+    ("post", "/agent/rotate-key"),
+    ("get", "/agent/status"),
+    ("get", "/capability/describe"),
+    ("get", "/capability/list"),
+    ("get", "/capability/openapi.json"),
+    ("post", "/host/revoke"),
+    ("post", "/host/rotate-key"),
+    ("post", "/transcriptions/callback"),
+    ("post", "/v1/agent-capabilities"),
+}
+
+# The spec of the previous release; new operations are reported against it.
+PREVIOUS_SPEC = Path(__file__).resolve().parent.parent / "docs" / "openapi.json"
 
 
 def _operations(spec):
@@ -275,6 +434,93 @@ def fix_operation_ids(spec):
     return count
 
 
+def _require_listed(spec, table, table_name):
+    present = {(method, path) for method, path, _ in _operations(spec)}
+    missing = sorted(set(table) - present, key=lambda k: (k[1], k[0]))
+    if missing:
+        print(f"error: {len(missing)} operation(s) in {table_name} are not in the spec.", file=sys.stderr)
+        print("  Renamed or removed in the Hub? Fix the table, then rerun:", file=sys.stderr)
+        for method, path in missing:
+            print(f"    {method.upper()} {path}", file=sys.stderr)
+        sys.exit(1)
+
+
+_SCHEMA_REF = "#/components/schemas/"
+
+
+def _schema_refs(node, out):
+    # Every string that points at a component schema counts, not only `$ref`
+    # values, so a discriminator `mapping` keeps its targets too.
+    if isinstance(node, dict):
+        for v in node.values():
+            _schema_refs(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _schema_refs(v, out)
+    elif isinstance(node, str) and node.startswith(_SCHEMA_REF):
+        out.add(node[len(_SCHEMA_REF):])
+
+
+def _reachable_schemas(spec):
+    schemas = spec.get("components", {}).get("schemas", {})
+    todo = set()
+    for key, value in spec.items():
+        if key != "components":
+            _schema_refs(value, todo)
+    for key, value in spec.get("components", {}).items():
+        if key != "schemas":
+            _schema_refs(value, todo)
+    seen = set()
+    while todo:
+        name = todo.pop()
+        if name in seen or name not in schemas:
+            continue
+        seen.add(name)
+        _schema_refs(schemas[name], todo)
+    return seen
+
+
+def drop_operations(spec):
+    _require_listed(spec, DROPPED_OPERATIONS, "DROPPED_OPERATIONS")
+    before = _reachable_schemas(spec)
+    tags_before = {t for _, _, op in _operations(spec) for t in op.get("tags", [])}
+
+    paths = spec.get("paths", {})
+    for method, path in DROPPED_OPERATIONS:
+        del paths[path][method]
+        if not any(m in paths[path] for m in ("get", "post", "put", "patch", "delete")):
+            del paths[path]
+
+    # Only schemas the dropped operations were the last users of are pruned:
+    # reachable before, not reachable now.
+    schemas = spec.get("components", {}).get("schemas", {})
+    orphaned = before - _reachable_schemas(spec)
+    for name in orphaned:
+        del schemas[name]
+
+    tags_gone = tags_before - {t for _, _, op in _operations(spec) for t in op.get("tags", [])}
+    if "tags" in spec:
+        spec["tags"] = [t for t in spec["tags"] if t.get("name") not in tags_gone]
+    return len(DROPPED_OPERATIONS), len(orphaned)
+
+
+def new_operations(spec):
+    """Operations that ship and were not in the previous release."""
+    try:
+        with open(PREVIOUS_SPEC) as f:
+            previous = {(method, path) for method, path, _ in _operations(json.load(f))}
+    except (OSError, ValueError):
+        return None
+    return sorted(
+        (
+            (method, path)
+            for method, path, _ in _operations(spec)
+            if (method, path) not in previous
+        ),
+        key=lambda k: (k[1], k[0]),
+    )
+
+
 def main():
     if len(sys.argv) != 3:
         print("usage: normalize-openapi.py <input.json> <output.json>", file=sys.stderr)
@@ -285,6 +531,9 @@ def main():
         spec = json.load(f)
 
     normalized = normalize(spec)
+    # Rule 10 runs before the other rules: rule 2 inlines enum parameters, and
+    # an enum only a dropped operation used would no longer look referenced by it.
+    dropped, pruned = drop_operations(normalized)
     stats = {
         "enum params inlined": inline_enum_params(normalized),
         "binary responses": binary_responses(normalized),
@@ -294,7 +543,10 @@ def main():
         "request bodies added": override_request_bodies(normalized),
         "parameters dropped": drop_parameters(normalized),
         "operation ids fixed": fix_operation_ids(normalized),
+        "operations dropped": dropped,
+        "schemas pruned": pruned,
     }
+    added = new_operations(normalized)
 
     with open(dst, "w") as f:
         json.dump(normalized, f, indent=2)
@@ -306,6 +558,19 @@ def main():
     print(f"  contentMediaType occurrences: {before} -> {after}", file=sys.stderr)
     for k, v in stats.items():
         print(f"  {k}: {v}", file=sys.stderr)
+    total = sum(1 for _ in _operations(normalized))
+    deprecated = sum(1 for _, _, op in _operations(normalized) if op.get("deprecated"))
+    print(f"  operations in the SDK: {total} ({deprecated} deprecated by the Hub)", file=sys.stderr)
+    if added is None:
+        print(f"warning: {PREVIOUS_SPEC} not readable, new operations not checked", file=sys.stderr)
+    elif added:
+        print(
+            f"warning: {len(added)} operation(s) are new since docs/{PREVIOUS_SPEC.name} and not in "
+            "DROPPED_OPERATIONS. They ship in the SDK; check each one:",
+            file=sys.stderr,
+        )
+        for method, path in added:
+            print(f"    {method.upper()} {path}", file=sys.stderr)
 
 
 if __name__ == "__main__":

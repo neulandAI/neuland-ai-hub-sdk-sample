@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **totals** | [**DocumentMetrics**](DocumentMetrics.md) | Window totals, counted once. | [default to undefined]
 **rows** | [**Array&lt;DocumentUsageRow&gt;**](DocumentUsageRow.md) | One entry per group. | [default to undefined]
 **truncated** | **boolean** | True when more rows matched than were returned. | [optional] [default to false]
+**generated_bytes** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: DocumentUsageResponse = {
     totals,
     rows,
     truncated,
+    generated_bytes,
 };
 ```
 

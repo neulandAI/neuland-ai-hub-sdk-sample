@@ -29,6 +29,8 @@ class ReasoningEffortOrAutoEnum(str, Enum):
     LOW = 'low'
     MEDIUM = 'medium'
     HIGH = 'high'
+    XHIGH = 'xhigh'
+    MAX = 'max'
     AUTO = 'auto'
 
     @classmethod

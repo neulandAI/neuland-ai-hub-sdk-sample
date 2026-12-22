@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **totals** | [**DocumentMetrics**](DocumentMetrics.md) | Window totals, counted once. | 
 **rows** | [**List[DocumentUsageRow]**](DocumentUsageRow.md) | One entry per group. | 
 **truncated** | **bool** | True when more rows matched than were returned. | [optional] [default to False]
+**generated_bytes** | **int** |  | [optional] 
 
 ## Example
 

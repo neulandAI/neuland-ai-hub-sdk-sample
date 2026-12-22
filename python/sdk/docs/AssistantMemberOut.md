@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **user_id** | **int** | Internal id of the member user (deprecated; use user_public_id). | 
 **user_public_id** | **UUID** | Public id of the member user. | 
 **granted_via** | [**AssistantMemberGrantedViaEnum**](AssistantMemberGrantedViaEnum.md) | How the membership was granted. | 
+**tier** | [**AssistantTierEnum**](AssistantTierEnum.md) | The member&#39;s tier: &#x60;viewer&#x60; or &#x60;editor&#x60;. | 
 
 ## Example
 

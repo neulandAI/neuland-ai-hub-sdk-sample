@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
@@ -41,10 +42,21 @@ class UserOut(BaseModel):
     admin: Optional[StrictBool] = Field(default=False, description="Whether the user has tenant administrator privileges.")
     superadmin: Optional[StrictBool] = None
     active: StrictBool = Field(description="Whether the account is active and can authenticate.")
+    spaces_key_budget_usd: Optional[Annotated[str, Field(strict=True)]] = None
     tenant_id: Optional[StrictInt] = None
     tenant_public_id: Optional[UUID] = None
     permissions: Optional[List[StrictStr]] = Field(default=None, description="Effective permission keys the user holds, including those granted through group membership.")
-    __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "email", "email_confirmed", "pending_email", "name", "first_name", "last_name", "admin", "superadmin", "active", "tenant_id", "tenant_public_id", "permissions"]
+    __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "email", "email_confirmed", "pending_email", "name", "first_name", "last_name", "admin", "superadmin", "active", "spaces_key_budget_usd", "tenant_id", "tenant_public_id", "permissions"]
+
+    @field_validator('spaces_key_budget_usd')
+    def spaces_key_budget_usd_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
+            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -110,6 +122,11 @@ class UserOut(BaseModel):
         if self.superadmin is None and "superadmin" in self.model_fields_set:
             _dict['superadmin'] = None
 
+        # set to None if spaces_key_budget_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_key_budget_usd is None and "spaces_key_budget_usd" in self.model_fields_set:
+            _dict['spaces_key_budget_usd'] = None
+
         # set to None if tenant_id (nullable) is None
         # and model_fields_set contains the field
         if self.tenant_id is None and "tenant_id" in self.model_fields_set:
@@ -144,6 +161,7 @@ class UserOut(BaseModel):
             "admin": obj.get("admin") if obj.get("admin") is not None else False,
             "superadmin": obj.get("superadmin"),
             "active": obj.get("active"),
+            "spaces_key_budget_usd": obj.get("spaces_key_budget_usd"),
             "tenant_id": obj.get("tenant_id"),
             "tenant_public_id": obj.get("tenant_public_id"),
             "permissions": obj.get("permissions")

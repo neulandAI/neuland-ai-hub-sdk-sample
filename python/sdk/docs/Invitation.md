@@ -1,156 +1,13 @@
 # neuland_hub_sdk.Invitation
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**invitations_accept_invitation_complete**](Invitation.md#invitations_accept_invitation_complete) | **POST** /invitations/accept | Accept an invitation
-[**invitations_accept_invitation_form**](Invitation.md#invitations_accept_invitation_form) | **GET** /invitations/accept | Render the invitation acceptance form
 [**invitations_create_invitations**](Invitation.md#invitations_create_invitations) | **POST** /invitations/ | Create invitations
 [**invitations_resend_invitation**](Invitation.md#invitations_resend_invitation) | **POST** /invitations/{invitation_id}/resend | Resend an invitation
 [**invitations_revoke_invitation**](Invitation.md#invitations_revoke_invitation) | **POST** /invitations/{invitation_id}/revoke | Revoke an invitation
 
-
-# **invitations_accept_invitation_complete**
-> object invitations_accept_invitation_complete(token)
-
-Accept an invitation
-
-Complete invitation acceptance and create the user account.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.invitation import Invitation
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Invitation(api_client)
-    token = 'token_example' # str | Invitation JWT token from the invitation email.
-
-    try:
-        # Accept an invitation
-        api_response = api_instance.invitations_accept_invitation_complete(token)
-        print("The response of Invitation->invitations_accept_invitation_complete:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling Invitation->invitations_accept_invitation_complete: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **token** | **str**| Invitation JWT token from the invitation email. | 
-
-### Return type
-
-**object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**201** | Successful Response |  -  |
-**401** | The invitation token is invalid, expired, or the invitation was revoked. |  -  |
-**404** | The invitation referenced by the token no longer exists. |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **invitations_accept_invitation_form**
-> str invitations_accept_invitation_form(token)
-
-Render the invitation acceptance form
-
-Render the fallback HTML form for accepting an invitation; token errors are
-shown inline in the form.
-
-### Example
-
-
-```python
-import neuland_hub_sdk
-from neuland_hub_sdk.api.invitation import Invitation
-from neuland_hub_sdk.rest import ApiException
-from pprint import pprint
-
-# Your Hub API URL
-# See configuration.py for a list of all supported configuration parameters.
-configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
-)
-
-
-# Enter a context with an instance of the API client
-with neuland_hub_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = Invitation(api_client)
-    token = 'token_example' # str | Invitation JWT token from the invitation email.
-
-    try:
-        # Render the invitation acceptance form
-        api_response = api_instance.invitations_accept_invitation_form(token)
-        print("The response of Invitation->invitations_accept_invitation_form:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling Invitation->invitations_accept_invitation_form: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **token** | **str**| Invitation JWT token from the invitation email. | 
-
-### Return type
-
-**str**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: text/html, application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful Response |  -  |
-**422** | Validation Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **invitations_create_invitations**
 > List[InvitationOut] invitations_create_invitations(invitation_in, cookie_name=cookie_name)
@@ -172,10 +29,10 @@ from neuland_hub_sdk.models.invitation_out import InvitationOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -261,10 +118,10 @@ from neuland_hub_sdk.models.invitation_out import InvitationOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -349,10 +206,10 @@ from neuland_hub_sdk.api.invitation import Invitation
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters

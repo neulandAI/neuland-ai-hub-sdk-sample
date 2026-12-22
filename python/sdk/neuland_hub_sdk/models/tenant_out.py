@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from typing import Optional, Set
@@ -39,6 +39,7 @@ class TenantOut(BaseModel):
     domains: Optional[List[Optional[StrictStr]]] = Field(default=None, description="All email/web domains owned by the tenant.")
     parent_tenant_id: Optional[StrictInt] = None
     subtenants_enabled: StrictBool = Field(description="Whether this tenant may create child tenants.")
+    chat_runtime: StrictStr = Field(description="Where the tenant's chat turns run: LangChain, or nnext Spaces.")
     timezone: StrictStr = Field(description="Default IANA timezone for the tenant.")
     locale: StrictStr = Field(description="Default locale for the tenant.")
     tarif_id: Optional[StrictInt] = None
@@ -59,7 +60,14 @@ class TenantOut(BaseModel):
     state: Optional[StrictStr] = None
     upstream_tenant_id: Optional[StrictStr] = None
     upstream_oidc_issuer: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "creator_user_id", "name", "slug", "domain", "domains", "parent_tenant_id", "subtenants_enabled", "timezone", "locale", "tarif_id", "max_users", "max_projects", "licenses", "display_name", "motto", "logo_url", "square_logo_url", "favicon_url", "chat_square_logo_url", "primary_color", "secondary_color", "theme", "storage_limit_gb", "api_rate_limit", "state", "upstream_tenant_id", "upstream_oidc_issuer"]
+    __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "creator_user_id", "name", "slug", "domain", "domains", "parent_tenant_id", "subtenants_enabled", "chat_runtime", "timezone", "locale", "tarif_id", "max_users", "max_projects", "licenses", "display_name", "motto", "logo_url", "square_logo_url", "favicon_url", "chat_square_logo_url", "primary_color", "secondary_color", "theme", "storage_limit_gb", "api_rate_limit", "state", "upstream_tenant_id", "upstream_oidc_issuer"]
+
+    @field_validator('chat_runtime')
+    def chat_runtime_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['langchain', 'spaces']):
+            raise ValueError("must be one of enum values ('langchain', 'spaces')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -227,6 +235,7 @@ class TenantOut(BaseModel):
             "domains": obj.get("domains"),
             "parent_tenant_id": obj.get("parent_tenant_id"),
             "subtenants_enabled": obj.get("subtenants_enabled"),
+            "chat_runtime": obj.get("chat_runtime"),
             "timezone": obj.get("timezone"),
             "locale": obj.get("locale"),
             "tarif_id": obj.get("tarif_id"),

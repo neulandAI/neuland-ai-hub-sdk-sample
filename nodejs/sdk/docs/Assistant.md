@@ -1,6 +1,6 @@
 # Assistant
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -12,6 +12,7 @@ All URIs are relative to *https://api.your-domain.com*
 |[**assistantsCreateAssistant**](#assistantscreateassistant) | **POST** /assistants/ | Create an assistant (agent)|
 |[**assistantsDeleteAssistant**](#assistantsdeleteassistant) | **DELETE** /assistants/{assistant_id} | Delete an assistant (agent)|
 |[**assistantsDeleteMembers**](#assistantsdeletemembers) | **DELETE** /assistants/{assistant_id}/members | Remove members from an assistant (agent)|
+|[**assistantsDuplicateAssistant**](#assistantsduplicateassistant) | **POST** /assistants/{assistant_id}/duplicate | Duplicate an assistant (agent)|
 |[**assistantsJoinAssistant**](#assistantsjoinassistant) | **POST** /assistants/{assistant_id}/membership | Join a community assistant (agent)|
 |[**assistantsLeaveAssitant**](#assistantsleaveassitant) | **DELETE** /assistants/{assistant_id}/remove/me | Leave an assistant (agent)|
 |[**assistantsMyMemberships**](#assistantsmymemberships) | **GET** /assistants/my-memberships | The caller\&#39;s own assistant memberships|
@@ -81,7 +82,7 @@ const { status, data } = await apiInstance.assistantsAddLibraryToAssistant(
 |-------------|-------------|------------------|
 |**201** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not an owner of the library, or not the creator of the assistant. |  -  |
+|**403** | Not an owner of the library, or not the creator or an editor of the assistant. |  -  |
 |**404** | Assistant or library does not exist. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -204,7 +205,7 @@ const { status, data } = await apiInstance.assistantsAddTagToAssistant(
 |-------------|-------------|------------------|
 |**201** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | No access to the tag, or not the creator of the assistant. |  -  |
+|**403** | No access to the tag, or not the creator or an editor of the assistant. |  -  |
 |**404** | Assistant or tag does not exist. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -265,7 +266,7 @@ const { status, data } = await apiInstance.assistantsAddToolToAssistant(
 |-------------|-------------|------------------|
 |**201** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not the creator, or the tool is not enabled for the tenant, or it is not available to the caller. |  -  |
+|**403** | Not the creator or an editor, or the tool is not enabled for the tenant, or it is not available to the caller. |  -  |
 |**404** | Assistant, owning user, or tool does not exist. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -509,6 +510,68 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **assistantsDuplicateAssistant**
+> AssistantDuplicateOut assistantsDuplicateAssistant()
+
+Copy an assistant into a new one private to the caller: its settings, tools, tags, knowledge bases and own files, never its members or chats. What the routes adding each would refuse the caller is left out and counted. The copy is not a tool: `is_tool` is each user\'s own choice.
+
+### Example
+
+```typescript
+import {
+    Assistant,
+    Configuration,
+    AssistantDuplicateIn
+} from '@neulandai/neuland-hub-sdk';
+
+const configuration = new Configuration();
+const apiInstance = new Assistant(configuration);
+
+let assistantId: string; //Public id of the assistant to copy. (default to undefined)
+let cookieName: string; // (optional) (default to undefined)
+let assistantDuplicateIn: AssistantDuplicateIn; // (optional)
+
+const { status, data } = await apiInstance.assistantsDuplicateAssistant(
+    assistantId,
+    cookieName,
+    assistantDuplicateIn
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **assistantDuplicateIn** | **AssistantDuplicateIn**|  | |
+| **assistantId** | [**string**] | Public id of the assistant to copy. | defaults to undefined|
+| **cookieName** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**AssistantDuplicateOut**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Successful Response |  -  |
+|**401** | Missing or invalid authentication. |  -  |
+|**403** | Usage budget exceeded, or the caller may not create assistants. |  -  |
+|**404** | No assistant the caller may read has this id. |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **assistantsJoinAssistant**
 > AssistantMemberOut assistantsJoinAssistant()
 
@@ -629,7 +692,7 @@ void (empty response body)
 # **assistantsMyMemberships**
 > Array<MyAssistantMembershipOut> assistantsMyMemberships()
 
-The caller\'s direct membership rows, then the assistants they reach only through a group (`granted_via: \"GROUP\"`); `is_tool` also counts a conversion made through a group — what the tool badge and convert gating read.
+The caller\'s direct memberships and the assistants they reach only through a group — what the tool badge and convert gating read.
 
 ### Example
 
@@ -792,7 +855,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 |**204** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not the creator of this assistant. |  -  |
+|**403** | Not the creator or an editor of this assistant. |  -  |
 |**404** | No assistant exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -914,7 +977,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 |**204** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | No access to the tag, or not the creator of the assistant. |  -  |
+|**403** | No access to the tag, or not the creator or an editor of the assistant. |  -  |
 |**404** | Assistant or tag does not exist. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -975,7 +1038,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 |**204** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not the creator of this assistant. |  -  |
+|**403** | Not the creator or an editor of this assistant. |  -  |
 |**404** | No assistant exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -1036,9 +1099,9 @@ const { status, data } = await apiInstance.assistantsRestoreAssistantVersion(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not the creator of this assistant. |  -  |
+|**403** | Not the creator or an editor of this assistant. |  -  |
 |**404** | No assistant or version exists with the given id. |  -  |
-|**422** | Validation Error |  -  |
+|**422** | The version\&#39;s instructions are too long for workspace chats. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1065,6 +1128,7 @@ let description: string; // (optional) (default to undefined)
 let descriptionShowInChat: boolean; // (optional) (default to false)
 let predefinedPrompts: string; // (optional) (default to undefined)
 let avatar: string; // (optional) (default to undefined)
+let avatarColor: AvatarColor; // (optional) (default to undefined)
 let instructions: string; // (optional) (default to undefined)
 let temperature: number; // (optional) (default to undefined)
 let reasoningEffort: ReasoningEffortEnum; // (optional) (default to undefined)
@@ -1081,6 +1145,7 @@ const { status, data } = await apiInstance.assistantsSubmitAssistant(
     descriptionShowInChat,
     predefinedPrompts,
     avatar,
+    avatarColor,
     instructions,
     temperature,
     reasoningEffort,
@@ -1102,6 +1167,7 @@ const { status, data } = await apiInstance.assistantsSubmitAssistant(
 | **descriptionShowInChat** | [**boolean**] |  | (optional) defaults to false|
 | **predefinedPrompts** | [**string**] |  | (optional) defaults to undefined|
 | **avatar** | [**string**] |  | (optional) defaults to undefined|
+| **avatarColor** | **AvatarColor** |  | (optional) defaults to undefined|
 | **instructions** | [**string**] |  | (optional) defaults to undefined|
 | **temperature** | [**number**] |  | (optional) defaults to undefined|
 | **reasoningEffort** | **ReasoningEffortEnum** |  | (optional) defaults to undefined|
@@ -1136,7 +1202,7 @@ const { status, data } = await apiInstance.assistantsSubmitAssistant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistantsUpdateAssistant**
-> Assistant assistantsUpdateAssistant(assistantIn)
+> Assistant assistantsUpdateAssistant(assistantUpdate)
 
 Update an assistant\'s configuration.
 
@@ -1146,19 +1212,19 @@ Update an assistant\'s configuration.
 import {
     Assistant,
     Configuration,
-    AssistantIn
+    AssistantUpdate
 } from '@neulandai/neuland-hub-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new Assistant(configuration);
 
 let assistantId: string; //Public id of the assistant to update. (default to undefined)
-let assistantIn: AssistantIn; //
+let assistantUpdate: AssistantUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.assistantsUpdateAssistant(
     assistantId,
-    assistantIn,
+    assistantUpdate,
     cookieName
 );
 ```
@@ -1167,7 +1233,7 @@ const { status, data } = await apiInstance.assistantsUpdateAssistant(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **assistantIn** | **AssistantIn**|  | |
+| **assistantUpdate** | **AssistantUpdate**|  | |
 | **assistantId** | [**string**] | Public id of the assistant to update. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
@@ -1191,7 +1257,7 @@ const { status, data } = await apiInstance.assistantsUpdateAssistant(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Not the creator, or the model is not available to the caller. |  -  |
+|**403** | Not the creator or an editor, or the model is not available to the caller. |  -  |
 |**404** | No assistant exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 

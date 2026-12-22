@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from neuland_hub_sdk.models.api_key_object import ApiKeyObject
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +30,8 @@ class ApiKeyCreateRequest(BaseModel):
     """ # noqa: E501
     name: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["name", "description"]
+    objects: Optional[List[ApiKeyObject]] = None
+    __properties: ClassVar[List[str]] = ["name", "description", "objects"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -70,6 +72,13 @@ class ApiKeyCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in objects (list)
+        _items = []
+        if self.objects:
+            for _item_objects in self.objects:
+                if _item_objects:
+                    _items.append(_item_objects.to_dict())
+            _dict['objects'] = _items
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
@@ -79,6 +88,11 @@ class ApiKeyCreateRequest(BaseModel):
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
+
+        # set to None if objects (nullable) is None
+        # and model_fields_set contains the field
+        if self.objects is None and "objects" in self.model_fields_set:
+            _dict['objects'] = None
 
         return _dict
 
@@ -93,7 +107,8 @@ class ApiKeyCreateRequest(BaseModel):
 
         _obj = cls.model_validate({k: v for _keep in [set(obj) | {f.alias or n for n, f in cls.model_fields.items() if f.is_required()}] for k, v in {
             "name": obj.get("name"),
-            "description": obj.get("description")
+            "description": obj.get("description"),
+            "objects": [ApiKeyObject.from_dict(_item) for _item in obj["objects"]] if obj.get("objects") is not None else None
         }.items() if k in _keep})
         return _obj
 

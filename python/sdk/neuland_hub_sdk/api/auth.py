@@ -15,16 +15,15 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr, field_validator
-from typing import Any, Dict, List, Optional
+from pydantic import Field, StrictInt, StrictStr
+from typing import Dict, Optional
 from typing_extensions import Annotated
 from uuid import UUID
-from neuland_hub_sdk.models.password_reset_request_in import PasswordResetRequestIn
+from neuland_hub_sdk.models.device_authorization_out import DeviceAuthorizationOut
+from neuland_hub_sdk.models.device_token_out import DeviceTokenOut
+from neuland_hub_sdk.models.entra_group_out import EntraGroupOut
+from neuland_hub_sdk.models.entra_group_search_out import EntraGroupSearchOut
 from neuland_hub_sdk.models.response_auth_get_entra_groups_value import ResponseAuthGetEntraGroupsValue
-from neuland_hub_sdk.models.sso_exchange_in import SsoExchangeIn
-from neuland_hub_sdk.models.sso_init_out import SsoInitOut
-from neuland_hub_sdk.models.sso_resolve_out import SsoResolveOut
-from neuland_hub_sdk.models.token_out import TokenOut
 
 from neuland_hub_sdk.api_client import ApiClient, RequestSerialized
 from neuland_hub_sdk.api_response import ApiResponse
@@ -42,289 +41,6 @@ class Auth:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
-
-
-    @validate_call
-    def auth_confirm_email(
-        self,
-        token: Annotated[StrictStr, Field(description="JWT token from confirmation email")],
-        accept: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
-        """Confirm an email address
-
-        Confirm a user's email address (or pending email change) using a token from the email link.
-
-        :param token: JWT token from confirmation email (required)
-        :type token: str
-        :param accept:
-        :type accept: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_confirm_email_serialize(
-            token=token,
-            accept=accept,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '400': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_confirm_email_with_http_info(
-        self,
-        token: Annotated[StrictStr, Field(description="JWT token from confirmation email")],
-        accept: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
-        """Confirm an email address
-
-        Confirm a user's email address (or pending email change) using a token from the email link.
-
-        :param token: JWT token from confirmation email (required)
-        :type token: str
-        :param accept:
-        :type accept: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_confirm_email_serialize(
-            token=token,
-            accept=accept,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '400': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_confirm_email_without_preload_content(
-        self,
-        token: Annotated[StrictStr, Field(description="JWT token from confirmation email")],
-        accept: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Confirm an email address
-
-        Confirm a user's email address (or pending email change) using a token from the email link.
-
-        :param token: JWT token from confirmation email (required)
-        :type token: str
-        :param accept:
-        :type accept: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_confirm_email_serialize(
-            token=token,
-            accept=accept,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '400': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_confirm_email_serialize(
-        self,
-        token,
-        accept,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        if token is not None:
-            
-            _query_params.append(('token', token))
-            
-        # process the header parameters
-        if accept is not None:
-            _header_params['accept'] = accept
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/auth/confirm-email',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
 
 
     @validate_call
@@ -617,10 +333,10 @@ class Auth:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Dict[str, object]:
+    ) -> EntraGroupOut:
         """Get an Entra directory group
 
-        Resolve the Entra directory group a HUB group is bound to (delegated).
+        Resolve the Entra directory group a HUB group is bound to, with its connection.
 
         :param group_id: (required)
         :type group_id: UUID
@@ -658,11 +374,12 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EntraGroupOut",
             '401': None,
             '403': None,
-            '404': None,
             '422': None,
+            '502': None,
+            '404': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -692,10 +409,10 @@ class Auth:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Dict[str, object]]:
+    ) -> ApiResponse[EntraGroupOut]:
         """Get an Entra directory group
 
-        Resolve the Entra directory group a HUB group is bound to (delegated).
+        Resolve the Entra directory group a HUB group is bound to, with its connection.
 
         :param group_id: (required)
         :type group_id: UUID
@@ -733,11 +450,12 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EntraGroupOut",
             '401': None,
             '403': None,
-            '404': None,
             '422': None,
+            '502': None,
+            '404': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -770,7 +488,7 @@ class Auth:
     ) -> RESTResponseType:
         """Get an Entra directory group
 
-        Resolve the Entra directory group a HUB group is bound to (delegated).
+        Resolve the Entra directory group a HUB group is bound to, with its connection.
 
         :param group_id: (required)
         :type group_id: UUID
@@ -808,11 +526,12 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EntraGroupOut",
             '401': None,
             '403': None,
-            '404': None,
             '422': None,
+            '502': None,
+            '404': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -910,7 +629,7 @@ class Auth:
     ) -> Dict[str, ResponseAuthGetEntraGroupsValue]:
         """Get Entra group names
 
-        Resolve Azure Entra group display names for the current user's groups.
+        Resolve Azure Entra group display names for the current user's groups.  Empty for a user who did not sign in with Entra.
 
         :param cookie_name:
         :type cookie_name: str
@@ -979,7 +698,7 @@ class Auth:
     ) -> ApiResponse[Dict[str, ResponseAuthGetEntraGroupsValue]]:
         """Get Entra group names
 
-        Resolve Azure Entra group display names for the current user's groups.
+        Resolve Azure Entra group display names for the current user's groups.  Empty for a user who did not sign in with Entra.
 
         :param cookie_name:
         :type cookie_name: str
@@ -1048,7 +767,7 @@ class Auth:
     ) -> RESTResponseType:
         """Get Entra group names
 
-        Resolve Azure Entra group display names for the current user's groups.
+        Resolve Azure Entra group display names for the current user's groups.  Empty for a user who did not sign in with Entra.
 
         :param cookie_name:
         :type cookie_name: str
@@ -1162,264 +881,17 @@ class Auth:
 
 
     @validate_call
-    def auth_get_entra_scopes(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[Optional[str]]:
-        """List Entra scopes
-
-        List the Azure Entra OAuth scopes the platform requests.
-
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_get_entra_scopes_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[Optional[str]]",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_get_entra_scopes_with_http_info(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[Optional[str]]]:
-        """List Entra scopes
-
-        List the Azure Entra OAuth scopes the platform requests.
-
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_get_entra_scopes_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[Optional[str]]",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_get_entra_scopes_without_preload_content(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """List Entra scopes
-
-        List the Azure Entra OAuth scopes the platform requests.
-
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_get_entra_scopes_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[Optional[str]]",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_get_entra_scopes_serialize(
-        self,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/auth/entra/scopes',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def auth_login(
         self,
-        username: StrictStr,
-        password: StrictStr,
         user_agent: Optional[StrictStr] = None,
-        x_real_ip: Optional[StrictStr] = None,
         x_forwarded_for: Optional[StrictStr] = None,
-        x_client_ip: Optional[StrictStr] = None,
         session_id: Optional[StrictInt] = None,
-        grant_type: Optional[Annotated[str, Field(strict=True)]] = None,
-        scope: Optional[StrictStr] = None,
+        grant_type: Optional[StrictStr] = None,
+        username: Optional[StrictStr] = None,
+        password: Optional[StrictStr] = None,
+        device_code: Optional[StrictStr] = None,
+        refresh_token: Optional[StrictStr] = None,
         client_id: Optional[StrictStr] = None,
-        client_secret: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1432,33 +904,29 @@ class Auth:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TokenOut:
-        """Log in
+    ) -> DeviceTokenOut:
+        """Log in, or redeem a device grant
 
-        Authenticate with username and password and return an access token.
+        The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
 
-        :param username: (required)
-        :type username: str
-        :param password: (required)
-        :type password: str
         :param user_agent:
         :type user_agent: str
-        :param x_real_ip:
-        :type x_real_ip: str
         :param x_forwarded_for:
         :type x_forwarded_for: str
-        :param x_client_ip:
-        :type x_client_ip: str
         :param session_id:
         :type session_id: int
         :param grant_type:
         :type grant_type: str
-        :param scope:
-        :type scope: str
+        :param username:
+        :type username: str
+        :param password:
+        :type password: str
+        :param device_code:
+        :type device_code: str
+        :param refresh_token:
+        :type refresh_token: str
         :param client_id:
         :type client_id: str
-        :param client_secret:
-        :type client_secret: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1482,17 +950,15 @@ class Auth:
         """ # noqa: E501
 
         _param = self._auth_login_serialize(
-            username=username,
-            password=password,
             user_agent=user_agent,
-            x_real_ip=x_real_ip,
             x_forwarded_for=x_forwarded_for,
-            x_client_ip=x_client_ip,
             session_id=session_id,
             grant_type=grant_type,
-            scope=scope,
+            username=username,
+            password=password,
+            device_code=device_code,
+            refresh_token=refresh_token,
             client_id=client_id,
-            client_secret=client_secret,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1500,9 +966,10 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TokenOut",
+            '200': "DeviceTokenOut",
+            '400': None,
             '401': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1518,17 +985,15 @@ class Auth:
     @validate_call
     def auth_login_with_http_info(
         self,
-        username: StrictStr,
-        password: StrictStr,
         user_agent: Optional[StrictStr] = None,
-        x_real_ip: Optional[StrictStr] = None,
         x_forwarded_for: Optional[StrictStr] = None,
-        x_client_ip: Optional[StrictStr] = None,
         session_id: Optional[StrictInt] = None,
-        grant_type: Optional[Annotated[str, Field(strict=True)]] = None,
-        scope: Optional[StrictStr] = None,
+        grant_type: Optional[StrictStr] = None,
+        username: Optional[StrictStr] = None,
+        password: Optional[StrictStr] = None,
+        device_code: Optional[StrictStr] = None,
+        refresh_token: Optional[StrictStr] = None,
         client_id: Optional[StrictStr] = None,
-        client_secret: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1541,33 +1006,29 @@ class Auth:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TokenOut]:
-        """Log in
+    ) -> ApiResponse[DeviceTokenOut]:
+        """Log in, or redeem a device grant
 
-        Authenticate with username and password and return an access token.
+        The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
 
-        :param username: (required)
-        :type username: str
-        :param password: (required)
-        :type password: str
         :param user_agent:
         :type user_agent: str
-        :param x_real_ip:
-        :type x_real_ip: str
         :param x_forwarded_for:
         :type x_forwarded_for: str
-        :param x_client_ip:
-        :type x_client_ip: str
         :param session_id:
         :type session_id: int
         :param grant_type:
         :type grant_type: str
-        :param scope:
-        :type scope: str
+        :param username:
+        :type username: str
+        :param password:
+        :type password: str
+        :param device_code:
+        :type device_code: str
+        :param refresh_token:
+        :type refresh_token: str
         :param client_id:
         :type client_id: str
-        :param client_secret:
-        :type client_secret: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1591,17 +1052,15 @@ class Auth:
         """ # noqa: E501
 
         _param = self._auth_login_serialize(
-            username=username,
-            password=password,
             user_agent=user_agent,
-            x_real_ip=x_real_ip,
             x_forwarded_for=x_forwarded_for,
-            x_client_ip=x_client_ip,
             session_id=session_id,
             grant_type=grant_type,
-            scope=scope,
+            username=username,
+            password=password,
+            device_code=device_code,
+            refresh_token=refresh_token,
             client_id=client_id,
-            client_secret=client_secret,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1609,9 +1068,10 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TokenOut",
+            '200': "DeviceTokenOut",
+            '400': None,
             '401': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1627,17 +1087,15 @@ class Auth:
     @validate_call
     def auth_login_without_preload_content(
         self,
-        username: StrictStr,
-        password: StrictStr,
         user_agent: Optional[StrictStr] = None,
-        x_real_ip: Optional[StrictStr] = None,
         x_forwarded_for: Optional[StrictStr] = None,
-        x_client_ip: Optional[StrictStr] = None,
         session_id: Optional[StrictInt] = None,
-        grant_type: Optional[Annotated[str, Field(strict=True)]] = None,
-        scope: Optional[StrictStr] = None,
+        grant_type: Optional[StrictStr] = None,
+        username: Optional[StrictStr] = None,
+        password: Optional[StrictStr] = None,
+        device_code: Optional[StrictStr] = None,
+        refresh_token: Optional[StrictStr] = None,
         client_id: Optional[StrictStr] = None,
-        client_secret: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1651,32 +1109,28 @@ class Auth:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Log in
+        """Log in, or redeem a device grant
 
-        Authenticate with username and password and return an access token.
+        The OAuth 2.0 token endpoint. The web app logs in with the password grant. A device client, such as the Office pane, redeems an approved device code here (RFC 8628) and renews its one-hour token with the refresh grant.
 
-        :param username: (required)
-        :type username: str
-        :param password: (required)
-        :type password: str
         :param user_agent:
         :type user_agent: str
-        :param x_real_ip:
-        :type x_real_ip: str
         :param x_forwarded_for:
         :type x_forwarded_for: str
-        :param x_client_ip:
-        :type x_client_ip: str
         :param session_id:
         :type session_id: int
         :param grant_type:
         :type grant_type: str
-        :param scope:
-        :type scope: str
+        :param username:
+        :type username: str
+        :param password:
+        :type password: str
+        :param device_code:
+        :type device_code: str
+        :param refresh_token:
+        :type refresh_token: str
         :param client_id:
         :type client_id: str
-        :param client_secret:
-        :type client_secret: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1700,17 +1154,15 @@ class Auth:
         """ # noqa: E501
 
         _param = self._auth_login_serialize(
-            username=username,
-            password=password,
             user_agent=user_agent,
-            x_real_ip=x_real_ip,
             x_forwarded_for=x_forwarded_for,
-            x_client_ip=x_client_ip,
             session_id=session_id,
             grant_type=grant_type,
-            scope=scope,
+            username=username,
+            password=password,
+            device_code=device_code,
+            refresh_token=refresh_token,
             client_id=client_id,
-            client_secret=client_secret,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1718,9 +1170,10 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TokenOut",
+            '200': "DeviceTokenOut",
+            '400': None,
             '401': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1731,17 +1184,15 @@ class Auth:
 
     def _auth_login_serialize(
         self,
-        username,
-        password,
         user_agent,
-        x_real_ip,
         x_forwarded_for,
-        x_client_ip,
         session_id,
         grant_type,
-        scope,
+        username,
+        password,
+        device_code,
+        refresh_token,
         client_id,
-        client_secret,
         _request_auth,
         _content_type,
         _headers,
@@ -1767,12 +1218,8 @@ class Auth:
         # process the header parameters
         if user_agent is not None:
             _header_params['user-agent'] = user_agent
-        if x_real_ip is not None:
-            _header_params['x-real-ip'] = x_real_ip
         if x_forwarded_for is not None:
             _header_params['x-forwarded-for'] = x_forwarded_for
-        if x_client_ip is not None:
-            _header_params['x-client-ip'] = x_client_ip
         # process the form parameters
         if grant_type is not None:
             _form_params.append(('grant_type', grant_type))
@@ -1780,12 +1227,12 @@ class Auth:
             _form_params.append(('username', username))
         if password is not None:
             _form_params.append(('password', password))
-        if scope is not None:
-            _form_params.append(('scope', scope))
+        if device_code is not None:
+            _form_params.append(('device_code', device_code))
+        if refresh_token is not None:
+            _form_params.append(('refresh_token', refresh_token))
         if client_id is not None:
             _form_params.append(('client_id', client_id))
-        if client_secret is not None:
-            _form_params.append(('client_secret', client_secret))
         # process the body parameter
 
 
@@ -1834,1080 +1281,6 @@ class Auth:
 
 
     @validate_call
-    def auth_logout(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
-        """Log out
-
-        Revoke the current session so its token can no longer authenticate.
-
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_logout_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '401': None,
-            '404': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_logout_with_http_info(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
-        """Log out
-
-        Revoke the current session so its token can no longer authenticate.
-
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_logout_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '401': None,
-            '404': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_logout_without_preload_content(
-        self,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Log out
-
-        Revoke the current session so its token can no longer authenticate.
-
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_logout_serialize(
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
-            '401': None,
-            '404': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_logout_serialize(
-        self,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'OAuth2PasswordBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/auth/logout',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def auth_request_password_reset(
-        self,
-        password_reset_request_in: PasswordResetRequestIn,
-        origin: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Request a password reset
-
-        Send a password reset link if the account exists; always succeeds to prevent enumeration.
-
-        :param password_reset_request_in: (required)
-        :type password_reset_request_in: PasswordResetRequestIn
-        :param origin:
-        :type origin: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_request_password_reset_serialize(
-            password_reset_request_in=password_reset_request_in,
-            origin=origin,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_request_password_reset_with_http_info(
-        self,
-        password_reset_request_in: PasswordResetRequestIn,
-        origin: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Request a password reset
-
-        Send a password reset link if the account exists; always succeeds to prevent enumeration.
-
-        :param password_reset_request_in: (required)
-        :type password_reset_request_in: PasswordResetRequestIn
-        :param origin:
-        :type origin: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_request_password_reset_serialize(
-            password_reset_request_in=password_reset_request_in,
-            origin=origin,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_request_password_reset_without_preload_content(
-        self,
-        password_reset_request_in: PasswordResetRequestIn,
-        origin: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Request a password reset
-
-        Send a password reset link if the account exists; always succeeds to prevent enumeration.
-
-        :param password_reset_request_in: (required)
-        :type password_reset_request_in: PasswordResetRequestIn
-        :param origin:
-        :type origin: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_request_password_reset_serialize(
-            password_reset_request_in=password_reset_request_in,
-            origin=origin,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_request_password_reset_serialize(
-        self,
-        password_reset_request_in,
-        origin,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        if origin is not None:
-            _header_params['origin'] = origin
-        # process the form parameters
-        # process the body parameter
-        if password_reset_request_in is not None:
-            _body_params = password_reset_request_in
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/auth/request-password-reset',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def auth_reset_password(
-        self,
-        token: Annotated[StrictStr, Field(description="Password reset JWT token")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Complete a password reset
-
-        Validate the reset token, set the new password, and revoke all of the user's sessions.
-
-        :param token: Password reset JWT token (required)
-        :type token: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_reset_password_serialize(
-            token=token,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_reset_password_with_http_info(
-        self,
-        token: Annotated[StrictStr, Field(description="Password reset JWT token")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Complete a password reset
-
-        Validate the reset token, set the new password, and revoke all of the user's sessions.
-
-        :param token: Password reset JWT token (required)
-        :type token: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_reset_password_serialize(
-            token=token,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_reset_password_without_preload_content(
-        self,
-        token: Annotated[StrictStr, Field(description="Password reset JWT token")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Complete a password reset
-
-        Validate the reset token, set the new password, and revoke all of the user's sessions.
-
-        :param token: Password reset JWT token (required)
-        :type token: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_reset_password_serialize(
-            token=token,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_reset_password_serialize(
-        self,
-        token,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        if token is not None:
-            
-            _query_params.append(('token', token))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/auth/reset-password',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def auth_reset_password_form(
-        self,
-        token: Annotated[StrictStr, Field(description="Password reset JWT token")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> str:
-        """Password reset HTML form
-
-        Render the fallback HTML password-reset form for when no frontend is available.
-
-        :param token: Password reset JWT token (required)
-        :type token: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_reset_password_form_serialize(
-            token=token,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "str",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_reset_password_form_with_http_info(
-        self,
-        token: Annotated[StrictStr, Field(description="Password reset JWT token")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[str]:
-        """Password reset HTML form
-
-        Render the fallback HTML password-reset form for when no frontend is available.
-
-        :param token: Password reset JWT token (required)
-        :type token: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_reset_password_form_serialize(
-            token=token,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "str",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_reset_password_form_without_preload_content(
-        self,
-        token: Annotated[StrictStr, Field(description="Password reset JWT token")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Password reset HTML form
-
-        Render the fallback HTML password-reset form for when no frontend is available.
-
-        :param token: Password reset JWT token (required)
-        :type token: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_reset_password_form_serialize(
-            token=token,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "str",
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_reset_password_form_serialize(
-        self,
-        token,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        if token is not None:
-            
-            _query_params.append(('token', token))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'text/html', 
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/auth/reset-password',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def auth_search_entra_groups(
         self,
         q: Annotated[Optional[StrictStr], Field(description="Name/description search; empty browses alphabetically")] = None,
@@ -2925,10 +1298,10 @@ class Auth:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Dict[str, object]:
+    ) -> EntraGroupSearchOut:
         """Search Entra directory groups
 
-        Search/browse Entra directory groups (delegated) for binding to a HUB group.
+        Search/browse the groups of all of the tenant's Entra directories for binding to a HUB group.  Each active Entra connection is read with an app-only token (application permission Group.Read.All); the caller's own directory falls back to their sign-in. A directory that cannot be read is reported in `directories`.
 
         :param q: Name/description search; empty browses alphabetically
         :type q: str
@@ -2969,10 +1342,12 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EntraGroupSearchOut",
+            '400': None,
             '401': None,
             '403': None,
             '422': None,
+            '502': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3003,10 +1378,10 @@ class Auth:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Dict[str, object]]:
+    ) -> ApiResponse[EntraGroupSearchOut]:
         """Search Entra directory groups
 
-        Search/browse Entra directory groups (delegated) for binding to a HUB group.
+        Search/browse the groups of all of the tenant's Entra directories for binding to a HUB group.  Each active Entra connection is read with an app-only token (application permission Group.Read.All); the caller's own directory falls back to their sign-in. A directory that cannot be read is reported in `directories`.
 
         :param q: Name/description search; empty browses alphabetically
         :type q: str
@@ -3047,10 +1422,12 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EntraGroupSearchOut",
+            '400': None,
             '401': None,
             '403': None,
             '422': None,
+            '502': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3084,7 +1461,7 @@ class Auth:
     ) -> RESTResponseType:
         """Search Entra directory groups
 
-        Search/browse Entra directory groups (delegated) for binding to a HUB group.
+        Search/browse the groups of all of the tenant's Entra directories for binding to a HUB group.  Each active Entra connection is read with an app-only token (application permission Group.Read.All); the caller's own directory falls back to their sign-in. A directory that cannot be read is reported in `directories`.
 
         :param q: Name/description search; empty browses alphabetically
         :type q: str
@@ -3125,10 +1502,12 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Dict[str, object]",
+            '200': "EntraGroupSearchOut",
+            '400': None,
             '401': None,
             '403': None,
             '422': None,
+            '502': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3215,9 +1594,12 @@ class Auth:
 
 
     @validate_call
-    def auth_send_email_confirmation(
+    def auth_start_device_sign_in(
         self,
-        cookie_name: Optional[StrictStr] = None,
+        client_id: Annotated[StrictStr, Field(description="The device client, such as `excel`.")],
+        platform: Optional[StrictStr] = None,
+        installation_id: Optional[StrictStr] = None,
+        client_version: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3230,13 +1612,19 @@ class Auth:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Send an email confirmation
+    ) -> DeviceAuthorizationOut:
+        """Start a device sign-in
 
-        Send a confirmation email to the current user unless their email is already verified.
+        RFC 8628 device authorization request. Needs no credential: the grant gives nothing until a signed-in person approves its user code.
 
-        :param cookie_name:
-        :type cookie_name: str
+        :param client_id: The device client, such as `excel`. (required)
+        :type client_id: str
+        :param platform:
+        :type platform: str
+        :param installation_id:
+        :type installation_id: str
+        :param client_version:
+        :type client_version: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3259,8 +1647,11 @@ class Auth:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._auth_send_email_confirmation_serialize(
-            cookie_name=cookie_name,
+        _param = self._auth_start_device_sign_in_serialize(
+            client_id=client_id,
+            platform=platform,
+            installation_id=installation_id,
+            client_version=client_version,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3268,8 +1659,8 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
+            '200': "DeviceAuthorizationOut",
+            '400': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -3284,9 +1675,12 @@ class Auth:
 
 
     @validate_call
-    def auth_send_email_confirmation_with_http_info(
+    def auth_start_device_sign_in_with_http_info(
         self,
-        cookie_name: Optional[StrictStr] = None,
+        client_id: Annotated[StrictStr, Field(description="The device client, such as `excel`.")],
+        platform: Optional[StrictStr] = None,
+        installation_id: Optional[StrictStr] = None,
+        client_version: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3299,13 +1693,19 @@ class Auth:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Send an email confirmation
+    ) -> ApiResponse[DeviceAuthorizationOut]:
+        """Start a device sign-in
 
-        Send a confirmation email to the current user unless their email is already verified.
+        RFC 8628 device authorization request. Needs no credential: the grant gives nothing until a signed-in person approves its user code.
 
-        :param cookie_name:
-        :type cookie_name: str
+        :param client_id: The device client, such as `excel`. (required)
+        :type client_id: str
+        :param platform:
+        :type platform: str
+        :param installation_id:
+        :type installation_id: str
+        :param client_version:
+        :type client_version: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3328,8 +1728,11 @@ class Auth:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._auth_send_email_confirmation_serialize(
-            cookie_name=cookie_name,
+        _param = self._auth_start_device_sign_in_serialize(
+            client_id=client_id,
+            platform=platform,
+            installation_id=installation_id,
+            client_version=client_version,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3337,8 +1740,8 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
+            '200': "DeviceAuthorizationOut",
+            '400': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -3353,9 +1756,12 @@ class Auth:
 
 
     @validate_call
-    def auth_send_email_confirmation_without_preload_content(
+    def auth_start_device_sign_in_without_preload_content(
         self,
-        cookie_name: Optional[StrictStr] = None,
+        client_id: Annotated[StrictStr, Field(description="The device client, such as `excel`.")],
+        platform: Optional[StrictStr] = None,
+        installation_id: Optional[StrictStr] = None,
+        client_version: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3369,12 +1775,18 @@ class Auth:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Send an email confirmation
+        """Start a device sign-in
 
-        Send a confirmation email to the current user unless their email is already verified.
+        RFC 8628 device authorization request. Needs no credential: the grant gives nothing until a signed-in person approves its user code.
 
-        :param cookie_name:
-        :type cookie_name: str
+        :param client_id: The device client, such as `excel`. (required)
+        :type client_id: str
+        :param platform:
+        :type platform: str
+        :param installation_id:
+        :type installation_id: str
+        :param client_version:
+        :type client_version: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3397,8 +1809,11 @@ class Auth:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._auth_send_email_confirmation_serialize(
-            cookie_name=cookie_name,
+        _param = self._auth_start_device_sign_in_serialize(
+            client_id=client_id,
+            platform=platform,
+            installation_id=installation_id,
+            client_version=client_version,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3406,8 +1821,8 @@ class Auth:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
+            '200': "DeviceAuthorizationOut",
+            '400': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -3417,9 +1832,12 @@ class Auth:
         return response_data.response
 
 
-    def _auth_send_email_confirmation_serialize(
+    def _auth_start_device_sign_in_serialize(
         self,
-        cookie_name,
+        client_id,
+        platform,
+        installation_id,
+        client_version,
         _request_auth,
         _content_type,
         _headers,
@@ -3442,380 +1860,17 @@ class Auth:
 
         # process the path parameters
         # process the query parameters
-        if cookie_name is not None:
-            
-            _query_params.append(('cookie_name', cookie_name))
-            
         # process the header parameters
         # process the form parameters
+        if client_id is not None:
+            _form_params.append(('client_id', client_id))
+        if platform is not None:
+            _form_params.append(('platform', platform))
+        if installation_id is not None:
+            _form_params.append(('installation_id', installation_id))
+        if client_version is not None:
+            _form_params.append(('client_version', client_version))
         # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'APIKeyHeader', 
-            'OAuth2PasswordBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/auth/send-email-confirmation',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def auth_sso_exchange(
-        self,
-        slug: Annotated[StrictStr, Field(description="Tenant routing slug from sso/resolve.")],
-        provider: Annotated[StrictStr, Field(description="OAuth provider key, e.g. 'microsoft'.")],
-        sso_exchange_in: SsoExchangeIn,
-        user_agent: Optional[StrictStr] = None,
-        x_real_ip: Optional[StrictStr] = None,
-        x_forwarded_for: Optional[StrictStr] = None,
-        x_client_ip: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TokenOut:
-        """Complete an SSO login
-
-        Exchange an IdP authorization code (with the signed state from init) for a Hub access token. Stateless: state is an HMAC-signed JWT, not a cookie.
-
-        :param slug: Tenant routing slug from sso/resolve. (required)
-        :type slug: str
-        :param provider: OAuth provider key, e.g. 'microsoft'. (required)
-        :type provider: str
-        :param sso_exchange_in: (required)
-        :type sso_exchange_in: SsoExchangeIn
-        :param user_agent:
-        :type user_agent: str
-        :param x_real_ip:
-        :type x_real_ip: str
-        :param x_forwarded_for:
-        :type x_forwarded_for: str
-        :param x_client_ip:
-        :type x_client_ip: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_exchange_serialize(
-            slug=slug,
-            provider=provider,
-            sso_exchange_in=sso_exchange_in,
-            user_agent=user_agent,
-            x_real_ip=x_real_ip,
-            x_forwarded_for=x_forwarded_for,
-            x_client_ip=x_client_ip,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TokenOut",
-            '400': None,
-            '403': None,
-            '404': None,
-            '503': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_sso_exchange_with_http_info(
-        self,
-        slug: Annotated[StrictStr, Field(description="Tenant routing slug from sso/resolve.")],
-        provider: Annotated[StrictStr, Field(description="OAuth provider key, e.g. 'microsoft'.")],
-        sso_exchange_in: SsoExchangeIn,
-        user_agent: Optional[StrictStr] = None,
-        x_real_ip: Optional[StrictStr] = None,
-        x_forwarded_for: Optional[StrictStr] = None,
-        x_client_ip: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TokenOut]:
-        """Complete an SSO login
-
-        Exchange an IdP authorization code (with the signed state from init) for a Hub access token. Stateless: state is an HMAC-signed JWT, not a cookie.
-
-        :param slug: Tenant routing slug from sso/resolve. (required)
-        :type slug: str
-        :param provider: OAuth provider key, e.g. 'microsoft'. (required)
-        :type provider: str
-        :param sso_exchange_in: (required)
-        :type sso_exchange_in: SsoExchangeIn
-        :param user_agent:
-        :type user_agent: str
-        :param x_real_ip:
-        :type x_real_ip: str
-        :param x_forwarded_for:
-        :type x_forwarded_for: str
-        :param x_client_ip:
-        :type x_client_ip: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_exchange_serialize(
-            slug=slug,
-            provider=provider,
-            sso_exchange_in=sso_exchange_in,
-            user_agent=user_agent,
-            x_real_ip=x_real_ip,
-            x_forwarded_for=x_forwarded_for,
-            x_client_ip=x_client_ip,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TokenOut",
-            '400': None,
-            '403': None,
-            '404': None,
-            '503': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_sso_exchange_without_preload_content(
-        self,
-        slug: Annotated[StrictStr, Field(description="Tenant routing slug from sso/resolve.")],
-        provider: Annotated[StrictStr, Field(description="OAuth provider key, e.g. 'microsoft'.")],
-        sso_exchange_in: SsoExchangeIn,
-        user_agent: Optional[StrictStr] = None,
-        x_real_ip: Optional[StrictStr] = None,
-        x_forwarded_for: Optional[StrictStr] = None,
-        x_client_ip: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Complete an SSO login
-
-        Exchange an IdP authorization code (with the signed state from init) for a Hub access token. Stateless: state is an HMAC-signed JWT, not a cookie.
-
-        :param slug: Tenant routing slug from sso/resolve. (required)
-        :type slug: str
-        :param provider: OAuth provider key, e.g. 'microsoft'. (required)
-        :type provider: str
-        :param sso_exchange_in: (required)
-        :type sso_exchange_in: SsoExchangeIn
-        :param user_agent:
-        :type user_agent: str
-        :param x_real_ip:
-        :type x_real_ip: str
-        :param x_forwarded_for:
-        :type x_forwarded_for: str
-        :param x_client_ip:
-        :type x_client_ip: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_exchange_serialize(
-            slug=slug,
-            provider=provider,
-            sso_exchange_in=sso_exchange_in,
-            user_agent=user_agent,
-            x_real_ip=x_real_ip,
-            x_forwarded_for=x_forwarded_for,
-            x_client_ip=x_client_ip,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TokenOut",
-            '400': None,
-            '403': None,
-            '404': None,
-            '503': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_sso_exchange_serialize(
-        self,
-        slug,
-        provider,
-        sso_exchange_in,
-        user_agent,
-        x_real_ip,
-        x_forwarded_for,
-        x_client_ip,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if slug is not None:
-            _path_params['slug'] = slug
-        if provider is not None:
-            _path_params['provider'] = provider
-        # process the query parameters
-        # process the header parameters
-        if user_agent is not None:
-            _header_params['user-agent'] = user_agent
-        if x_real_ip is not None:
-            _header_params['x-real-ip'] = x_real_ip
-        if x_forwarded_for is not None:
-            _header_params['x-forwarded-for'] = x_forwarded_for
-        if x_client_ip is not None:
-            _header_params['x-client-ip'] = x_client_ip
-        # process the form parameters
-        # process the body parameter
-        if sso_exchange_in is not None:
-            _body_params = sso_exchange_in
 
 
         # set the HTTP header `Accept`
@@ -3833,7 +1888,7 @@ class Auth:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json'
+                        'application/x-www-form-urlencoded'
                     ]
                 )
             )
@@ -3846,562 +1901,7 @@ class Auth:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/auth/sso/{slug}/{provider}/exchange',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def auth_sso_init(
-        self,
-        slug: Annotated[StrictStr, Field(description="Tenant routing slug from sso/resolve.")],
-        provider: Annotated[StrictStr, Field(description="OAuth provider key, e.g. 'microsoft'.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SsoInitOut:
-        """Start an SSO login
-
-        Return the IdP authorize URL + signed state token. No cookies, no redirect. Frontend uses the response to redirect the browser to the IdP itself.
-
-        :param slug: Tenant routing slug from sso/resolve. (required)
-        :type slug: str
-        :param provider: OAuth provider key, e.g. 'microsoft'. (required)
-        :type provider: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_init_serialize(
-            slug=slug,
-            provider=provider,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SsoInitOut",
-            '400': None,
-            '404': None,
-            '503': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_sso_init_with_http_info(
-        self,
-        slug: Annotated[StrictStr, Field(description="Tenant routing slug from sso/resolve.")],
-        provider: Annotated[StrictStr, Field(description="OAuth provider key, e.g. 'microsoft'.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SsoInitOut]:
-        """Start an SSO login
-
-        Return the IdP authorize URL + signed state token. No cookies, no redirect. Frontend uses the response to redirect the browser to the IdP itself.
-
-        :param slug: Tenant routing slug from sso/resolve. (required)
-        :type slug: str
-        :param provider: OAuth provider key, e.g. 'microsoft'. (required)
-        :type provider: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_init_serialize(
-            slug=slug,
-            provider=provider,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SsoInitOut",
-            '400': None,
-            '404': None,
-            '503': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_sso_init_without_preload_content(
-        self,
-        slug: Annotated[StrictStr, Field(description="Tenant routing slug from sso/resolve.")],
-        provider: Annotated[StrictStr, Field(description="OAuth provider key, e.g. 'microsoft'.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Start an SSO login
-
-        Return the IdP authorize URL + signed state token. No cookies, no redirect. Frontend uses the response to redirect the browser to the IdP itself.
-
-        :param slug: Tenant routing slug from sso/resolve. (required)
-        :type slug: str
-        :param provider: OAuth provider key, e.g. 'microsoft'. (required)
-        :type provider: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_init_serialize(
-            slug=slug,
-            provider=provider,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SsoInitOut",
-            '400': None,
-            '404': None,
-            '503': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_sso_init_serialize(
-        self,
-        slug,
-        provider,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if slug is not None:
-            _path_params['slug'] = slug
-        if provider is not None:
-            _path_params['provider'] = provider
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/auth/sso/{slug}/{provider}/init',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def auth_sso_resolve(
-        self,
-        email: Annotated[StrictStr, Field(description="Work email whose domain identifies the tenant.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SsoResolveOut:
-        """Resolve SSO providers for an email
-
-        Pre-login step: resolve a tenant from the exact (unique) email of an existing user, falling back to the email's domain for unknown emails, and return the routing slug and SSO providers.
-
-        :param email: Work email whose domain identifies the tenant. (required)
-        :type email: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_resolve_serialize(
-            email=email,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SsoResolveOut",
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def auth_sso_resolve_with_http_info(
-        self,
-        email: Annotated[StrictStr, Field(description="Work email whose domain identifies the tenant.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SsoResolveOut]:
-        """Resolve SSO providers for an email
-
-        Pre-login step: resolve a tenant from the exact (unique) email of an existing user, falling back to the email's domain for unknown emails, and return the routing slug and SSO providers.
-
-        :param email: Work email whose domain identifies the tenant. (required)
-        :type email: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_resolve_serialize(
-            email=email,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SsoResolveOut",
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def auth_sso_resolve_without_preload_content(
-        self,
-        email: Annotated[StrictStr, Field(description="Work email whose domain identifies the tenant.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Resolve SSO providers for an email
-
-        Pre-login step: resolve a tenant from the exact (unique) email of an existing user, falling back to the email's domain for unknown emails, and return the routing slug and SSO providers.
-
-        :param email: Work email whose domain identifies the tenant. (required)
-        :type email: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._auth_sso_resolve_serialize(
-            email=email,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SsoResolveOut",
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _auth_sso_resolve_serialize(
-        self,
-        email,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        if email is not None:
-            
-            _query_params.append(('email', email))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/auth/sso/resolve',
+            resource_path='/auth/device',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

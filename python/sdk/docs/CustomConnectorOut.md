@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **description** | **str** |  | 
 **url** | **str** |  | 
 **enabled** | **bool** | Switched on for, and usable by, the caller. | 
+**approval** | **str** |  | 
 **header_names** | **List[str]** |  | 
 **owner** | **str** |  | 
 **auth_mode** | **str** |  | 
@@ -19,6 +20,8 @@ Name | Type | Description | Notes
 **signed_in** | **bool** | The caller has a stored sign-in. | 
 **usable** | **bool** | The caller may use it in chat; false for an organisation MCP an admin manages but is outside the audience of. | 
 **can_manage** | **bool** |  | 
+**can_trust** | **bool** | The caller may manage it and holds &#x60;TRUST_CUSTOM_MCP&#x60;. | 
+**trusted** | **bool** | Tools the server marks read-only run without approval. | 
 
 ## Example
 

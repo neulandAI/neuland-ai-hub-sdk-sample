@@ -15,18 +15,30 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing import Any, Optional
+from pydantic import Field, StrictBool, StrictStr
+from typing import Any, List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
-from neuland_hub_sdk.models.secret_update_in import SecretUpdateIn
+from neuland_hub_sdk.models.custom_model_config_out import CustomModelConfigOut
+from neuland_hub_sdk.models.custom_model_in import CustomModelIn
+from neuland_hub_sdk.models.custom_model_test_in import CustomModelTestIn
+from neuland_hub_sdk.models.custom_model_update import CustomModelUpdate
+from neuland_hub_sdk.models.llm_connection_test_out import LLMConnectionTestOut
+from neuland_hub_sdk.models.scim_connection_in import ScimConnectionIn
+from neuland_hub_sdk.models.scim_connection_out import ScimConnectionOut
+from neuland_hub_sdk.models.scim_connection_update_in import ScimConnectionUpdateIn
+from neuland_hub_sdk.models.scim_token_created_out import ScimTokenCreatedOut
+from neuland_hub_sdk.models.scim_token_in import ScimTokenIn
+from neuland_hub_sdk.models.sso_connection_deleted_out import SsoConnectionDeletedOut
+from neuland_hub_sdk.models.sso_connection_in import SsoConnectionIn
+from neuland_hub_sdk.models.sso_connection_out import SsoConnectionOut
+from neuland_hub_sdk.models.sso_connection_update_in import SsoConnectionUpdateIn
+from neuland_hub_sdk.models.sso_init_out import SsoInitOut
+from neuland_hub_sdk.models.tenant_domain_out import TenantDomainOut
 from neuland_hub_sdk.models.tenant_in import TenantIn
 from neuland_hub_sdk.models.tenant_llm import TenantLLM
-from neuland_hub_sdk.models.tenant_model_bulk_in import TenantModelBulkIn
 from neuland_hub_sdk.models.tenant_model_in import TenantModelIn
-from neuland_hub_sdk.models.tenant_o_auth_client_in import TenantOAuthClientIn
-from neuland_hub_sdk.models.tenant_o_auth_client_out import TenantOAuthClientOut
-from neuland_hub_sdk.models.tenant_o_auth_client_update import TenantOAuthClientUpdate
+from neuland_hub_sdk.models.tenant_model_out import TenantModelOut
 from neuland_hub_sdk.models.tenant_out import TenantOut
 from neuland_hub_sdk.models.tenant_update_in import TenantUpdateIn
 
@@ -339,6 +351,987 @@ class Tenant:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/tenants/{tenant_id}/libraries/{library_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_create_scim_connection(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        scim_connection_in: ScimConnectionIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ScimConnectionOut:
+        """Add a SCIM connection to a tenant
+
+        Created disabled unless `enabled`; issue a token, enter it with `scim_base_url` at the IdP, then enable.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param scim_connection_in: (required)
+        :type scim_connection_in: ScimConnectionIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_scim_connection_serialize(
+            tenant_id=tenant_id,
+            scim_connection_in=scim_connection_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_create_scim_connection_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        scim_connection_in: ScimConnectionIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ScimConnectionOut]:
+        """Add a SCIM connection to a tenant
+
+        Created disabled unless `enabled`; issue a token, enter it with `scim_base_url` at the IdP, then enable.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param scim_connection_in: (required)
+        :type scim_connection_in: ScimConnectionIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_scim_connection_serialize(
+            tenant_id=tenant_id,
+            scim_connection_in=scim_connection_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_create_scim_connection_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        scim_connection_in: ScimConnectionIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Add a SCIM connection to a tenant
+
+        Created disabled unless `enabled`; issue a token, enter it with `scim_base_url` at the IdP, then enable.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param scim_connection_in: (required)
+        :type scim_connection_in: ScimConnectionIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_scim_connection_serialize(
+            tenant_id=tenant_id,
+            scim_connection_in=scim_connection_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_create_scim_connection_serialize(
+        self,
+        tenant_id,
+        scim_connection_in,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if scim_connection_in is not None:
+            _body_params = scim_connection_in
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/tenants/{tenant_id}/scim-connections',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_create_scim_token(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        scim_token_in: ScimTokenIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ScimTokenCreatedOut:
+        """Issue a SCIM bearer token
+
+        The token is in this response only; at most two are live at a time.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param scim_token_in: (required)
+        :type scim_token_in: ScimTokenIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_scim_token_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            scim_token_in=scim_token_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ScimTokenCreatedOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_create_scim_token_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        scim_token_in: ScimTokenIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ScimTokenCreatedOut]:
+        """Issue a SCIM bearer token
+
+        The token is in this response only; at most two are live at a time.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param scim_token_in: (required)
+        :type scim_token_in: ScimTokenIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_scim_token_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            scim_token_in=scim_token_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ScimTokenCreatedOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_create_scim_token_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        scim_token_in: ScimTokenIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Issue a SCIM bearer token
+
+        The token is in this response only; at most two are live at a time.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param scim_token_in: (required)
+        :type scim_token_in: ScimTokenIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_scim_token_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            scim_token_in=scim_token_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ScimTokenCreatedOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_create_scim_token_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        scim_token_in,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if scim_token_in is not None:
+            _body_params = scim_token_in
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/tenants/{tenant_id}/scim-connections/{connection_id}/tokens',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_create_sso_connection(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        sso_connection_in: SsoConnectionIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SsoConnectionOut:
+        """Add an SSO connection to a tenant
+
+        Add an identity provider; `domains` routes those email domains' logins to it. A tenant admin's connection starts as a draft: activate it after a test login (`POST .../test`).
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param sso_connection_in: (required)
+        :type sso_connection_in: SsoConnectionIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_sso_connection_serialize(
+            tenant_id=tenant_id,
+            sso_connection_in=sso_connection_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_create_sso_connection_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        sso_connection_in: SsoConnectionIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SsoConnectionOut]:
+        """Add an SSO connection to a tenant
+
+        Add an identity provider; `domains` routes those email domains' logins to it. A tenant admin's connection starts as a draft: activate it after a test login (`POST .../test`).
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param sso_connection_in: (required)
+        :type sso_connection_in: SsoConnectionIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_sso_connection_serialize(
+            tenant_id=tenant_id,
+            sso_connection_in=sso_connection_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_create_sso_connection_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        sso_connection_in: SsoConnectionIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Add an SSO connection to a tenant
+
+        Add an identity provider; `domains` routes those email domains' logins to it. A tenant admin's connection starts as a draft: activate it after a test login (`POST .../test`).
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param sso_connection_in: (required)
+        :type sso_connection_in: SsoConnectionIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_create_sso_connection_serialize(
+            tenant_id=tenant_id,
+            sso_connection_in=sso_connection_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_create_sso_connection_serialize(
+        self,
+        tenant_id,
+        sso_connection_in,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if sso_connection_in is not None:
+            _body_params = sso_connection_in
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/tenants/{tenant_id}/sso-connections',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -965,11 +1958,10 @@ class Tenant:
 
 
     @validate_call
-    def tenants_create_tenant_oauth_client(
+    def tenants_create_tenant_model(
         self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant to configure.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client to override.")],
-        tenant_o_auth_client_in: TenantOAuthClientIn,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        custom_model_in: CustomModelIn,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -983,17 +1975,15 @@ class Tenant:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TenantOAuthClientOut:
-        """Create a per-tenant OAuth client config
+    ) -> CustomModelConfigOut:
+        """Add a custom model
 
-        Provision per-tenant SSO config and secret for a deployment-wide template.
+        Add a model only this tenant can see and use, and enable it by default.
 
-        :param tenant_id: Public id of the tenant to configure. (required)
+        :param tenant_id: Public id of the tenant. (required)
         :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client to override. (required)
-        :type oauth_client_id: UUID
-        :param tenant_o_auth_client_in: (required)
-        :type tenant_o_auth_client_in: TenantOAuthClientIn
+        :param custom_model_in: (required)
+        :type custom_model_in: CustomModelIn
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1018,10 +2008,9 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_create_tenant_oauth_client_serialize(
+        _param = self._tenants_create_tenant_model_serialize(
             tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            tenant_o_auth_client_in=tenant_o_auth_client_in,
+            custom_model_in=custom_model_in,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1030,11 +2019,12 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "TenantOAuthClientOut",
+            '201': "CustomModelConfigOut",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '409': None,
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1048,11 +2038,10 @@ class Tenant:
 
 
     @validate_call
-    def tenants_create_tenant_oauth_client_with_http_info(
+    def tenants_create_tenant_model_with_http_info(
         self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant to configure.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client to override.")],
-        tenant_o_auth_client_in: TenantOAuthClientIn,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        custom_model_in: CustomModelIn,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -1066,17 +2055,15 @@ class Tenant:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TenantOAuthClientOut]:
-        """Create a per-tenant OAuth client config
+    ) -> ApiResponse[CustomModelConfigOut]:
+        """Add a custom model
 
-        Provision per-tenant SSO config and secret for a deployment-wide template.
+        Add a model only this tenant can see and use, and enable it by default.
 
-        :param tenant_id: Public id of the tenant to configure. (required)
+        :param tenant_id: Public id of the tenant. (required)
         :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client to override. (required)
-        :type oauth_client_id: UUID
-        :param tenant_o_auth_client_in: (required)
-        :type tenant_o_auth_client_in: TenantOAuthClientIn
+        :param custom_model_in: (required)
+        :type custom_model_in: CustomModelIn
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1101,10 +2088,9 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_create_tenant_oauth_client_serialize(
+        _param = self._tenants_create_tenant_model_serialize(
             tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            tenant_o_auth_client_in=tenant_o_auth_client_in,
+            custom_model_in=custom_model_in,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1113,11 +2099,12 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "TenantOAuthClientOut",
+            '201': "CustomModelConfigOut",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '409': None,
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1131,11 +2118,10 @@ class Tenant:
 
 
     @validate_call
-    def tenants_create_tenant_oauth_client_without_preload_content(
+    def tenants_create_tenant_model_without_preload_content(
         self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant to configure.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client to override.")],
-        tenant_o_auth_client_in: TenantOAuthClientIn,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        custom_model_in: CustomModelIn,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -1150,16 +2136,14 @@ class Tenant:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create a per-tenant OAuth client config
+        """Add a custom model
 
-        Provision per-tenant SSO config and secret for a deployment-wide template.
+        Add a model only this tenant can see and use, and enable it by default.
 
-        :param tenant_id: Public id of the tenant to configure. (required)
+        :param tenant_id: Public id of the tenant. (required)
         :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client to override. (required)
-        :type oauth_client_id: UUID
-        :param tenant_o_auth_client_in: (required)
-        :type tenant_o_auth_client_in: TenantOAuthClientIn
+        :param custom_model_in: (required)
+        :type custom_model_in: CustomModelIn
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -1184,10 +2168,9 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_create_tenant_oauth_client_serialize(
+        _param = self._tenants_create_tenant_model_serialize(
             tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            tenant_o_auth_client_in=tenant_o_auth_client_in,
+            custom_model_in=custom_model_in,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1196,11 +2179,12 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "TenantOAuthClientOut",
+            '201': "CustomModelConfigOut",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '409': None,
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1209,11 +2193,10 @@ class Tenant:
         return response_data.response
 
 
-    def _tenants_create_tenant_oauth_client_serialize(
+    def _tenants_create_tenant_model_serialize(
         self,
         tenant_id,
-        oauth_client_id,
-        tenant_o_auth_client_in,
+        custom_model_in,
         cookie_name,
         _request_auth,
         _content_type,
@@ -1238,8 +2221,6 @@ class Tenant:
         # process the path parameters
         if tenant_id is not None:
             _path_params['tenant_id'] = tenant_id
-        if oauth_client_id is not None:
-            _path_params['oauth_client_id'] = oauth_client_id
         # process the query parameters
         if cookie_name is not None:
             
@@ -1248,8 +2229,8 @@ class Tenant:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if tenant_o_auth_client_in is not None:
-            _body_params = tenant_o_auth_client_in
+        if custom_model_in is not None:
+            _body_params = custom_model_in
 
 
         # set the HTTP header `Accept`
@@ -1282,7 +2263,7 @@ class Tenant:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/tenants/{tenant_id}/oauth-clients/{oauth_client_id}',
+            resource_path='/tenants/{tenant_id}/models',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1586,6 +2567,618 @@ class Tenant:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/tenants/{tenant_id}/tools/{tool_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_delete_scim_connection(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Delete a SCIM connection
+
+        Its tokens stop working; its users and groups stay, managed in the Hub.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_delete_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_delete_scim_connection_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Delete a SCIM connection
+
+        Its tokens stop working; its users and groups stay, managed in the Hub.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_delete_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_delete_scim_connection_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Delete a SCIM connection
+
+        Its tokens stop working; its users and groups stay, managed in the Hub.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_delete_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_delete_scim_connection_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/tenants/{tenant_id}/scim-connections/{connection_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_delete_sso_connection(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SsoConnectionDeletedOut:
+        """Delete an SSO connection
+
+        Remove an identity provider: end the sessions signed in through it and deactivate the users who could sign in only through it (their data stays). Disabling it instead pauses it and keeps the users active.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_delete_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionDeletedOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_delete_sso_connection_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SsoConnectionDeletedOut]:
+        """Delete an SSO connection
+
+        Remove an identity provider: end the sessions signed in through it and deactivate the users who could sign in only through it (their data stays). Disabling it instead pauses it and keeps the users active.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_delete_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionDeletedOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_delete_sso_connection_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Delete an SSO connection
+
+        Remove an identity provider: end the sessions signed in through it and deactivate the users who could sign in only through it (their data stays). Disabling it instead pauses it and keeps the users active.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_delete_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionDeletedOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_delete_sso_connection_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/tenants/{tenant_id}/sso-connections/{connection_id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2508,631 +4101,6 @@ class Tenant:
 
 
     @validate_call
-    def tenants_delete_tenant_models_bulk(
-        self,
-        model_id: Annotated[UUID, Field(description="Public id of the LLM catalog model to disable.")],
-        tenant_model_bulk_in: TenantModelBulkIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Disable a model for multiple tenants
-
-        Disable an LLM catalog model for all tenants or a list of tenants (superadmin).
-
-        :param model_id: Public id of the LLM catalog model to disable. (required)
-        :type model_id: UUID
-        :param tenant_model_bulk_in: (required)
-        :type tenant_model_bulk_in: TenantModelBulkIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_delete_tenant_models_bulk_serialize(
-            model_id=model_id,
-            tenant_model_bulk_in=tenant_model_bulk_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def tenants_delete_tenant_models_bulk_with_http_info(
-        self,
-        model_id: Annotated[UUID, Field(description="Public id of the LLM catalog model to disable.")],
-        tenant_model_bulk_in: TenantModelBulkIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Disable a model for multiple tenants
-
-        Disable an LLM catalog model for all tenants or a list of tenants (superadmin).
-
-        :param model_id: Public id of the LLM catalog model to disable. (required)
-        :type model_id: UUID
-        :param tenant_model_bulk_in: (required)
-        :type tenant_model_bulk_in: TenantModelBulkIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_delete_tenant_models_bulk_serialize(
-            model_id=model_id,
-            tenant_model_bulk_in=tenant_model_bulk_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def tenants_delete_tenant_models_bulk_without_preload_content(
-        self,
-        model_id: Annotated[UUID, Field(description="Public id of the LLM catalog model to disable.")],
-        tenant_model_bulk_in: TenantModelBulkIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Disable a model for multiple tenants
-
-        Disable an LLM catalog model for all tenants or a list of tenants (superadmin).
-
-        :param model_id: Public id of the LLM catalog model to disable. (required)
-        :type model_id: UUID
-        :param tenant_model_bulk_in: (required)
-        :type tenant_model_bulk_in: TenantModelBulkIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_delete_tenant_models_bulk_serialize(
-            model_id=model_id,
-            tenant_model_bulk_in=tenant_model_bulk_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _tenants_delete_tenant_models_bulk_serialize(
-        self,
-        model_id,
-        tenant_model_bulk_in,
-        cookie_name,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if model_id is not None:
-            _path_params['model_id'] = model_id
-        # process the query parameters
-        if cookie_name is not None:
-            
-            _query_params.append(('cookie_name', cookie_name))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if tenant_model_bulk_in is not None:
-            _body_params = tenant_model_bulk_in
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'APIKeyHeader', 
-            'OAuth2PasswordBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='DELETE',
-            resource_path='/tenants/models/{model_id}/bulk',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def tenants_delete_tenant_oauth_client(
-        self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Delete a per-tenant OAuth client config
-
-        Delete a per-tenant OAuth client configuration and its stored secret.
-
-        :param tenant_id: Public id of the tenant. (required)
-        :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_delete_tenant_oauth_client_serialize(
-            tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def tenants_delete_tenant_oauth_client_with_http_info(
-        self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Delete a per-tenant OAuth client config
-
-        Delete a per-tenant OAuth client configuration and its stored secret.
-
-        :param tenant_id: Public id of the tenant. (required)
-        :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_delete_tenant_oauth_client_serialize(
-            tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def tenants_delete_tenant_oauth_client_without_preload_content(
-        self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Delete a per-tenant OAuth client config
-
-        Delete a per-tenant OAuth client configuration and its stored secret.
-
-        :param tenant_id: Public id of the tenant. (required)
-        :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_delete_tenant_oauth_client_serialize(
-            tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _tenants_delete_tenant_oauth_client_serialize(
-        self,
-        tenant_id,
-        oauth_client_id,
-        cookie_name,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if tenant_id is not None:
-            _path_params['tenant_id'] = tenant_id
-        if oauth_client_id is not None:
-            _path_params['oauth_client_id'] = oauth_client_id
-        # process the query parameters
-        if cookie_name is not None:
-            
-            _query_params.append(('cookie_name', cookie_name))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'APIKeyHeader', 
-            'OAuth2PasswordBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='DELETE',
-            resource_path='/tenants/{tenant_id}/oauth-clients/{oauth_client_id}',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def tenants_delete_tenant_tool(
         self,
         tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
@@ -3709,6 +4677,1797 @@ class Tenant:
 
 
     @validate_call
+    def tenants_get_scim_connection(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ScimConnectionOut:
+        """Get a SCIM connection
+
+        One SCIM connection with its tokens (never their values).
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_get_scim_connection_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ScimConnectionOut]:
+        """Get a SCIM connection
+
+        One SCIM connection with its tokens (never their values).
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_get_scim_connection_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get a SCIM connection
+
+        One SCIM connection with its tokens (never their values).
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_get_scim_connection_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/tenants/{tenant_id}/scim-connections/{connection_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_get_sso_connection(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SsoConnectionOut:
+        """Get an SSO connection
+
+        One of the tenant's identity providers, with its last login and error.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_get_sso_connection_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SsoConnectionOut]:
+        """Get an SSO connection
+
+        One of the tenant's identity providers, with its last login and error.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_get_sso_connection_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get an SSO connection
+
+        One of the tenant's identity providers, with its last login and error.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_get_sso_connection_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/tenants/{tenant_id}/sso-connections/{connection_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_get_tenant_model_config(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        model_id: Annotated[UUID, Field(description="Public id of one of the tenant's models.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CustomModelConfigOut:
+        """Get a custom model's configuration
+
+        The saved configuration of one of the tenant's own models, to edit it. Keys are never returned; `has_api_key` says whether one is stored.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param model_id: Public id of one of the tenant's models. (required)
+        :type model_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_tenant_model_config_serialize(
+            tenant_id=tenant_id,
+            model_id=model_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CustomModelConfigOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_get_tenant_model_config_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        model_id: Annotated[UUID, Field(description="Public id of one of the tenant's models.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CustomModelConfigOut]:
+        """Get a custom model's configuration
+
+        The saved configuration of one of the tenant's own models, to edit it. Keys are never returned; `has_api_key` says whether one is stored.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param model_id: Public id of one of the tenant's models. (required)
+        :type model_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_tenant_model_config_serialize(
+            tenant_id=tenant_id,
+            model_id=model_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CustomModelConfigOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_get_tenant_model_config_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        model_id: Annotated[UUID, Field(description="Public id of one of the tenant's models.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get a custom model's configuration
+
+        The saved configuration of one of the tenant's own models, to edit it. Keys are never returned; `has_api_key` says whether one is stored.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param model_id: Public id of one of the tenant's models. (required)
+        :type model_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_get_tenant_model_config_serialize(
+            tenant_id=tenant_id,
+            model_id=model_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CustomModelConfigOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_get_tenant_model_config_serialize(
+        self,
+        tenant_id,
+        model_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if model_id is not None:
+            _path_params['model_id'] = model_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/tenants/{tenant_id}/models/{model_id}/config',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_list_scim_connections(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[ScimConnectionOut]:
+        """List a tenant's SCIM connections
+
+        The identity providers that provision the tenant's users over SCIM.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_scim_connections_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ScimConnectionOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_list_scim_connections_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[ScimConnectionOut]]:
+        """List a tenant's SCIM connections
+
+        The identity providers that provision the tenant's users over SCIM.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_scim_connections_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ScimConnectionOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_list_scim_connections_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List a tenant's SCIM connections
+
+        The identity providers that provision the tenant's users over SCIM.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_scim_connections_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ScimConnectionOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_list_scim_connections_serialize(
+        self,
+        tenant_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/tenants/{tenant_id}/scim-connections',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_list_sso_connections(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[SsoConnectionOut]:
+        """List a tenant's SSO connections
+
+        The identity providers the tenant's users sign in with.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_sso_connections_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[SsoConnectionOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_list_sso_connections_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[SsoConnectionOut]]:
+        """List a tenant's SSO connections
+
+        The identity providers the tenant's users sign in with.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_sso_connections_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[SsoConnectionOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_list_sso_connections_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List a tenant's SSO connections
+
+        The identity providers the tenant's users sign in with.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_sso_connections_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[SsoConnectionOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_list_sso_connections_serialize(
+        self,
+        tenant_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/tenants/{tenant_id}/sso-connections',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_list_tenant_models(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[TenantModelOut]:
+        """List the tenant's models
+
+        Every model the tenant can turn on, with its enabled / default state.  In-service platform models plus the models the tenant added itself, each with its maker, hosting location code, data residency (EU / US / GLOBAL, from the GDPR flag and the code) and prices per token.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_tenant_models_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[TenantModelOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_list_tenant_models_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[TenantModelOut]]:
+        """List the tenant's models
+
+        Every model the tenant can turn on, with its enabled / default state.  In-service platform models plus the models the tenant added itself, each with its maker, hosting location code, data residency (EU / US / GLOBAL, from the GDPR flag and the code) and prices per token.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_tenant_models_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[TenantModelOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_list_tenant_models_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List the tenant's models
+
+        Every model the tenant can turn on, with its enabled / default state.  In-service platform models plus the models the tenant added itself, each with its maker, hosting location code, data residency (EU / US / GLOBAL, from the GDPR flag and the code) and prices per token.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_list_tenant_models_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[TenantModelOut]",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_list_tenant_models_serialize(
+        self,
+        tenant_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/tenants/{tenant_id}/models',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def tenants_put_tenant_model(
         self,
         tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
@@ -4046,325 +6805,6 @@ class Tenant:
 
 
     @validate_call
-    def tenants_put_tenant_models_bulk(
-        self,
-        model_id: Annotated[UUID, Field(description="Public id of the LLM catalog model to enable.")],
-        tenant_model_bulk_in: TenantModelBulkIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Enable a model for multiple tenants
-
-        Enable an LLM catalog model for all tenants or a list of tenants (superadmin).
-
-        :param model_id: Public id of the LLM catalog model to enable. (required)
-        :type model_id: UUID
-        :param tenant_model_bulk_in: (required)
-        :type tenant_model_bulk_in: TenantModelBulkIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_put_tenant_models_bulk_serialize(
-            model_id=model_id,
-            tenant_model_bulk_in=tenant_model_bulk_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def tenants_put_tenant_models_bulk_with_http_info(
-        self,
-        model_id: Annotated[UUID, Field(description="Public id of the LLM catalog model to enable.")],
-        tenant_model_bulk_in: TenantModelBulkIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Enable a model for multiple tenants
-
-        Enable an LLM catalog model for all tenants or a list of tenants (superadmin).
-
-        :param model_id: Public id of the LLM catalog model to enable. (required)
-        :type model_id: UUID
-        :param tenant_model_bulk_in: (required)
-        :type tenant_model_bulk_in: TenantModelBulkIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_put_tenant_models_bulk_serialize(
-            model_id=model_id,
-            tenant_model_bulk_in=tenant_model_bulk_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def tenants_put_tenant_models_bulk_without_preload_content(
-        self,
-        model_id: Annotated[UUID, Field(description="Public id of the LLM catalog model to enable.")],
-        tenant_model_bulk_in: TenantModelBulkIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Enable a model for multiple tenants
-
-        Enable an LLM catalog model for all tenants or a list of tenants (superadmin).
-
-        :param model_id: Public id of the LLM catalog model to enable. (required)
-        :type model_id: UUID
-        :param tenant_model_bulk_in: (required)
-        :type tenant_model_bulk_in: TenantModelBulkIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._tenants_put_tenant_models_bulk_serialize(
-            model_id=model_id,
-            tenant_model_bulk_in=tenant_model_bulk_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '403': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _tenants_put_tenant_models_bulk_serialize(
-        self,
-        model_id,
-        tenant_model_bulk_in,
-        cookie_name,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if model_id is not None:
-            _path_params['model_id'] = model_id
-        # process the query parameters
-        if cookie_name is not None:
-            
-            _query_params.append(('cookie_name', cookie_name))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if tenant_model_bulk_in is not None:
-            _body_params = tenant_model_bulk_in
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'APIKeyHeader', 
-            'OAuth2PasswordBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='PUT',
-            resource_path='/tenants/models/{model_id}/bulk',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def tenants_remove_tenant_library_member(
         self,
         library_id: Annotated[UUID, Field(description="Public id of the library to unassign.")],
@@ -4671,9 +7111,1250 @@ class Tenant:
 
 
     @validate_call
+    def tenants_remove_tenant_tarif(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Remove a tenant's tariff
+
+        End the tenant's active tariff. The tenant is then on no plan, which the budget gate does not limit.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_remove_tenant_tarif_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_remove_tenant_tarif_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Remove a tenant's tariff
+
+        End the tenant's active tariff. The tenant is then on no plan, which the budget gate does not limit.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_remove_tenant_tarif_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_remove_tenant_tarif_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Remove a tenant's tariff
+
+        End the tenant's active tariff. The tenant is then on no plan, which the budget gate does not limit.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_remove_tenant_tarif_serialize(
+            tenant_id=tenant_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_remove_tenant_tarif_serialize(
+        self,
+        tenant_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/tenants/{tenant_id}/tarif',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_revoke_scim_token(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        token_id: Annotated[UUID, Field(description="Public id of the token.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Revoke a SCIM bearer token
+
+        The IdP gets 401 with this token from now on.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param token_id: Public id of the token. (required)
+        :type token_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_revoke_scim_token_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            token_id=token_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_revoke_scim_token_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        token_id: Annotated[UUID, Field(description="Public id of the token.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Revoke a SCIM bearer token
+
+        The IdP gets 401 with this token from now on.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param token_id: Public id of the token. (required)
+        :type token_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_revoke_scim_token_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            token_id=token_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_revoke_scim_token_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        token_id: Annotated[UUID, Field(description="Public id of the token.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Revoke a SCIM bearer token
+
+        The IdP gets 401 with this token from now on.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param token_id: Public id of the token. (required)
+        :type token_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_revoke_scim_token_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            token_id=token_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_revoke_scim_token_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        token_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        if token_id is not None:
+            _path_params['token_id'] = token_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/tenants/{tenant_id}/scim-connections/{connection_id}/tokens/{token_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_start_sso_connection_test(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SsoInitOut:
+        """Start a test login through an SSO connection
+
+        The IdP authorize URL of a test login, in any status. Its exchange (`POST /auth/sso/{slug}/{provider}/exchange`) checks the OAuth client and the directory and returns `{\"test_succeeded\": true}`, records it on the connection and signs nobody in.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_start_sso_connection_test_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoInitOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '503': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_start_sso_connection_test_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SsoInitOut]:
+        """Start a test login through an SSO connection
+
+        The IdP authorize URL of a test login, in any status. Its exchange (`POST /auth/sso/{slug}/{provider}/exchange`) checks the OAuth client and the directory and returns `{\"test_succeeded\": true}`, records it on the connection and signs nobody in.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_start_sso_connection_test_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoInitOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '503': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_start_sso_connection_test_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Start a test login through an SSO connection
+
+        The IdP authorize URL of a test login, in any status. Its exchange (`POST /auth/sso/{slug}/{provider}/exchange`) checks the OAuth client and the directory and returns `{\"test_succeeded\": true}`, records it on the connection and signs nobody in.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_start_sso_connection_test_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoInitOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '503': None,
+            '422': "HTTPValidationError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_start_sso_connection_test_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/tenants/{tenant_id}/sso-connections/{connection_id}/test',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_test_tenant_model(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        custom_model_test_in: CustomModelTestIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> LLMConnectionTestOut:
+        """Test a custom model's connection
+
+        Send one short request with an unsaved configuration.  With `model_id`, the saved model supplies whatever the payload omits, the stored key included. A reachable-but-failing configuration returns `ok=false` with HTTP 200 and the provider's message in `detail`.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param custom_model_test_in: (required)
+        :type custom_model_test_in: CustomModelTestIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_test_tenant_model_serialize(
+            tenant_id=tenant_id,
+            custom_model_test_in=custom_model_test_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LLMConnectionTestOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_test_tenant_model_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        custom_model_test_in: CustomModelTestIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[LLMConnectionTestOut]:
+        """Test a custom model's connection
+
+        Send one short request with an unsaved configuration.  With `model_id`, the saved model supplies whatever the payload omits, the stored key included. A reachable-but-failing configuration returns `ok=false` with HTTP 200 and the provider's message in `detail`.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param custom_model_test_in: (required)
+        :type custom_model_test_in: CustomModelTestIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_test_tenant_model_serialize(
+            tenant_id=tenant_id,
+            custom_model_test_in=custom_model_test_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LLMConnectionTestOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_test_tenant_model_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        custom_model_test_in: CustomModelTestIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Test a custom model's connection
+
+        Send one short request with an unsaved configuration.  With `model_id`, the saved model supplies whatever the payload omits, the stored key included. A reachable-but-failing configuration returns `ok=false` with HTTP 200 and the provider's message in `detail`.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param custom_model_test_in: (required)
+        :type custom_model_test_in: CustomModelTestIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_test_tenant_model_serialize(
+            tenant_id=tenant_id,
+            custom_model_test_in=custom_model_test_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LLMConnectionTestOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_test_tenant_model_serialize(
+        self,
+        tenant_id,
+        custom_model_test_in,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if custom_model_test_in is not None:
+            _body_params = custom_model_test_in
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/tenants/{tenant_id}/models/test',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def tenants_update_current_tenant(
         self,
         tenant_update_in: TenantUpdateIn,
+        force: Annotated[Optional[StrictBool], Field(description="Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.")] = None,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -4694,6 +8375,8 @@ class Tenant:
 
         :param tenant_update_in: (required)
         :type tenant_update_in: TenantUpdateIn
+        :param force: Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
+        :type force: bool
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -4720,6 +8403,7 @@ class Tenant:
 
         _param = self._tenants_update_current_tenant_serialize(
             tenant_update_in=tenant_update_in,
+            force=force,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -4731,6 +8415,7 @@ class Tenant:
             '200': "TenantOut",
             '401': None,
             '403': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -4748,6 +8433,7 @@ class Tenant:
     def tenants_update_current_tenant_with_http_info(
         self,
         tenant_update_in: TenantUpdateIn,
+        force: Annotated[Optional[StrictBool], Field(description="Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.")] = None,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -4768,6 +8454,8 @@ class Tenant:
 
         :param tenant_update_in: (required)
         :type tenant_update_in: TenantUpdateIn
+        :param force: Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
+        :type force: bool
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -4794,6 +8482,7 @@ class Tenant:
 
         _param = self._tenants_update_current_tenant_serialize(
             tenant_update_in=tenant_update_in,
+            force=force,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -4805,6 +8494,7 @@ class Tenant:
             '200': "TenantOut",
             '401': None,
             '403': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -4822,6 +8512,7 @@ class Tenant:
     def tenants_update_current_tenant_without_preload_content(
         self,
         tenant_update_in: TenantUpdateIn,
+        force: Annotated[Optional[StrictBool], Field(description="Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.")] = None,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -4842,6 +8533,8 @@ class Tenant:
 
         :param tenant_update_in: (required)
         :type tenant_update_in: TenantUpdateIn
+        :param force: Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
+        :type force: bool
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -4868,6 +8561,7 @@ class Tenant:
 
         _param = self._tenants_update_current_tenant_serialize(
             tenant_update_in=tenant_update_in,
+            force=force,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -4879,6 +8573,7 @@ class Tenant:
             '200': "TenantOut",
             '401': None,
             '403': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -4891,6 +8586,7 @@ class Tenant:
     def _tenants_update_current_tenant_serialize(
         self,
         tenant_update_in,
+        force,
         cookie_name,
         _request_auth,
         _content_type,
@@ -4914,6 +8610,10 @@ class Tenant:
 
         # process the path parameters
         # process the query parameters
+        if force is not None:
+            
+            _query_params.append(('force', force))
+            
         if cookie_name is not None:
             
             _query_params.append(('cookie_name', cookie_name))
@@ -4972,10 +8672,685 @@ class Tenant:
 
 
     @validate_call
+    def tenants_update_scim_connection(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        scim_connection_update_in: ScimConnectionUpdateIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ScimConnectionOut:
+        """Update a SCIM connection
+
+        Rename, enable or disable (its tokens then get 401), or link another SSO connection.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param scim_connection_update_in: (required)
+        :type scim_connection_update_in: ScimConnectionUpdateIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_update_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            scim_connection_update_in=scim_connection_update_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_update_scim_connection_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        scim_connection_update_in: ScimConnectionUpdateIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ScimConnectionOut]:
+        """Update a SCIM connection
+
+        Rename, enable or disable (its tokens then get 401), or link another SSO connection.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param scim_connection_update_in: (required)
+        :type scim_connection_update_in: ScimConnectionUpdateIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_update_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            scim_connection_update_in=scim_connection_update_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_update_scim_connection_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the SCIM connection.")],
+        scim_connection_update_in: ScimConnectionUpdateIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update a SCIM connection
+
+        Rename, enable or disable (its tokens then get 401), or link another SSO connection.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the SCIM connection. (required)
+        :type connection_id: UUID
+        :param scim_connection_update_in: (required)
+        :type scim_connection_update_in: ScimConnectionUpdateIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_update_scim_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            scim_connection_update_in=scim_connection_update_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ScimConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_update_scim_connection_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        scim_connection_update_in,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if scim_connection_update_in is not None:
+            _body_params = scim_connection_update_in
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/tenants/{tenant_id}/scim-connections/{connection_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def tenants_update_sso_connection(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        sso_connection_update_in: SsoConnectionUpdateIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SsoConnectionOut:
+        """Update an SSO connection
+
+        Rename, activate or disable (ending its sessions: see `sessions_ended`), change the own client, the JIT rule or the linked domains. The issuer cannot change. A new OAuth client needs a new test login before a draft activates.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param sso_connection_update_in: (required)
+        :type sso_connection_update_in: SsoConnectionUpdateIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_update_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            sso_connection_update_in=sso_connection_update_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def tenants_update_sso_connection_with_http_info(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        sso_connection_update_in: SsoConnectionUpdateIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SsoConnectionOut]:
+        """Update an SSO connection
+
+        Rename, activate or disable (ending its sessions: see `sessions_ended`), change the own client, the JIT rule or the linked domains. The issuer cannot change. A new OAuth client needs a new test login before a draft activates.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param sso_connection_update_in: (required)
+        :type sso_connection_update_in: SsoConnectionUpdateIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_update_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            sso_connection_update_in=sso_connection_update_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def tenants_update_sso_connection_without_preload_content(
+        self,
+        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
+        connection_id: Annotated[UUID, Field(description="Public id of the connection.")],
+        sso_connection_update_in: SsoConnectionUpdateIn,
+        cookie_name: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update an SSO connection
+
+        Rename, activate or disable (ending its sessions: see `sessions_ended`), change the own client, the JIT rule or the linked domains. The issuer cannot change. A new OAuth client needs a new test login before a draft activates.
+
+        :param tenant_id: Public id of the tenant. (required)
+        :type tenant_id: UUID
+        :param connection_id: Public id of the connection. (required)
+        :type connection_id: UUID
+        :param sso_connection_update_in: (required)
+        :type sso_connection_update_in: SsoConnectionUpdateIn
+        :param cookie_name:
+        :type cookie_name: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._tenants_update_sso_connection_serialize(
+            tenant_id=tenant_id,
+            connection_id=connection_id,
+            sso_connection_update_in=sso_connection_update_in,
+            cookie_name=cookie_name,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SsoConnectionOut",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _tenants_update_sso_connection_serialize(
+        self,
+        tenant_id,
+        connection_id,
+        sso_connection_update_in,
+        cookie_name,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenant_id'] = tenant_id
+        if connection_id is not None:
+            _path_params['connection_id'] = connection_id
+        # process the query parameters
+        if cookie_name is not None:
+            
+            _query_params.append(('cookie_name', cookie_name))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if sso_connection_update_in is not None:
+            _body_params = sso_connection_update_in
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyHeader', 
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/tenants/{tenant_id}/sso-connections/{connection_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def tenants_update_tenant(
         self,
         tenant_id: Annotated[UUID, Field(description="Public id of the tenant to update.")],
         tenant_update_in: TenantUpdateIn,
+        force: Annotated[Optional[StrictBool], Field(description="Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.")] = None,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -4998,6 +9373,8 @@ class Tenant:
         :type tenant_id: UUID
         :param tenant_update_in: (required)
         :type tenant_update_in: TenantUpdateIn
+        :param force: Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
+        :type force: bool
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5025,6 +9402,7 @@ class Tenant:
         _param = self._tenants_update_tenant_serialize(
             tenant_id=tenant_id,
             tenant_update_in=tenant_update_in,
+            force=force,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5037,6 +9415,7 @@ class Tenant:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -5055,6 +9434,7 @@ class Tenant:
         self,
         tenant_id: Annotated[UUID, Field(description="Public id of the tenant to update.")],
         tenant_update_in: TenantUpdateIn,
+        force: Annotated[Optional[StrictBool], Field(description="Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.")] = None,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5077,6 +9457,8 @@ class Tenant:
         :type tenant_id: UUID
         :param tenant_update_in: (required)
         :type tenant_update_in: TenantUpdateIn
+        :param force: Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
+        :type force: bool
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5104,6 +9486,7 @@ class Tenant:
         _param = self._tenants_update_tenant_serialize(
             tenant_id=tenant_id,
             tenant_update_in=tenant_update_in,
+            force=force,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5116,6 +9499,7 @@ class Tenant:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -5134,6 +9518,7 @@ class Tenant:
         self,
         tenant_id: Annotated[UUID, Field(description="Public id of the tenant to update.")],
         tenant_update_in: TenantUpdateIn,
+        force: Annotated[Optional[StrictBool], Field(description="Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.")] = None,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5156,6 +9541,8 @@ class Tenant:
         :type tenant_id: UUID
         :param tenant_update_in: (required)
         :type tenant_update_in: TenantUpdateIn
+        :param force: Allow `domains` or `domain` to remove a verified domain, dropping its verification. Without it such a request fails with 409; unverified domains are removed either way.
+        :type force: bool
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5183,6 +9570,7 @@ class Tenant:
         _param = self._tenants_update_tenant_serialize(
             tenant_id=tenant_id,
             tenant_update_in=tenant_update_in,
+            force=force,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5195,6 +9583,7 @@ class Tenant:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -5208,6 +9597,7 @@ class Tenant:
         self,
         tenant_id,
         tenant_update_in,
+        force,
         cookie_name,
         _request_auth,
         _content_type,
@@ -5233,6 +9623,10 @@ class Tenant:
         if tenant_id is not None:
             _path_params['tenant_id'] = tenant_id
         # process the query parameters
+        if force is not None:
+            
+            _query_params.append(('force', force))
+            
         if cookie_name is not None:
             
             _query_params.append(('cookie_name', cookie_name))
@@ -5291,11 +9685,11 @@ class Tenant:
 
 
     @validate_call
-    def tenants_update_tenant_oauth_client(
+    def tenants_update_tenant_model(
         self,
         tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        tenant_o_auth_client_update: TenantOAuthClientUpdate,
+        model_id: Annotated[UUID, Field(description="Public id of one of the tenant's models.")],
+        custom_model_update: CustomModelUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5309,17 +9703,17 @@ class Tenant:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TenantOAuthClientOut:
-        """Update a per-tenant OAuth client config
+    ) -> CustomModelConfigOut:
+        """Edit a custom model
 
-        Update an existing per-tenant OAuth client configuration.
+        Change one of the tenant's own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
 
         :param tenant_id: Public id of the tenant. (required)
         :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param tenant_o_auth_client_update: (required)
-        :type tenant_o_auth_client_update: TenantOAuthClientUpdate
+        :param model_id: Public id of one of the tenant's models. (required)
+        :type model_id: UUID
+        :param custom_model_update: (required)
+        :type custom_model_update: CustomModelUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5344,10 +9738,10 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_update_tenant_oauth_client_serialize(
+        _param = self._tenants_update_tenant_model_serialize(
             tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            tenant_o_auth_client_update=tenant_o_auth_client_update,
+            model_id=model_id,
+            custom_model_update=custom_model_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5356,11 +9750,12 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TenantOAuthClientOut",
+            '200': "CustomModelConfigOut",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '409': None,
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5374,11 +9769,11 @@ class Tenant:
 
 
     @validate_call
-    def tenants_update_tenant_oauth_client_with_http_info(
+    def tenants_update_tenant_model_with_http_info(
         self,
         tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        tenant_o_auth_client_update: TenantOAuthClientUpdate,
+        model_id: Annotated[UUID, Field(description="Public id of one of the tenant's models.")],
+        custom_model_update: CustomModelUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5392,17 +9787,17 @@ class Tenant:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TenantOAuthClientOut]:
-        """Update a per-tenant OAuth client config
+    ) -> ApiResponse[CustomModelConfigOut]:
+        """Edit a custom model
 
-        Update an existing per-tenant OAuth client configuration.
+        Change one of the tenant's own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
 
         :param tenant_id: Public id of the tenant. (required)
         :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param tenant_o_auth_client_update: (required)
-        :type tenant_o_auth_client_update: TenantOAuthClientUpdate
+        :param model_id: Public id of one of the tenant's models. (required)
+        :type model_id: UUID
+        :param custom_model_update: (required)
+        :type custom_model_update: CustomModelUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5427,10 +9822,10 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_update_tenant_oauth_client_serialize(
+        _param = self._tenants_update_tenant_model_serialize(
             tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            tenant_o_auth_client_update=tenant_o_auth_client_update,
+            model_id=model_id,
+            custom_model_update=custom_model_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5439,11 +9834,12 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TenantOAuthClientOut",
+            '200': "CustomModelConfigOut",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '409': None,
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5457,11 +9853,11 @@ class Tenant:
 
 
     @validate_call
-    def tenants_update_tenant_oauth_client_without_preload_content(
+    def tenants_update_tenant_model_without_preload_content(
         self,
         tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        tenant_o_auth_client_update: TenantOAuthClientUpdate,
+        model_id: Annotated[UUID, Field(description="Public id of one of the tenant's models.")],
+        custom_model_update: CustomModelUpdate,
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5476,16 +9872,16 @@ class Tenant:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Update a per-tenant OAuth client config
+        """Edit a custom model
 
-        Update an existing per-tenant OAuth client configuration.
+        Change one of the tenant's own models; platform models are read-only.  Omitted fields keep their value, an omitted key keeps the stored one. Changing `hosting` drops the stored key, so send the new one with it.
 
         :param tenant_id: Public id of the tenant. (required)
         :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param tenant_o_auth_client_update: (required)
-        :type tenant_o_auth_client_update: TenantOAuthClientUpdate
+        :param model_id: Public id of one of the tenant's models. (required)
+        :type model_id: UUID
+        :param custom_model_update: (required)
+        :type custom_model_update: CustomModelUpdate
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5510,10 +9906,10 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_update_tenant_oauth_client_serialize(
+        _param = self._tenants_update_tenant_model_serialize(
             tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            tenant_o_auth_client_update=tenant_o_auth_client_update,
+            model_id=model_id,
+            custom_model_update=custom_model_update,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5522,11 +9918,12 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TenantOAuthClientOut",
+            '200': "CustomModelConfigOut",
             '401': None,
             '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '409': None,
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5535,11 +9932,11 @@ class Tenant:
         return response_data.response
 
 
-    def _tenants_update_tenant_oauth_client_serialize(
+    def _tenants_update_tenant_model_serialize(
         self,
         tenant_id,
-        oauth_client_id,
-        tenant_o_auth_client_update,
+        model_id,
+        custom_model_update,
         cookie_name,
         _request_auth,
         _content_type,
@@ -5564,8 +9961,8 @@ class Tenant:
         # process the path parameters
         if tenant_id is not None:
             _path_params['tenant_id'] = tenant_id
-        if oauth_client_id is not None:
-            _path_params['oauth_client_id'] = oauth_client_id
+        if model_id is not None:
+            _path_params['model_id'] = model_id
         # process the query parameters
         if cookie_name is not None:
             
@@ -5574,8 +9971,8 @@ class Tenant:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if tenant_o_auth_client_update is not None:
-            _body_params = tenant_o_auth_client_update
+        if custom_model_update is not None:
+            _body_params = custom_model_update
 
 
         # set the HTTP header `Accept`
@@ -5608,7 +10005,7 @@ class Tenant:
 
         return self.api_client.param_serialize(
             method='PATCH',
-            resource_path='/tenants/{tenant_id}/oauth-clients/{oauth_client_id}',
+            resource_path='/tenants/{tenant_id}/models/{model_id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -5625,11 +10022,9 @@ class Tenant:
 
 
     @validate_call
-    def tenants_update_tenant_oauth_secret(
+    def tenants_verify_current_tenant_domain(
         self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        secret_update_in: SecretUpdateIn,
+        domain: Annotated[StrictStr, Field(description="Email domain to verify.")],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5643,17 +10038,13 @@ class Tenant:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Set a per-tenant OAuth client secret
+    ) -> TenantDomainOut:
+        """Verify a domain of the current tenant via DNS
 
-        Replace the stored OAuth client secret for a per-tenant configuration.
+        Look up the TXT record at `_neuland-verification.<domain>`. On a verified or lapsed domain this checks again; a match clears the lapse.
 
-        :param tenant_id: Public id of the tenant. (required)
-        :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param secret_update_in: (required)
-        :type secret_update_in: SecretUpdateIn
+        :param domain: Email domain to verify. (required)
+        :type domain: str
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5678,10 +10069,8 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_update_tenant_oauth_secret_serialize(
-            tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            secret_update_in=secret_update_in,
+        _param = self._tenants_verify_current_tenant_domain_serialize(
+            domain=domain,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5690,11 +10079,13 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
+            '200': "TenantDomainOut",
             '401': None,
-            '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
+            '429': None,
+            '503': None,
+            '403': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5708,11 +10099,9 @@ class Tenant:
 
 
     @validate_call
-    def tenants_update_tenant_oauth_secret_with_http_info(
+    def tenants_verify_current_tenant_domain_with_http_info(
         self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        secret_update_in: SecretUpdateIn,
+        domain: Annotated[StrictStr, Field(description="Email domain to verify.")],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5726,17 +10115,13 @@ class Tenant:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Set a per-tenant OAuth client secret
+    ) -> ApiResponse[TenantDomainOut]:
+        """Verify a domain of the current tenant via DNS
 
-        Replace the stored OAuth client secret for a per-tenant configuration.
+        Look up the TXT record at `_neuland-verification.<domain>`. On a verified or lapsed domain this checks again; a match clears the lapse.
 
-        :param tenant_id: Public id of the tenant. (required)
-        :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param secret_update_in: (required)
-        :type secret_update_in: SecretUpdateIn
+        :param domain: Email domain to verify. (required)
+        :type domain: str
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5761,10 +10146,8 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_update_tenant_oauth_secret_serialize(
-            tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            secret_update_in=secret_update_in,
+        _param = self._tenants_verify_current_tenant_domain_serialize(
+            domain=domain,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5773,11 +10156,13 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
+            '200': "TenantDomainOut",
             '401': None,
-            '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
+            '429': None,
+            '503': None,
+            '403': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5791,11 +10176,9 @@ class Tenant:
 
 
     @validate_call
-    def tenants_update_tenant_oauth_secret_without_preload_content(
+    def tenants_verify_current_tenant_domain_without_preload_content(
         self,
-        tenant_id: Annotated[UUID, Field(description="Public id of the tenant.")],
-        oauth_client_id: Annotated[UUID, Field(description="Public id of the platform OAuth client being overridden.")],
-        secret_update_in: SecretUpdateIn,
+        domain: Annotated[StrictStr, Field(description="Email domain to verify.")],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -5810,16 +10193,12 @@ class Tenant:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Set a per-tenant OAuth client secret
+        """Verify a domain of the current tenant via DNS
 
-        Replace the stored OAuth client secret for a per-tenant configuration.
+        Look up the TXT record at `_neuland-verification.<domain>`. On a verified or lapsed domain this checks again; a match clears the lapse.
 
-        :param tenant_id: Public id of the tenant. (required)
-        :type tenant_id: UUID
-        :param oauth_client_id: Public id of the platform OAuth client being overridden. (required)
-        :type oauth_client_id: UUID
-        :param secret_update_in: (required)
-        :type secret_update_in: SecretUpdateIn
+        :param domain: Email domain to verify. (required)
+        :type domain: str
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -5844,10 +10223,8 @@ class Tenant:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._tenants_update_tenant_oauth_secret_serialize(
-            tenant_id=tenant_id,
-            oauth_client_id=oauth_client_id,
-            secret_update_in=secret_update_in,
+        _param = self._tenants_verify_current_tenant_domain_serialize(
+            domain=domain,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5856,11 +10233,13 @@ class Tenant:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
+            '200': "TenantDomainOut",
             '401': None,
-            '403': None,
             '404': None,
-            '422': "HTTPValidationError",
+            '422': None,
+            '429': None,
+            '503': None,
+            '403': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5869,11 +10248,9 @@ class Tenant:
         return response_data.response
 
 
-    def _tenants_update_tenant_oauth_secret_serialize(
+    def _tenants_verify_current_tenant_domain_serialize(
         self,
-        tenant_id,
-        oauth_client_id,
-        secret_update_in,
+        domain,
         cookie_name,
         _request_auth,
         _content_type,
@@ -5896,10 +10273,8 @@ class Tenant:
         _body_params: Optional[bytes] = None
 
         # process the path parameters
-        if tenant_id is not None:
-            _path_params['tenant_id'] = tenant_id
-        if oauth_client_id is not None:
-            _path_params['oauth_client_id'] = oauth_client_id
+        if domain is not None:
+            _path_params['domain'] = domain
         # process the query parameters
         if cookie_name is not None:
             
@@ -5908,8 +10283,6 @@ class Tenant:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if secret_update_in is not None:
-            _body_params = secret_update_in
 
 
         # set the HTTP header `Accept`
@@ -5920,19 +10293,6 @@ class Tenant:
                 ]
             )
 
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -5941,8 +10301,8 @@ class Tenant:
         ]
 
         return self.api_client.param_serialize(
-            method='PUT',
-            resource_path='/tenants/{tenant_id}/oauth-clients/{oauth_client_id}/secret',
+            method='POST',
+            resource_path='/tenants/current/domains/{domain}/verify',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

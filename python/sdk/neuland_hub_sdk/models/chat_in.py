@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from neuland_hub_sdk.models.reasoning_effort_enum import ReasoningEffortEnum
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,15 +29,16 @@ class ChatIn(BaseModel):
     """
     ChatIn
     """ # noqa: E501
-    name: Optional[StrictStr] = None
-    temperature: Optional[Union[StrictFloat, StrictInt]] = None
+    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=256)]] = Field(default=None, description="Display name for the chat.")
+    temperature: Optional[Union[Annotated[float, Field(le=2.0, strict=True, ge=0.0)], Annotated[int, Field(le=2, strict=True, ge=0)]]] = None
     reasoning_effort: Optional[ReasoningEffortEnum] = None
-    similarity_top_k: Optional[StrictInt] = None
+    similarity_top_k: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=-2147483648)]] = None
     system_prompt: Optional[StrictStr] = None
     model: Optional[StrictStr] = None
-    private: Optional[StrictBool] = None
+    private: Optional[StrictBool] = Field(default=False, description="Whether the chat is private to its creator.")
     disabled_tool_names: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["name", "temperature", "reasoning_effort", "similarity_top_k", "system_prompt", "model", "private", "disabled_tool_names"]
+    plugin_approvals: Optional[Dict[str, Any]] = None
+    __properties: ClassVar[List[str]] = ["name", "temperature", "reasoning_effort", "similarity_top_k", "system_prompt", "model", "private", "disabled_tool_names", "plugin_approvals"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,11 +79,6 @@ class ChatIn(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict['name'] = None
-
         # set to None if temperature (nullable) is None
         # and model_fields_set contains the field
         if self.temperature is None and "temperature" in self.model_fields_set:
@@ -107,15 +104,15 @@ class ChatIn(BaseModel):
         if self.model is None and "model" in self.model_fields_set:
             _dict['model'] = None
 
-        # set to None if private (nullable) is None
-        # and model_fields_set contains the field
-        if self.private is None and "private" in self.model_fields_set:
-            _dict['private'] = None
-
         # set to None if disabled_tool_names (nullable) is None
         # and model_fields_set contains the field
         if self.disabled_tool_names is None and "disabled_tool_names" in self.model_fields_set:
             _dict['disabled_tool_names'] = None
+
+        # set to None if plugin_approvals (nullable) is None
+        # and model_fields_set contains the field
+        if self.plugin_approvals is None and "plugin_approvals" in self.model_fields_set:
+            _dict['plugin_approvals'] = None
 
         return _dict
 
@@ -135,8 +132,9 @@ class ChatIn(BaseModel):
             "similarity_top_k": obj.get("similarity_top_k"),
             "system_prompt": obj.get("system_prompt"),
             "model": obj.get("model"),
-            "private": obj.get("private"),
-            "disabled_tool_names": obj.get("disabled_tool_names")
+            "private": obj.get("private") if obj.get("private") is not None else False,
+            "disabled_tool_names": obj.get("disabled_tool_names"),
+            "plugin_approvals": obj.get("plugin_approvals")
         }.items() if k in _keep})
         return _obj
 

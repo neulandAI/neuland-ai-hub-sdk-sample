@@ -1,6 +1,6 @@
 # Project
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -78,7 +78,7 @@ const { status, data } = await apiInstance.projectsAddLibraryToProject(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsAddMembers**
-> Array<ProjectMember> projectsAddMembers(projectMemberBulkIn)
+> Array<ProjectMemberOut> projectsAddMembers(projectMemberBulkIn)
 
 Add one or more members to a project (project owner only).
 
@@ -116,7 +116,7 @@ const { status, data } = await apiInstance.projectsAddMembers(
 
 ### Return type
 
-**Array<ProjectMember>**
+**Array<ProjectMemberOut>**
 
 ### Authorization
 
@@ -135,7 +135,7 @@ const { status, data } = await apiInstance.projectsAddMembers(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Current user is not an owner of the project. |  -  |
 |**404** | No project exists with the given id. |  -  |
-|**422** | Validation Error |  -  |
+|**422** | A tier is not grantable (&#x60;owner&#x60; moves only by succession), or the batch would demote the last owner. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -373,6 +373,7 @@ void (empty response body)
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Current user is not an owner of the project. |  -  |
 |**404** | No project exists with the given id. |  -  |
+|**503** | A running turn in one of its chats could not be stopped; nothing was deleted. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -380,7 +381,7 @@ void (empty response body)
 # **projectsIsProjectNameFree**
 > boolean projectsIsProjectNameFree()
 
-Return true if no project already uses the given name.
+Return true if no project in the caller\'s tenant already uses the name.
 
 ### Example
 
@@ -554,9 +555,9 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsUpdateProject**
-> Project projectsUpdateProject(projectIn)
+> Project projectsUpdateProject(projectUpdate)
 
-Update an existing project\'s fields (project owner only).
+Update an existing project\'s fields.  The briefing is written like an agent\'s instructions: by the project\'s owner or any editor, directly or through a group. Every other field is the owner\'s, so a request that sets one is the owner\'s alone, briefing included.
 
 ### Example
 
@@ -564,19 +565,19 @@ Update an existing project\'s fields (project owner only).
 import {
     Project,
     Configuration,
-    ProjectIn
+    ProjectUpdate
 } from '@neulandai/neuland-hub-sdk';
 
 const configuration = new Configuration();
 const apiInstance = new Project(configuration);
 
 let projectId: string; //Public id of the project to update. (default to undefined)
-let projectIn: ProjectIn; //
+let projectUpdate: ProjectUpdate; //
 let cookieName: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.projectsUpdateProject(
     projectId,
-    projectIn,
+    projectUpdate,
     cookieName
 );
 ```
@@ -585,7 +586,7 @@ const { status, data } = await apiInstance.projectsUpdateProject(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **projectIn** | **ProjectIn**|  | |
+| **projectUpdate** | **ProjectUpdate**|  | |
 | **projectId** | [**string**] | Public id of the project to update. | defaults to undefined|
 | **cookieName** | [**string**] |  | (optional) defaults to undefined|
 
@@ -609,7 +610,7 @@ const { status, data } = await apiInstance.projectsUpdateProject(
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
 |**401** | Missing or invalid authentication. |  -  |
-|**403** | Current user is not an owner of the project. |  -  |
+|**403** | Current user is not an owner of the project, or, for a request that only sets the briefing, neither its owner nor an editor. |  -  |
 |**404** | No project exists with the given id. |  -  |
 |**422** | Validation Error |  -  |
 
@@ -618,7 +619,7 @@ const { status, data } = await apiInstance.projectsUpdateProject(
 # **projectsUpdateProjectGroups**
 > Array<ProjectGroupOut> projectsUpdateProjectGroups(projectGroupsIn)
 
-Grant or update project access for user groups (replaces the current set).
+Grant or update project access for user groups (replaces the current set).  A group is granted as a project member (`viewer`).
 
 ### Example
 
@@ -673,6 +674,7 @@ const { status, data } = await apiInstance.projectsUpdateProjectGroups(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Current user is not an owner of the project. |  -  |
 |**404** | Project does not exist, or one or more groups not found. |  -  |
+|**409** | A member a dropped group alone admitted has chats in the project and nobody is left to take them over. |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

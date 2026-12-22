@@ -6,7 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **user_id** | **string** | Public id of the user to add as a member. | [default to undefined]
-**role** | **string** | Role to assign the member (e.g. owner or member). | [default to undefined]
+**tier** | [**Tier**](Tier.md) | Tier to grant: one of viewer, editor. | [default to undefined]
+**role** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -15,6 +16,7 @@ import { LibraryMemberIn } from '@neulandai/neuland-hub-sdk';
 
 const instance: LibraryMemberIn = {
     user_id,
+    tier,
     role,
 };
 ```

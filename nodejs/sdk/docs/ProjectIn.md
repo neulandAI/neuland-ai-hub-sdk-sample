@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **name** | **string** | Display name of the project. | [default to undefined]
 **description_show_in_chat** | **boolean** | Whether the project description is shown to users in chat. | [optional] [default to false]
 **description** | **string** |  | [optional] [default to undefined]
+**briefing** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: ProjectIn = {
     name,
     description_show_in_chat,
     description,
+    briefing,
 };
 ```
 

@@ -1,6 +1,6 @@
 # Settings
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -12,7 +12,7 @@ All URIs are relative to *https://api.your-domain.com*
 # **settingsCurrent**
 > Settings settingsCurrent()
 
-Get the settings for the current user\'s tenant, creating defaults if absent.
+Get the settings for the current user\'s tenant, creating defaults if absent. Without MANAGE_SETTINGS the admin-only fields come back null.
 
 ### Example
 

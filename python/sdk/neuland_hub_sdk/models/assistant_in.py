@@ -17,9 +17,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from neuland_hub_sdk.models.assistant_input_type_enum import AssistantInputTypeEnum
+from neuland_hub_sdk.models.avatar_color import AvatarColor
 from neuland_hub_sdk.models.form_field import FormField
 from neuland_hub_sdk.models.reasoning_effort_enum import ReasoningEffortEnum
 from typing import Optional, Set
@@ -30,19 +32,20 @@ class AssistantIn(BaseModel):
     """
     AssistantIn
     """ # noqa: E501
-    name: StrictStr = Field(description="Display name of the assistant.")
+    name: Annotated[str, Field(min_length=1, strict=True, max_length=256)] = Field(description="Display name of the assistant.")
     model: Optional[StrictStr] = None
-    avatar: Optional[StrictStr] = None
-    description: Optional[StrictStr] = None
+    avatar: Optional[Annotated[str, Field(strict=True, max_length=700000)]] = None
+    avatar_color: Optional[AvatarColor] = None
+    description: Optional[Annotated[str, Field(strict=True, max_length=100000)]] = None
     description_show_in_chat: Optional[StrictBool] = Field(default=False, description="Whether to show the description inside the chat UI.")
-    predefined_prompts: Optional[List[StrictStr]] = None
+    predefined_prompts: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=10000)]], Field(max_length=100)]] = None
     instructions: Optional[StrictStr] = None
-    temperature: Optional[Union[StrictFloat, StrictInt]] = None
+    temperature: Optional[Union[Annotated[float, Field(le=2.0, strict=True, ge=0.0)], Annotated[int, Field(le=2, strict=True, ge=0)]]] = None
     reasoning_effort: Optional[ReasoningEffortEnum] = None
-    similarity_top_k: Optional[Union[StrictFloat, StrictInt]] = None
+    similarity_top_k: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=-2147483648)]] = None
     input_type: Optional[AssistantInputTypeEnum] = Field(default=None, description="Input mode: free-text prompt or structured form.")
     form_fields: Optional[List[FormField]] = None
-    __properties: ClassVar[List[str]] = ["name", "model", "avatar", "description", "description_show_in_chat", "predefined_prompts", "instructions", "temperature", "reasoning_effort", "similarity_top_k", "input_type", "form_fields"]
+    __properties: ClassVar[List[str]] = ["name", "model", "avatar", "avatar_color", "description", "description_show_in_chat", "predefined_prompts", "instructions", "temperature", "reasoning_effort", "similarity_top_k", "input_type", "form_fields"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -100,6 +103,11 @@ class AssistantIn(BaseModel):
         if self.avatar is None and "avatar" in self.model_fields_set:
             _dict['avatar'] = None
 
+        # set to None if avatar_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.avatar_color is None and "avatar_color" in self.model_fields_set:
+            _dict['avatar_color'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -150,6 +158,7 @@ class AssistantIn(BaseModel):
             "name": obj.get("name"),
             "model": obj.get("model"),
             "avatar": obj.get("avatar"),
+            "avatar_color": obj.get("avatar_color"),
             "description": obj.get("description"),
             "description_show_in_chat": obj.get("description_show_in_chat") if obj.get("description_show_in_chat") is not None else False,
             "predefined_prompts": obj.get("predefined_prompts"),

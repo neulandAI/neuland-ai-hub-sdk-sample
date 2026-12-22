@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from neuland_hub_sdk.models.assistant_tier_enum import AssistantTierEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +30,8 @@ class AssistantGroupsIn(BaseModel):
     AssistantGroupsIn
     """ # noqa: E501
     group_ids: Optional[List[UUID]] = None
-    __properties: ClassVar[List[str]] = ["group_ids"]
+    tiers: Optional[Dict[str, AssistantTierEnum]] = None
+    __properties: ClassVar[List[str]] = ["group_ids", "tiers"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +77,11 @@ class AssistantGroupsIn(BaseModel):
         if self.group_ids is None and "group_ids" in self.model_fields_set:
             _dict['group_ids'] = None
 
+        # set to None if tiers (nullable) is None
+        # and model_fields_set contains the field
+        if self.tiers is None and "tiers" in self.model_fields_set:
+            _dict['tiers'] = None
+
         return _dict
 
     @classmethod
@@ -87,7 +94,8 @@ class AssistantGroupsIn(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({k: v for _keep in [set(obj) | {f.alias or n for n, f in cls.model_fields.items() if f.is_required()}] for k, v in {
-            "group_ids": obj.get("group_ids")
+            "group_ids": obj.get("group_ids"),
+            "tiers": dict((_k, _v) for _k, _v in obj.get("tiers").items()) if obj.get("tiers") is not None else None
         }.items() if k in _keep})
         return _obj
 

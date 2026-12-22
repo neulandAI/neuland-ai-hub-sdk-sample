@@ -1,6 +1,6 @@
 # neuland_hub_sdk.Assistant
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**assistants_create_assistant**](Assistant.md#assistants_create_assistant) | **POST** /assistants/ | Create an assistant (agent)
 [**assistants_delete_assistant**](Assistant.md#assistants_delete_assistant) | **DELETE** /assistants/{assistant_id} | Delete an assistant (agent)
 [**assistants_delete_members**](Assistant.md#assistants_delete_members) | **DELETE** /assistants/{assistant_id}/members | Remove members from an assistant (agent)
+[**assistants_duplicate_assistant**](Assistant.md#assistants_duplicate_assistant) | **POST** /assistants/{assistant_id}/duplicate | Duplicate an assistant (agent)
 [**assistants_join_assistant**](Assistant.md#assistants_join_assistant) | **POST** /assistants/{assistant_id}/membership | Join a community assistant (agent)
 [**assistants_leave_assitant**](Assistant.md#assistants_leave_assitant) | **DELETE** /assistants/{assistant_id}/remove/me | Leave an assistant (agent)
 [**assistants_my_memberships**](Assistant.md#assistants_my_memberships) | **GET** /assistants/my-memberships | The caller&#39;s own assistant memberships
@@ -47,10 +48,10 @@ from neuland_hub_sdk.models.assistant_library import AssistantLibrary
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -112,7 +113,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **201** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Not an owner of the library, or not the creator of the assistant. |  -  |
+**403** | Not an owner of the library, or not the creator or an editor of the assistant. |  -  |
 **404** | Assistant or library does not exist. |  -  |
 **422** | Validation Error |  -  |
 
@@ -144,10 +145,10 @@ from neuland_hub_sdk.models.assistant_members_in import AssistantMembersIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -235,10 +236,10 @@ from neuland_hub_sdk.models.neuland_assistants_tagging_out import NeulandAssista
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -300,7 +301,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **201** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | No access to the tag, or not the creator of the assistant. |  -  |
+**403** | No access to the tag, or not the creator or an editor of the assistant. |  -  |
 **404** | Assistant or tag does not exist. |  -  |
 **422** | Validation Error |  -  |
 
@@ -326,10 +327,10 @@ from neuland_hub_sdk.models.assistant_tool import AssistantTool
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -391,7 +392,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **201** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Not the creator, or the tool is not enabled for the tenant, or it is not available to the caller. |  -  |
+**403** | Not the creator or an editor, or the tool is not enabled for the tenant, or it is not available to the caller. |  -  |
 **404** | Assistant, owning user, or tool does not exist. |  -  |
 **422** | Validation Error |  -  |
 
@@ -429,10 +430,10 @@ from neuland_hub_sdk.models.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -519,10 +520,10 @@ from neuland_hub_sdk.models.assistant_in import AssistantIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -606,10 +607,10 @@ from neuland_hub_sdk.api.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -693,10 +694,10 @@ from neuland_hub_sdk.models.assistant_members_in import AssistantMembersIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -763,6 +764,101 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **assistants_duplicate_assistant**
+> AssistantDuplicateOut assistants_duplicate_assistant(assistant_id, cookie_name=cookie_name, assistant_duplicate_in=assistant_duplicate_in)
+
+Duplicate an assistant (agent)
+
+Copy an assistant into a new one private to the caller: its settings, tools,
+tags, knowledge bases and own files, never its members or chats. What the
+routes adding each would refuse the caller is left out and counted. The copy
+is not a tool: `is_tool` is each user's own choice.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+
+```python
+from uuid import UUID
+import os
+import neuland_hub_sdk
+from neuland_hub_sdk.api.assistant import Assistant
+from neuland_hub_sdk.models.assistant_duplicate_in import AssistantDuplicateIn
+from neuland_hub_sdk.models.assistant_duplicate_out import AssistantDuplicateOut
+from neuland_hub_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/hub
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neuland_hub_sdk.Configuration(
+    host = "/api/hub"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+
+# Enter a context with an instance of the API client
+with neuland_hub_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = Assistant(api_client)
+    assistant_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the assistant to copy.
+    cookie_name = 'cookie_name_example' # str |  (optional)
+    assistant_duplicate_in = neuland_hub_sdk.AssistantDuplicateIn() # AssistantDuplicateIn |  (optional)
+
+    try:
+        # Duplicate an assistant (agent)
+        api_response = api_instance.assistants_duplicate_assistant(assistant_id, cookie_name=cookie_name, assistant_duplicate_in=assistant_duplicate_in)
+        print("The response of Assistant->assistants_duplicate_assistant:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Assistant->assistants_duplicate_assistant: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **assistant_id** | **UUID**| Public id of the assistant to copy. | 
+ **cookie_name** | **str**|  | [optional] 
+ **assistant_duplicate_in** | [**AssistantDuplicateIn**](AssistantDuplicateIn.md)|  | [optional] 
+
+### Return type
+
+[**AssistantDuplicateOut**](AssistantDuplicateOut.md)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Successful Response |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Usage budget exceeded, or the caller may not create assistants. |  -  |
+**404** | No assistant the caller may read has this id. |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **assistants_join_assistant**
 > AssistantMemberOut assistants_join_assistant(assistant_id, cookie_name=cookie_name)
 
@@ -783,10 +879,10 @@ from neuland_hub_sdk.models.assistant_member_out import AssistantMemberOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -872,10 +968,10 @@ from neuland_hub_sdk.api.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -944,9 +1040,8 @@ void (empty response body)
 
 The caller's own assistant memberships
 
-The caller's direct membership rows, then the assistants they reach only
-through a group (`granted_via: "GROUP"`); `is_tool` also counts a conversion
-made through a group — what the tool badge and convert gating read.
+The caller's direct memberships and the assistants they reach only through a
+group — what the tool badge and convert gating read.
 
 ### Example
 
@@ -960,10 +1055,10 @@ from neuland_hub_sdk.models.my_assistant_membership_out import MyAssistantMember
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1046,10 +1141,10 @@ from neuland_hub_sdk.api.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1132,10 +1227,10 @@ from neuland_hub_sdk.api.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1195,7 +1290,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Not the creator of this assistant. |  -  |
+**403** | Not the creator or an editor of this assistant. |  -  |
 **404** | No assistant exists with the given id. |  -  |
 **422** | Validation Error |  -  |
 
@@ -1220,10 +1315,10 @@ from neuland_hub_sdk.api.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1308,10 +1403,10 @@ from neuland_hub_sdk.api.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1371,7 +1466,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | No access to the tag, or not the creator of the assistant. |  -  |
+**403** | No access to the tag, or not the creator or an editor of the assistant. |  -  |
 **404** | Assistant or tag does not exist. |  -  |
 **422** | Validation Error |  -  |
 
@@ -1396,10 +1491,10 @@ from neuland_hub_sdk.api.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1459,7 +1554,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 **204** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Not the creator of this assistant. |  -  |
+**403** | Not the creator or an editor of this assistant. |  -  |
 **404** | No assistant exists with the given id. |  -  |
 **422** | Validation Error |  -  |
 
@@ -1488,10 +1583,10 @@ from neuland_hub_sdk.models.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1553,14 +1648,14 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Not the creator of this assistant. |  -  |
+**403** | Not the creator or an editor of this assistant. |  -  |
 **404** | No assistant or version exists with the given id. |  -  |
-**422** | Validation Error |  -  |
+**422** | The version&#39;s instructions are too long for workspace chats. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistants_submit_assistant**
-> Assistant assistants_submit_assistant(name, cookie_name=cookie_name, model=model, description=description, description_show_in_chat=description_show_in_chat, predefined_prompts=predefined_prompts, avatar=avatar, instructions=instructions, temperature=temperature, reasoning_effort=reasoning_effort, similarity_top_k=similarity_top_k, input_type=input_type, form_fields=form_fields, files=files)
+> Assistant assistants_submit_assistant(name, cookie_name=cookie_name, model=model, description=description, description_show_in_chat=description_show_in_chat, predefined_prompts=predefined_prompts, avatar=avatar, avatar_color=avatar_color, instructions=instructions, temperature=temperature, reasoning_effort=reasoning_effort, similarity_top_k=similarity_top_k, input_type=input_type, form_fields=form_fields, files=files)
 
 Create an assistant (agent) with attachments
 
@@ -1578,10 +1673,10 @@ from neuland_hub_sdk.models.assistant import Assistant
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1607,6 +1702,7 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
     description_show_in_chat = False # bool |  (optional) (default to False)
     predefined_prompts = 'predefined_prompts_example' # str |  (optional)
     avatar = 'avatar_example' # str |  (optional)
+    avatar_color = neuland_hub_sdk.AvatarColor() # AvatarColor |  (optional)
     instructions = 'instructions_example' # str |  (optional)
     temperature = 3.4 # float |  (optional)
     reasoning_effort = neuland_hub_sdk.ReasoningEffortEnum() # ReasoningEffortEnum |  (optional)
@@ -1617,7 +1713,7 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 
     try:
         # Create an assistant (agent) with attachments
-        api_response = api_instance.assistants_submit_assistant(name, cookie_name=cookie_name, model=model, description=description, description_show_in_chat=description_show_in_chat, predefined_prompts=predefined_prompts, avatar=avatar, instructions=instructions, temperature=temperature, reasoning_effort=reasoning_effort, similarity_top_k=similarity_top_k, input_type=input_type, form_fields=form_fields, files=files)
+        api_response = api_instance.assistants_submit_assistant(name, cookie_name=cookie_name, model=model, description=description, description_show_in_chat=description_show_in_chat, predefined_prompts=predefined_prompts, avatar=avatar, avatar_color=avatar_color, instructions=instructions, temperature=temperature, reasoning_effort=reasoning_effort, similarity_top_k=similarity_top_k, input_type=input_type, form_fields=form_fields, files=files)
         print("The response of Assistant->assistants_submit_assistant:\n")
         pprint(api_response)
     except Exception as e:
@@ -1638,6 +1734,7 @@ Name | Type | Description  | Notes
  **description_show_in_chat** | **bool**|  | [optional] [default to False]
  **predefined_prompts** | **str**|  | [optional] 
  **avatar** | **str**|  | [optional] 
+ **avatar_color** | [**AvatarColor**](AvatarColor.md)|  | [optional] 
  **instructions** | **str**|  | [optional] 
  **temperature** | **float**|  | [optional] 
  **reasoning_effort** | [**ReasoningEffortEnum**](ReasoningEffortEnum.md)|  | [optional] 
@@ -1671,7 +1768,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **assistants_update_assistant**
-> Assistant assistants_update_assistant(assistant_id, assistant_in, cookie_name=cookie_name)
+> Assistant assistants_update_assistant(assistant_id, assistant_update, cookie_name=cookie_name)
 
 Update an assistant (agent)
 
@@ -1687,14 +1784,14 @@ import os
 import neuland_hub_sdk
 from neuland_hub_sdk.api.assistant import Assistant
 from neuland_hub_sdk.models.assistant import Assistant
-from neuland_hub_sdk.models.assistant_in import AssistantIn
+from neuland_hub_sdk.models.assistant_update import AssistantUpdate
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1714,12 +1811,12 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = Assistant(api_client)
     assistant_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the assistant to update.
-    assistant_in = neuland_hub_sdk.AssistantIn() # AssistantIn | 
+    assistant_update = neuland_hub_sdk.AssistantUpdate() # AssistantUpdate | 
     cookie_name = 'cookie_name_example' # str |  (optional)
 
     try:
         # Update an assistant (agent)
-        api_response = api_instance.assistants_update_assistant(assistant_id, assistant_in, cookie_name=cookie_name)
+        api_response = api_instance.assistants_update_assistant(assistant_id, assistant_update, cookie_name=cookie_name)
         print("The response of Assistant->assistants_update_assistant:\n")
         pprint(api_response)
     except Exception as e:
@@ -1734,7 +1831,7 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assistant_id** | **UUID**| Public id of the assistant to update. | 
- **assistant_in** | [**AssistantIn**](AssistantIn.md)|  | 
+ **assistant_update** | [**AssistantUpdate**](AssistantUpdate.md)|  | 
  **cookie_name** | **str**|  | [optional] 
 
 ### Return type
@@ -1756,7 +1853,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Not the creator, or the model is not available to the caller. |  -  |
+**403** | Not the creator or an editor, or the model is not available to the caller. |  -  |
 **404** | No assistant exists with the given id. |  -  |
 **422** | Validation Error |  -  |
 
@@ -1783,10 +1880,10 @@ from neuland_hub_sdk.models.assistant_groups_in import AssistantGroupsIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1875,10 +1972,10 @@ from neuland_hub_sdk.models.assistant_visibility_update import AssistantVisibili
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters

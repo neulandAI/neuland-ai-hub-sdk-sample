@@ -1,6 +1,6 @@
 # Tag
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -181,7 +181,7 @@ const { status, data } = await apiInstance.tagsUpdateTag(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | Tag belongs to another tenant. |  -  |
 |**404** | No tag exists with the given id. |  -  |
-|**422** | Validation Error |  -  |
+|**422** | Another tag in the tenant already has this name. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

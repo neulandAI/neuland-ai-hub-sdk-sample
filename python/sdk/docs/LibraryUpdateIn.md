@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | [optional] 
+**name** | **str** | New display name for the library. | [optional] 
 **description** | **str** |  | [optional] 
 
 ## Example

@@ -44,6 +44,15 @@ class Document(BaseModel):
     content_type: Optional[StrictStr] = Field(default='text/plain', description="MIME content type of the document.")
     description: Optional[StrictStr]
     content_id: Optional[StrictInt] = None
+    corpus_collection_id: Optional[StrictStr] = None
+    corpus_write_id: Optional[StrictStr] = None
+    corpus_file_id: Optional[StrictStr] = None
+    corpus_retries: Optional[StrictInt] = 0
+    corpus_retries_checksum: Optional[StrictStr] = None
+    corpus_retry_at: Optional[datetime] = None
+    workspace_attachment_id: Optional[StrictStr] = None
+    workspace_content_id: Optional[StrictInt] = None
+    workspace_path: Optional[StrictStr] = None
     src: Optional[StrictStr]
     url: Optional[StrictStr]
     sp_site_id: Optional[StrictStr]
@@ -59,7 +68,7 @@ class Document(BaseModel):
     import_finished_at: Optional[datetime]
     import_error: Optional[StrictStr] = None
     changed_at: Optional[datetime] = Field(default=None, description="When the document last became worth (re)reading: created, content attached or re-imported, import failed, or its content reached COMPLETED/FAILED. Maintained by the documents_bump_changed_at triggers (migration sidecar); drives documents.list windows and its keyset cursor.")
-    __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "updated_at", "creator_user_id", "tenant_id", "project_id", "chat_id", "assistant_id", "message_id", "library_id", "filename", "content_type", "description", "content_id", "src", "url", "sp_site_id", "sp_drive_id", "sp_drive_item_id", "sp_parent_folder_id", "sp_parent_path", "sp_last_modified_date_time", "sp_import_folder_id", "autosync", "import_token", "import_started_at", "import_finished_at", "import_error", "changed_at"]
+    __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "updated_at", "creator_user_id", "tenant_id", "project_id", "chat_id", "assistant_id", "message_id", "library_id", "filename", "content_type", "description", "content_id", "corpus_collection_id", "corpus_write_id", "corpus_file_id", "corpus_retries", "corpus_retries_checksum", "corpus_retry_at", "workspace_attachment_id", "workspace_content_id", "workspace_path", "src", "url", "sp_site_id", "sp_drive_id", "sp_drive_item_id", "sp_parent_folder_id", "sp_parent_path", "sp_last_modified_date_time", "sp_import_folder_id", "autosync", "import_token", "import_started_at", "import_finished_at", "import_error", "changed_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -139,6 +148,46 @@ class Document(BaseModel):
         # and model_fields_set contains the field
         if self.content_id is None and "content_id" in self.model_fields_set:
             _dict['content_id'] = None
+
+        # set to None if corpus_collection_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.corpus_collection_id is None and "corpus_collection_id" in self.model_fields_set:
+            _dict['corpus_collection_id'] = None
+
+        # set to None if corpus_write_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.corpus_write_id is None and "corpus_write_id" in self.model_fields_set:
+            _dict['corpus_write_id'] = None
+
+        # set to None if corpus_file_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.corpus_file_id is None and "corpus_file_id" in self.model_fields_set:
+            _dict['corpus_file_id'] = None
+
+        # set to None if corpus_retries_checksum (nullable) is None
+        # and model_fields_set contains the field
+        if self.corpus_retries_checksum is None and "corpus_retries_checksum" in self.model_fields_set:
+            _dict['corpus_retries_checksum'] = None
+
+        # set to None if corpus_retry_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.corpus_retry_at is None and "corpus_retry_at" in self.model_fields_set:
+            _dict['corpus_retry_at'] = None
+
+        # set to None if workspace_attachment_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.workspace_attachment_id is None and "workspace_attachment_id" in self.model_fields_set:
+            _dict['workspace_attachment_id'] = None
+
+        # set to None if workspace_content_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.workspace_content_id is None and "workspace_content_id" in self.model_fields_set:
+            _dict['workspace_content_id'] = None
+
+        # set to None if workspace_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.workspace_path is None and "workspace_path" in self.model_fields_set:
+            _dict['workspace_path'] = None
 
         # set to None if src (nullable) is None
         # and model_fields_set contains the field
@@ -237,6 +286,15 @@ class Document(BaseModel):
             "content_type": obj.get("content_type") if obj.get("content_type") is not None else 'text/plain',
             "description": obj.get("description"),
             "content_id": obj.get("content_id"),
+            "corpus_collection_id": obj.get("corpus_collection_id"),
+            "corpus_write_id": obj.get("corpus_write_id"),
+            "corpus_file_id": obj.get("corpus_file_id"),
+            "corpus_retries": obj.get("corpus_retries") if obj.get("corpus_retries") is not None else 0,
+            "corpus_retries_checksum": obj.get("corpus_retries_checksum"),
+            "corpus_retry_at": obj.get("corpus_retry_at"),
+            "workspace_attachment_id": obj.get("workspace_attachment_id"),
+            "workspace_content_id": obj.get("workspace_content_id"),
+            "workspace_path": obj.get("workspace_path"),
             "src": obj.get("src"),
             "url": obj.get("url"),
             "sp_site_id": obj.get("sp_site_id"),

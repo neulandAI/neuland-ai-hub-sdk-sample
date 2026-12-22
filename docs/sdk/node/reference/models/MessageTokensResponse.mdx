@@ -8,11 +8,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **start_date** | **string** |  | [default to undefined]
 **end_date** | **string** |  | [default to undefined]
-**message_count** | **number** |  | [default to undefined]
+**message_count** | **number** | Stored messages, questions and answer steps alike; messages_sent has the messages users sent. | [default to undefined]
 **total_tokens** | **number** |  | [default to undefined]
 **prompt_tokens** | **number** |  | [default to undefined]
 **completion_tokens** | **number** |  | [default to undefined]
-**avg_tokens_per_message** | **number** |  | [default to undefined]
+**avg_tokens_per_message** | **number** | total_tokens per message sent: a turn\&#39;s steps count once. | [default to undefined]
+**messages_sent** | **number** | User messages whose answer recorded usage. | [default to undefined]
 
 ## Example
 
@@ -27,5 +28,6 @@ const instance: MessageTokensResponse = {
     prompt_tokens,
     completion_tokens,
     avg_tokens_per_message,
+    messages_sent,
 };
 ```

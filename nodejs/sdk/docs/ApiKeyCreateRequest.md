@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **string** |  | [optional] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
+**objects** | [**Array&lt;ApiKeyObject&gt;**](ApiKeyObject.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -17,6 +18,7 @@ import { ApiKeyCreateRequest } from '@neulandai/neuland-hub-sdk';
 const instance: ApiKeyCreateRequest = {
     name,
     description,
+    objects,
 };
 ```
 

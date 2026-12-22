@@ -1,6 +1,6 @@
 # neuland_hub_sdk.Llm
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**llm_llm_total_tokens**](Llm.md#llm_llm_total_tokens) | **POST** /llm/tokens | [Deprecated] Token usage metrics — superseded by POST /llm/usage
 [**llm_message_tokens**](Llm.md#llm_message_tokens) | **POST** /llm/usage/messages | Token usage aggregated across messages (avg tokens per message)
 [**llm_subtenant_usage**](Llm.md#llm_subtenant_usage) | **POST** /llm/usage/subtenants | Usage rolled up across a parent tenant and its direct children
+[**llm_usage_export**](Llm.md#llm_usage_export) | **POST** /llm/usage/export | Usage aggregation as a CSV download
 [**llm_usage_query**](Llm.md#llm_usage_query) | **POST** /llm/usage | Unified usage aggregation (cost/tokens/requests by dimension)
 [**llm_utilization**](Llm.md#llm_utilization) | **POST** /llm/insights/utilization | Idle assistants and license utilization
 
@@ -36,10 +37,10 @@ from neuland_hub_sdk.models.date_window_request import DateWindowRequest
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -124,10 +125,10 @@ from neuland_hub_sdk.models.api_key_inventory_response import ApiKeyInventoryRes
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -212,10 +213,10 @@ from neuland_hub_sdk.models.movers_response import MoversResponse
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -274,6 +275,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**400** | date_start is too early for a previous period of equal length. |  -  |
 **401** | Missing or invalid authentication. |  -  |
 **403** | Admin privileges required. |  -  |
 **422** | Validation Error |  -  |
@@ -300,10 +302,10 @@ from neuland_hub_sdk.models.usage_request import UsageRequest
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -362,6 +364,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**400** | Custom granularity requires both date_start and date_end. |  -  |
 **401** | Missing or invalid authentication. |  -  |
 **403** | Admin privileges required. |  -  |
 **422** | Validation Error |  -  |
@@ -388,10 +391,10 @@ from neuland_hub_sdk.models.usage_cost_response import UsageCostResponse
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -477,10 +480,10 @@ from neuland_hub_sdk.models.usage_request import UsageRequest
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -539,6 +542,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**400** | Custom granularity requires both date_start and date_end. |  -  |
 **401** | Missing or invalid authentication. |  -  |
 **403** | Admin privileges required. |  -  |
 **422** | Validation Error |  -  |
@@ -565,10 +569,10 @@ from neuland_hub_sdk.models.message_tokens_response import MessageTokensResponse
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -653,10 +657,10 @@ from neuland_hub_sdk.models.subtenant_usage_response import SubtenantUsageRespon
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -721,6 +725,100 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **llm_usage_export**
+> llm_usage_export(usage_query_request, cookie_name=cookie_name)
+
+Usage aggregation as a CSV download
+
+Export what `/llm/usage` returns for the same body as a CSV file.
+
+The same gates apply: personal dimensions need the tenant's user-level
+analytics opt-in, and users and API keys carry names (users also an email)
+only when the tenant reveals names; otherwise their pseudonyms. Group ids
+become names, and assistant and project ids too where the caller may read
+them, as on the dashboard; the rest stay ids. Only the caller's tenant is
+ever read. The file is never cut short: a result over the export cap is a
+400 unless the body asks for a top-N `limit`.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+
+```python
+import os
+import neuland_hub_sdk
+from neuland_hub_sdk.api.llm import Llm
+from neuland_hub_sdk.models.usage_query_request import UsageQueryRequest
+from neuland_hub_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/hub
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neuland_hub_sdk.Configuration(
+    host = "/api/hub"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+
+# Enter a context with an instance of the API client
+with neuland_hub_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = Llm(api_client)
+    usage_query_request = neuland_hub_sdk.UsageQueryRequest() # UsageQueryRequest | 
+    cookie_name = 'cookie_name_example' # str |  (optional)
+
+    try:
+        # Usage aggregation as a CSV download
+        api_instance.llm_usage_export(usage_query_request, cookie_name=cookie_name)
+    except Exception as e:
+        print("Exception when calling Llm->llm_usage_export: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **usage_query_request** | [**UsageQueryRequest**](UsageQueryRequest.md)|  | 
+ **cookie_name** | **str**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: text/csv, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The rows &#x60;/llm/usage&#x60; returns for the same body, as CSV. |  -  |
+**400** | Too many group_by dimensions, or more rows than an export allows. |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Admin privileges required, or user-level analytics is not enabled for the tenant. |  -  |
+**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **llm_usage_query**
 > UsageQueryResponse llm_usage_query(usage_query_request, cookie_name=cookie_name)
 
@@ -741,10 +839,10 @@ from neuland_hub_sdk.models.usage_query_response import UsageQueryResponse
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -830,10 +928,10 @@ from neuland_hub_sdk.models.utilization_response import UtilizationResponse
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters

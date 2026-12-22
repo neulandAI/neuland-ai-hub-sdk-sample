@@ -1,0 +1,25 @@
+---
+title: "EntraGroupOut"
+---
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**id** | **string** | Entra object ID of the directory group. | [default to undefined]
+**displayName** | **string** |  | [default to undefined]
+**description** | **string** |  | [default to undefined]
+**connection** | [**EntraGroupConnectionOut**](/sdk/node/reference/models/EntraGroupConnectionOut) |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { EntraGroupOut } from '@neulandai/neuland-hub-sdk';
+
+const instance: EntraGroupOut = {
+    id,
+    displayName,
+    description,
+    connection,
+};
+```

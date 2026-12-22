@@ -12,7 +12,8 @@ Name | Type | Description | Notes
 **auth_type** | [**ConnectorAuthType**](/sdk/python/reference/models/ConnectorAuthType) | Authentication mechanism the connector uses. | 
 **connected** | **bool** | Whether the caller can use the connector: all required config is present and consent covers at least one capability. A partial grant is connected while &#x60;needs_consent&#x60; is still true. | 
 **needs_consent** | **bool** | OAuth authorization is required before the connector can be used. | 
-**needs_config** | **bool** | An admin credential template part is required but not yet set. | 
+**needs_config** | **bool** | An admin credential template part is required but not yet set, or the tenant has no OAuth client for the connector&#39;s provider. | 
+**needs_oauth_client** | **bool** | The tenant has no OAuth client for the connector&#39;s provider, which a superadmin sets up; &#x60;needs_config&#x60; is true as well. | [optional] [default to False]
 **needs_user_config** | **bool** | A per-user credential template part is required but not yet set. | 
 **has_admin_config** | **bool** | The connector has an admin-managed credential part. | 
 **can_disconnect** | **bool** | The caller has a per-user part to remove (OAuth consent or per-user credential). | 

@@ -91,6 +91,5 @@ Ready-made recipes for the common cases are in
   both send only `name`, so a `PATCH` leaves the other fields alone. To clear a
   field, pass it explicitly as `None`; it is sent as `null`. (Before 1.3.1,
   `from_dict` sent every missing field as `null`.)
-- **Fields that accept several shapes** (for example `LLMSettingsIn.cost_prompt_tokens`,
-  `SendEmailRequest.to`) take a small wrapper class: `CostPromptTokens("0.001")`,
-  `To1(["a@example.com"])`.
+- **Fields that accept several shapes** (for example `CustomModelIn.cost_prompt_tokens`)
+  take a small wrapper class: `CostPromptTokens("0.001")`.

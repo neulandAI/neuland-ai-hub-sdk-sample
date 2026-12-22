@@ -41,6 +41,7 @@ class OAuth2ProviderEnum(str, Enum):
     GOOGLE = 'google'
     DROPBOX = 'dropbox'
     TOPDESK = 'topdesk'
+    SAP_S4HANA = 'sap_s4hana'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

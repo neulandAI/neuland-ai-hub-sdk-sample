@@ -13,9 +13,9 @@ Name | Type | Description | Notes
 **source** | **str** |  | [optional] 
 **model** | **str** |  | [optional] 
 **provider** | **str** |  | [optional] 
-**assistant_id** | **int** |  | [optional] 
+**assistant_id** | [**AssistantId**](AssistantId.md) |  | [optional] 
 **assistant_public_id** | **UUID** |  | [optional] 
-**project_id** | **int** |  | [optional] 
+**project_id** | [**ProjectId**](ProjectId.md) |  | [optional] 
 **limit** | **int** |  | [optional] 
 **offset** | **int** | Row offset, for paginating rankings. | [optional] [default to 0]
 

@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from neuland_hub_sdk.models.entities_value import EntitiesValue
 from neuland_hub_sdk.models.response_auth_get_entra_groups_value import ResponseAuthGetEntraGroupsValue
 from typing import Optional, Set
 from typing_extensions import Self
@@ -38,7 +39,8 @@ class UsageRow(BaseModel):
     reasoning_tokens: Optional[StrictInt] = Field(default=0, description="Reasoning tokens, already included in completion_tokens.")
     group: Dict[str, Optional[ResponseAuthGetEntraGroupsValue]] = Field(description="Dimension values for this group, keyed by dimension name. A null value means the dimension was unattributed for these rows.")
     bucket: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["cost", "total_tokens", "prompt_tokens", "completion_tokens", "requests", "cached_prompt_tokens", "cache_creation_tokens", "reasoning_tokens", "group", "bucket"]
+    entities: Optional[Dict[str, Optional[EntitiesValue]]] = Field(default=None, description="Public id of the row's assistant and project, keyed by dimension like group; null where group is null.")
+    __properties: ClassVar[List[str]] = ["cost", "total_tokens", "prompt_tokens", "completion_tokens", "requests", "cached_prompt_tokens", "cache_creation_tokens", "reasoning_tokens", "group", "bucket", "entities"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,13 @@ class UsageRow(BaseModel):
                 if self.group[_key_group]:
                     _field_dict[_key_group] = self.group[_key_group].to_dict()
             _dict['group'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of each value in entities (dict)
+        _field_dict = {}
+        if self.entities:
+            for _key_entities in self.entities:
+                if self.entities[_key_entities]:
+                    _field_dict[_key_entities] = self.entities[_key_entities].to_dict()
+            _dict['entities'] = _field_dict
         # set to None if bucket (nullable) is None
         # and model_fields_set contains the field
         if self.bucket is None and "bucket" in self.model_fields_set:
@@ -117,7 +126,13 @@ class UsageRow(BaseModel):
             )
             if obj.get("group") is not None
             else None,
-            "bucket": obj.get("bucket")
+            "bucket": obj.get("bucket"),
+            "entities": dict(
+                (_k, EntitiesValue.from_dict(_v))
+                for _k, _v in obj["entities"].items()
+            )
+            if obj.get("entities") is not None
+            else None
         }.items() if k in _keep})
         return _obj
 

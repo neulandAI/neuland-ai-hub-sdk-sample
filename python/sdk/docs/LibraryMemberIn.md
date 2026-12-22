@@ -6,7 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **user_id** | **UUID** | Public id of the user to add as a member. | 
-**role** | **str** | Role to assign the member (e.g. owner or member). | 
+**tier** | [**Tier**](Tier.md) | Tier to grant: one of viewer, editor. | 
+**role** | **str** |  | [optional] 
 
 ## Example
 

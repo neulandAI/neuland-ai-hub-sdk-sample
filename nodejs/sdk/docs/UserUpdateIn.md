@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **superadmin** | **boolean** |  | [optional] [default to undefined]
 **tenant_id** | **string** |  | [optional] [default to undefined]
 **role_id** | **string** |  | [optional] [default to undefined]
+**spaces_key_budget_usd** | [**SpacesKeyBudgetUsd1**](SpacesKeyBudgetUsd1.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: UserUpdateIn = {
     superadmin,
     tenant_id,
     role_id,
+    spaces_key_budget_usd,
 };
 ```
 

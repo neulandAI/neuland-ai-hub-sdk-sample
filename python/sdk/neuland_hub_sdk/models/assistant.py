@@ -42,6 +42,8 @@ class Assistant(BaseModel):
     creator_user_id: StrictInt = Field(description="ID of the user who created the assistant.")
     name: StrictStr = Field(description="Name of the assistant.")
     avatar: Optional[StrictStr] = None
+    avatar_color: Optional[Annotated[str, Field(strict=True, max_length=16)]] = None
+    guide: Optional[Dict[str, Any]] = None
     description: Optional[StrictStr] = None
     description_show_in_chat: Optional[StrictBool] = Field(default=False, description="Whether the assistant description is shown in the chat UI.")
     predefined_prompts: Optional[List[Any]] = None
@@ -54,8 +56,9 @@ class Assistant(BaseModel):
     form_fields: Optional[List[Any]] = None
     assistant_catalog_id: Optional[StrictInt] = None
     visibility: Optional[AssistantVisibilityEnum] = None
+    community_shared_at: Optional[datetime] = None
     is_tool: Optional[StrictBool] = Field(default=False, description="Whether this assistant is consultable from its creator's chats via the `consult_assistant` tool.")
-    __properties: ClassVar[List[str]] = ["state", "state_reason", "state_changed_at", "id", "public_id", "tenant_id", "created_at", "updated_at", "creator_user_id", "name", "avatar", "description", "description_show_in_chat", "predefined_prompts", "instructions", "llm_catalog_id", "temperature", "reasoning_effort", "similarity_top_k", "input_type", "form_fields", "assistant_catalog_id", "visibility", "is_tool"]
+    __properties: ClassVar[List[str]] = ["state", "state_reason", "state_changed_at", "id", "public_id", "tenant_id", "created_at", "updated_at", "creator_user_id", "name", "avatar", "avatar_color", "guide", "description", "description_show_in_chat", "predefined_prompts", "instructions", "llm_catalog_id", "temperature", "reasoning_effort", "similarity_top_k", "input_type", "form_fields", "assistant_catalog_id", "visibility", "community_shared_at", "is_tool"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -126,6 +129,16 @@ class Assistant(BaseModel):
         if self.avatar is None and "avatar" in self.model_fields_set:
             _dict['avatar'] = None
 
+        # set to None if avatar_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.avatar_color is None and "avatar_color" in self.model_fields_set:
+            _dict['avatar_color'] = None
+
+        # set to None if guide (nullable) is None
+        # and model_fields_set contains the field
+        if self.guide is None and "guide" in self.model_fields_set:
+            _dict['guide'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -171,6 +184,11 @@ class Assistant(BaseModel):
         if self.assistant_catalog_id is None and "assistant_catalog_id" in self.model_fields_set:
             _dict['assistant_catalog_id'] = None
 
+        # set to None if community_shared_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.community_shared_at is None and "community_shared_at" in self.model_fields_set:
+            _dict['community_shared_at'] = None
+
         return _dict
 
     @classmethod
@@ -194,6 +212,8 @@ class Assistant(BaseModel):
             "creator_user_id": obj.get("creator_user_id"),
             "name": obj.get("name"),
             "avatar": obj.get("avatar"),
+            "avatar_color": obj.get("avatar_color"),
+            "guide": obj.get("guide"),
             "description": obj.get("description"),
             "description_show_in_chat": obj.get("description_show_in_chat") if obj.get("description_show_in_chat") is not None else False,
             "predefined_prompts": obj.get("predefined_prompts"),
@@ -206,6 +226,7 @@ class Assistant(BaseModel):
             "form_fields": obj.get("form_fields"),
             "assistant_catalog_id": obj.get("assistant_catalog_id"),
             "visibility": obj.get("visibility"),
+            "community_shared_at": obj.get("community_shared_at"),
             "is_tool": obj.get("is_tool") if obj.get("is_tool") is not None else False
         }.items() if k in _keep})
         return _obj

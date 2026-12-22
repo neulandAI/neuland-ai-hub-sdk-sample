@@ -21,15 +21,12 @@ from typing_extensions import Annotated
 from uuid import UUID
 from neuland_hub_sdk.models.group_in import GroupIn
 from neuland_hub_sdk.models.group_sync_out import GroupSyncOut
-from neuland_hub_sdk.models.password_reset_in import PasswordResetIn
-from neuland_hub_sdk.models.relink_sso_in import RelinkSsoIn
+from neuland_hub_sdk.models.reset_sso_identity_out import ResetSsoIdentityOut
 from neuland_hub_sdk.models.user_group import UserGroup
 from neuland_hub_sdk.models.user_group_member import UserGroupMember
 from neuland_hub_sdk.models.user_in import UserIn
 from neuland_hub_sdk.models.user_me_out import UserMeOut
 from neuland_hub_sdk.models.user_out import UserOut
-from neuland_hub_sdk.models.user_preference_out import UserPreferenceOut
-from neuland_hub_sdk.models.user_preference_update_in import UserPreferenceUpdateIn
 from neuland_hub_sdk.models.user_update_in import UserUpdateIn
 
 from neuland_hub_sdk.api_client import ApiClient, RequestSerialized
@@ -1838,7 +1835,7 @@ class User:
     ) -> UserMeOut:
         """Get current user
 
-        Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant.
+        Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant and the roles they hold.
 
         :param cookie_name:
         :type cookie_name: str
@@ -1908,7 +1905,7 @@ class User:
     ) -> ApiResponse[UserMeOut]:
         """Get current user
 
-        Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant.
+        Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant and the roles they hold.
 
         :param cookie_name:
         :type cookie_name: str
@@ -1978,7 +1975,7 @@ class User:
     ) -> RESTResponseType:
         """Get current user
 
-        Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant.
+        Return the profile of the currently authenticated user, including the effective feature-flag map for their tenant and the roles they hold.
 
         :param cookie_name:
         :type cookie_name: str
@@ -2093,10 +2090,9 @@ class User:
 
 
     @validate_call
-    def users_relink_sso(
+    def users_reset_sso_identity_route(
         self,
-        survivor_user_id: UUID,
-        relink_sso_in: RelinkSsoIn,
+        user_id: Annotated[UUID, Field(description="Public id of the user.")],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2110,15 +2106,13 @@ class User:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Move an orphan account's SSO identity onto the surviving account
+    ) -> ResetSsoIdentityOut:
+        """Reset a user's sign-in identity so the next SSO login links by email
 
-        Merge the orphan's data, IdP identity and email onto the surviving account.
+        Forget the user's stored IdP identities and end their sessions. For a person whose directory account was recreated: their next SSO login links by email again, with the checks of a first link. A user without a stored identity is left as is.
 
-        :param survivor_user_id: (required)
-        :type survivor_user_id: UUID
-        :param relink_sso_in: (required)
-        :type relink_sso_in: RelinkSsoIn
+        :param user_id: Public id of the user. (required)
+        :type user_id: UUID
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2143,9 +2137,8 @@ class User:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._users_relink_sso_serialize(
-            survivor_user_id=survivor_user_id,
-            relink_sso_in=relink_sso_in,
+        _param = self._users_reset_sso_identity_route_serialize(
+            user_id=user_id,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2154,13 +2147,12 @@ class User:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '400': None,
+            '200': "ResetSsoIdentityOut",
             '401': None,
             '403': None,
             '404': None,
             '409': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2174,10 +2166,9 @@ class User:
 
 
     @validate_call
-    def users_relink_sso_with_http_info(
+    def users_reset_sso_identity_route_with_http_info(
         self,
-        survivor_user_id: UUID,
-        relink_sso_in: RelinkSsoIn,
+        user_id: Annotated[UUID, Field(description="Public id of the user.")],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2191,15 +2182,13 @@ class User:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Move an orphan account's SSO identity onto the surviving account
+    ) -> ApiResponse[ResetSsoIdentityOut]:
+        """Reset a user's sign-in identity so the next SSO login links by email
 
-        Merge the orphan's data, IdP identity and email onto the surviving account.
+        Forget the user's stored IdP identities and end their sessions. For a person whose directory account was recreated: their next SSO login links by email again, with the checks of a first link. A user without a stored identity is left as is.
 
-        :param survivor_user_id: (required)
-        :type survivor_user_id: UUID
-        :param relink_sso_in: (required)
-        :type relink_sso_in: RelinkSsoIn
+        :param user_id: Public id of the user. (required)
+        :type user_id: UUID
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2224,9 +2213,8 @@ class User:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._users_relink_sso_serialize(
-            survivor_user_id=survivor_user_id,
-            relink_sso_in=relink_sso_in,
+        _param = self._users_reset_sso_identity_route_serialize(
+            user_id=user_id,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2235,13 +2223,12 @@ class User:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '400': None,
+            '200': "ResetSsoIdentityOut",
             '401': None,
             '403': None,
             '404': None,
             '409': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2255,10 +2242,9 @@ class User:
 
 
     @validate_call
-    def users_relink_sso_without_preload_content(
+    def users_reset_sso_identity_route_without_preload_content(
         self,
-        survivor_user_id: UUID,
-        relink_sso_in: RelinkSsoIn,
+        user_id: Annotated[UUID, Field(description="Public id of the user.")],
         cookie_name: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2273,14 +2259,12 @@ class User:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Move an orphan account's SSO identity onto the surviving account
+        """Reset a user's sign-in identity so the next SSO login links by email
 
-        Merge the orphan's data, IdP identity and email onto the surviving account.
+        Forget the user's stored IdP identities and end their sessions. For a person whose directory account was recreated: their next SSO login links by email again, with the checks of a first link. A user without a stored identity is left as is.
 
-        :param survivor_user_id: (required)
-        :type survivor_user_id: UUID
-        :param relink_sso_in: (required)
-        :type relink_sso_in: RelinkSsoIn
+        :param user_id: Public id of the user. (required)
+        :type user_id: UUID
         :param cookie_name:
         :type cookie_name: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2305,9 +2289,8 @@ class User:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._users_relink_sso_serialize(
-            survivor_user_id=survivor_user_id,
-            relink_sso_in=relink_sso_in,
+        _param = self._users_reset_sso_identity_route_serialize(
+            user_id=user_id,
             cookie_name=cookie_name,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2316,13 +2299,12 @@ class User:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '400': None,
+            '200': "ResetSsoIdentityOut",
             '401': None,
             '403': None,
             '404': None,
             '409': None,
-            '422': "HTTPValidationError",
+            '422': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2331,10 +2313,9 @@ class User:
         return response_data.response
 
 
-    def _users_relink_sso_serialize(
+    def _users_reset_sso_identity_route_serialize(
         self,
-        survivor_user_id,
-        relink_sso_in,
+        user_id,
         cookie_name,
         _request_auth,
         _content_type,
@@ -2357,8 +2338,8 @@ class User:
         _body_params: Optional[bytes] = None
 
         # process the path parameters
-        if survivor_user_id is not None:
-            _path_params['survivor_user_id'] = survivor_user_id
+        if user_id is not None:
+            _path_params['user_id'] = user_id
         # process the query parameters
         if cookie_name is not None:
             
@@ -2367,8 +2348,6 @@ class User:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if relink_sso_in is not None:
-            _body_params = relink_sso_in
 
 
         # set the HTTP header `Accept`
@@ -2379,19 +2358,6 @@ class User:
                 ]
             )
 
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -2401,308 +2367,7 @@ class User:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/users/{survivor_user_id}/relink-sso',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def users_reset_password(
-        self,
-        password_reset_in: PasswordResetIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
-        """Change own password
-
-        Change the current user's password and revoke all of their sessions.
-
-        :param password_reset_in: (required)
-        :type password_reset_in: PasswordResetIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._users_reset_password_serialize(
-            password_reset_in=password_reset_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def users_reset_password_with_http_info(
-        self,
-        password_reset_in: PasswordResetIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
-        """Change own password
-
-        Change the current user's password and revoke all of their sessions.
-
-        :param password_reset_in: (required)
-        :type password_reset_in: PasswordResetIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._users_reset_password_serialize(
-            password_reset_in=password_reset_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def users_reset_password_without_preload_content(
-        self,
-        password_reset_in: PasswordResetIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Change own password
-
-        Change the current user's password and revoke all of their sessions.
-
-        :param password_reset_in: (required)
-        :type password_reset_in: PasswordResetIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._users_reset_password_serialize(
-            password_reset_in=password_reset_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '204': None,
-            '401': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _users_reset_password_serialize(
-        self,
-        password_reset_in,
-        cookie_name,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        if cookie_name is not None:
-            
-            _query_params.append(('cookie_name', cookie_name))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if password_reset_in is not None:
-            _body_params = password_reset_in
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'APIKeyHeader', 
-            'OAuth2PasswordBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/users/passwd',
+            resource_path='/users/{user_id}/reset-sso-identity',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2783,6 +2448,7 @@ class User:
             '404': None,
             '409': None,
             '422': None,
+            '502': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2860,6 +2526,7 @@ class User:
             '404': None,
             '409': None,
             '422': None,
+            '502': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2937,6 +2604,7 @@ class User:
             '404': None,
             '409': None,
             '422': None,
+            '502': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3964,307 +3632,6 @@ class User:
         return self.api_client.param_serialize(
             method='PUT',
             resource_path='/users/members/{group_id}',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def users_upsert_my_preferences(
-        self,
-        user_preference_update_in: UserPreferenceUpdateIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> UserPreferenceOut:
-        """Update own preferences
-
-        Create or update the current user's UI preferences.
-
-        :param user_preference_update_in: (required)
-        :type user_preference_update_in: UserPreferenceUpdateIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._users_upsert_my_preferences_serialize(
-            user_preference_update_in=user_preference_update_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UserPreferenceOut",
-            '401': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def users_upsert_my_preferences_with_http_info(
-        self,
-        user_preference_update_in: UserPreferenceUpdateIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[UserPreferenceOut]:
-        """Update own preferences
-
-        Create or update the current user's UI preferences.
-
-        :param user_preference_update_in: (required)
-        :type user_preference_update_in: UserPreferenceUpdateIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._users_upsert_my_preferences_serialize(
-            user_preference_update_in=user_preference_update_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UserPreferenceOut",
-            '401': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def users_upsert_my_preferences_without_preload_content(
-        self,
-        user_preference_update_in: UserPreferenceUpdateIn,
-        cookie_name: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Update own preferences
-
-        Create or update the current user's UI preferences.
-
-        :param user_preference_update_in: (required)
-        :type user_preference_update_in: UserPreferenceUpdateIn
-        :param cookie_name:
-        :type cookie_name: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._users_upsert_my_preferences_serialize(
-            user_preference_update_in=user_preference_update_in,
-            cookie_name=cookie_name,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UserPreferenceOut",
-            '401': None,
-            '404': None,
-            '422': "HTTPValidationError",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _users_upsert_my_preferences_serialize(
-        self,
-        user_preference_update_in,
-        cookie_name,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        if cookie_name is not None:
-            
-            _query_params.append(('cookie_name', cookie_name))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if user_preference_update_in is not None:
-            _body_params = user_preference_update_in
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'APIKeyHeader', 
-            'OAuth2PasswordBearer'
-        ]
-
-        return self.api_client.param_serialize(
-            method='PATCH',
-            resource_path='/users/me/preferences',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

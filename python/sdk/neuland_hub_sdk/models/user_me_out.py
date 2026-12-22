@@ -18,16 +18,18 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from uuid import UUID
+from neuland_hub_sdk.models.user_role_out import UserRoleOut
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class UserMeOut(BaseModel):
     """
-    The current user's own profile (/users/me), extended with the effective feature-flag map for their tenant. Kept separate from ``UserOut`` so list endpoints don't resolve flags per row.
+    The current user's own profile (/users/me), extended with the effective feature-flag map for their tenant and their roles. Kept separate from ``UserOut`` so list endpoints don't resolve flags or roles per row.
     """ # noqa: E501
     id: StrictInt = Field(description="Unique identifier of the user.")
     public_id: UUID = Field(description="Public, non-enumerable external identifier of the user.")
@@ -41,11 +43,23 @@ class UserMeOut(BaseModel):
     admin: Optional[StrictBool] = Field(default=False, description="Whether the user has tenant administrator privileges.")
     superadmin: Optional[StrictBool] = None
     active: StrictBool = Field(description="Whether the account is active and can authenticate.")
+    spaces_key_budget_usd: Optional[Annotated[str, Field(strict=True)]] = None
     tenant_id: Optional[StrictInt] = None
     tenant_public_id: Optional[UUID] = None
     permissions: Optional[List[StrictStr]] = Field(default=None, description="Effective permission keys the user holds, including those granted through group membership.")
     features: Optional[Dict[str, Optional[StrictBool]]] = Field(default=None, description="Effective feature-flag values for the user's tenant.")
-    __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "email", "email_confirmed", "pending_email", "name", "first_name", "last_name", "admin", "superadmin", "active", "tenant_id", "tenant_public_id", "permissions", "features"]
+    roles: Optional[List[UserRoleOut]] = Field(default=None, description="Roles the user holds in their tenant, directly or through a group; `permissions` is what they add up to. Readable without VIEW_ROLES.")
+    __properties: ClassVar[List[str]] = ["id", "public_id", "created_at", "email", "email_confirmed", "pending_email", "name", "first_name", "last_name", "admin", "superadmin", "active", "spaces_key_budget_usd", "tenant_id", "tenant_public_id", "permissions", "features", "roles"]
+
+    @field_validator('spaces_key_budget_usd')
+    def spaces_key_budget_usd_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
+            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +100,13 @@ class UserMeOut(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in roles (list)
+        _items = []
+        if self.roles:
+            for _item_roles in self.roles:
+                if _item_roles:
+                    _items.append(_item_roles.to_dict())
+            _dict['roles'] = _items
         # set to None if pending_email (nullable) is None
         # and model_fields_set contains the field
         if self.pending_email is None and "pending_email" in self.model_fields_set:
@@ -110,6 +131,11 @@ class UserMeOut(BaseModel):
         # and model_fields_set contains the field
         if self.superadmin is None and "superadmin" in self.model_fields_set:
             _dict['superadmin'] = None
+
+        # set to None if spaces_key_budget_usd (nullable) is None
+        # and model_fields_set contains the field
+        if self.spaces_key_budget_usd is None and "spaces_key_budget_usd" in self.model_fields_set:
+            _dict['spaces_key_budget_usd'] = None
 
         # set to None if tenant_id (nullable) is None
         # and model_fields_set contains the field
@@ -145,10 +171,12 @@ class UserMeOut(BaseModel):
             "admin": obj.get("admin") if obj.get("admin") is not None else False,
             "superadmin": obj.get("superadmin"),
             "active": obj.get("active"),
+            "spaces_key_budget_usd": obj.get("spaces_key_budget_usd"),
             "tenant_id": obj.get("tenant_id"),
             "tenant_public_id": obj.get("tenant_public_id"),
             "permissions": obj.get("permissions"),
-            "features": obj.get("features")
+            "features": obj.get("features"),
+            "roles": [UserRoleOut.from_dict(_item) for _item in obj["roles"]] if obj.get("roles") is not None else None
         }.items() if k in _keep})
         return _obj
 

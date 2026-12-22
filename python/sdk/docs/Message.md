@@ -1,9 +1,10 @@
 # neuland_hub_sdk.Message
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**messages_answer_shared_question**](Message.md#messages_answer_shared_question) | **PUT** /messages/{message_id}/hil/answers/{index} | Answer one question of a pause shared by everyone in the chat
 [**messages_continue_message**](Message.md#messages_continue_message) | **POST** /messages/{message_id}/continue | Continue a truncated assistant message
 [**messages_convert_message**](Message.md#messages_convert_message) | **GET** /messages/{message_id}/convert | Convert a message to a document
 [**messages_create_message**](Message.md#messages_create_message) | **POST** /messages/ | Create a message
@@ -14,6 +15,100 @@ Method | HTTP request | Description
 [**messages_submit_message**](Message.md#messages_submit_message) | **POST** /messages/submit | Submit a message with attachments
 [**messages_translate_message**](Message.md#messages_translate_message) | **GET** /messages/{message_id}/translate | Translate a message
 
+
+# **messages_answer_shared_question**
+> object messages_answer_shared_question(message_id, index, shared_answer_in, cookie_name=cookie_name)
+
+Answer one question of a pause shared by everyone in the chat
+
+Anyone who may write in the chat answers one question; everyone sees the answer
+and who gave it, and the answer to the last open question resumes the turn.
+
+### Example
+
+* Api Key Authentication (APIKeyHeader):
+
+```python
+from uuid import UUID
+import os
+import neuland_hub_sdk
+from neuland_hub_sdk.api.message import Message
+from neuland_hub_sdk.models.shared_answer_in import SharedAnswerIn
+from neuland_hub_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/hub
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neuland_hub_sdk.Configuration(
+    host = "/api/hub"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyHeader
+configuration.api_key['APIKeyHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyHeader'] = 'Bearer'
+
+
+# Enter a context with an instance of the API client
+with neuland_hub_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = Message(api_client)
+    message_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Public id of the paused assistant reply.
+    index = 56 # int | The question, in `interrupt.action_requests` order.
+    shared_answer_in = neuland_hub_sdk.SharedAnswerIn() # SharedAnswerIn | 
+    cookie_name = 'cookie_name_example' # str |  (optional)
+
+    try:
+        # Answer one question of a pause shared by everyone in the chat
+        api_response = api_instance.messages_answer_shared_question(message_id, index, shared_answer_in, cookie_name=cookie_name)
+        print("The response of Message->messages_answer_shared_question:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling Message->messages_answer_shared_question: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **message_id** | **UUID**| Public id of the paused assistant reply. | 
+ **index** | **int**| The question, in &#x60;interrupt.action_requests&#x60; order. | 
+ **shared_answer_in** | [**SharedAnswerIn**](SharedAnswerIn.md)|  | 
+ **cookie_name** | **str**|  | [optional] 
+
+### Return type
+
+**object**
+
+### Authorization
+
+[APIKeyHeader](../README.md#APIKeyHeader), [OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**403** | No access to the chat, or only read access to it. |  -  |
+**404** | Message or its chat does not exist. |  -  |
+**409** | The question was answered or replaced in the meantime. |  -  |
+**422** | No such question, or the answer does not fit it. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messages_continue_message**
 > MessageSubmitOut messages_continue_message(message_id, cookie_name=cookie_name)
@@ -42,10 +137,10 @@ from neuland_hub_sdk.models.message_submit_out import MessageSubmitOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -131,10 +226,10 @@ from neuland_hub_sdk.api.message import Message
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -222,10 +317,10 @@ from neuland_hub_sdk.models.message_submit_out import MessageSubmitOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -287,6 +382,7 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authentication. |  -  |
 **403** | No access to the chat/project/assistant, or usage budget exceeded. |  -  |
 **404** | Referenced chat or assistant does not exist. |  -  |
+**409** | The chat&#39;s agent was deleted. |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -311,10 +407,10 @@ from neuland_hub_sdk.models.message_detail_out import MessageDetailOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -400,10 +496,10 @@ from neuland_hub_sdk.models.message_turn_out import MessageTurnOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -489,10 +585,10 @@ from neuland_hub_sdk.models.translation import Translation
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -581,10 +677,10 @@ from neuland_hub_sdk.models.resume_in import ResumeIn
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -654,7 +750,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **messages_submit_message**
-> MessageSubmitOut messages_submit_message(cookie_name=cookie_name, content=content, project_id=project_id, chat_id=chat_id, document_ids=document_ids, files=files, temperature=temperature, reasoning_effort=reasoning_effort, similarity_top_k=similarity_top_k, system_prompt=system_prompt, assistant_id=assistant_id, model=model, private=private, library_id=library_id, form_data=form_data, form_fields=form_fields, playground=playground, disabled_tool_names=disabled_tool_names)
+> MessageSubmitOut messages_submit_message(cookie_name=cookie_name, content=content, project_id=project_id, chat_id=chat_id, document_ids=document_ids, files=files, temperature=temperature, reasoning_effort=reasoning_effort, similarity_top_k=similarity_top_k, system_prompt=system_prompt, assistant_id=assistant_id, model=model, private=private, library_id=library_id, library_ids=library_ids, form_data=form_data, form_fields=form_fields, playground=playground, disabled_tool_names=disabled_tool_names, plugin_approvals=plugin_approvals, auto_mode=auto_mode, annotations=annotations, attachments=attachments, client_attachment=client_attachment, open_files=open_files)
 
 Submit a message with attachments
 
@@ -673,10 +769,10 @@ from neuland_hub_sdk.models.message_submit_out import MessageSubmitOut
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -709,14 +805,21 @@ with neuland_hub_sdk.ApiClient(configuration) as api_client:
     model = 'model_example' # str |  (optional)
     private = False # bool |  (optional) (default to False)
     library_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |  (optional)
+    library_ids = None # List[UUID] |  (optional)
     form_data = 'form_data_example' # str |  (optional)
     form_fields = 'form_fields_example' # str |  (optional)
     playground = False # bool |  (optional) (default to False)
     disabled_tool_names = ['disabled_tool_names_example'] # List[str] |  (optional)
+    plugin_approvals = 'plugin_approvals_example' # str |  (optional)
+    auto_mode = False # bool |  (optional) (default to False)
+    annotations = 'annotations_example' # str |  (optional)
+    attachments = 'attachments_example' # str |  (optional)
+    client_attachment = 'client_attachment_example' # str |  (optional)
+    open_files = 'open_files_example' # str |  (optional)
 
     try:
         # Submit a message with attachments
-        api_response = api_instance.messages_submit_message(cookie_name=cookie_name, content=content, project_id=project_id, chat_id=chat_id, document_ids=document_ids, files=files, temperature=temperature, reasoning_effort=reasoning_effort, similarity_top_k=similarity_top_k, system_prompt=system_prompt, assistant_id=assistant_id, model=model, private=private, library_id=library_id, form_data=form_data, form_fields=form_fields, playground=playground, disabled_tool_names=disabled_tool_names)
+        api_response = api_instance.messages_submit_message(cookie_name=cookie_name, content=content, project_id=project_id, chat_id=chat_id, document_ids=document_ids, files=files, temperature=temperature, reasoning_effort=reasoning_effort, similarity_top_k=similarity_top_k, system_prompt=system_prompt, assistant_id=assistant_id, model=model, private=private, library_id=library_id, library_ids=library_ids, form_data=form_data, form_fields=form_fields, playground=playground, disabled_tool_names=disabled_tool_names, plugin_approvals=plugin_approvals, auto_mode=auto_mode, annotations=annotations, attachments=attachments, client_attachment=client_attachment, open_files=open_files)
         print("The response of Message->messages_submit_message:\n")
         pprint(api_response)
     except Exception as e:
@@ -744,10 +847,17 @@ Name | Type | Description  | Notes
  **model** | **str**|  | [optional] 
  **private** | **bool**|  | [optional] [default to False]
  **library_id** | **UUID**|  | [optional] 
+ **library_ids** | [**List[UUID]**](UUID.md)|  | [optional] 
  **form_data** | **str**|  | [optional] 
  **form_fields** | **str**|  | [optional] 
  **playground** | **bool**|  | [optional] [default to False]
  **disabled_tool_names** | [**List[str]**](str.md)|  | [optional] 
+ **plugin_approvals** | **str**|  | [optional] 
+ **auto_mode** | **bool**|  | [optional] [default to False]
+ **annotations** | **str**|  | [optional] 
+ **attachments** | **str**|  | [optional] 
+ **client_attachment** | **str**|  | [optional] 
+ **open_files** | **str**|  | [optional] 
 
 ### Return type
 
@@ -770,6 +880,7 @@ Name | Type | Description  | Notes
 **401** | Missing or invalid authentication. |  -  |
 **403** | No access to the chat/project/assistant, or usage budget exceeded. |  -  |
 **404** | Referenced chat or assistant does not exist. |  -  |
+**409** | The chat&#39;s agent was deleted. |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -794,10 +905,10 @@ from neuland_hub_sdk.models.translation import Translation
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters

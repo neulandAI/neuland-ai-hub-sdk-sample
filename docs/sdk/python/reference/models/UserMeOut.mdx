@@ -2,7 +2,7 @@
 title: "UserMeOut"
 ---
 
-The current user's own profile (/users/me), extended with the effective feature-flag map for their tenant. Kept separate from ``UserOut`` so list endpoints don't resolve flags per row.
+The current user's own profile (/users/me), extended with the effective feature-flag map for their tenant and their roles. Kept separate from ``UserOut`` so list endpoints don't resolve flags or roles per row.
 
 ## Properties
 
@@ -20,10 +20,12 @@ Name | Type | Description | Notes
 **admin** | **bool** | Whether the user has tenant administrator privileges. | [optional] [default to False]
 **superadmin** | **bool** |  | [optional] 
 **active** | **bool** | Whether the account is active and can authenticate. | 
+**spaces_key_budget_usd** | **str** |  | [optional] 
 **tenant_id** | **int** |  | [optional] 
 **tenant_public_id** | **UUID** |  | [optional] 
 **permissions** | **List[str]** | Effective permission keys the user holds, including those granted through group membership. | [optional] 
 **features** | **Dict[str, Optional[bool]]** | Effective feature-flag values for the user&#39;s tenant. | [optional] 
+**roles** | [**List[UserRoleOut]**](/sdk/python/reference/models/UserRoleOut) | Roles the user holds in their tenant, directly or through a group; &#x60;permissions&#x60; is what they add up to. Readable without VIEW_ROLES. | [optional] 
 
 ## Example
 

@@ -62,7 +62,7 @@ class OneDrive:
     ) -> DataSourceCapabilities:
         """Get data source capabilities
 
-        Return the browse-hierarchy metadata (root kind, depth) for this source.
+        Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
         :param cookie_name:
         :type cookie_name: str
@@ -130,7 +130,7 @@ class OneDrive:
     ) -> ApiResponse[DataSourceCapabilities]:
         """Get data source capabilities
 
-        Return the browse-hierarchy metadata (root kind, depth) for this source.
+        Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
         :param cookie_name:
         :type cookie_name: str
@@ -198,7 +198,7 @@ class OneDrive:
     ) -> RESTResponseType:
         """Get data source capabilities
 
-        Return the browse-hierarchy metadata (root kind, depth) for this source.
+        Return the browse-hierarchy metadata (root kind, depth, max filesize) for this source.
 
         :param cookie_name:
         :type cookie_name: str

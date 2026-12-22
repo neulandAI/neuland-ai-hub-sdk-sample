@@ -17,11 +17,16 @@ Name | Type | Description | Notes
 **assistant_id** | **string** |  | [optional] [default to undefined]
 **document_ids** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **disabled_tool_names** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**plugin_approvals** | **object** |  | [optional] [default to undefined]
 **library_id** | **string** |  | [optional] [default to undefined]
 **_private** | **boolean** |  | [optional] [default to undefined]
 **form_data** | **&#123; [key: string]: any; &#125;** |  | [optional] [default to undefined]
 **form_fields** | **Array&lt;&#123; [key: string]: any; &#125;&gt;** |  | [optional] [default to undefined]
 **playground** | **boolean** | Backs the assistant editor\&#39;s preview pane and is not needed to send a message: it starts a sandbox chat in which the given system_prompt/temperature/similarity_top_k/model override the assistant\&#39;s live config without saving it. Requires assistant_id; only the assistant\&#39;s creator may use it. | [optional] [default to false]
+**annotations** | [**Array&lt;RegionAnnotationIn&gt;**](/sdk/node/reference/models/RegionAnnotationIn) |  | [optional] [default to undefined]
+**client_attachment** | **string** |  | [optional] [default to undefined]
+**open_files** | [**Array&lt;OpenFileIn&gt;**](/sdk/node/reference/models/OpenFileIn) |  | [optional] [default to undefined]
+**attachments** | [**Array&lt;AttachmentRefIn&gt;**](/sdk/node/reference/models/AttachmentRefIn) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -40,10 +45,15 @@ const instance: MessageIn = {
     assistant_id,
     document_ids,
     disabled_tool_names,
+    plugin_approvals,
     library_id,
     _private,
     form_data,
     form_fields,
     playground,
+    annotations,
+    client_attachment,
+    open_files,
+    attachments,
 };
 ```

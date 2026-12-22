@@ -59,7 +59,7 @@ class Settings:
     ) -> Settings:
         """Get current tenant settings
 
-        Get the settings for the current user's tenant, creating defaults if absent.
+        Get the settings for the current user's tenant, creating defaults if absent. Without MANAGE_SETTINGS the admin-only fields come back null.
 
         :param cookie_name:
         :type cookie_name: str
@@ -128,7 +128,7 @@ class Settings:
     ) -> ApiResponse[Settings]:
         """Get current tenant settings
 
-        Get the settings for the current user's tenant, creating defaults if absent.
+        Get the settings for the current user's tenant, creating defaults if absent. Without MANAGE_SETTINGS the admin-only fields come back null.
 
         :param cookie_name:
         :type cookie_name: str
@@ -197,7 +197,7 @@ class Settings:
     ) -> RESTResponseType:
         """Get current tenant settings
 
-        Get the settings for the current user's tenant, creating defaults if absent.
+        Get the settings for the current user's tenant, creating defaults if absent. Without MANAGE_SETTINGS the admin-only fields come back null.
 
         :param cookie_name:
         :type cookie_name: str

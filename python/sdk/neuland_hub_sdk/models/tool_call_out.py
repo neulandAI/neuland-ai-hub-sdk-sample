@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from neuland_hub_sdk.models.call_output import CallOutput
 from neuland_hub_sdk.models.tool_call_progress_step_out import ToolCallProgressStepOut
 from typing import Optional, Set
 from typing_extensions import Self
@@ -38,7 +39,10 @@ class ToolCallOut(BaseModel):
     description: Optional[StrictStr]
     parent_tool_call_id: Optional[StrictInt] = None
     progress_steps: List[ToolCallProgressStepOut] = Field(description="Ordered progress steps emitted during the call.")
-    __properties: ClassVar[List[str]] = ["id", "call_id", "tool_name", "call_group", "call_index", "state", "is_error", "description", "parent_tool_call_id", "progress_steps"]
+    call_input: Optional[Dict[str, Any]] = None
+    call_output: Optional[CallOutput] = None
+    approval: Optional[Dict[str, Any]] = None
+    __properties: ClassVar[List[str]] = ["id", "call_id", "tool_name", "call_group", "call_index", "state", "is_error", "description", "parent_tool_call_id", "progress_steps", "call_input", "call_output", "approval"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +90,9 @@ class ToolCallOut(BaseModel):
                 if _item_progress_steps:
                     _items.append(_item_progress_steps.to_dict())
             _dict['progress_steps'] = _items
+        # override the default output from pydantic by calling `to_dict()` of call_output
+        if self.call_output:
+            _dict['call_output'] = self.call_output.to_dict()
         # set to None if state (nullable) is None
         # and model_fields_set contains the field
         if self.state is None and "state" in self.model_fields_set:
@@ -105,6 +112,21 @@ class ToolCallOut(BaseModel):
         # and model_fields_set contains the field
         if self.parent_tool_call_id is None and "parent_tool_call_id" in self.model_fields_set:
             _dict['parent_tool_call_id'] = None
+
+        # set to None if call_input (nullable) is None
+        # and model_fields_set contains the field
+        if self.call_input is None and "call_input" in self.model_fields_set:
+            _dict['call_input'] = None
+
+        # set to None if call_output (nullable) is None
+        # and model_fields_set contains the field
+        if self.call_output is None and "call_output" in self.model_fields_set:
+            _dict['call_output'] = None
+
+        # set to None if approval (nullable) is None
+        # and model_fields_set contains the field
+        if self.approval is None and "approval" in self.model_fields_set:
+            _dict['approval'] = None
 
         return _dict
 
@@ -127,7 +149,10 @@ class ToolCallOut(BaseModel):
             "is_error": obj.get("is_error"),
             "description": obj.get("description"),
             "parent_tool_call_id": obj.get("parent_tool_call_id"),
-            "progress_steps": [ToolCallProgressStepOut.from_dict(_item) for _item in obj["progress_steps"]] if obj.get("progress_steps") is not None else None
+            "progress_steps": [ToolCallProgressStepOut.from_dict(_item) for _item in obj["progress_steps"]] if obj.get("progress_steps") is not None else None,
+            "call_input": obj.get("call_input"),
+            "call_output": CallOutput.from_dict(obj["call_output"]) if obj.get("call_output") is not None else None,
+            "approval": obj.get("approval")
         }.items() if k in _keep})
         return _obj
 

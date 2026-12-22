@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **chat_id** | **string** | Public id of the chat the message belongs to. | [default to undefined]
 **parent_id** | **string** |  | [default to undefined]
 **role** | **string** | Role of the message author. | [default to undefined]
+**creator_user_id** | **number** |  | [optional] [default to undefined]
 **content** | **string** | Text content of the message. | [default to undefined]
 **state** | **string** |  | [default to undefined]
 **state_reason** | **string** |  | [optional] [default to undefined]
@@ -21,8 +22,9 @@ Name | Type | Description | Notes
 **usage** | **{ [key: string]: any; }** |  | [default to undefined]
 **tool_calls** | [**Array&lt;ToolCallOut&gt;**](ToolCallOut.md) | Tool calls made while generating the message. | [default to undefined]
 **files** | [**Array&lt;MessageFileOut&gt;**](MessageFileOut.md) | Files attached to the message. | [default to undefined]
+**attachments** | **Array&lt;{ [key: string]: any; } | null&gt;** |  | [optional] [default to undefined]
 **interrupt** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
-**reasoning** | **Array&lt;{ [key: string]: any; } | null&gt;** |  | [optional] [default to undefined]
+**reasoning** | **Array&lt;{ [key: string]: any; }&gt;** |  | [optional] [default to undefined]
 **turn_step_index** | **number** |  | [optional] [default to undefined]
 **is_final_step** | **boolean** |  | [optional] [default to undefined]
 
@@ -37,6 +39,7 @@ const instance: MessageDetailOut = {
     chat_id,
     parent_id,
     role,
+    creator_user_id,
     content,
     state,
     state_reason,
@@ -47,6 +50,7 @@ const instance: MessageDetailOut = {
     usage,
     tool_calls,
     files,
+    attachments,
     interrupt,
     reasoning,
     turn_step_index,

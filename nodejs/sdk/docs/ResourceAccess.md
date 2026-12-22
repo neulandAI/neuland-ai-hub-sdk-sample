@@ -1,6 +1,6 @@
 # ResourceAccess
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
@@ -191,7 +191,7 @@ const { status, data } = await apiInstance.accessSetUserGrants(
 |**401** | Missing or invalid authentication. |  -  |
 |**403** | The matching MANAGE_*_ACCESS permission is required, or an item is outside the caller\&#39;s own access. |  -  |
 |**404** | User not found, or one or more items not found. |  -  |
-|**422** | An item is not enabled for the tenant. |  -  |
+|**422** | An item is not enabled for the tenant, or is a tool a role permission gives. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -9,6 +9,15 @@ Name | Type | Description | Notes
 **description** | **str** |  | [optional] 
 **enabled** | **bool** |  | [optional] 
 **send_identity** | **bool** |  | [optional] 
+**trusted** | **bool** |  | [optional] 
+**approval** | **str** |  | [optional] 
+**url** | **str** |  | [optional] 
+**headers** | **Dict[str, str]** |  | [optional] 
+**auth_mode** | **str** |  | [optional] 
+**oauth_client_mode** | **str** |  | [optional] 
+**oauth_client_id** | **str** |  | [optional] 
+**oauth_client_secret** | **str** |  | [optional] 
+**expected_url** | **str** |  | [optional] 
 
 ## Example
 

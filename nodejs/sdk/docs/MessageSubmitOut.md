@@ -25,6 +25,9 @@ Name | Type | Description | Notes
 **hint** | **string** |  | [optional] [default to undefined]
 **usage** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **interrupt** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
+**attachments** | **Array&lt;{ [key: string]: any; }&gt;** |  | [optional] [default to undefined]
+**turn** | **boolean** | False when the message was stored without an agent turn: a group Spaces chat message that mentions a person and not @agent. | [optional] [default to true]
+**turn_hint** | **string** |  | [optional] [default to undefined]
 **llm_catalog_id** | **number** |  | [optional] [default to undefined]
 **llm_settings_id** | **number** |  | [optional] [default to undefined]
 **created_at** | **string** | When the message was created. | [default to undefined]
@@ -55,6 +58,9 @@ const instance: MessageSubmitOut = {
     hint,
     usage,
     interrupt,
+    attachments,
+    turn,
+    turn_hint,
     llm_catalog_id,
     llm_settings_id,
     created_at,

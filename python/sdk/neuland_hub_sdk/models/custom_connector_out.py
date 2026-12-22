@@ -35,6 +35,7 @@ class CustomConnectorOut(BaseModel):
     description: Optional[StrictStr]
     url: StrictStr
     enabled: StrictBool = Field(description="Switched on for, and usable by, the caller.")
+    approval: Optional[StrictStr]
     header_names: List[StrictStr]
     owner: StrictStr
     auth_mode: StrictStr
@@ -42,7 +43,19 @@ class CustomConnectorOut(BaseModel):
     signed_in: StrictBool = Field(description="The caller has a stored sign-in.")
     usable: StrictBool = Field(description="The caller may use it in chat; false for an organisation MCP an admin manages but is outside the audience of.")
     can_manage: StrictBool
-    __properties: ClassVar[List[str]] = ["id", "public_id", "connector_id", "name", "description", "url", "enabled", "header_names", "owner", "auth_mode", "send_identity", "signed_in", "usable", "can_manage"]
+    can_trust: StrictBool = Field(description="The caller may manage it and holds `TRUST_CUSTOM_MCP`.")
+    trusted: StrictBool = Field(description="Tools the server marks read-only run without approval.")
+    __properties: ClassVar[List[str]] = ["id", "public_id", "connector_id", "name", "description", "url", "enabled", "approval", "header_names", "owner", "auth_mode", "send_identity", "signed_in", "usable", "can_manage", "can_trust", "trusted"]
+
+    @field_validator('approval')
+    def approval_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['auto']):
+            raise ValueError("must be one of enum values ('auto')")
+        return value
 
     @field_validator('owner')
     def owner_validate_enum(cls, value):
@@ -102,6 +115,11 @@ class CustomConnectorOut(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if approval (nullable) is None
+        # and model_fields_set contains the field
+        if self.approval is None and "approval" in self.model_fields_set:
+            _dict['approval'] = None
+
         # set to None if send_identity (nullable) is None
         # and model_fields_set contains the field
         if self.send_identity is None and "send_identity" in self.model_fields_set:
@@ -126,13 +144,16 @@ class CustomConnectorOut(BaseModel):
             "description": obj.get("description"),
             "url": obj.get("url"),
             "enabled": obj.get("enabled"),
+            "approval": obj.get("approval"),
             "header_names": obj.get("header_names"),
             "owner": obj.get("owner"),
             "auth_mode": obj.get("auth_mode"),
             "send_identity": obj.get("send_identity"),
             "signed_in": obj.get("signed_in"),
             "usable": obj.get("usable"),
-            "can_manage": obj.get("can_manage")
+            "can_manage": obj.get("can_manage"),
+            "can_trust": obj.get("can_trust"),
+            "trusted": obj.get("trusted")
         }.items() if k in _keep})
         return _obj
 

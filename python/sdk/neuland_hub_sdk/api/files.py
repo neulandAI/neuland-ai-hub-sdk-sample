@@ -58,7 +58,7 @@ class Files:
     ) -> object:
         """Download a file
 
-        Stream a stored file as an attachment to authorized callers.
+        Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let <video>/<audio> start playing and seek instead of buffering the whole blob.
 
         :param file_id: (required)
         :type file_id: UUID
@@ -133,7 +133,7 @@ class Files:
     ) -> ApiResponse[object]:
         """Download a file
 
-        Stream a stored file as an attachment to authorized callers.
+        Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let <video>/<audio> start playing and seek instead of buffering the whole blob.
 
         :param file_id: (required)
         :type file_id: UUID
@@ -208,7 +208,7 @@ class Files:
     ) -> RESTResponseType:
         """Download a file
 
-        Stream a stored file as an attachment to authorized callers.
+        Stream a stored file to authorized callers, honoring byte ranges.  Content-Length + Accept-Ranges are what let <video>/<audio> start playing and seek instead of buffering the whole blob.
 
         :param file_id: (required)
         :type file_id: UUID
@@ -349,7 +349,7 @@ class Files:
     ) -> DirectFileUrl:
         """Get a short-lived direct download URL for a file
 
-        Short-lived read-only URL for streaming media straight from storage.
+        Short-lived read-only URL for streaming media straight from storage. `url` is null for space files, which only the proxied stream can serve.
 
         :param file_id: (required)
         :type file_id: UUID
@@ -424,7 +424,7 @@ class Files:
     ) -> ApiResponse[DirectFileUrl]:
         """Get a short-lived direct download URL for a file
 
-        Short-lived read-only URL for streaming media straight from storage.
+        Short-lived read-only URL for streaming media straight from storage. `url` is null for space files, which only the proxied stream can serve.
 
         :param file_id: (required)
         :type file_id: UUID
@@ -499,7 +499,7 @@ class Files:
     ) -> RESTResponseType:
         """Get a short-lived direct download URL for a file
 
-        Short-lived read-only URL for streaming media straight from storage.
+        Short-lived read-only URL for streaming media straight from storage. `url` is null for space files, which only the proxied stream can serve.
 
         :param file_id: (required)
         :type file_id: UUID

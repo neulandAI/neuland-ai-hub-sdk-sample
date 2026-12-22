@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List
 from uuid import UUID
 from neuland_hub_sdk.models.assistant_member_granted_via_enum import AssistantMemberGrantedViaEnum
+from neuland_hub_sdk.models.assistant_tier_enum import AssistantTierEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,7 +35,8 @@ class AssistantMemberOut(BaseModel):
     user_id: StrictInt = Field(description="Internal id of the member user (deprecated; use user_public_id).")
     user_public_id: UUID = Field(description="Public id of the member user.")
     granted_via: AssistantMemberGrantedViaEnum = Field(description="How the membership was granted.")
-    __properties: ClassVar[List[str]] = ["assistant_id", "assistant_public_id", "user_id", "user_public_id", "granted_via"]
+    tier: AssistantTierEnum = Field(description="The member's tier: `viewer` or `editor`.")
+    __properties: ClassVar[List[str]] = ["assistant_id", "assistant_public_id", "user_id", "user_public_id", "granted_via", "tier"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,7 +93,8 @@ class AssistantMemberOut(BaseModel):
             "assistant_public_id": obj.get("assistant_public_id"),
             "user_id": obj.get("user_id"),
             "user_public_id": obj.get("user_public_id"),
-            "granted_via": obj.get("granted_via")
+            "granted_via": obj.get("granted_via"),
+            "tier": obj.get("tier")
         }.items() if k in _keep})
         return _obj
 

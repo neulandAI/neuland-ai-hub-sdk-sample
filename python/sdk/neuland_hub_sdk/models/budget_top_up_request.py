@@ -28,7 +28,7 @@ class BudgetTopUpRequest(BaseModel):
     """
     Payload for adding a budget top-up.
     """ # noqa: E501
-    amount: Annotated[int, Field(strict=True, gt=0)] = Field(description="Whole euros to add to the tenant's monthly pool.")
+    amount: Annotated[int, Field(strict=True, gt=0)] = Field(description="Whole US dollars to add to the tenant's monthly pool.")
     __properties: ClassVar[List[str]] = ["amount"]
 
     model_config = ConfigDict(

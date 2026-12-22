@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **admin** | **bool** | Whether the user has tenant administrator privileges. | [optional] [default to False]
 **superadmin** | **bool** |  | [optional] 
 **active** | **bool** | Whether the account is active and can authenticate. | 
+**spaces_key_budget_usd** | **str** |  | [optional] 
 **tenant_id** | **int** |  | [optional] 
 **tenant_public_id** | **UUID** |  | [optional] 
 **permissions** | **List[str]** | Effective permission keys the user holds, including those granted through group membership. | [optional] 

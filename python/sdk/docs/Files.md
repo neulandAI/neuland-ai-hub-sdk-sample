@@ -1,6 +1,6 @@
 # neuland_hub_sdk.Files
 
-All URIs are relative to *https://api.your-domain.com*
+All URIs are relative to */api/hub*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -13,7 +13,10 @@ Method | HTTP request | Description
 
 Download a file
 
-Stream a stored file as an attachment to authorized callers.
+Stream a stored file to authorized callers, honoring byte ranges.
+
+Content-Length + Accept-Ranges are what let <video>/<audio> start playing
+and seek instead of buffering the whole blob.
 
 ### Example
 
@@ -27,10 +30,10 @@ from neuland_hub_sdk.api.files import Files
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -90,7 +93,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Caller may not access this file. |  -  |
+**403** | Caller may not access this file, or an API-key or Entra caller may not download while the tenant&#39;s downloads are off. |  -  |
 **404** | No file exists with the given id. |  -  |
 **422** | Validation Error |  -  |
 
@@ -102,6 +105,7 @@ Name | Type | Description  | Notes
 Get a short-lived direct download URL for a file
 
 Short-lived read-only URL for streaming media straight from storage.
+`url` is null for space files, which only the proxied stream can serve.
 
 ### Example
 
@@ -116,10 +120,10 @@ from neuland_hub_sdk.models.direct_file_url import DirectFileUrl
 from neuland_hub_sdk.rest import ApiException
 from pprint import pprint
 
-# Your Hub API URL
+# Defining the host is optional and defaults to /api/hub
 # See configuration.py for a list of all supported configuration parameters.
 configuration = neuland_hub_sdk.Configuration(
-    host = "https://api.your-domain.com"
+    host = "/api/hub"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -179,7 +183,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
 **401** | Missing or invalid authentication. |  -  |
-**403** | Caller may not access this file. |  -  |
+**403** | Caller may not access this file, or an API-key or Entra caller may not download while the tenant&#39;s downloads are off. |  -  |
 **404** | No file exists with the given id. |  -  |
 **422** | Validation Error |  -  |
 

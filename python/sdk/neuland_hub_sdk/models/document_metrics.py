@@ -28,7 +28,7 @@ class DocumentMetrics(BaseModel):
     DocumentMetrics
     """ # noqa: E501
     document_count: StrictInt = Field(description="Documents in the window.")
-    pending_count: StrictInt = Field(description="Documents with no content row yet (upload not processed).")
+    pending_count: StrictInt = Field(description="Documents not processed yet: no content row, or content still queued, processing or rebuilding.")
     stored_bytes: StrictInt = Field(description="Bytes actually occupied: content rows counted once, since identical uploads are deduplicated per tenant by checksum.")
     attributed_bytes: StrictInt = Field(description="Bytes summed per document. Exceeds stored_bytes when the same file is referenced from several libraries.")
     __properties: ClassVar[List[str]] = ["document_count", "pending_count", "stored_bytes", "attributed_bytes"]

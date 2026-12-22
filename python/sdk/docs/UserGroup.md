@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **description** | **str** |  | [optional] 
 **source** | **str** | Where the group and its membership come from: &#39;manual&#39; (managed in the HUB) or &#39;external&#39; (synced from an identity provider). | [optional] [default to 'manual']
 **external_id** | **str** |  | [optional] 
+**sso_connection_id** | **int** |  | [optional] 
+**scim_connection_id** | **int** |  | [optional] 
 **creator_user_id** | **int** |  | 
 
 ## Example
