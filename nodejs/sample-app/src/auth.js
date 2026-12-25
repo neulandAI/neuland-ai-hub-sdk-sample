@@ -22,7 +22,10 @@ function decodeServiceToken(token) {
   };
   if (config.jwtAudience) verifyOptions.audience = config.jwtAudience;
   if (config.jwtIssuer) verifyOptions.issuer = config.jwtIssuer;
-  return jwt.verify(token, publicKeyPem(), verifyOptions);
+  const payload = jwt.verify(token, publicKeyPem(), verifyOptions);
+  // jsonwebtoken only checks exp when it is present, so require it here
+  if (typeof payload.exp !== "number") throw new Error("Token has no exp claim");
+  return payload;
 }
 
 export function getApiKey(req) {
