@@ -134,7 +134,7 @@ Fill in real values.
 
 ### 2A. Python (FastAPI)
 
-Requires Python 3.10+ (the sample's own dependencies; the SDK alone runs on 3.9+).
+Requires Python 3.11+ (the sample's own dependencies; the SDK alone runs on 3.9+).
 
 ```bash
 cd python
